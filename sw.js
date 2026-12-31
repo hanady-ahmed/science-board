@@ -1,8 +1,8 @@
 /* سبورة العلوم — service worker
    الطريقة: الصفحة (navigation) بتتجاب من الشبكة الأول وبعدين الكاش،
    فالتحديث بيوصل مع أول reload. باقي الملفات من الكاش وبعدين الشبكة. */
-const VER = 'sb-v4';
-const SHELL = ['./', './index.html', './lazy.js', './manifest.json',
+const VER = 'sb-v5';
+const SHELL = ['./', './science-board.html', './lazy.js', './manifest.json',
                './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 
 self.addEventListener('install', ev => {
@@ -41,7 +41,7 @@ self.addEventListener('fetch', ev => {
         if (fresh && fresh.ok) { cache.put(req, fresh.clone()); return fresh; }
         throw new Error('bad');
       } catch (e) {
-        return (await cache.match(req)) || (await cache.match('./index.html')) || (await cache.match('./')) || Response.error();
+        return (await cache.match(req)) || (await cache.match('./science-board.html')) || (await cache.match('./')) || Response.error();
       }
     })());
     return;

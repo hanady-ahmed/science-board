@@ -1242,7 +1242,7 @@ body[data-theme="light"] #tblPanel button{background:#f4f8fa;color:#0f172a;borde
 body[data-theme="light"] #tblBar{background:#fff;border-color:#cbd5e1}
 body[data-theme="light"] #tblBar button{background:#eef4f7;color:#0f172a}
 .cmdbtn{margin:4px 0 2px}
-#cmdPanel{position:fixed;z-index:96;display:none;flex-direction:column;gap:5px;width:262px;max-height:86vh;overflow-y:auto;
+#cmdPanel{position:fixed;z-index:96;display:none;flex-direction:column;gap:5px;width:min(310px,calc(100vw - 14px));max-height:86vh;overflow-y:auto;
 padding:10px;background:#0d3540;border:1px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.55)}
 #cmdPanel.open{display:flex}
 #cmdPanel .cm-h{font:800 12px system-ui,Tahoma;color:#9be7c4;margin:2px 0 4px}
@@ -1278,8 +1278,8 @@ border:0;background:rgba(255,255,255,.05);border-radius:9px;padding:7px 9px;marg
 body[data-theme="light"] #findBox .fb-in{background:#f4f8fa;border-color:#cbd5e1}
 body[data-theme="light"] #findBox input{color:#0f172a}
 body[data-theme="light"] #findRes .fd-row{background:#f4f8fa;color:#0f172a}
-#cmdPanel .cm-fx{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:2px 0 6px}
-#cmdPanel .cm-fx button{align-items:center;text-align:center;padding:8px 4px;font:700 11px system-ui,Tahoma;background:rgba(255,210,63,.10);border-color:rgba(255,210,63,.35);color:#ffd23f}
+#cmdPanel .cm-fx{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:2px 0 6px}
+#cmdPanel .cm-fx button{align-items:center;text-align:center;padding:9px 3px;font:700 11.5px system-ui,Tahoma;white-space:nowrap;background:rgba(255,210,63,.10);border-color:rgba(255,210,63,.35);color:#ffd23f}
 #cmdPanel .cm-fx button:hover{background:#ffd23f;color:#08222a}
 .eqcard{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:12px;padding:10px;margin-bottom:8px}
 .eqcard .eqt{font:800 12.5px system-ui,Tahoma;color:#9be7c4;margin-bottom:4px}
@@ -1290,6 +1290,35 @@ body[data-theme="light"] .eqcard{background:#f4f8fa;border-color:#cbd5e1}
 body[data-theme="light"] .eqcard .eqs{color:#0f172a}
 .eqcard .eqs sub{font-size:.68em;line-height:0;vertical-align:-.25em;color:#9be7c4}
 .eqcard .eqs .stt{font-size:.72em;color:#9be7c4}
+.m3sub{font:800 11px system-ui,Tahoma;color:#9be7c4;margin:8px 0 4px}
+.m3list{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.m3card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;
+border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:11px;padding:8px 9px;cursor:pointer;color:#eaf7f4;font:inherit}
+.m3card:hover{border-color:#9be7c4;background:rgba(155,231,196,.14)}
+.m3card b{font:800 12px system-ui,Tahoma}
+.m3card span{font:600 9.5px system-ui,Tahoma;color:#8fb3b8}
+.m3card i{position:absolute;top:6px;left:7px;font:700 8.5px system-ui,Tahoma;color:#ffd23f;border:1px solid rgba(255,210,63,.5);border-radius:6px;padding:1px 4px;font-style:normal}
+.m3view{position:relative;margin-top:8px;height:270px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#f2f8f6,#dcebe6);border:1px solid rgba(155,231,196,.4)}
+.m3view:fullscreen{height:100vh;border-radius:0}
+.m3view.m3big{position:fixed;inset:0;width:100vw;height:100vh;margin:0;border-radius:0;z-index:9999}
+body.m3bigbody{overflow:hidden}
+body.m3bigbody #railToggle,body.m3bigbody #dock,body.m3bigbody #topBar,body.m3bigbody #btnCmds{display:none!important}
+.m3exit{position:absolute;top:10px;left:10px;z-index:6;border:0;border-radius:10px;background:#ffd23f;color:#08222a;font:800 12px system-ui,Tahoma;padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.m3cv{display:block;width:100%;height:100%}
+.m3hint{display:none}
+.m3spin{position:absolute;inset:auto 0 0 0;display:none;flex-direction:row;align-items:center;justify-content:center;gap:8px;background:rgba(8,34,42,.86);color:#9be7c4;font:700 11.5px system-ui,Tahoma;padding:7px 10px}
+.m3spin i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(155,231,196,.3);border-top-color:#9be7c4;animation:m3sp .9s linear infinite;display:block}
+@keyframes m3sp{to{transform:rotate(360deg)}}
+.m3fail{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(240,247,245,.96);color:#0d3540;font:700 12px system-ui,Tahoma;text-align:center;padding:14px}
+.m3fail button{border:0;border-radius:9px;background:#ffd23f;color:#08222a;font:800 12px system-ui,Tahoma;padding:8px 14px;cursor:pointer}
+.m3meta{display:flex;flex-direction:column;gap:3px;margin-top:8px}
+.m3meta b{font:800 13px system-ui,Tahoma;color:#eaf7f4}
+.m3meta span{font:600 11px/1.5 system-ui,Tahoma;color:#a9c8cc}
+.m3ctl{display:flex;gap:6px;margin-top:8px}
+.m3ctl button{flex:1;border:1px solid rgba(155,231,196,.4);background:rgba(155,231,196,.10);color:#9be7c4;border-radius:10px;padding:9px;font:800 11.5px system-ui,Tahoma;cursor:pointer}
+.m3ctl button:hover{background:#9be7c4;color:#08222a}
+body[data-theme="light"] .m3card{background:#f4f8fa;color:#0f172a;border-color:#cbd5e1}
+#cmdPanel .cm-note{font:600 11px/1.6 system-ui,Tahoma;color:#8fa8a4;background:rgba(0,0,0,.16);border:1px dashed rgba(155,231,196,.28);border-radius:9px;padding:7px 9px;margin:3px 0 2px}
 </style>
 </head>
 <body>
