@@ -932,6 +932,11 @@ border-bottom:1px solid rgba(255,210,63,.25); padding-bottom:6px}
 .expdur{display:inline-block; margin-inline-start:6px; font:800 11px system-ui,Tahoma,Arial,sans-serif;
 color:#9be7c4; background:rgba(155,231,196,.12); border:1px solid rgba(155,231,196,.35);
 border-radius:8px; padding:1px 7px}
+.askpanel{margin:10px 0; border:1px solid rgba(255,210,63,.35); border-radius:12px; padding:10px; background:rgba(255,210,63,.06)}
+.askttl{font:800 12px system-ui,Tahoma,Arial,sans-serif; color:#ffd23f; margin:4px 0}
+.askrow{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px; margin-top:5px;
+background:rgba(255,255,255,.05); border-radius:9px; font:700 12px system-ui,Tahoma,Arial,sans-serif; color:#dff6ef}
+.askmini{border:0; border-radius:8px; padding:6px 12px; background:#9be7c4; color:#08222a; font:800 11px system-ui,Tahoma,Arial,sans-serif}
 </style>
 </head>
 <body>
@@ -1285,7 +1290,9 @@ border-radius:8px; padding:1px 7px}
           <button class="btn go" id="studToggle">اسمحي للطلاب بالكتابة</button>
           <button class="btn" id="studLock" disabled>قفلي الكتابة</button>
           <button class="btn on" id="studMirror">الطلاب يشوفوا السبورة</button>
+          <button class="btn on" id="studBal">نموذج الموازنة للطلاب: مفتوح</button>
         </div>
+        <div id="askPanel" class="askpanel" style="display:none"></div>
         <div id="studBox" style="display:none">
           <div class="studcode">
             <div class="studqr-line">صوّري الكود بكاميرا التلفون وهتدخلوا على طول</div>
@@ -8625,6 +8632,7 @@ const STUD_SILENT_MS=18000, STUD_TICK_MS=2000;
 const STUD_CODE_KEY='hanady_lesson_code';
 const STUD_LINK_KEY='hanady_student_link';
 let studTimer=null;
+const ASK={hands:[],asks:[],balOk:true};
 const MIR={on:true, lastRev:-1, lastAt:0, timer:null, bytes:0, sent:0};
 function mirPlan(){
 const n=[...STUD.conns.values()].filter(x=>x.live).length;
@@ -8709,6 +8717,45 @@ x.onclick=()=>m.remove();
 m.appendChild(x);
 toast('طالب وزّن معادلة — دوسي «حطيها على السبورة»');
 }catch(e){ console.warn('balance chip',e); }
+}
+function askRender(){
+const box=document.getElementById('askPanel'); if(!box) return;
+const hands=ASK.hands, asks=ASK.asks;
+if(!hands.length&&!asks.length){ box.style.display='none'; box.innerHTML=''; return; }
+box.style.display='block';
+let html='';
+if(hands.length){
+html+='<div class="askttl">إيدين مرفوعة ('+hands.length+')</div>';
+hands.forEach((h,i)=>{ html+='<div class="askrow"><span>طالب رقم '+h.num+'</span><button data-h="'+i+'" class="askmini">تم</button></div>'; });
+}
+if(asks.length){
+html+='<div class="askttl">أسئلة ('+asks.length+')</div>';
+asks.forEach((a,i)=>{ html+='<div class="askrow"><span>طالب رقم '+a.num+': '+a.q.replace(/[<>]/g,'')+'</span><button data-q="'+i+'" class="askmini">تم</button></div>'; });
+}
+box.innerHTML=html;
+box.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{ ASK.hands.splice(+b.dataset.h,1); askRender(); });
+box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ ASK.asks.splice(+b.dataset.q,1); askRender(); });
+}
+function studGotHand(st,up){
+const num=(st&&st.num)||0;
+ASK.hands=ASK.hands.filter(h=>h.num!==num);
+if(up) ASK.hands.push({num:num,at:Date.now()});
+askRender();
+try{ toast(up?('طالب رقم '+num+' رفع إيده'):('طالب رقم '+num+' نزّل إيده')); }catch(e){}
+}
+function studGotAsk(st,q){
+const num=(st&&st.num)||0;
+ASK.asks.push({num:num,q:q,at:Date.now()});
+askRender();
+try{ toast('سؤال من طالب رقم '+num); }catch(e){}
+}
+function studBalSet(v){
+ASK.balOk=!!v;
+const b=document.getElementById('studBal');
+if(b){ b.textContent='نموذج الموازنة للطلاب: '+(ASK.balOk?'مفتوح':'مقفول');
+b.classList.toggle('on',ASK.balOk); }
+studBroadcast({t:'bal',ok:ASK.balOk});
+try{ toast(ASK.balOk?'الطلاب يقدروا يستخدموا نموذج الموازنة':'نموذج الموازنة مقفول للطلاب'); }catch(e){}
 }
 function studMirrorSend(){
 if(!MIR.on||!STUD.on) return;
@@ -8926,7 +8973,7 @@ STUD.conns.set(sid,st);
 conn.on('data',d=>{ try{ studOnData(st,d); }catch(e){ console.warn('stud data',e); } });
 conn.on('close',()=>{ st.live=false; st.lost=false; studRenderList(); studSay(studSummary(),false); studCheckFocus(); studFocusChip(); });
 conn.on('error',()=>{ st.live=false; studRenderList(); });
-try{ conn.send({t:'hello',locked:STUD.locked,color:st.color,name:st.name,mirror:MIR.on,ar:state.W/Math.max(1,state.H)}); }catch(e){}
+try{ conn.send({t:'hello',locked:STUD.locked,color:st.color,name:st.name,mirror:MIR.on,balOk:ASK.balOk,ar:state.W/Math.max(1,state.H)}); }catch(e){}
 studStartHeartbeat(); studMirrorStart();
 setTimeout(()=>{ if(st.live&&MIR.on){ try{ st.conn.send({t:'mirror',img:studMirrorShot(mirPlan().w,mirPlan().q),ar:state.W/Math.max(1,state.H),media:studMediaPayload()}); }catch(e){} } },600);
 studRenderList(); studSay(studSummary(),false);
@@ -8970,6 +9017,8 @@ STUD.focus=null; studFocusChip(); render(); studRenderList();
 function studOnData(st,d){
 if(d&&d.t==='lost'){ studGotLost(st); return; }
 if(d&&d.t==='balance'&&d.eq){ studGotBalance(st,d.eq); return; }
+if(d&&d.t==='hand'){ studGotHand(st,!!d.up); return; }
+if(d&&d.t==='ask'&&d.q){ studGotAsk(st,String(d.q).slice(0,160)); return; }
 if(!d||typeof d!=='object') return;
 st.lastSeen=Date.now();
 if(!st.live){ st.live=true; st.lost=false; studRenderList(); studSay(studSummary(),false); }
@@ -8980,7 +9029,7 @@ st.ready=true; st.live=true;
 [...STUD.conns.values()].forEach(o=>{
 if(o!==st&&!o.live&&o.name===st.name){ try{ o.conn.close(); }catch(e){} STUD.conns.delete(o.sid); }
 });
-try{ st.conn.send({t:'hello',locked:STUD.locked,color:st.color,name:st.name,ar:state.W/Math.max(1,state.H)}); }catch(e){}
+try{ st.conn.send({t:'hello',locked:STUD.locked,color:st.color,name:st.name,balOk:ASK.balOk,ar:state.W/Math.max(1,state.H)}); }catch(e){}
 studRenderList(); studSay(studSummary(),false); return;
 }
 if(!st.ready){ st.ready=true; }
@@ -9084,6 +9133,7 @@ try{ navigator.clipboard.writeText(txt); toast('التعليمات اتنسخت'
 catch(e){ toast('مش قادر أنسخ — اكتبي الكود: '+STUD.code); }
 }
 $('#studToggle').onclick=()=>{ STUD.on?studStop():studStart(); };
+{ const sb=$('#studBal'); if(sb) sb.onclick=()=>studBalSet(!ASK.balOk); }
 $('#studLock').onclick=()=>studLock();
 $('#studNew').onclick=()=>{ studClearCode(); if(!STUD.on){ studStart(); return; } studStop(); setTimeout(studStart,150); };
 $('#studCopy').onclick=studInstructions;
