@@ -869,6 +869,26 @@ border-radius:7px;padding:3px 7px;margin:2px 0}
 @media (max-width:980px){ .note .bar{min-height:40px} .note .bar .grip{font-size:17px} }
 .note{touch-action:none}
 .note .txt{touch-action:none}
+.tblscroll{direction:ltr; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; padding-bottom:6px;
+border-radius:12px; background:rgba(8,34,42,.55)}
+.tblgrid{display:grid; grid-template-columns:repeat(18,46px); gap:4px; direction:ltr; width:max-content}
+.elcell{aspect-ratio:1; border:1px solid rgba(8,32,42,.45); border-radius:8px; padding:1px; overflow:hidden;
+display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; color:#08202a}
+.elcell b{font-size:16px; font-weight:800; line-height:1; letter-spacing:.2px}
+.elcell .z{position:absolute; top:2px; right:3px; font-size:9px; font-weight:700; opacity:.85}
+.elcell .m{font-size:8px; font-weight:700; opacity:.8; line-height:1; margin-top:1px}
+.elcell:hover{outline:3px solid #ffd23f; outline-offset:-1px; transform:scale(1.04); z-index:2}
+.elph{aspect-ratio:1; border:2px dashed; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer}
+.elph .phr{font-size:8.5px; line-height:1.1}
+.elph b{font-size:11px; font-weight:800}
+.tblhint{font-size:11.5px; font-weight:700; color:#9be7c4; margin:6px 2px 2px; text-align:center}
+.tbllegend{display:flex; flex-wrap:wrap; gap:6px 10px; margin-top:10px; justify-content:center}
+.tblchip{display:inline-flex; align-items:center; gap:5px; font:800 11px system-ui,Tahoma,Arial,sans-serif; color:#dff6ef}
+.tblchip i{width:14px; height:14px; border-radius:4px; display:inline-block; border:1px solid rgba(8,32,42,.4)}
+@media (max-width:820px){
+.tblgrid{grid-template-columns:repeat(18,44px)}
+.elcell b{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -7418,6 +7438,72 @@ if(Math.abs(ev.clientX-hold.x)>TOL||Math.abs(ev.clientY-hold.y)>TOL){ clearHold(
 document.addEventListener('pointerup',()=>clearHold(),true);
 document.addEventListener('pointercancel',()=>clearHold(),true);
 window.SB_DRAG={hold:()=>hold,wireNotes:wireAllNotes};
+})();(function(){
+const $=s=>document.querySelector(s);
+const INK='#08202a';
+const CAT_AR={'diatomic nonmetal':'لافلز ثنائي','polyatomic nonmetal':'لافلز متعدد','noble gas':'غاز نبيل',
+'alkali metal':'فلز قلوي','alkaline earth metal':'فلز قلوي أرضي','transition metal':'فلز انتقالي',
+'post-transition metal':'فلز بعد انتقالي','metalloid':'شبه فلز','lanthanide':'لانثانيد','actinide':'أكتينيد','unknown':'غير معروف'};
+function wrap(){
+const g=$('#tblGrid'); if(!g) return null;
+let w=g.parentElement;
+if(!w||!w.classList.contains('tblscroll')){
+w=document.createElement('div'); w.className='tblscroll';
+g.parentElement.insertBefore(w,g); w.appendChild(g);
+const hint=document.createElement('div'); hint.className='tblhint';
+hint.textContent='اسحبي الجدول يمين وشمال عشان تشوفي كل العناصر';
+w.parentElement.insertBefore(hint,w.nextSibling);
+}
+return w;
+}
+function paint(){
+const g=$('#tblGrid'); if(!g) return;
+wrap();
+g.querySelectorAll('.elcell').forEach(c=>{
+if(!c.dataset.cat) c.dataset.cat=c.style.borderColor||'#94a3b8';
+const col=c.dataset.cat;
+c.style.background=col;
+c.style.color=INK;
+c.style.borderColor='rgba(8,32,42,.45)';
+const z=c.querySelector('.z'), m=c.querySelector('.m'), b=c.querySelector('b');
+if(z){ z.style.color=INK; z.style.opacity='.85'; }
+if(m){ m.style.color=INK; m.style.opacity='.8'; }
+if(b){ b.style.color=INK; }
+});
+g.querySelectorAll('.elph').forEach(c=>{
+if(!c.dataset.cat) c.dataset.cat=c.style.borderColor||'#94a3b8';
+const col=c.dataset.cat;
+c.style.background='transparent';
+c.style.borderColor=col;
+c.style.borderStyle='dashed';
+c.style.color=col;
+});
+legend(g);
+const sc=$('#tblGrid')&&$('#tblGrid').parentElement;
+if(sc&&sc.classList.contains('tblscroll')&&!sc.dataset.pos){ sc.dataset.pos='1'; try{ sc.scrollLeft=0; }catch(e){} }
+}
+function legend(g){
+const box=$('#tblLegend');
+if(box||!g) return;
+const host=g.parentElement&&g.parentElement.parentElement;
+if(!host) return;
+const d=document.createElement('div'); d.id='tblLegend'; d.className='tbllegend';
+const seen={};
+g.querySelectorAll('.elcell').forEach(c=>{ const col=c.style.background; if(col) seen[col]=1; });
+const cats=[['#7dd3fc','لافلز'],['#c4b5fd','غاز نبيل'],['#ff6b35','فلز قلوي'],['#ffb27a','قلوي أرضي'],
+['#ffd23f','فلز انتقالي'],['#9be7c4','بعد انتقالي'],['#f9a8d4','شبه فلز'],['#a5d8ff','لانثانيد'],
+['#fca5a5','أكتينيد'],['#94a3b8','غير معروف']];
+d.innerHTML=cats.map(c=>'<span class="tblchip"><i style="background:'+c[0]+'"></i>'+c[1]+'</span>').join('');
+host.appendChild(d);
+}
+let tries=0;
+function go(){
+if($('#tblGrid')&&$('#tblGrid').querySelector('.elcell')){ paint(); return; }
+if(tries++<40) setTimeout(go,150);
+}
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#btnTable')){ tries=0; setTimeout(go,200); setTimeout(go,700); } },true);
+setInterval(()=>{ const m=$('#tableModal'); if(m&&m.classList.contains('open')){ const c=$('#tblGrid'); if(c&&c.querySelector('.elcell')&&!c.querySelector('.elcell').style.background) paint(); } },700);
+window.SB_TABLE={paint:paint};
 })();
 </script>
 <script id="sbLazy" type="text/plain">const GAMES=[
