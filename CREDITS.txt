@@ -10,6 +10,7 @@ blood-components.webp | مكونات الدم | CC BY-SA 3.0 | MesserWoland | ht
 cell-membrane.webp | الغشاء البلازمي | CC BY-SA 4.0 | LadyofHats Mariana Ruiz translated by: Momas | https://commons.wikimedia.org/wiki/File:Cell_membrane_detailed_diagram_ar.svg
 cellular-respiration.webp | التنفس الخلوي | CC BY-SA 4.0 | Christinelmiller | https://commons.wikimedia.org/wiki/File:Cellular_Respiration_Simple.png
 chloroplast.webp | البلاستيدات الخضراء | CC BY-SA 4.0 | Kelvin13 translated by: Momas | https://commons.wikimedia.org/wiki/File:Chloroplast-cyanobacterium_comparison_ar.svg
+chromosome.webp | الكروموسومات | CC0 | Makysm | https://commons.wikimedia.org/wiki/File:Condenced_chromosome.jpg
 circulatory-system.webp | الدورة الدموية | Public domain | Original: LadyofHats , Mariana Ruiz Villarreal Derivative: باسم | https://commons.wikimedia.org/wiki/File:Circulatory_System_ar.svg
 diffusion.webp | الانتشار | CC BY 3.0 | BruceBlaus | https://commons.wikimedia.org/wiki/File:Blausen_0315_Diffusion.png
 digestive-system.webp | الجهاز الهضمي | CC BY-SA 3.0 | Mariana Ruiz , Jmarchn | https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_ar.svg
@@ -18,6 +19,7 @@ dna-replication.webp | تضاعف DNA | Public domain | LadyofHats Mariana Ruiz 
 ear.webp | الأذن | CC BY 2.5 | Lars Chittka; Axel Brockmann | https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Human_Ear.svg
 eye.webp | العين | CC BY-SA 3.0 | Original: Rhcastilhos / Derivative: باسم , Jmarchn | https://commons.wikimedia.org/wiki/File:Schematic_diagram_of_the_human_eye-ar.svg
 flower.webp | الزهرة | Public domain | Mariana Ruiz LadyofHats | https://commons.wikimedia.org/wiki/File:Mature_flower_diagram-ar.svg
+food-chain.webp | السلسلة الغذائية | Public domain | Composition by Amada44 | https://commons.wikimedia.org/wiki/File:Food_chain.png
 fungi.webp | الفطريات | Public domain | Pearson Scott Foresman | https://commons.wikimedia.org/wiki/File:Mushroom_(PSF).png
 heart.webp | القلب | CC BY-SA 3.0 | Translated to Arabic by AhmadSherif | https://commons.wikimedia.org/wiki/File:Diagram_of_the_human_heart_(cropped)-ar.svg
 kidney.webp | الكلية | CC BY-SA 4.0 | من ترجمة Benseid Seid . | https://commons.wikimedia.org/wiki/File:Blausen_0592_KidneyAnatomy_01_ar.png
@@ -45,23 +47,33 @@ virus.webp | الفيروس | CC BY-SA 3.0 | Graham Colm Talk | https://commons.
 carbon-cycle.webp | دورة الكربون | Public domain | Carbon_cycle-cute_diagram.jpeg : User Kevin Saff on en.wikipedia Derivative work: FischX Arabic Version: باسم | https://commons.wikimedia.org/wiki/File:Carbon_cycle-cute_diagram_ar.svg
 cloud-types.webp | أنواع السحب | CC BY-SA 4.0 | Cloud_types_en.svg : Valentin de Bruyn / Coton derivative work: وهراني | https://commons.wikimedia.org/wiki/File:Cloud_types_(arabic_version).svg
 earth-layers.webp | طبقات الأرض | CC BY-SA 3.0 | Earth-crust-cutaway-english.svg : Surachit derivative work: Bassem ( talk ) | https://commons.wikimedia.org/wiki/File:Earth-crust-cutaway-arabic.png
+earthquake-epicenter.webp | الزلزال: البؤرة والمركز السطحي | CC BY-SA 4.0 | 102orion | https://commons.wikimedia.org/wiki/File:Epicenter.svg
 eclipse.webp | الكسوف | Public domain | Fastfission | https://commons.wikimedia.org/wiki/File:Solar_eclipse.svg
+erosion.webp | التعرية | CC BY-SA 4.0 | Shayo Ezekieli | https://commons.wikimedia.org/wiki/File:Athari_za_Ukataji_miti_ovyo.jpg
 fault.webp | الصدوع | Public domain | Fault-Horst-Graben.svg : * Horst_graben.jpg : U.S. Geological Survey derivative work: Gregors ( talk ) 11:17, 7 June 2011 (UTC) derivative w | https://commons.wikimedia.org/wiki/File:Fault-Horst-Graben-ar.svg
+fold.webp | الطيات | CC BY-SA 4.0 | Adeebawed | https://commons.wikimedia.org/wiki/File:%D8%B7%D9%8A%D8%A9_%D9%85%D8%AD%D8%AF%D8%A8%D8%A9.png
 fossil.webp | الحفريات | Public domain | Pearson Scott Foresman | https://commons.wikimedia.org/wiki/File:Fossil_(PSF).png
 geologic-time.webp | الزمن الجيولوجي | Public domain | Waso99 at Arabic Wikipedia | https://commons.wikimedia.org/wiki/File:Geologic_Clock_with_events_and_periods_ar.svg
 greenhouse.webp | الاحتباس الحراري | CC0 | Physikinger | https://commons.wikimedia.org/wiki/File:Greenhouse-effect.svg
+groundwater-table.webp | المياه الجوفية | CC BY-SA 3.0 | Jojko.sivek Original: Fiveless | https://commons.wikimedia.org/wiki/File:Water_table.svg
+igneous-rock.webp | الصخور النارية | CC BY-SA 3.0 | Nmnogueira | https://commons.wikimedia.org/wiki/File:BasaltColumns_PortoSanto.JPG
+metamorphic-rock.webp | الصخور المتحولة | CC BY-SA 3.0 | DanielCD~commonswiki | https://commons.wikimedia.org/wiki/File:Schist.jpg
+minerals.webp | المعادن | CC BY-SA 3.0 | Robert M. Lavinsky | https://commons.wikimedia.org/wiki/File:Quartz-Uvarovite-LTH15C.JPG
 moon-phases.webp | أطوار القمر | CC BY-SA 3.0 | Original: Orion 8 Derivative: Rami radwan | https://commons.wikimedia.org/wiki/File:Moon_phases_-ar.jpg
 nitrogen-cycle.webp | دورة النيتروجين | CC BY-SA 3.0 | Cicle_del_nitrogen_de.svg : * Cicle_del_nitrogen_ca.svg : Johann Dréo ( User:Nojhan ), traduction de Joanjoc d'après Image:Cycle azote fr.sv | https://commons.wikimedia.org/wiki/File:Nitrogen_Cycle.svg
 plate-tectonics.webp | الصفائح الأرضية | Public domain | AlexCovarrubias | https://commons.wikimedia.org/wiki/File:Plate_tectonics_Americas.svg
 rock-cycle.webp | دورة الصخور | CC BY-SA 3.0 | Kreislauf_der_gesteine.png : The original uploader was Chd at German Wikipedia . derivative work: Awickert ( talk ) | https://commons.wikimedia.org/wiki/File:Rock_cycle.svg
 seasons.webp | الفصول الأربعة | CC0 | Tauʻolunga | https://commons.wikimedia.org/wiki/File:North_season.jpg
+sedimentary-rock.webp | الصخور الرسوبية | CC BY-SA 4.0 | Michael C. Rygel | https://commons.wikimedia.org/wiki/File:050201-7_slab_of_skeletal_grainstone.jpg
 soil-profile.webp | قطاع التربة | Public domain | US Department of Agriculture | https://commons.wikimedia.org/wiki/File:Soil_profile.png
 solar-system.webp | النظام الشمسي | Public domain | Edits by Farry . Source image on English Wikipedia credited by original uploader to "Martin Kornmesser", and later an anonymous edit re-cred | https://commons.wikimedia.org/wiki/File:Planets2008-ar.jpg
 star-life.webp | دورة حياة النجوم | CC BY-SA 4.0 | cmglee, NASA Goddard Space Flight Center | https://commons.wikimedia.org/wiki/File:Star_life_cycles_red_dwarf_en.svg
 sun.webp | الشمس | Public domain | derivative work: باسم ( talk ) Sun parts big blank.jpg : Hic et nunc | https://commons.wikimedia.org/wiki/File:Sun_parts_big-ar.png
 universe-scale.webp | مقياس الكون | Public domain | Original: NASA, ESA, and Z. Levay (STScI) Derivative: باسم | https://commons.wikimedia.org/wiki/File:XDF-scale-ar.jpg
 volcano.webp | البركان | Public domain | Pearson Scott Foresman | https://commons.wikimedia.org/wiki/File:Volcano_(PSF).png
+volcano-scheme.webp | مقطع في البركان | CC BY-SA 3.0 | MesserWoland | https://commons.wikimedia.org/wiki/File:Volcano_scheme.svg
 water-cycle.webp | دورة الماء | Public domain | j4p4n (NASA Precipitation Measurement Missions) | https://commons.wikimedia.org/wiki/File:Water_cycle.svg
+weathering.webp | التجوية | CC BY-SA 3.0 | غير محدد | https://commons.wikimedia.org/wiki/File:Weathering_9039.jpg
 atom-structure.webp | تركيب الذرة | Public domain | Pearson Scott Foresman | https://commons.wikimedia.org/wiki/File:Atom_(PSF).png
 circuit-simple.webp | الدائرة الكهربائية البسيطة | CC0 | Maxmath12 | https://commons.wikimedia.org/wiki/File:Circuit_diagram.svg
 electromagnet.webp | المغناطيس الكهربي | CC BY-SA 3.0 | Geek3 | https://commons.wikimedia.org/wiki/File:VFPt_Solenoid_correct2.svg

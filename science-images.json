@@ -232,6 +232,38 @@
    ]
   },
   {
+   "id": "chromosome",
+   "file": "chromosome.webp",
+   "title": "الكروموسومات",
+   "alt": [
+    "الصبغيات",
+    "الكروموسوم",
+    "كروموسومات الخلية"
+   ],
+   "kw": [
+    "chromosome"
+   ],
+   "subj": "أحياء",
+   "stage": "ثانوي",
+   "credit": "Wikimedia Commons",
+   "license": "CC0",
+   "desc_ar": "كروموسومات مكثفة تحت الميكروسكوب أثناء انقسام الخلية",
+   "keywords_ar": [
+    "كروموسوم",
+    "انقسام",
+    "نواة",
+    "صبغي"
+   ],
+   "en_name": "Condenced chromosome",
+   "source": "https://commons.wikimedia.org/wiki/File:Condenced_chromosome.jpg",
+   "author": "Makysm",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "bytes": 320310,
+   "stages": [
+    "ثانوي"
+   ]
+  },
+  {
    "id": "circulatory-system",
    "file": "circulatory-system.webp",
    "title": "الدورة الدموية",
@@ -487,6 +519,37 @@
    "author": "Mariana Ruiz LadyofHats",
    "license_url": "",
    "bytes": 90032,
+   "stages": [
+    "ابتدائي"
+   ]
+  },
+  {
+   "id": "food-chain",
+   "file": "food-chain.webp",
+   "title": "السلسلة الغذائية",
+   "alt": [
+    "سلسلة غذائية",
+    "الشبكة الغذائية"
+   ],
+   "kw": [
+    "food chain"
+   ],
+   "subj": "أحياء",
+   "stage": "ابتدائي",
+   "credit": "Wikimedia Commons",
+   "license": "Public domain",
+   "desc_ar": "سلسلة غذائية من العوالق إلى الأسماك والطيور",
+   "keywords_ar": [
+    "سلسلة غذائية",
+    "منتج",
+    "مستهلك",
+    "محلل"
+   ],
+   "en_name": "Food chain",
+   "source": "https://commons.wikimedia.org/wiki/File:Food_chain.png",
+   "author": "Composition by Amada44",
+   "license_url": "",
+   "bytes": 171238,
    "stages": [
     "ابتدائي"
    ]
@@ -1366,6 +1429,40 @@
    ]
   },
   {
+   "id": "earthquake-epicenter",
+   "file": "earthquake-epicenter.webp",
+   "title": "الزلزال: البؤرة والمركز السطحي",
+   "alt": [
+    "الزلزال",
+    "البؤرة الزلزالية",
+    "المركز السطحي",
+    "الموجات الزلزالية"
+   ],
+   "kw": [
+    "earthquake epicenter focus"
+   ],
+   "subj": "علوم",
+   "stage": "إعدادي",
+   "credit": "Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "desc_ar": "بؤرة الزلزال تحت سطح الأرض والمركز السطحي فوقه",
+   "keywords_ar": [
+    "زلزال",
+    "بؤرة",
+    "مركز سطحي",
+    "موجات زلزالية",
+    "صدع"
+   ],
+   "en_name": "Epicenter",
+   "source": "https://commons.wikimedia.org/wiki/File:Epicenter.svg",
+   "author": "102orion",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "bytes": 32380,
+   "stages": [
+    "إعدادي"
+   ]
+  },
+  {
    "id": "eclipse",
    "file": "eclipse.webp",
    "title": "الكسوف",
@@ -1399,6 +1496,40 @@
    ]
   },
   {
+   "id": "erosion",
+   "file": "erosion.webp",
+   "title": "التعرية",
+   "alt": [
+    "تعرية التربة",
+    "انجراف التربة",
+    "نحت الصخور"
+   ],
+   "kw": [
+    "erosion"
+   ],
+   "subj": "علوم",
+   "stage": "إعدادي",
+   "credit": "Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "desc_ar": "تعرية التربة بفعل الماء والرياح",
+   "keywords_ar": [
+    "تعرية",
+    "انجراف",
+    "تربة",
+    "ماء",
+    "رياح",
+    "نحت"
+   ],
+   "en_name": "Athari za Ukataji miti ovyo",
+   "source": "https://commons.wikimedia.org/wiki/File:Athari_za_Ukataji_miti_ovyo.jpg",
+   "author": "Shayo Ezekieli",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "bytes": 170918,
+   "stages": [
+    "إعدادي"
+   ]
+  },
+  {
    "id": "fault",
    "file": "fault.webp",
    "title": "الصدوع",
@@ -1427,6 +1558,39 @@
    "author": "Fault-Horst-Graben.svg : * Horst_graben.jpg : U.S. Geological Survey derivative work: Gregors ( talk ) 11:17, 7 June 2011 (UTC) derivative w",
    "license_url": "",
    "bytes": 59232,
+   "stages": [
+    "ثانوي"
+   ]
+  },
+  {
+   "id": "fold",
+   "file": "fold.webp",
+   "title": "الطيات",
+   "alt": [
+    "الطية المحدبة",
+    "الطية المقعرة",
+    "انثناء الصخور"
+   ],
+   "kw": [
+    "fold anticline geology"
+   ],
+   "subj": "علوم",
+   "stage": "ثانوي",
+   "credit": "Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "desc_ar": "طية محدبة في طبقات الصخور الرسوبية",
+   "keywords_ar": [
+    "طية",
+    "محدبة",
+    "مقعرة",
+    "طبقات",
+    "ضغط"
+   ],
+   "en_name": "طية محدبة",
+   "source": "https://commons.wikimedia.org/wiki/File:%D8%B7%D9%8A%D8%A9_%D9%85%D8%AD%D8%AF%D8%A8%D8%A9.png",
+   "author": "Adeebawed",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "bytes": 109690,
    "stages": [
     "ثانوي"
    ]
@@ -1524,6 +1688,141 @@
    "bytes": 196488,
    "stages": [
     "ثانوي"
+   ]
+  },
+  {
+   "id": "groundwater-table",
+   "file": "groundwater-table.webp",
+   "title": "المياه الجوفية",
+   "alt": [
+    "منسوب الماء الجوفي",
+    "الخزان الجوفي",
+    "الآبار"
+   ],
+   "kw": [
+    "groundwater water table"
+   ],
+   "subj": "علوم",
+   "stage": "إعدادي",
+   "credit": "Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "desc_ar": "منسوب الماء الجوفي والبئر وحركة الماء في طبقات الأرض",
+   "keywords_ar": [
+    "مياه جوفية",
+    "بئر",
+    "منسوب",
+    "خزان جوفي",
+    "تسرب"
+   ],
+   "en_name": "Water table",
+   "source": "https://commons.wikimedia.org/wiki/File:Water_table.svg",
+   "author": "Jojko.sivek Original: Fiveless",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "bytes": 31206,
+   "stages": [
+    "إعدادي"
+   ]
+  },
+  {
+   "id": "igneous-rock",
+   "file": "igneous-rock.webp",
+   "title": "الصخور النارية",
+   "alt": [
+    "صخر ناري",
+    "البازلت",
+    "الجرانيت",
+    "أعمدة بازلت"
+   ],
+   "kw": [
+    "igneous rock basalt"
+   ],
+   "subj": "علوم",
+   "stage": "إعدادي",
+   "credit": "Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "desc_ar": "أعمدة البازلت، مثال على الصخور النارية المتكونة من تبريد الصهارة",
+   "keywords_ar": [
+    "صخور نارية",
+    "بازلت",
+    "صهارة",
+    "تبريد",
+    "بركان"
+   ],
+   "en_name": "BasaltColumns PortoSanto",
+   "source": "https://commons.wikimedia.org/wiki/File:BasaltColumns_PortoSanto.JPG",
+   "author": "Nmnogueira",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "bytes": 369204,
+   "stages": [
+    "إعدادي"
+   ]
+  },
+  {
+   "id": "metamorphic-rock",
+   "file": "metamorphic-rock.webp",
+   "title": "الصخور المتحولة",
+   "alt": [
+    "صخر متحول",
+    "الشيست",
+    "الرخام",
+    "النيس"
+   ],
+   "kw": [
+    "metamorphic rock schist"
+   ],
+   "subj": "علوم",
+   "stage": "إعدادي",
+   "credit": "Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "desc_ar": "عينة من صخر متحول (شيست) تكون بالحرارة والضغط",
+   "keywords_ar": [
+    "صخور متحولة",
+    "شيست",
+    "رخام",
+    "حرارة",
+    "ضغط",
+    "تحول"
+   ],
+   "en_name": "Schist",
+   "source": "https://commons.wikimedia.org/wiki/File:Schist.jpg",
+   "author": "DanielCD~commonswiki",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "bytes": 318388,
+   "stages": [
+    "إعدادي"
+   ]
+  },
+  {
+   "id": "minerals",
+   "file": "minerals.webp",
+   "title": "المعادن",
+   "alt": [
+    "الفلزات",
+    "البلورات المعدنية",
+    "الكوارتز"
+   ],
+   "kw": [
+    "minerals crystal"
+   ],
+   "subj": "علوم",
+   "stage": "إعدادي",
+   "credit": "Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "desc_ar": "عينة معدن بلوري (كوارتز) وخصائصه",
+   "keywords_ar": [
+    "معدن",
+    "بلورة",
+    "كوارتز",
+    "صلادة",
+    "لمعان"
+   ],
+   "en_name": "Quartz-Uvarovite-LTH15C",
+   "source": "https://commons.wikimedia.org/wiki/File:Quartz-Uvarovite-LTH15C.JPG",
+   "author": "Robert M. Lavinsky",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "bytes": 56034,
+   "stages": [
+    "إعدادي"
    ]
   },
   {
@@ -1680,6 +1979,39 @@
    "author": "Tauʻolunga",
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "bytes": 92954,
+   "stages": [
+    "إعدادي"
+   ]
+  },
+  {
+   "id": "sedimentary-rock",
+   "file": "sedimentary-rock.webp",
+   "title": "الصخور الرسوبية",
+   "alt": [
+    "صخر رسوبي",
+    "الحجر الجيري",
+    "الطبقات الرسوبية"
+   ],
+   "kw": [
+    "sedimentary rock limestone"
+   ],
+   "subj": "علوم",
+   "stage": "إعدادي",
+   "credit": "Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "desc_ar": "عينة من صخر رسوبي (حجر جيري) توضح ترسب الطبقات",
+   "keywords_ar": [
+    "صخور رسوبية",
+    "حجر جيري",
+    "طبقات",
+    "ترسيب",
+    "أحافير"
+   ],
+   "en_name": "050201-7 slab of skeletal grainstone",
+   "source": "https://commons.wikimedia.org/wiki/File:050201-7_slab_of_skeletal_grainstone.jpg",
+   "author": "Michael C. Rygel",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "bytes": 334140,
    "stages": [
     "إعدادي"
    ]
@@ -1882,6 +2214,40 @@
    ]
   },
   {
+   "id": "volcano-scheme",
+   "file": "volcano-scheme.webp",
+   "title": "مقطع في البركان",
+   "alt": [
+    "البركان",
+    "أجزاء البركان",
+    "مخروط بركاني"
+   ],
+   "kw": [
+    "volcano cross section"
+   ],
+   "subj": "علوم",
+   "stage": "إعدادي",
+   "credit": "Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "desc_ar": "مقطع في بركان يوضح المخروط والمدخنة والفوهة وغرفة الصهارة",
+   "keywords_ar": [
+    "بركان",
+    "صهارة",
+    "لابة",
+    "فوهة",
+    "مدخنة",
+    "مخروط"
+   ],
+   "en_name": "Volcano scheme",
+   "source": "https://commons.wikimedia.org/wiki/File:Volcano_scheme.svg",
+   "author": "MesserWoland",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "bytes": 73646,
+   "stages": [
+    "إعدادي"
+   ]
+  },
+  {
    "id": "water-cycle",
    "file": "water-cycle.webp",
    "title": "دورة الماء",
@@ -1911,6 +2277,38 @@
    "bytes": 81736,
    "stages": [
     "ابتدائي"
+   ]
+  },
+  {
+   "id": "weathering",
+   "file": "weathering.webp",
+   "title": "التجوية",
+   "alt": [
+    "تجوية الصخور",
+    "تفتت الصخور"
+   ],
+   "kw": [
+    "weathering"
+   ],
+   "subj": "علوم",
+   "stage": "إعدادي",
+   "credit": "Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "desc_ar": "تجوية الصخور وتشققها بفعل عوامل الطقس",
+   "keywords_ar": [
+    "تجوية",
+    "تفتت",
+    "صخور",
+    "ماء",
+    "حرارة"
+   ],
+   "en_name": "Weathering 9039",
+   "source": "https://commons.wikimedia.org/wiki/File:Weathering_9039.jpg",
+   "author": "غير محدد",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "bytes": 255650,
+   "stages": [
+    "إعدادي"
    ]
   },
   {
