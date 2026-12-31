@@ -1281,6 +1281,13 @@ body[data-theme="light"] #findRes .fd-row{background:#f4f8fa;color:#0f172a}
 #cmdPanel .cm-fx{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:2px 0 6px}
 #cmdPanel .cm-fx button{align-items:center;text-align:center;padding:8px 4px;font:700 11px system-ui,Tahoma;background:rgba(255,210,63,.10);border-color:rgba(255,210,63,.35);color:#ffd23f}
 #cmdPanel .cm-fx button:hover{background:#ffd23f;color:#08222a}
+.eqcard{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:12px;padding:10px;margin-bottom:8px}
+.eqcard .eqt{font:800 12.5px system-ui,Tahoma;color:#9be7c4;margin-bottom:4px}
+.eqcard .eqs{font:800 15px system-ui,Tahoma;color:#eaf7f4;direction:ltr;text-align:left;margin:4px 0}
+.eqcard .eqm{font:600 10.5px system-ui,Tahoma;color:#8fb3b8;margin-bottom:6px}
+.eqcard button{width:100%}
+body[data-theme="light"] .eqcard{background:#f4f8fa;border-color:#cbd5e1}
+body[data-theme="light"] .eqcard .eqs{color:#0f172a}
 </style>
 </head>
 <body>
@@ -1413,6 +1420,7 @@ body[data-theme="light"] #findRes .fd-row{background:#f4f8fa;color:#0f172a}
     <div class="tabs">
       <button class="tab active" data-pane="paneStickers">أشكال علمية</button>
       <button class="tab" data-pane="paneSymbols">رموز كيميائية</button>
+      <button class="tab" data-pane="paneEq">معادلات</button>
       <button class="tab" data-pane="paneNotes">استيكي وخلفية</button>
       <button class="tab" data-pane="paneAnim">رسومات متحركة</button>
       <button class="tab" data-pane="pane3d">مجسم 3D</button>
@@ -1426,6 +1434,7 @@ body[data-theme="light"] #findRes .fd-row{background:#f4f8fa;color:#0f172a}
         <div class="stgrid" id="stgrid"></div>
         <div class="hint">بعد ما تحطيه: أداة <b>تحريك</b> تسحبه، والمربع الأصفر في ركنه يكبره ويصغره.</div>
       </div>
+      <div class="pane" id="paneEq"></div>
       <div class="pane" id="paneSymbols">
         <div class="symgrid" id="symgrid"></div>
         <div class="hint">كل ضغطة بتحط الرمز على السبورة كنص تقدر تحركه بأداة التحريك، والضغطات اللي ورا بعض بتكمل في نفس النص. ولو مربع الكتابة مفتوح، الرمز بيتكتب جواه.</div>

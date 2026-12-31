@@ -1131,9 +1131,14 @@ ensure(); size(); cv.style.display='block';
 kind=k; t0=performance.now(); parts=[];
 const W=innerWidth,H=innerHeight;
 if(k==='hearts'){ for(let i=0;i<22;i++) parts.push({x:W*0.15+Math.random()*W*0.7,y:H*0.85+Math.random()*60,vx:(Math.random()-.5)*40,vy:-90-Math.random()*110,s:14+Math.random()*16,c:['#ff6b35','#ff9fb2','#ffd23f'][i%3]}); }
-if(k==='fire'){ for(let i=0;i<4;i++){ const cx=W*(0.25+0.17*i), cy=H*(0.3+Math.random()*0.2); for(let j=0;j<26;j++){ const a=Math.random()*Math.PI*2, sp=60+Math.random()*190; parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,s:2+Math.random()*2.6,c:['#ffd23f','#9be7c4','#ff6b35','#7cc7ff'][j%4],life:1}); } } }
+if(k==='fire'){
+const W2=W,H2=H;
+[{t:0.00,x:W2*0.30,y:H2*0.30},{t:0.42,x:W2*0.66,y:H2*0.22},{t:0.84,x:W2*0.46,y:H2*0.40},{t:1.26,x:W2*0.78,y:H2*0.34}]
+.forEach(b=>{ parts.push({kind:'rocket',t0:b.t,dur:0.52,tx:b.x,ty:b.y,x0:W2*0.5+(b.x-W2*0.5)*0.35,y0:H2+24}); });
+}
 if(k==='stars'){ for(let i=0;i<26;i++) parts.push({x:Math.random()*W,y:Math.random()*H,s:8+Math.random()*16,c:i%2?'#ffd23f':'#9be7c4',tw:Math.random()*6.28}); }
-if(k==='clap'){ for(let i=0;i<7;i++) parts.push({x:W/2,y:H/2,s:26+i*26,c:i%2?'#9be7c4':'#ffffff'}); }
+if(k==='clap'){ for(let i=0;i<7;i++) parts.push({kind:'ring',x:W/2,y:H/2,s:26+i*26,c:i%2?'#9be7c4':'#ffffff'});
+for(let i=0;i<40;i++){ const a=Math.random()*Math.PI*2, sp=140+Math.random()*260; parts.push({kind:'spark',x:W/2,y:H/2,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,s:2.4+Math.random()*2.2,c:['#ffffff','#9be7c4','#ffd23f'][i%3],trail:[],ttl:0.9}); } }
 sound(k);
 if(!raf) loop();
 }
@@ -1146,10 +1151,46 @@ if(t>life){ cv.style.display='none'; cancelAnimationFrame(raf); raf=null; return
 const fade=Math.max(0,Math.min(1,(life-t)/0.5));
 ctx2.save(); ctx2.globalAlpha=fade;
 if(k==='hearts'){ parts.forEach(p=>{ p.x+=p.vx*0.016; p.y+=p.vy*0.016; p.vy+=8*0.016; ctx2.fillStyle=p.c; heart(ctx2,p.x,p.y,p.s); }); }
-else if(k==='fire'){ parts.forEach(p=>{ p.x+=p.vx*0.016; p.y+=p.vy*0.016; p.vy+=150*0.016; p.vx*=0.99; ctx2.fillStyle=p.c; ctx2.beginPath(); ctx2.arc(p.x,p.y,Math.max(0.6,p.s*(1-t/2.2)),0,6.283); ctx2.fill(); }); }
+else if(k==='fire'||k==='clap'){
+const warm=['#fff3b0','#ffd23f','#ffb347','#ff8c42','#ff6b35','#ffe066'];
+function burst(bx,by,n,sp0){
+for(let i=0;i<n;i++){
+const a=Math.random()*Math.PI*2, sp=sp0*(0.35+Math.random()*0.65);
+parts.push({kind:'spark',x:bx,y:by,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,s:1.6+Math.random()*2.6,
+c:warm[i%warm.length],trail:[],ttl:0.85+Math.random()*0.5});
+}
+}
+parts.forEach(p=>{
+if(p.kind==='rocket'){
+const e=(t-p.t0)/p.dur;
+if(e<0) return;
+if(e>=1){ if(!p.done){ p.done=true; burst(p.tx,p.ty,64,300); } return; }
+const x=p.x0+(p.tx-p.x0)*e, y=p.y0+(p.ty-p.y0)*e;
+ctx2.strokeStyle='rgba(255,210,63,.75)'; ctx2.lineWidth=2.6; ctx2.lineCap='round';
+ctx2.beginPath(); ctx2.moveTo(x,y); ctx2.lineTo(x+(p.tx-p.x0)*0.02,y+22); ctx2.stroke();
+ctx2.fillStyle='#fff3b0'; ctx2.beginPath(); ctx2.arc(x,y,3.4,0,6.283); ctx2.fill();
+return;
+}
+if(p.kind==='ring') return;
+p.ttl-=0.016; if(p.ttl<=0) return;
+p.vy+=300*0.016; p.vx*=0.992; p.vy*=0.995;
+p.x+=p.vx*0.016; p.y+=p.vy*0.016;
+p.trail.push({x:p.x,y:p.y}); if(p.trail.length>5) p.trail.shift();
+const a=Math.max(0,Math.min(1,p.ttl/0.9));
+ctx2.strokeStyle=p.c; ctx2.globalAlpha=a*0.55; ctx2.lineWidth=Math.max(1,p.s*0.7);
+ctx2.beginPath(); p.trail.forEach((q,i)=>{ i?ctx2.lineTo(q.x,q.y):ctx2.moveTo(q.x,q.y); }); ctx2.stroke();
+ctx2.globalAlpha=a; ctx2.fillStyle=p.c;
+ctx2.beginPath(); ctx2.arc(p.x,p.y,Math.max(0.8,p.s*a),0,6.283); ctx2.fill();
+});
+if(k==='clap'){ parts.filter(p=>p.kind==='ring').forEach((p,i)=>{ const ph=((t*2.2+i*0.18)%1); ctx2.globalAlpha=fade*(1-ph)*0.8; ctx2.strokeStyle=p.c; ctx2.lineWidth=3.5*(1-ph); ctx2.beginPath(); ctx2.arc(W/2,H/2,p.s+ph*230,0,6.283); ctx2.stroke(); }); }
+ctx2.globalAlpha=fade;
+}
 else if(k==='stars'){ parts.forEach(p=>{ ctx2.fillStyle=p.c; ctx2.globalAlpha=fade*(0.55+0.45*Math.sin(t*9+p.tw)); star(ctx2,p.x,p.y,p.s,5); }); ctx2.globalAlpha=fade; }
-else if(k==='clap'){ parts.forEach((p,i)=>{ const ph=((t*2.2+i*0.18)%1); ctx2.strokeStyle=p.c; ctx2.lineWidth=3.5*(1-ph); ctx2.beginPath(); ctx2.arc(W/2,H/2,p.s+ph*230,0,6.283); ctx2.stroke(); }); }
-else if(k==='angry'){ const sh=Math.sin(t*26)*7; face(ctx2,W/2+sh,H/2,Math.min(W,H)*0.20,t); }
+else if(k==='angry'){ const sh=Math.sin(t*26)*7; const R=Math.min(W,H)*0.20;
+const g=ctx2.createRadialGradient(W/2,H/2,R*1.2,W/2,H/2,Math.max(W,H)*0.75);
+g.addColorStop(0,'rgba(255,107,53,0)'); g.addColorStop(1,'rgba(255,107,53,'+(0.18+0.10*Math.sin(t*8)).toFixed(2)+')');
+ctx2.fillStyle=g; ctx2.fillRect(0,0,W,H);
+face(ctx2,W/2+sh,H/2,R,t); }
 else if(k==='alert'){ const pulse=1+0.12*Math.sin(t*10); ctx2.strokeStyle='#ffd23f'; ctx2.lineWidth=6;
 ctx2.beginPath(); ctx2.arc(W/2,H/2,90*pulse,0,6.283); ctx2.stroke();
 ctx2.beginPath(); ctx2.arc(W/2,H/2,150*pulse,0,6.283); ctx2.globalAlpha=fade*0.4; ctx2.stroke(); ctx2.globalAlpha=fade;
@@ -1157,6 +1198,131 @@ ctx2.fillStyle='#ffd23f'; ctx2.beginPath(); ctx2.arc(W/2,H/2,34,0,6.283); ctx2.f
 ctx2.restore();
 }
 window.SB_FX={play:start};
+})();
+(function(){
+const $=s=>document.querySelector(s);
+const F=(typeof FONT!=='undefined')?FONT:'Tahoma, Arial, sans-serif';
+function isEq(o){ return !!o&&o.type==='eq'; }
+const SAMPLE=[
+{id:'water',name:'تكوين الماء',type:'تفاعل اتحاد',stage:'أولى ثانوي',eq:'2H2 + O2 -> 2H2O'},
+{id:'comb',name:'احتراق الميثان',type:'احتراق',stage:'ثانية ثانوي',eq:'CH4 + 2O2 -> CO2 + 2H2O'},
+{id:'photo',name:'البناء الضوئي',type:'تفاعل ضوئي',stage:'أولى ثانوي',eq:'6CO2 + 6H2O -> C6H12O6 + 6O2'}
+];
+function tokens(text){
+const out=[]; const s=String(text||'').replace(/\s+/g,' ').trim();
+let i=0, prevEl=false;
+while(i<s.length){
+const c=s[i];
+if(c===' '){ out.push({s:' ',m:'n'}); i++; continue; }
+if(c==='+'){ out.push({s:' + ',m:'n'}); i++; prevEl=false; continue; }
+if(s.substr(i,2)==='->'){ out.push({s:' → ',m:'arrow'}); i+=2; prevEl=false; continue; }
+if(s.substr(i,3)==='<=>'){ out.push({s:' ⇌ ',m:'arrow'}); i+=3; prevEl=false; continue; }
+if(c==='→'||c==='⇌'||c==='⟶'){ out.push({s:' '+c+' ',m:'arrow'}); i++; prevEl=false; continue; }
+if(c==='('){ const j=s.indexOf(')',i); if(j>i){ out.push({s:s.slice(i,j+1),m:'small'}); i=j+1; prevEl=false; continue; } }
+if(/[0-9]/.test(c)){
+let j=i; while(j<s.length&&/[0-9]/.test(s[j])) j++;
+out.push({s:s.slice(i,j), m: prevEl?'sub':'n'}); i=j; continue;
+}
+if(/[A-Z]/.test(c)){
+let j=i+1; if(j<s.length&&/[a-z]/.test(s[j])) j++;
+out.push({s:s.slice(i,j),m:'n'}); i=j; prevEl=true; continue;
+}
+if(/[a-z]/.test(c)){ let j=i; while(j<s.length&&/[a-z]/.test(s[j])) j++; out.push({s:s.slice(i,j),m:'n'}); i=j; prevEl=false; continue; }
+out.push({s:c,m:'n'}); i++; prevEl=false;
+}
+return out;
+}
+function draw(ctx,o){
+const fs=Math.max(12,Math.min(o.h*0.62,72));
+const tk=tokens(o.text);
+ctx.save();
+ctx.direction='ltr'; ctx.textAlign='left'; ctx.textBaseline='middle';
+const font=(px)=>'800 '+px+'px '+F;
+let total=0;
+tk.forEach(t=>{ const px=t.m==='sub'?fs*0.62:(t.m==='small'?fs*0.62:fs); ctx.font=font(px); t.w=ctx.measureText(t.s).width; total+=t.w; });
+let x=o.x;
+const cy=o.y+o.h/2;
+if(o.name){
+ctx.font='700 '+Math.max(10,fs*0.32)+'px '+F; ctx.fillStyle='#9be7c4'; ctx.direction='rtl'; ctx.textAlign='right';
+ctx.fillText(o.name, o.x+total, o.y-2); ctx.direction='ltr'; ctx.textAlign='left';
+}
+tk.forEach(t=>{
+const px=t.m==='sub'?fs*0.62:(t.m==='small'?fs*0.62:fs);
+ctx.font=font(px);
+if(t.m==='arrow'){ ctx.fillStyle='#ffd23f'; ctx.font=font(fs*0.9); }
+else if(t.m==='small'){ ctx.fillStyle='#9be7c4'; }
+else if(t.m==='sub'){ ctx.fillStyle='#eaf7f4'; }
+else { ctx.fillStyle=o.color||'#eaf7f4'; }
+const dy=t.m==='sub'?fs*0.24:(t.m==='small'?-fs*0.08:0);
+ctx.fillText(t.s, x, cy+dy);
+x+=t.w;
+});
+ctx.restore();
+o.w=Math.max(40,total); o.h=Math.max(20,o.h);
+o._w=o.w;
+}
+const oDraw=window.drawObject;
+window.drawObject=function(ctx,o){ if(isEq(o)){ draw(ctx,o); return; } return oDraw.apply(this,arguments); };
+const oBox=window.bbox;
+window.bbox=function(o){ if(isEq(o)) return {x:o.x,y:o.y-(o.name?18:0),w:o.w||120,h:o.h+(o.name?18:0)}; return oBox.apply(this,arguments); };
+const oMove=window.moveObj;
+window.moveObj=function(o,dx,dy){ if(isEq(o)){ o.x+=dx; o.y+=dy; return; } return oMove.apply(this,arguments); };
+function insert(item){
+const pr=pageRect();
+const h=Math.min(72,Math.max(34,pr.h*0.07));
+const o={type:'eq', text:item.eq, name:item.name||'', x:0, y:0, w:300, h:h, color:'#eaf7f4'};
+const c=document.createElement('canvas').getContext('2d');
+const fs=Math.max(12,Math.min(o.h*0.62,72));
+let total=0; tokens(o.text).forEach(t=>{ const px=t.m==='sub'||t.m==='small'?fs*0.62:fs; c.font='800 '+px+'px '+F; total+=c.measureText(t.s).width; });
+o.w=total;
+o.x=Math.round(Math.max(20,(pr.w-total)/2));
+const existing=((typeof pg==='function'&&pg())?pg().objects:[]).filter(x=>x.type==='eq').length;
+try{ pushFit(o); }catch(e){ pg().objects.push(o); }
+o.y=Math.round(Math.min(pr.h-o.h-30, pr.h*0.18 + existing*(o.h+52)));
+state.selected=o; state.tool='move'; render(); try{ pushHistory(); }catch(e){}
+toast('المعادلة اتحطت على السبورة');
+return o;
+}
+let DATA=null;
+function load(){
+if(DATA) return Promise.resolve(DATA);
+return fetch('equations.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject())
+.then(j=>{ DATA=(j.equations||j.items||j||[]); return DATA; })
+.catch(()=>{ DATA=SAMPLE; return DATA; });
+}
+function nrm(s){ return String(s==null?'':s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim(); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function paint(){
+const p=document.getElementById('paneEq'); if(!p) return;
+if(!p.querySelector('#eqBody')){
+p.innerHTML='<h4>معادلات كيميائية جاهزة</h4>'+
+'<div class="cursearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>'+
+'<input id="eqQ" class="curq" dir="auto" placeholder="اسم التفاعل أو النوع أو الرمز"></div>'+
+'<div id="eqBody"></div>';
+p.querySelector('#eqQ').addEventListener('input',()=>list());
+}
+list();
+}
+function list(){
+const p=document.getElementById('paneEq'); if(!p) return;
+const body=p.querySelector('#eqBody'); const q=nrm((p.querySelector('#eqQ')||{}).value||'');
+const arr=(DATA||[]).filter(it=>{
+if(!q) return true;
+const hay=nrm([it.name,it.type,it.stage,it.eq].join(' '));
+return hay.indexOf(q)>=0;
+});
+if(!arr.length){ body.innerHTML='<div class="curnone">مفيش معادلة بالاسم ده</div>'; return; }
+body.innerHTML=arr.map((it,i)=>
+'<div class="eqcard"><div class="eqt">'+esc(it.name||'')+'</div>'+
+'<div class="eqs" dir="ltr">'+esc(it.eq||'')+'</div>'+
+'<div class="eqm">'+esc([it.type,it.stage].filter(Boolean).join(' · '))+'</div>'+
+'<button class="copen" data-eq="'+i+'">حطيها على السبورة</button></div>').join('');
+body.querySelectorAll('[data-eq]').forEach(b=>{
+b.onclick=()=>{ insert(arr[+b.dataset.eq]); };
+});
+}
+load().then(()=>{ paint(); });
+window.SB_EQ={insert:insert,load:load};
 })();
 const GAMES=[
 {id:'sort',level:'ابتدائي',title:'صنّف',desc:'اسحب الكلمة لمكانها الصح: حي / غير حي، أو صلب / سائل / غاز.'},
