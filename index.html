@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="سبورة العلوم">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex,nofollow">
 <title>سبورة العلوم - هنادي أحمد</title>
 <style>
 :root{
@@ -689,6 +689,37 @@ body[data-theme="light"] .backbtn{background:#f4f8fa; border-color:#cbd5e1; colo
 .synder{background:#0d3540;border:1.5px dashed #1d5b68;border-radius:10px;padding:8px 12px;margin-top:12px;color:#9be7c4;font:800 12.5px system-ui,Tahoma,Arial,sans-serif}
 .synol{margin:8px 16px 4px 0;color:#dff6ef;font:700 12.5px system-ui,Tahoma,Arial,sans-serif;line-height:2}
 .synol li{margin-bottom:2px}
+.dhead{display:none; align-items:center; justify-content:space-between; padding:6px 10px; background:#0d3540; border-bottom:1px solid rgba(255,255,255,.10); flex:0 0 auto}
+.dhead span{color:#9be7c4;font:800 12.5px system-ui,Tahoma,Arial,sans-serif}
+.dhead button{width:46px;height:44px;display:grid;place-items:center;background:#ffd23f;color:#08222a;border:0;border-radius:10px;cursor:pointer}
+@media (max-width:980px){
+.dhead{display:flex}
+.drawer{position:fixed; inset-inline-start:10px; inset-inline-end:auto; top:10px; bottom:10px; z-index:40;
+width:min(352px,calc(100vw - 20px)); max-width:calc(100vw - 20px)}
+}
+@media (max-width:980px){
+html,body{max-width:100%; overflow-x:hidden}
+header.top{overflow-x:auto; overflow-y:hidden; flex-wrap:nowrap; scrollbar-width:thin}
+header.top > *{flex:0 0 auto}
+.pagebar{overflow-x:auto; scrollbar-width:thin}
+main{min-width:0; padding:8px; gap:8px}
+.rail{width:150px; flex:0 0 150px}
+.stage{min-width:0}
+}
+@media (max-width:600px){
+.rail{width:74px; flex:0 0 74px; grid-template-columns:1fr; gap:5px; padding-right:0}
+.rail .tbtn{padding:7px 2px; overflow:hidden; flex-direction:column}
+.rail .tbtn.big{flex-direction:column; padding:8px 2px}
+.rail .tbtn svg{width:23px;height:23px; flex:0 0 auto}
+.rail .tbtn span{font-size:9px; line-height:1.15; max-width:100%; white-space:normal; overflow-wrap:anywhere; word-break:normal; text-align:center}
+.rail .railsearch{font-size:11px; padding:7px 6px}
+.rail .searchchips{display:none}
+.rail .rg{grid-column:1 / -1; font-size:9.5px}
+.dock{max-width:calc(100% - 14px); inset-inline-start:7px; bottom:7px; padding:7px 8px; gap:7px}
+.swatches{flex-wrap:wrap; justify-content:center}
+.sw{width:27px;height:27px}
+.szs{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -806,6 +837,7 @@ body[data-theme="light"] .backbtn{background:#f4f8fa; border-color:#cbd5e1; colo
   </section>
 
   <aside class="drawer" id="drawer">
+    <div class="dhead"><span>الأدوات</span><button id="drawerClose" title="اقفلي اللوحة" aria-label="اقفلي اللوحة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="tabs">
       <button class="tab active" data-pane="paneStickers">أشكال علمية</button>
       <button class="tab" data-pane="paneSymbols">رموز كيميائية</button>
@@ -3517,7 +3549,70 @@ var qrcode = function() {
 }));
 </script>
 <script>
-"use strict";
+(function(){
+const F2='system-ui,Tahoma,Arial,sans-serif';
+const KEY='sb_lock_ok_v1';
+const SHA='8dda4635887a1d7542ac96bdceaec01547c37a7e031ab3ba38a7ab466ba2d124';
+const DJB='1bc483f7';
+window.SB_LOCK={ok:false};
+function djb(s){ let h=5381; for(let i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))|0; } return (h>>>0).toString(16); }
+function sha(s){
+try{
+const b=new TextEncoder().encode(s);
+return crypto.subtle.digest('SHA-256',b).then(d=>{
+const u=new Uint8Array(d); let o='';
+for(let i=0;i<u.length;i++) o+=(u[i]<16?'0':'')+u[i].toString(16);
+return o;
+}).catch(()=>'');
+}catch(e){ return Promise.resolve(''); }
+}
+function remembered(){ try{ return localStorage.getItem(KEY)===SHA; }catch(e){ return false; } }
+function remember(){ try{ localStorage.setItem(KEY,SHA); }catch(e){} }
+function hide(el,fast){
+window.SB_LOCK.ok=true;
+if(fast){ el.remove(); return; }
+el.style.transition='opacity .25s'; el.style.opacity='0';
+setTimeout(()=>{ try{ el.remove(); }catch(e){} },260);
+}
+function build(){
+const d=document.createElement('div');
+d.id='lockScr';
+d.setAttribute('dir','rtl');
+d.style.cssText='position:fixed;inset:0;z-index:99999;background:#08222a;display:flex;align-items:center;justify-content:center;padding:18px';
+d.innerHTML='<div style="width:min(420px,94vw);background:#0d3540;border:1.5px solid #1d5b68;border-radius:18px;padding:26px 22px;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.45)">'+
+'<div style="width:64px;height:64px;margin:0 auto 14px;border-radius:16px;background:#12434d;border:1.5px solid #ffd23f;display:flex;align-items:center;justify-content:center">'+
+'<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#ffd23f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+
+'<rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 018 0v2.7"/><circle cx="12" cy="15.2" r="1.3"/></svg></div>'+
+'<div style="color:#dff6ef;font:800 20px '+F2+';margin-bottom:6px">سبورة العلوم</div>'+
+'<div style="color:#9fb7bd;font:700 13px '+F2+';line-height:1.8;margin-bottom:16px">السبورة دي خاصة. اكتبي الكود عشان تفتحيها.</div>'+
+'<input id="lockIn" type="password" autocomplete="off" inputmode="text" placeholder="الكود" '+
+'style="width:100%;box-sizing:border-box;background:#08222a;border:1.5px solid #1d5b68;border-radius:12px;color:#dff6ef;padding:13px 14px;font:800 17px '+F2+';text-align:center;letter-spacing:1px">'+
+'<div id="lockErr" style="min-height:20px;color:#ff6b35;font:800 12.5px '+F2+';margin:8px 0 2px"></div>'+
+'<button id="lockGo" style="width:100%;background:#ffd23f;color:#08222a;border:0;border-radius:12px;padding:13px;font:800 16px '+F2+';cursor:pointer">افتحي السبورة</button>'+
+'<div style="color:#6d8b92;font:700 11.5px '+F2+';margin-top:14px">الكود من معلمة السبورة.</div>'+
+'</div>';
+document.body.appendChild(d);
+const inp=d.querySelector('#lockIn'), err=d.querySelector('#lockErr'), go=d.querySelector('#lockGo');
+let busy=false;
+async function tryOpen(){
+if(busy) return;
+const v=(inp.value||'').trim();
+if(!v){ err.textContent='اكتبي الكود الأول.'; inp.focus(); return; }
+busy=true; err.textContent='بنتأكد…'; go.style.opacity='.7';
+const h=await sha(v);
+const okS=(h&&h===SHA)||(!h&&djb(v)===DJB);
+busy=false; go.style.opacity='1';
+if(okS){ remember(); err.textContent=''; hide(d); }
+else { err.textContent='الكود مش صح. جرّبي تاني.'; inp.value=''; inp.focus(); }
+}
+go.onclick=tryOpen;
+inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); tryOpen(); } });
+setTimeout(()=>{ try{ inp.focus(); }catch(e){} },120);
+}
+if(remembered()){ window.SB_LOCK.ok=true; return; }
+if(document.body) build();
+else document.addEventListener('DOMContentLoaded',build);
+})();"use strict";
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const stage=$('#stage'), bgC=$('#bgCanvas'), drawC=$('#drawCanvas');
 const bctx=bgC.getContext('2d'), dctx=drawC.getContext('2d');
@@ -4116,6 +4211,8 @@ stage.classList.toggle('tool-pan',t==='pan');
 render();
 }
 $('#btnDrawer').onclick=()=>$('#drawer').classList.toggle('hidden');
+const _dc=$('#drawerClose'); if(_dc) _dc.onclick=()=>{ $('#drawer').classList.add('hidden'); };
+try{ if(window.matchMedia && window.matchMedia('(max-width:980px)').matches){ $('#drawer').classList.add('hidden'); } }catch(e){}
 $('#btnNote').onclick=()=>{
 addNote();
 $('#drawer').classList.remove('hidden');
@@ -9667,6 +9764,7 @@ else { const nid=lsnCreate(lsnDateName(), doc()); applyDoc(doc()); }
 }
 }
 async function syncNow(manual){
+if(window.SB_LOCK && window.SB_LOCK.ok===false) return;
 if(!cfg.url){ if(manual) openPanel(); return; }
 if(busy) return;
 busy=true; setState('busy');
