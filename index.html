@@ -6347,9 +6347,12 @@ document.body.appendChild(d);
 return d;
 }
 function close(d){ d.classList.remove('open'); setTimeout(()=>{ try{ d.remove(); }catch(e){} },200); }
+const SCI_PREFIX='رسم توضيحي علمي لمادة العلوم والأحياء، أسلوب كتاب مدرسي واضح وبسيط، '+
+'مناسب لطلاب المدارس، ألوان هادية وتفاصيل دقيقة، بدون أشخاص حقيقيين، '+
+'بدون أي محتوى غير لائق أو عنيف، بدون رموز دينية أو سياسية، وبدون كتابة نص. الموضوع: ';
 function buildUrl(prompt,w,h,seed){
-return 'https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+
-'?width='+w+'&height='+h+'&nologo=true&seed='+(seed||Math.floor(Math.random()*999999));
+return 'https://image.pollinations.ai/prompt/'+encodeURIComponent(SCI_PREFIX+prompt)+
+'?width='+w+'&height='+h+'&nologo=true&safe=true&private=true&seed='+(seed||Math.floor(Math.random()*999999));
 }
 function badge(src,w,h,done){
 const im=new Image();
@@ -6381,7 +6384,7 @@ im.src=src;
 function openModal(){
 if(modal){ close(modal); modal=null; }
 modal=mk('<div class="chead" style="border:0;padding:0 0 10px"><b>ولّد صورة</b><button class="x" data-a="close">&#10005;</button></div>'+
-'<div class="hint" style="margin-bottom:8px">اكتبي اللي عايزاه بالعربي — الصورة بتتحط على السبورة وبيكون عليها شارة إنها مولّدة بالذكاء الاصطناعي.</div>'+
+'<div class="hint" style="margin-bottom:8px">اكتبي وصف علمي بالعربي. كل صورة بتتولد كرسم توضيحي علمي، وعليها شارة إنها مولّدة بالذكاء الاصطناعي. **الصورة بتنزل على السبورة بس، ومش بتوصل للطلاب غير لما تشاركيها بنفسك.**</div>'+
 '<div class="lnkrow"><label for="imgP">الوصف</label>'+
 '<input id="imgP" placeholder="مثال: خلية نباتية بألوان واضحة لطلاب إعدادي">'+
 '<label for="imgS">المقاس</label>'+
@@ -6424,7 +6427,11 @@ const show=badged||url;
 if(prev){
 prev.innerHTML='<img src="'+show+'" style="width:100%;border-radius:12px;border:1.5px solid #1d5b68">'+
 (badged?'':'<div style="color:#ffd23f;font:800 12px '+F2+';margin-top:6px">مولّدة بالذكاء الاصطناعي — راجعيها قبل العرض</div>')+
-'<div style="display:flex;gap:8px;margin-top:10px"><button id="imgBoard" style="background:#ffd23f;color:#08222a;border:0;border-radius:10px;padding:10px 14px;font:800 13px '+F2+';cursor:pointer">حطيها على السبورة</button></div>';
+'<div class="hint" style="margin:10px 0 6px">راجعيها الأول: مناسبة لمادة العلوم ولطلبة المدارس؟</div>'+
+'<div style="display:flex;gap:8px"><button id="imgBoard" style="background:#9be7c4;color:#08222a;border:0;border-radius:10px;padding:10px 14px;font:800 13px '+F2+';cursor:pointer">مناسبة — حطيها</button>'+
+'<button id="imgDrop" style="background:rgba(255,107,53,.18);color:#ffb08a;border:1.5px solid #ff6b35;border-radius:10px;padding:10px 14px;font:800 13px '+F2+';cursor:pointer">مش مناسبة — ارميها</button></div>';
+const dd=prev.querySelector('#imgDrop');
+if(dd) dd.onclick=()=>{ if(prev) prev.innerHTML=''; if(st) st.textContent='اترفضت'; toast('اترفضت — مفيش حاجة اتحطت'); };
 const b=prev.querySelector('#imgBoard');
 if(b) b.onclick=()=>{
 try{
