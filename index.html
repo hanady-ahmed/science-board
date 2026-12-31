@@ -2561,7 +2561,8 @@ clearTimeout(laserT); laserT=setTimeout(()=>laserEl.classList.remove('on'),1200)
 });
 function openLinkObj(o){
 try{
-const u=String(o.url||'');
+let u=String(o.url||'');
+if(!/^https?:\/\//i.test(u)){ try{ u=new URL(u, location.href).href; }catch(e){ toast('اللينك مش مظبوط'); return; } }
 if(!/^https?:\/\//i.test(u)){ toast('اللينك مش مظبوط'); return; }
 if(/\.pdf(\?|#|$)/i.test(u) && window.SB_PDF){ window.SB_PDF.open(u,o.label||'كتاب'); return; }
 const w=window.open(u,'_blank','noopener');
