@@ -1136,6 +1136,15 @@ min-width:36px;height:34px;font:800 13px system-ui,Tahoma,Arial,sans-serif;curso
 .exprow{flex-wrap:wrap;gap:6px}
 .exprow .qzmini{flex:1 1 0;min-width:0;white-space:normal;line-height:1.2;padding:7px 6px;font-size:11.5px}
 .exprow .expboard{flex:1 1 100%;order:-1}
+.allrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.allrow .allnet{background:#ffd23f;color:#08222a;border:0;border-radius:10px;padding:9px 14px;font:800 12.5px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
+.allhint{font:700 11.5px system-ui,Tahoma,Arial,sans-serif;color:#7e9aa2}
+.allsec{font:800 13px system-ui,Tahoma,Arial,sans-serif;color:#9be7c4;margin:12px 0 6px;
+padding-bottom:4px;border-bottom:1px dashed rgba(255,255,255,.12);text-align:start}
+.allsec .alln{font-size:11.5px;color:#7e9aa2}
+.curpctog{background:transparent;color:#7e9aa2;border:1.5px dashed #2a4750;border-radius:10px;
+padding:6px 10px;font:700 11px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
+.curpctog.on{color:#ffd23f;border-color:#ffd23f}
 </style>
 </head>
 <body>
@@ -4630,7 +4639,9 @@ const REVIEW=[
 {n:'PhET',d:'محاكيات علمية تفاعلية للفيزياء والكيمياء والأحياء',s:'إعدادي وثانوي',u:'https://phet.colorado.edu/ar/'},
 {n:'وزارة التربية والتعليم — مصر',d:'المناهج والنماذج الاسترشادية الرسمية',s:'كل المراحل',u:'https://moe.gov.eg/'}
 ];
-const S={sub:'off',c:'',s:'',g:'',t:'',q:'',st:'',subj:'',co:'',gr:'',lim:60,grp:0};
+window.SB_CURRIC_REVIEW=REVIEW;
+window.SB_CURRIC_BOARD=function(u,l){ putOnBoard(u,l); };
+const S={showPC:false,sub:'off',c:'',s:'',g:'',t:'',q:'',st:'',subj:'',co:'',gr:'',lim:60,grp:0};
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function nrm(s){ return String(s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().replace(/\s+/g,' ').trim(); }
 function uniq(a){ const o=[]; a.forEach(x=>{ if(o.indexOf(x)<0) o.push(x); }); return o; }
@@ -4643,13 +4654,14 @@ let url='curricula.json';
 try{ url=new URL('curricula.json', location.href).href; }catch(e){}
 fetch(url,{cache:'no-cache'})
 .then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
-.then(j=>{ D=j; busy=false; err=false; try{ localStorage.setItem(CK, JSON.stringify(j)); }catch(e){} paint(); })
+.then(j=>{ D=j; busy=false; err=false; window.SB_CURRIC_DATA=j; try{ localStorage.setItem(CK, JSON.stringify(j)); }catch(e){} paint(); })
 .catch(e=>{ busy=false; err=true; console.warn('curricula load failed:', e&&e.message); paint(); });
 }
 function load(){
 if(D){ paint(); return; }
 let cached=null; try{ cached=localStorage.getItem(CK); }catch(e){}
 if(cached){ try{ D=JSON.parse(cached); }catch(e){ D=null; } }
+if(D) window.SB_CURRIC_DATA=D;
 paint();
 if(!refreshTried){ refreshTried=true; fetchData(); }
 }
@@ -4661,6 +4673,7 @@ return '<div class="curban"><b>الروابط الرسمية متحقق منها
 '<button class="curtab'+(S.sub==='rev'?' on':'')+'" data-sub="rev">مراجعة واختبارات</button>'+
 '<button class="curtab'+(S.sub==='sup'?' on':'')+'" data-sub="sup">مواقع مساعدة</button>'+
 '<button class="curtab'+(S.sub==='ex'?' on':'')+'" data-sub="ex">مواعيد الامتحانات</button>'+
+'<button class="curtab'+(S.sub==='all'?' on':'')+'" data-sub="all">بحث شامل</button>'+
 '<button class="cursplit'+(S.grp?' on':'')+'" data-split="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg>تقسيم</button>'+
 '</div>'+
 '<div class="cursearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>'+
@@ -4672,6 +4685,7 @@ const p=pane(); if(!p) return;
 if(!p.querySelector('#curBody')){ p.innerHTML=shell(); wire(p); }
 const ban=p.querySelector('.curban');
 if(ban&&D){ let dt=ban.querySelector('.curdt'); if(!dt){ dt=document.createElement('div'); dt.className='curdt'; ban.appendChild(dt); } dt.textContent='آخر تحديث للبيانات: '+arDate(D.at); }
+const cs=p.querySelector('.cursearch'); if(cs) cs.style.display=(S.sub==='all'?'none':'');
 const b=p.querySelector('#curBody'); if(!b) return;
 if(err&&!D){
 b.innerHTML='<div class="curnone">ملف المناهج مش متحمّل.<br>لو السبورة مفتوحة من على الجهاز، حطّي ملف <span dir="ltr">curricula.json</span> جنبها في نفس الفولدر. ولو مفتوحة من اللينك، جرّبي تاني لما النت يرجع.'+
@@ -4682,6 +4696,7 @@ return;
 if(!D){ b.innerHTML='<div class="curnone">بيتحمّل…</div>'; return; }
 if(S.sub==='sup'){ b.innerHTML=supHTML(); return; }
 if(S.sub==='ex'){ b.innerHTML=exHTML(); return; }
+if(S.sub==='all'){ b.innerHTML='<div id="srchHost"></div>'; if(window.SB_SRCH) window.SB_SRCH.render(document.getElementById('srchHost')); return; }
 if(S.sub==='rev'){ b.innerHTML=revHTML(); return; }
 b.innerHTML=S.q?resHTML():offHTML();
 }
@@ -4696,8 +4711,9 @@ if(f==='st'){ S.st=v; S.gr=''; } else if(f==='subj') S.subj=v; else if(f==='co')
 S.lim=60; paint(); return; }
 if(e.target.id==='curMore'){ S.lim=(S.lim||60)+60; paint(); return; }
 if(e.target.closest&&e.target.closest('[data-split]')){ S.grp=S.grp?0:1; paint(); return; }
+if(e.target.closest&&e.target.closest('[data-pc]')){ S.showPC=!S.showPC; paint(); return; }
 const bd=e.target.closest&&e.target.closest('.cboard');
-if(bd){ putOnBoard(bd.dataset.url,bd.dataset.label); return; }
+if(bd){ if(e.target.closest('#srchHost')) return; putOnBoard(bd.dataset.url,bd.dataset.label); return; }
 if(sub){ S.sub=sub; S.q=''; p.querySelectorAll('.curtab').forEach(x=>x.classList.toggle('on',x.dataset.sub===sub)); const qi=p.querySelector('#curQ'); if(qi) qi.value=''; paint(); return; }
 });
 p.addEventListener('change',e=>{
@@ -4727,10 +4743,12 @@ if(/ثانوي|دبلوم/.test(st)) return 'ثانوي';
 return 'كل الصفوف';
 };
 const SUBJOF=k=>{
-const S2=['الفيزياء','الكيمياء','الأحياء','العلوم المتكاملة','العلوم','الرياضيات'];
-for(const x of S2) if(String(k).indexOf(x)>=0) return x;
+const S2=['الأحياء','الجيولوجيا','علوم الأرض','العلوم المتكاملة','العلوم','الفيزياء','الكيمياء','الرياضيات'];
+for(const x of S2) if(String(k).indexOf(x)>=0) return x==='علوم الأرض'?'الجيولوجيا':x;
 return 'عام';
 };
+const SUBJ_PRI={ 'الأحياء':0, 'العلوم':1, 'العلوم المتكاملة':1, 'الجيولوجيا':2, 'الفيزياء':4, 'الكيمياء':5, 'الرياضيات':6, 'عام':7 };
+const subjPri=k=>{ const v=SUBJ_PRI[SUBJOF(k)]; return v==null?7:v; };
 const LANGOF=r=>/فرنسي/.test(r[4])?'فرنسي':(/إنجليزي/.test(r[4])?'إنجليزي':'عربي');
 const ACC={st:false,gr:false,subj:false,co:false};
 const LBL={st:'المرحلة',gr:'الصف',subj:'المادة',co:'البلد'};
@@ -4755,6 +4773,7 @@ for(const k in ORD){ if(t.indexOf(k)>=0) return ORD[k]; }
 return 20;
 }
 function grpHtml(list){
+if(!S.showPC) list=list.filter(r=>!(/الفيزياء|الكيمياء/.test(SUBJOF(r[4])) && STAGEMAP(r[1])==='ثانوي'));
 const stages=['ابتدائي','إعدادي','ثانوي','كل الصفوف'];
 const cnt={}; list.forEach(r=>{ cnt[r[0]]=(cnt[r[0]]||0)+1; });
 const cos=uniq(list.map(r=>r[0])).sort((a,b)=>cnt[b]-cnt[a]||String(a).localeCompare(String(b),'ar'));
@@ -4774,6 +4793,8 @@ grs.forEach(g=>{
 const rs=rc.filter(r=>r[2]===g).sort((a,b)=>{
 const la=LANGOF(a)==='عربي'?0:1, lb=LANGOF(b)==='عربي'?0:1;
 if(la!==lb) return la-lb;
+const pa=subjPri(a[4]), pb=subjPri(b[4]);
+if(pa!==pb) return pa-pb;
 return String(a[4]).localeCompare(String(b[4]),'ar');
 });
 const stg=STAGEMAP(rs[0][1]);
@@ -4795,7 +4816,7 @@ return h;
 function offHTML(){
 const rows=D.rows||[];
 const stages=['ابتدائي','إعدادي','ثانوي','كل الصفوف'];
-const subs=uniq(rows.map(r=>SUBJOF(r[4])));
+const subs=uniq(rows.map(r=>SUBJOF(r[4]))).sort((a,b)=>subjPri(a)-subjPri(b));
 const cos=uniq(rows.map(r=>r[0]));
 const grs=uniq(rows.map(r=>r[2])).sort((a,b)=>{
 const sa=stages.indexOf(STAGEMAP(rows.find(r=>r[2]===a)[1])), sb2=stages.indexOf(STAGEMAP(rows.find(r=>r[2]===b)[1]));
@@ -4806,6 +4827,7 @@ return String(a).localeCompare(String(b),'ar');
 });
 const st=S.st||'', sb=S.subj||'', co=S.co||'', gr=S.gr||'';
 let list=rows.filter(r=>{
+if(!S.showPC && /الفيزياء|الكيمياء/.test(SUBJOF(r[4])) && STAGEMAP(r[1])==='ثانوي') return false;
 if(st&&STAGEMAP(r[1])!==st) return false;
 if(sb&&SUBJOF(r[4])!==sb) return false;
 if(co&&r[0]!==co) return false;
@@ -4816,6 +4838,8 @@ const so=x=>{ const i=stages.indexOf(STAGEMAP(x[1])); return i<0?9:i; };
 list=list.slice().sort((a,b)=>{
 const la=LANGOF(a)==='عربي'?0:1, lb=LANGOF(b)==='عربي'?0:1;
 if(la!==lb) return la-lb;
+const pa=subjPri(a[4]), pb=subjPri(b[4]);
+if(pa!==pb) return pa-pb;
 const sa=so(a), sbb=so(b);
 if(sa!==sbb) return sa-sbb;
 if(a[2]!==b[2]) return String(a[2]).localeCompare(String(b[2]),'ar');
@@ -4827,7 +4851,8 @@ h+=chipRow('st',stages.filter(x=>x!=='كل الصفوف'),st);
 h+=chipRow('gr',grs,gr);
 h+=chipRow('subj',subs,sb);
 h+=chipRow('co',cos,co);
-h+='<div class="curcntrow"><span class="curcnt">'+list.length+' ملف'+(list.length>lim&&!S.grp?(' — بتشوف أول '+lim):'')+(S.grp?' · عرض مقسّم بالبلد والصف':' · العربي الأول')+'</span></div>';
+h+='<div class="curcntrow"><span class="curcnt">'+list.length+' ملف'+(list.length>lim&&!S.grp?(' — بتشوف أول '+lim):'')+(S.grp?' · عرض مقسّم بالبلد والصف':' · العربي الأول')+'</span>'+
+'<button class="curpctog'+(S.showPC?' on':'')+'" data-pc="1">'+(S.showPC?'إخفاء الفيزياء والكيمياء للثانوي':'إظهار الفيزياء والكيمياء للثانوي')+'</button></div>';
 if(S.grp){ h+=grpHtml(list); h+='<div class="curregbox"><div class="curregh">بلدان كتبها محتاجة حساب رسمي</div>';
 (D.reg||[]).forEach(r=>{ h+='<div class="curregrow"><span class="rgc">'+esc(r[0])+'</span><span class="rgt">'+esc(r[1])+' — '+esc(r[2])+'</span><a class="copen" href="'+esc(r[3])+'" target="_blank" rel="noopener">افتح</a></div>'; });
 h+='</div>'; return h; }

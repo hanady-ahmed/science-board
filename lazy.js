@@ -3,6 +3,8 @@ const F2='system-ui,Tahoma,Arial,sans-serif';
 const CK='sb.sciimg.v1';
 let D=null, busy=false, err=false, tried=false;
 const S={q:'',subj:'',stage:'',lim:48};
+const PRI={'أحياء':0,'علوم':1,'جيولوجيا':1.5,'فيزياء':3,'كيمياء':4};
+const pri=s=>{ const v=PRI[String(s||'').trim()]; return v==null?9:v; };
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function nrm(s){ return String(s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().replace(/\s+/g,' ').trim(); }
 function uniq(a){ const o=[]; a.forEach(x=>{ if(x&&o.indexOf(x)<0) o.push(x); }); return o; }
@@ -43,7 +45,7 @@ b.innerHTML=listHTML();
 function listHTML(){
 const all=items();
 if(!all.length) return '<div class="curnone">مكتبة الصور لسه فاضية.</div>';
-const subs=uniq(all.map(x=>x.subj)), stgs=uniq(all.map(x=>x.stage));
+const subs=uniq(all.map(x=>x.subj)).sort((a,b)=>pri(a)-pri(b)), stgs=uniq(all.map(x=>x.stage));
 const q=nrm(S.q);
 let list=all.filter(it=>{
 if(S.subj&&it.subj!==S.subj) return false;
@@ -51,6 +53,7 @@ if(S.stage&&it.stage!==S.stage) return false;
 if(q&&fields(it).indexOf(q)<0) return false;
 return true;
 });
+list=list.slice().sort((a,b)=>{ const d=pri(a.subj)-pri(b.subj); if(d) return d; return String(a.title||'').localeCompare(String(b.title||''),'ar'); });
 let h='';
 h+='<div class="curchiprow">';
 h+='<button class="curchip'+(S.subj===''?' on':'')+'" data-f="subj" data-v="">كل المواد</button>';
@@ -261,6 +264,124 @@ hits.querySelectorAll('.pdfhit').forEach(function(b){ b.onclick=function(){ go(+
 });
 }
 window.SB_PDF={open:openPdf,close:close};
+})();
+(function(){
+const F2='system-ui,Tahoma,Arial,sans-serif';
+const CK='sb.lidx.v1';
+let L=null, busy=false, tried=false;
+const S={q:''};
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function nrm(s){ return String(s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().replace(/\s+/g,' ').trim(); }
+const PRI={'أحياء':0,'العلوم':1,'العلوم المتكاملة':1,'علوم':1,'جيولوجيا':2,'الجيولوجيا':2,'فيزياء':4,'الفيزياء':4,'كيمياء':5,'الكيمياء':5};
+const pri=s=>{ const v=PRI[String(s||'').trim()]; return v==null?9:v; };
+function loadIdx(){
+if(L||busy) return Promise.resolve(L);
+let c=null; try{ c=localStorage.getItem(CK); }catch(e){}
+if(c){ try{ L=JSON.parse(c); return Promise.resolve(L); }catch(e){} }
+busy=true;
+let url='lesson-index.json'; try{ url=new URL('lesson-index.json',location.href).href; }catch(e){}
+return fetch(url,{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+.then(j=>{ L=j; busy=false; try{ localStorage.setItem(CK, JSON.stringify(j)); }catch(e){} return j; })
+.catch(e=>{ busy=false; console.warn('lesson index failed', e&&e.message); return null; });
+}
+function flatLessons(){
+if(!L) return [];
+const out=[];
+(L.books||[]).forEach(b=>{
+(b.lessons||[]).forEach(l=>{
+out.push({title:l.title,page:l.page,page_pdf:l.page_pdf,basis:l.basis,type:l.type||'شرح',
+book:b.grade+' — '+b.subject, subject:b.subject, url:b.url, country:b.country});
+});
+});
+return out;
+}
+function bookUrl(u,pdf){ if(!u) return ''; const base=String(u).split('#')[0]; return pdf?base+'#page='+pdf:base; }
+function lessonsFor(q){
+const qn=nrm(q); if(!qn) return [];
+let r=flatLessons().filter(x=>nrm(x.title+' '+x.book+' '+x.type).indexOf(qn)>=0);
+r.sort((a,b)=>{
+const pa=pri(a.subject), pb=pri(b.subject); if(pa!==pb) return pa-pb;
+const ta=(a.type==='شرح'?0:1), tb=(b.type==='شرح'?0:1); if(ta!==tb) return ta-tb;
+if(a.book!==b.book) return String(a.book).localeCompare(String(b.book),'ar');
+return (a.page_pdf||0)-(b.page_pdf||0);
+});
+return r.slice(0,30);
+}
+function shell(){
+return '<div class="cursearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>'+
+'<input id="allQ" class="curq" dir="auto" placeholder="اكتبي اسم درس أو كتاب أو موضوع" value="'+esc(S.q)+'"></div>'+
+'<div class="allrow"><button class="copen allnet" id="allNet">دوّري على النت</button>'+
+'<span class="allhint" id="allHint">بحث واحد في الدروس والكتب والمنصات والمواقع</span></div>'+
+'<div id="allBody"></div>';
+}
+function render(host){
+if(!host) return;
+if(!host.dataset.ready){ host.innerHTML=shell(); wire(host); host.dataset.ready='1'; }
+loadIdx().then(function(){ paint(host); });
+paint(host);
+}
+function paint(host){
+const b=host.querySelector('#allBody'); if(!b) return;
+const q=(S.q||'').trim();
+if(!q){ b.innerHTML='<div class="curnone">اكتبي كلمة — هدور في فهرس الدروس (110 درس) وفي الكتب والمنصات والمواقع.</div>'; return; }
+const qn=nrm(q);
+let h='';
+const les=lessonsFor(q);
+if(les.length){
+h+='<div class="allsec">دروس الكتب ('+les.length+')</div>';
+les.forEach(x=>{
+const u=bookUrl(x.url,x.page_pdf);
+h+='<div class="curfile"><div class="curfx"><span class="ct">'+esc(x.title)+'</span>'+
+'<span class="cmeta">'+esc(x.book)+' · '+esc(x.type)+' · '+(x.page?('صفحة '+x.page):(x.page_pdf?('صفحة '+x.page_pdf+' في الملف'):'من غير رقم صفحة'))+'</span></div>'+
+'<div class="curbtns">'+(u?'<a class="copen" href="'+esc(u)+'" target="_blank" rel="noopener">افتحي</a>':'')+
+(u?('<button class="copen cboard" data-url="'+esc(u)+'" data-label="'+esc(x.title+' — '+x.book)+'">حطيها على السبورة</button>'):'')+
+'</div></div>';
+});
+}
+const rows=((window.SB_CURRIC_DATA&&window.SB_CURRIC_DATA.rows)||[]).filter(r=>nrm(r.join(' ')).indexOf(qn)>=0);
+rows.sort((a,b2)=>pri(a[4])-pri(b2[4]));
+if(rows.length){
+h+='<div class="allsec">كتب وملفات ('+rows.length+')</div>';
+rows.slice(0,20).forEach(r=>{
+h+='<div class="curfile"><div class="curfx"><span class="ct">'+esc(r[4]+' — '+r[2])+'</span>'+
+'<span class="cmeta">'+esc(r[3]+' · '+r[1]+' · '+r[0])+'</span></div>'+
+'<div class="curbtns"><a class="copen" href="'+esc(r[5])+'" target="_blank" rel="noopener">افتح</a>'+
+'<button class="copen cboard" data-url="'+esc(r[5])+'" data-label="'+esc(r[4]+' — '+r[2])+'">حطيها على السبورة</button></div></div>';
+});
+}
+const rev=(window.SB_CURRIC_REVIEW||[]).filter(x=>nrm(x.n+' '+x.d+' '+x.s).indexOf(qn)>=0);
+if(rev.length){
+h+='<div class="allsec">منصات مراجعة ('+rev.length+')</div>';
+rev.forEach(x=>{
+h+='<div class="curfile"><div class="curfx"><span class="ct">'+esc(x.n)+'</span><span class="cmeta">'+esc(x.d)+'</span></div>'+
+'<div class="curbtns"><a class="copen" href="'+esc(x.u)+'" target="_blank" rel="noopener">افتح</a>'+
+'<button class="copen cboard" data-url="'+esc(x.u)+'" data-label="'+esc(x.n)+'">حطيها على السبورة</button></div></div>';
+});
+}
+if(!h) h='<div class="curnone">مفيش نتايج لـ «'+esc(q)+'» في الدروس والكتب والمنصات.<br>جرّبي «دوّري على النت».</div>';
+b.innerHTML=h;
+b.querySelectorAll('.cboard').forEach(btn=>{ btn.onclick=()=>{ try{ putOnBoardUrl(btn.dataset.url,btn.dataset.label); }catch(e){} }; });
+}
+function putOnBoardUrl(url,label){
+if(window.SB_CURRIC_BOARD) return window.SB_CURRIC_BOARD(url,label);
+try{ pushFit({type:'link',url:url,label:label||'لينك',x:0,y:0,w:Math.min(330,state.W-60),h:98}); render(); pushHistory(); toast('اتحطت على السبورة'); }
+catch(e){ toast('مش قادر أحطها'); }
+}
+function wire(host){
+let tm=null;
+host.addEventListener('input',e=>{
+if(e.target.id!=='allQ') return;
+S.q=e.target.value;
+clearTimeout(tm); tm=setTimeout(()=>paint(host),180);
+});
+host.addEventListener('click',e=>{
+if(e.target.id==='allNet'){
+const q=(S.q||'').trim()||'مناهج العلوم مصر';
+window.open('https://www.google.com/search?q='+encodeURIComponent(q+' منهج علوم مصر pdf'),'_blank','noopener');
+}
+});
+}
+window.SB_SRCH={render:render};
 })();
 const GAMES=[
 {id:'sort',level:'ابتدائي',title:'صنّف',desc:'اسحب الكلمة لمكانها الصح: حي / غير حي، أو صلب / سائل / غاز.'},
