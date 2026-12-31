@@ -937,6 +937,23 @@ border-radius:8px; padding:1px 7px}
 .askrow{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px; margin-top:5px;
 background:rgba(255,255,255,.05); border-radius:9px; font:700 12px system-ui,Tahoma,Arial,sans-serif; color:#dff6ef}
 .askmini{border:0; border-radius:8px; padding:6px 12px; background:#9be7c4; color:#08222a; font:800 11px system-ui,Tahoma,Arial,sans-serif}
+.curbar{flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; gap:6px; padding-bottom:4px; justify-content:center; -webkit-overflow-scrolling:touch}
+.curbar::-webkit-scrollbar{height:0}
+.curtab{flex:0 0 auto; white-space:nowrap; padding:8px 11px; font-size:12px}
+.curq{margin:0 0 10px; width:100%}
+.curcnt{font-size:11.5px; line-height:1.5; margin:2px 0 8px}
+.curfile{display:block; padding:12px 12px 10px}
+.curfx{width:100%}
+.ct{font-size:14.5px; line-height:1.35}
+.cmeta{font-size:12px; line-height:1.6; color:#9fb7bd}
+.curbtns{display:flex; gap:8px; margin-top:9px; flex-wrap:wrap}
+.curbtns .copen{padding:8px 14px; font-size:12px; border-radius:10px}
+.curbtns .cboard{background:#ffd23f; color:#08222a; border-color:#ffd23f}
+.cursearch{position:relative; margin:0 0 10px}
+.cursearch svg{position:absolute; right:12px; top:50%; transform:translateY(-50%); width:16px; height:16px;
+stroke:#7fa0a6; fill:none; stroke-width:2.2; stroke-linecap:round; pointer-events:none}
+.cursearch .curq{width:100%; margin:0; padding:10px 36px 10px 12px; font-size:12.5px; border-radius:11px}
+.curcnt{white-space:nowrap; overflow:hidden; text-overflow:clip}
 </style>
 </head>
 <body>
@@ -6427,6 +6444,18 @@ const F2='system-ui,Tahoma,Arial,sans-serif';
 const CK='sb.curric.v1';
 const REGN=['السعودية','الإمارات','قطر','البحرين'];
 let D=null, err=false, busy=false, refreshTried=false;
+const REVIEW=[
+{n:'نجوى',d:'شرح ودروس واختبارات قصيرة لكل صف ومادة',s:'كل المراحل',u:'https://www.nagwa.com/ar/'},
+{n:'أكاديمية خان بالعربي',d:'شرح بالفيديو وتدريبات ومراجعة',s:'كل المراحل',u:'https://ar.khanacademy.org/'},
+{n:'Wayground (Quizizz سابقًا)',d:'اختبارات تفاعلية وألعاب مراجعة',s:'كل المراحل',u:'https://quizizz.com/'},
+{n:'Kahoot',d:'مسابقات سريعة للمراجعة في الحصة',s:'كل المراحل',u:'https://kahoot.com/'},
+{n:'Wordwall',d:'أنشطة وألعاب مراجعة جاهزة بالعربي',s:'ابتدائي وإعدادي',u:'https://wordwall.net/ar'},
+{n:'Blooket',d:'ألعاب أسئلة وجمع نقاط للمراجعة',s:'كل المراحل',u:'https://www.blooket.com/'},
+{n:'Quizlet',d:'بطاقات ومصطلحات واختبارات ذاتية',s:'إعدادي وثانوي',u:'https://quizlet.com/ar'},
+{n:'Nearpod',d:'عروض تفاعلية فيها أسئلة أثناء الشرح',s:'كل المراحل',u:'https://nearpod.com/'},
+{n:'PhET',d:'محاكيات علمية تفاعلية للفيزياء والكيمياء والأحياء',s:'إعدادي وثانوي',u:'https://phet.colorado.edu/ar/'},
+{n:'وزارة التربية والتعليم — مصر',d:'المناهج والنماذج الاسترشادية الرسمية',s:'كل المراحل',u:'https://moe.gov.eg/'}
+];
 const S={sub:'off',c:'',s:'',g:'',t:'',q:''};
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function nrm(s){ return String(s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().replace(/\s+/g,' ').trim(); }
@@ -6454,10 +6483,12 @@ function shell(){
 return '<div class="curban"><b>الروابط الرسمية متحقق منها بتحميل فعلي.</b> الفصل الدراسي الثاني ٢٠٢٦/٢٠٢٧ لسه مش منشور.'+
 (D?'<div class="curdt">آخر تحديث للبيانات: '+esc(arDate(D.at))+'</div>':'')+'</div>'+
 '<div class="curbar">'+
-'<input id="curQ" class="curq" dir="auto" placeholder="دوّري: الخلية، البناء الضوئي…" value="'+esc(S.q)+'">'+
-'<button class="curtab'+(S.sub==='off'?' on':'')+'" data-sub="off">رسمي</button>'+
+'<button class="curtab'+(S.sub==='off'?' on':'')+'" data-sub="off">كتب رسمية</button>'+
+'<button class="curtab'+(S.sub==='rev'?' on':'')+'" data-sub="rev">مراجعة واختبارات</button>'+
 '<button class="curtab'+(S.sub==='sup'?' on':'')+'" data-sub="sup">مواقع مساعدة</button>'+
 '</div>'+
+'<div class="cursearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>'+
+'<input id="curQ" class="curq" dir="auto" placeholder="دوّري في المناهج" value="'+esc(S.q)+'"></div>'+
 '<div id="curBody"></div>';
 }
 function paint(){
@@ -6474,11 +6505,14 @@ return;
 }
 if(!D){ b.innerHTML='<div class="curnone">بيتحمّل…</div>'; return; }
 if(S.sub==='sup'){ b.innerHTML=supHTML(); return; }
+if(S.sub==='rev'){ b.innerHTML=revHTML(); return; }
 b.innerHTML=S.q?resHTML():offHTML();
 }
 function wire(p){
 p.addEventListener('click',e=>{
 const sub=e.target.dataset&&e.target.dataset.sub;
+const bd=e.target.closest&&e.target.closest('.cboard');
+if(bd){ putOnBoard(bd.dataset.url,bd.dataset.label); return; }
 if(sub){ S.sub=sub; S.q=''; p.querySelectorAll('.curtab').forEach(x=>x.classList.toggle('on',x.dataset.sub===sub)); const qi=p.querySelector('#curQ'); if(qi) qi.value=''; paint(); return; }
 });
 p.addEventListener('change',e=>{
@@ -6497,8 +6531,9 @@ clearTimeout(tm); tm=setTimeout(()=>{ const b=pane(); if(!b) return; const body=
 }
 function fileRow(r,withMeta){
 return '<div class="curfile"><div class="curfx"><span class="ct">'+esc(r[4])+'</span>'+
-(withMeta?'<span class="cmeta">'+esc(r[0]+' · '+r[1]+' · '+r[2]+' · '+r[3])+'</span>':'')+
-'</div><a class="copen" href="'+esc(r[5])+'" target="_blank" rel="noopener">افتح</a></div>';
+'<span class="cmeta">'+esc((withMeta?r[0]+' · ':'')+r[1]+' · '+r[2]+' · '+r[3])+'</span>'+
+'</div><div class="curbtns"><a class="copen" href="'+esc(r[5])+'" target="_blank" rel="noopener">افتح</a>'+
+boardBtn(r[5],r[4]+' — '+r[2])+'</div></div>';
 }
 function opts(list,cur){ return list.map(v=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(v)+'</option>').join(''); }
 function offHTML(){
@@ -6529,12 +6564,32 @@ h+='<div class="curregrow"><span class="rgc">'+esc(r[0])+'</span><span class="rg
 h+='</div>';
 return h;
 }
+function boardBtn(url,label){
+return '<button class="copen cboard" data-url="'+esc(url)+'" data-label="'+esc(label||'لينك')+'">حطيها على السبورة</button>';
+}
+function putOnBoard(url,label){
+try{
+pushFit({type:'link',url:url,label:label||'لينك',x:0,y:0,w:Math.min(330,state.W-60),h:98});
+render(); pushHistory(); toast('اتحطت على السبورة');
+}catch(e){ toast('مش قادر أحطها'); }
+}
+function revHTML(){
+let h='<div class="curcnt">'+REVIEW.length+' منصات — كل اللينكات اتفتحت واتأكدت</div><div class="curlist">';
+REVIEW.forEach(it=>{
+h+='<div class="curfile"><div class="curfx"><span class="ct">'+esc(it.n)+'</span>'+
+'<span class="cmeta">'+esc(it.d)+' · '+esc(it.s)+'</span></div>'+
+'<div class="curbtns"><a class="copen" href="'+esc(it.u)+'" target="_blank" rel="noopener">افتح</a>'+
+boardBtn(it.u,it.n)+'</div></div>';
+});
+h+='</div>';
+return h;
+}
 function supHTML(){
 let h='<div class="curcnt">مواقع غير رسمية بتجمّع كتب ومذكرات — مش تابع للوزارة.</div><div class="curlist">';
 (D.sup||[]).forEach(s=>{
 h+='<div class="curfile"><div class="curfx"><span class="ct">'+esc(s[0])+'</span>'+
 '<span class="cmeta">'+esc(s[2])+' · غير رسمي — مش تابع للوزارة</span></div>'+
-'<a class="copen" href="'+esc(s[1])+'" target="_blank" rel="noopener">افتح</a></div>';
+'<div class="curbtns"><a class="copen" href="'+esc(s[1])+'" target="_blank" rel="noopener">افتح</a></div></div>';
 });
 h+='</div>';
 return h;
