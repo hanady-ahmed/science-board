@@ -398,7 +398,7 @@ background:rgba(155,231,196,.12);border:1px solid rgba(155,231,196,.4)}
 .spname{font-size:38px;font-weight:800;color:#ffd23f;letter-spacing:.5px;font-family:"Noto Naskh Arabic","Noto Kufi Arabic",serif}
 .spsub{margin-top:6px;font-size:13px;color:#9dc0c4;font-weight:700}
 .spbtns{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
-.nres{position:absolute;left:-2px;bottom:-2px;width:16px;height:16px;border-radius:4px;background:#ffd23f;
+.nres{position:absolute;left:2px;bottom:2px;width:16px;height:16px;border-radius:4px;background:#ffd23f;z-index:3;
 border:2px solid #08222a;cursor:nwse-resize;z-index:3}
 .note .txt{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 14px 12px;overflow:hidden}
 .note[data-shape="star"] .txt,.note[data-shape="burst"] .txt,.note[data-shape="cloud"] .txt{padding:0 21%;font-size:13.5px;line-height:1.35}
@@ -867,8 +867,8 @@ border-radius:7px;padding:3px 7px;margin:2px 0}
 .note .bar .grip{font-size:15px;letter-spacing:1px;opacity:.85}
 .note.dragging{outline:2px dashed rgba(255,210,63,.9);outline-offset:2px;cursor:grabbing}
 @media (max-width:980px){ .note .bar{min-height:40px} .note .bar .grip{font-size:17px} }
-.note{touch-action:none}
-.note .txt{touch-action:none}
+.note .bar{touch-action:none}
+.note .txt{touch-action:auto; -webkit-user-select:text; user-select:text; cursor:text}
 .tblscroll{direction:ltr; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; padding-bottom:6px;
 border-radius:12px; background:rgba(8,34,42,.55)}
 .tblgrid{display:grid; grid-template-columns:repeat(18,46px); gap:4px; direction:ltr; width:max-content}
@@ -7589,6 +7589,7 @@ if(!el||el.dataset.dragWired) return;
 el.dataset.dragWired='1';
 el.addEventListener('pointerdown',ev=>{
 if(ev.target.closest('.del')||ev.target.closest('.paperBtn')||ev.target.closest('.nres')) return;
+if(ev.target.closest('.txt')) return;   /* الكتابة جوه الاستيكي: مفيش سحب */
 if(ev.target.closest('.txt')){
 const sx=ev.clientX, sy=ev.clientY;
 let fired=false;
