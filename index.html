@@ -787,6 +787,17 @@ font:800 12.5px system-ui,Tahoma,Arial,sans-serif; cursor:pointer; margin-inline
 #eraseDlg .ebtn{width:100%;height:56px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:#0f3b47;color:#dff6ef;font:inherit;font-weight:800;font-size:17px;padding:0 14px;display:block}
 #eraseDlg .ebtn.danger{background:#d93a2b;border-color:#d93a2b;color:#fff}
 #eraseDlg .ebtn.ghost{height:46px;background:transparent;color:#9fb7bd;font-weight:700;font-size:15px}
+.pgrip{position:absolute;z-index:8;touch-action:none;user-select:none;display:flex;align-items:center;justify-content:center}
+.pgrip.edge{width:22px;height:96px;margin-left:-11px;border-radius:11px;background:rgba(255,210,63,.9);border:2px solid #08222a;cursor:ew-resize;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.pgrip.edge span{width:4px;height:44px;border-radius:2px;background:#08222a;opacity:.55}
+.pgrip.corner{width:40px;height:40px;border-radius:12px;background:#ffd23f;border:2px solid #08222a;cursor:nwse-resize;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.pgrip.corner span{width:14px;height:14px;border-right:4px solid #08222a;border-bottom:4px solid #08222a;border-radius:2px;opacity:.7}
+.pgrip:active{background:#ffe27a}
+#dictChip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 218px);z-index:75;max-width:min(92vw,420px);background:#0d3540;border:1px solid rgba(155,231,196,.55);border-radius:14px;padding:10px 16px;color:#dff6ef;font-weight:800;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.45);display:flex;gap:8px;align-items:center}
+#dictChip.hidden{display:none}
+#dictChip::before{content:"";width:10px;height:10px;border-radius:50%;background:#ff6b35;flex:0 0 auto;animation:dictPulse 1s infinite}
+@keyframes dictPulse{0%,100%{opacity:1}50%{opacity:.25}}
+#btnDictate.on{background:#ff6b35;color:#fff}
 </style>
 </head>
 <body>
@@ -862,7 +873,7 @@ font:800 12.5px system-ui,Tahoma,Arial,sans-serif; cursor:pointer; margin-inline
     <button class="tbtn active" data-tool="pen" title="قلم حر — ارسمي بإيدك، والسطر بيتنعّم لوحده"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><span>قلم</span></button>
     <button class="tbtn" data-tool="highlighter" title="قلم تحديد شفاف — تظليل فوق الكلام"><svg viewBox="0 0 24 24"><path d="M7 18l2-2 8-8-3-3-8 8-2 2z"/><path d="M4 21h9"/><path d="M14 5l3 3"/></svg><span>تحديد</span></button>
     <button class="tbtn" data-tool="eraser" title="ممحاة — دوسي على الرسمة تتمسح"><svg viewBox="0 0 24 24"><path d="M7 20h11"/><path d="M5 15l7-7 6 6-5 5H9z"/><path d="M9 11l4 4"/></svg><span>ممحاة</span></button>
-    <button class="tbtn" data-tool="text" title="كتابة — دوسي على السبورة واكتبي عربي أو إنجليزي"><svg viewBox="0 0 24 24"><path d="M5 6h14"/><path d="M12 6v13"/><path d="M9 19h6"/></svg><span>نص</span></button>
+    <button class="tbtn" data-tool="text" title="كتابة — دوسي على السبورة واكتبي عربي أو إنجليزي"><svg viewBox="0 0 24 24"><path d="M5 6h14"/><path d="M12 6v13"/><path d="M9 19h6"/></svg><span>نص</span></button><button class="tbtn" id="btnDictate" title="قولي وأنا أكتب — الكتابة بالصوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0"/><path d="M12 18v3"/><path d="M9 21h6"/></svg><span>قولي وأنا أكتب</span></button>
     <button class="tbtn" data-tool="move" title="تحريك — اسحبي أي عنصر، وكبّريه من المربع، ولفّيه من الدايرة"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/></svg><span>تحريك</span></button>
     <button class="tbtn" data-tool="pan" title="تحريك الشاشة — اسحبي السبورة كلها"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V11"/><path d="M12 11V4.5a1.5 1.5 0 013 0V11"/><path d="M15 11V6.5a1.5 1.5 0 013 0V13c0 4-2.5 8-6.5 8S5 18 5 14v-3a1.5 1.5 0 013 0v2"/></svg><span>تحريك الشاشة</span></button>
     <div class="rg" data-g="أشكال">أشكال</div>
@@ -901,6 +912,8 @@ font:800 12.5px system-ui,Tahoma,Arial,sans-serif; cursor:pointer; margin-inline
   <section class="stage" id="stage">
     <canvas id="bgCanvas"></canvas>
     <canvas id="drawCanvas"></canvas>
+    <div id="pageGripR" class="pgrip edge" title="اسحبي من هنا تزيد عرض الصفحة"><span></span></div>
+    <div id="pageGripC" class="pgrip corner" title="اسحبي من الركن تكبّري العرض والطول"><span></span></div>
     <div id="pageGrip" title="اسحبي من هنا تحت عشان تكبّري الصفحة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
     <div class="dock" id="dock">
       <div class="swatches" id="swatches"></div>
@@ -1352,6 +1365,7 @@ font:800 12.5px system-ui,Tahoma,Arial,sans-serif; cursor:pointer; margin-inline
   <button id="eraseAll" class="ebtn danger">مسح الكل</button>
   <button id="eraseCancel" class="ebtn ghost">إلغاء</button>
 </div></div>
+<div id="dictChip" class="hidden"><span id="dictTxt">بسمعك…</span></div>
 <div id="tidyChip" class="hidden"><span>حوّلت كتابتك لنص</span><button id="tidyUndo">تراجع</button></div>
 <div id="stkDlg" class="stkdlg hidden"><div class="stkdlgbox">
   <div class="lbl">اسم الستيكر</div>
@@ -10766,6 +10780,147 @@ const g={n:o.points.length,size:o.size,pts:smooth?resample(o.points,2):o.points.
 GEOM.set(o,g); return g;
 };
 }
+})();(function(){
+const $=s=>document.querySelector(s);
+const FONT2=(typeof FONT!=='undefined')?FONT:'Tahoma, Arial, sans-serif';
+let rec=null, listening=false, finalTxt='', silence=null, startAt=0;
+function chip(show,txt){
+const c=$('#dictChip'), t=$('#dictTxt');
+if(!c) return;
+if(show){ c.classList.remove('hidden'); if(t&&txt!=null) t.textContent=txt; }
+else c.classList.add('hidden');
+}
+function stopUI(){ listening=false; const b=$('#btnDictate'); if(b) b.classList.remove('on'); chip(false); }
+function fitLines(s,pr){
+const maxW=Math.max(120,pr.w-40);
+let size=Math.max(20,Math.min(40,Math.round(pr.w/13)));
+const c=document.createElement('canvas').getContext('2d');
+const meas=(t,sz)=>{ c.font='700 '+sz+'px '+FONT2; return c.measureText(t).width; };
+if(meas(s,size)<=maxW) return {text:s,size:size};
+const k=maxW/meas(s,size);
+if(size*k>=18) return {text:s,size:Math.max(18,Math.round(size*k))};
+size=18;
+const words=s.split(' '); const lines=[]; let cur='';
+words.forEach(w=>{ const t=cur?cur+' '+w:w; if(meas(t,size)>maxW&&cur){ lines.push(cur); cur=w; } else cur=t; });
+if(cur) lines.push(cur);
+return {text:lines.join('\n'),size:size};
+}
+function placeText(txt){
+const s=String(txt||'').replace(/\s+/g,' ').trim();
+if(!s) return false;
+const pr=pageRect();
+const lay=fitLines(s,pr);
+const size=lay.size;
+const lines=lay.text.split('\n').length;
+const cx=20, cy=Math.round(pr.h/2-(size*1.4*lines)/2);
+const obj={type:'text',text:lay.text,x:cx,y:cy,size:size,color:state.color||'#ffd23f'};
+pg().objects.push(obj); state.selected=obj; setTool('move');
+render(); pushHistory();
+toast('اتكتبت على السبورة — تقدرى تسحبيها أو تعدّليها');
+return true;
+}
+function stop(){ try{ if(rec) rec.stop(); }catch(e){} clearTimeout(silence); stopUI(); }
+function start(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){ toast('المتصفح ده مش بيدعم الكتابة بالصوت — جرّبي كروم أو سفاري'); return; }
+if(!navigator.onLine){ toast('الكتابة بالصوت محتاجة نت'); return; }
+try{ rec=new SR(); }catch(e){ toast('الكتابة بالصوت مش متاحة دلوقتي'); return; }
+finalTxt=''; startAt=Date.now();
+rec.lang='ar-EG'; rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=1;
+rec.onstart=()=>{ listening=true; const b=$('#btnDictate'); if(b) b.classList.add('on'); chip(true,'بسمعك… اتكلمي'); };
+rec.onresult=e=>{
+let interim='';
+for(let i=e.resultIndex;i<e.results.length;i++){
+const r=e.results[i];
+if(r.isFinal) finalTxt+=(finalTxt?' ':'')+String(r[0].transcript||'').trim();
+else interim+=r[0].transcript||'';
+}
+chip(true,(finalTxt+' '+interim).trim()||'بسمعك…');
+clearTimeout(silence);
+silence=setTimeout(()=>{ try{ rec.stop(); }catch(e){} },5000);
+};
+rec.onerror=ev=>{
+const c=String((ev&&ev.error)||'');
+clearTimeout(silence);
+if(c==='not-allowed'||c==='service-not-allowed'){ toast('لازم تسمحي للميكروفون من إعدادات المتصفح الأول'); }
+else if(c==='no-speech'){ toast('مسمعتش حاجة — جرّبي تاني'); }
+else if(c==='network'){ toast('الكتابة بالصوت محتاجة نت'); }
+else if(c==='aborted'){ /* المستخدم وقف */ }
+else { toast('الكتابة بالصوت وقفت — جرّبي تاني'); }
+stopUI();
+};
+rec.onend=()=>{
+clearTimeout(silence);
+const txt=finalTxt.trim();
+stopUI();
+if(txt) placeText(txt);
+};
+try{ rec.start(); }catch(e){ toast('الكتابة بالصوت مش متاحة دلوقتي'); stopUI(); }
+silence=setTimeout(()=>{ try{ rec.stop(); }catch(e){} },12000);
+}
+function wireMic(){
+const b=$('#btnDictate'); if(!b) return;
+b.onclick=()=>{ if(listening) stop(); else start(); };
+}
+function syncGrips(){
+const pr=pageRect(), v=state.view;
+const r=$('#pageGripR'), c=$('#pageGripC');
+if(r){ r.style.left=Math.round(Math.min(v.tx+pr.w*v.z, state.W-34))+'px'; r.style.top=Math.round(v.ty+pr.h*v.z/2-48)+'px'; r.style.display='flex'; }
+if(c){ c.style.left=Math.round(v.tx+pr.w*v.z-20)+'px'; c.style.top=Math.round(v.ty+pr.h*v.z-20)+'px'; c.style.display='flex'; }
+}
+let rz=null;
+function wireResize(el,mode){
+if(!el) return;
+el.addEventListener('pointerdown',ev=>{
+ev.preventDefault(); ev.stopPropagation();
+const p=pg(); if(!p) return;
+const pr=pageRect();
+rz={mode,w0:Math.round(pr.w),h0:Math.round(pr.h),x0:ev.clientX,y0:ev.clientY,z:state.view.z||1};
+try{ el.setPointerCapture(ev.pointerId); }catch(e){}
+});
+el.addEventListener('pointermove',ev=>{
+if(!rz) return;
+ev.preventDefault();
+const p=pg(); if(!p) return;
+const dx=(ev.clientX-rz.x0)/rz.z, dy=(ev.clientY-rz.y0)/rz.z;
+if(rz.mode==='w'||rz.mode==='both') p.pw=Math.max(220,Math.round(rz.w0+dx));
+if(rz.mode==='h'||rz.mode==='both') p.ph=Math.max(260,Math.round(rz.h0+dy));
+paintBg(); render();
+});
+const end=()=>{
+if(!rz) return;
+const m=rz.mode; rz=null;
+if(typeof fitPage==='function'){ /* نسيب الزوم زي ما هو */ }
+pushHistory();
+toast(m==='w'?'الصفحة بقت أعرض':(m==='h'?'الصفحة بقت أطول':'الصفحة كبرت'));
+};
+el.addEventListener('pointerup',end);
+el.addEventListener('pointercancel',end);
+el.addEventListener('lostpointercapture',end);
+}
+function patchRender(){
+const r=window.render;
+if(typeof r==='function') window.render=function(){ const o=r.apply(this,arguments); try{ syncGrips(); }catch(e){} return o; };
+}
+function patchGrow(){
+const b=document.getElementById('pGrow'); if(!b) return;
+b.onclick=()=>{
+const p=pg(); if(!p) return;
+const pr=pageRect();
+if(!p.pw) p.pw=Math.round(pr.w);
+if(!p.ph) p.ph=Math.round(pr.h);
+p.ph=p.ph+Math.round(Math.max(120,p.ph*0.35));
+const z=state.view.z, v=state.view;
+paintBg(); render(); pushHistory();
+try{ setView(z, v.tx, v.ty); }catch(e){}
+toast('زوّدت مساحة الصفحة — العرض زي ما هو');
+};
+}
+wireMic(); wireResize($('#pageGripR'),'w'); wireResize($('#pageGripC'),'both');
+patchRender(); patchGrow();
+setTimeout(syncGrips,120);
+window.SB_DICT={start:start,stop:stop,place:placeText,isOn:()=>listening};
+window.SB_GRIPS=syncGrips;
 })();
 </script>
 </body>
