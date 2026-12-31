@@ -636,6 +636,20 @@ body[data-theme="light"] .backbtn{background:#f4f8fa; border-color:#cbd5e1; colo
 .gxbody .rv{background:#12434d;color:#dff6ef;border:1.5px solid #1d5b68;border-radius:8px;padding:5px 9px;font:800 12px system-ui,Tahoma,Arial;cursor:pointer;margin-top:6px}
 .gxfoot{display:flex;gap:8px;align-items:center;margin-top:8px;border-top:1px dashed #1d5b68;padding-top:8px}
 .gxfoot span{font:700 12px system-ui,Tahoma,Arial;color:#9fb7bd}
+.lsnwrap{max-height:60vh;overflow:auto;margin-top:8px}
+.lsnrow{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1.5px solid #1d5b68;border-radius:10px;margin-bottom:7px;background:#0a2a33}
+.lsnrow.cur{border-color:#ffd23f;background:rgba(255,210,63,.08)}
+.lsnrow .nm{flex:1;color:#dff6ef;font:800 14px system-ui,Tahoma,Arial}
+.lsnrow .dt{color:#9fb7bd;font:700 11px system-ui,Tahoma,Arial}
+.lsnrow button{background:#12434d;color:#dff6ef;border:1.5px solid #1d5b68;border-radius:8px;padding:6px 9px;font:800 12px system-ui,Tahoma,Arial;cursor:pointer}
+.lsnrow button.del{border-color:#7a2f22;color:#ffb08a}
+.lsnrow button.open{border-color:#9be7c4;color:#9be7c4}
+.lnkrow{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.lnkrow label{color:#9fb7bd;font:700 12px system-ui,Tahoma,Arial}
+.lnkrow input{background:#08222a;color:#dff6ef;border:1.5px solid #1d5b68;border-radius:9px;padding:9px 10px;font:700 13px system-ui,Tahoma,Arial}
+.lnksug{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.lnksug button{background:#12434d;color:#9be7c4;border:1.5px solid #1d5b68;border-radius:8px;padding:5px 8px;font:800 11px system-ui,Tahoma,Arial;cursor:pointer}
+.lnkview{width:100%;height:64vh;border:0;border-radius:10px;background:#fff}
 </style>
 </head>
 <body>
@@ -667,6 +681,9 @@ body[data-theme="light"] .backbtn{background:#f4f8fa; border-color:#cbd5e1; colo
   </button>
   <button class="hbtn" id="btnSaveFile" title="حفظ السبورة كملف تفتحيه تاني">
     <svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span>حفظ ملف</span>
+  </button>
+  <button class="hbtn" id="btnLessons" title="الدروس المحفوظة — افتحي أو غيّري اسم أو امسحي">
+    <svg viewBox="0 0 24 24"><path d="M4 5h7v15H4z"/><path d="M13 5h7v15h-7z"/><path d="M6.5 8.5h2M6.5 12h2M15.5 8.5h2M15.5 12h2"/></svg><span>الدروس</span>
   </button>
   <button class="hbtn" id="btnOpenFile" title="فتح ملف سبورة">
     <svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/><path d="M3 7V5h6l2 2"/></svg><span>فتح ملف</span>
@@ -716,6 +733,7 @@ body[data-theme="light"] .backbtn{background:#f4f8fa; border-color:#cbd5e1; colo
     <button class="tbtn" id="btnNote" title="استيكي نوت — ورقة ملاحظات تتحرك وتتكبر"><svg viewBox="0 0 24 24"><path d="M5 4h14v10l-5 6H5z"/><path d="M14 20v-6h5"/><path d="M8 9h8M8 12.5h5"/></svg><span>استيكي</span></button>
     <div class="rg" data-g="وسائط">وسائط وملفات</div>
     <button class="tbtn" id="btnAddFile" title="إضافة صورة أو PDF أو فيديو من جهازك"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg><span>إضافة من جهازك</span></button>
+    <button class="tbtn" id="btnLink" title="حطي لينك على السبورة — فيديو، ملف درايف، أو أي صفحة"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg><span>لينك</span></button>
     <button class="tbtn" id="btnImgSearch" title="بحث عن صورة أو فيديو من مكتبات مفتوحة"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8 11a3 3 0 016 0"/></svg><span>بحث عن صورة</span></button>
     <button class="tbtn" id="btnImg" title="استيكرات علمية جاهزة (خلية، ورقة، ميكروسكوب…)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg><span>صورة</span></button>
     <div class="rg" data-g="عرض">عرض وشاشة</div>
@@ -3604,6 +3622,24 @@ else { ctx.fillStyle='rgba(255,255,255,.1)'; ctx.fillRect(-o.w/2,-o.h/2,o.w,o.h)
 ctx.restore();
 } else if(im&&im.complete) ctx.drawImage(im,o.x,o.y,o.w,o.h);
 else { ctx.fillStyle='rgba(255,255,255,.1)'; ctx.fillRect(o.x,o.y,o.w,o.h); }
+} else if(o.type==='link'){
+const w=o.w||280, h=o.h||96;
+ctx.fillStyle='#0f3b47'; ctx.strokeStyle='#ffd23f'; ctx.lineWidth=2.5;
+ctx.beginPath();
+if(ctx.roundRect) ctx.roundRect(o.x,o.y,w,h,12); else ctx.rect(o.x,o.y,w,h);
+ctx.fill(); ctx.stroke();
+ctx.fillStyle='#ffd23f';
+ctx.beginPath(); ctx.arc(o.x+22,o.y+26,7,0,Math.PI*2); ctx.fill();
+ctx.fillStyle='#0f3b47'; ctx.beginPath(); ctx.arc(o.x+22,o.y+26,3,0,Math.PI*2); ctx.fill();
+ctx.fillStyle='#dff6ef'; ctx.font='800 16px '+FONT; ctx.textBaseline='top';
+ctx.direction='rtl'; ctx.textAlign='right';
+const lbl=(o.label||'لينك').slice(0,40);
+ctx.fillText(lbl, o.x+w-14, o.y+16, w-52);
+ctx.fillStyle='#9fb7bd'; ctx.font='700 12px '+FONT;
+let host=o.url||''; try{ host=new URL(o.url).hostname.replace(/^www\./,''); }catch(e){}
+ctx.fillText(String(host).slice(0,44), o.x+w-14, o.y+44, w-52);
+ctx.fillStyle='rgba(155,231,196,.9)'; ctx.font='800 12px '+FONT;
+ctx.fillText('دوسي عليه عشان يفتح', o.x+w-14, o.y+h-26, w-52);
 } else if(o.type==='tool'){
 drawTool(ctx,o);
 } else if(o.type==='curtain'){
@@ -3863,7 +3899,7 @@ const el=makeNoteEl(n); applyNoteTransform(); el.querySelector('.txt').focus();
 pushHistory();
 }
 function bbox(o){
-if(o.type==='sticker'||o.type==='image'||o.type==='curtain'||o.type==='tool') return {x:o.x,y:o.y,w:o.w,h:o.h};
+if(o.type==='sticker'||o.type==='image'||o.type==='curtain'||o.type==='tool'||o.type==='link') return {x:o.x,y:o.y,w:o.w,h:o.h};
 if(o.type==='text'){
 dctx.font='700 '+o.size+'px '+FONT;
 const lines=o.text.split('\n'); let w=0;
@@ -3896,7 +3932,7 @@ const b=bbox(state.selected), hs=14/state.view.z;
 return Math.abs(p.x-(b.x+b.w+4))<=hs && Math.abs(p.y-(b.y+b.h+4))<=hs;
 }
 function moveObj(o,dx,dy){
-if(o.type==='sticker'||o.type==='image'||o.type==='curtain'||o.type==='text'||o.type==='tool'){ o.x+=dx; o.y+=dy; }
+if(o.type==='sticker'||o.type==='image'||o.type==='curtain'||o.type==='text'||o.type==='tool'||o.type==='link'){ o.x+=dx; o.y+=dy; }
 else if(o.type==='shape'){ o.x1+=dx; o.y1+=dy; o.x2+=dx; o.y2+=dy; }
 else if(o.type==='stroke'){ o.points.forEach(p=>{p.x+=dx;p.y+=dy;}); }
 }
@@ -5623,28 +5659,68 @@ box.appendChild(b);
 });
 })();
 Object.assign(window.BOARD,{setNoteShape:(k)=>{state.noteShape=k;},applyTheme,NOTE_SHAPES});const AUTOKEY='hanady_board_autosave_v1';
+const LSN_IDX='sb_lessons_idx', LSN_CUR='sb_lessons_cur', LSN_P='sb_lesson_';
 let autoT=null;
+function lsnIdx(){ try{ return JSON.parse(localStorage.getItem(LSN_IDX)||'[]'); }catch(e){ return []; } }
+function lsnSetIdx(a){ try{ localStorage.setItem(LSN_IDX,JSON.stringify(a)); }catch(e){} }
+function lsnCur(){ try{ return localStorage.getItem(LSN_CUR)||''; }catch(e){ return ''; } }
+function lsnSetCur(id){ try{ localStorage.setItem(LSN_CUR,id); }catch(e){} }
+function lsnWrite(id,d){ localStorage.setItem(LSN_P+id, JSON.stringify(d)); }
+function lsnRead(id){ try{ return JSON.parse(localStorage.getItem(LSN_P+id)||'null'); }catch(e){ return null; } }
+function lsnDrop(id){ try{ localStorage.removeItem(LSN_P+id); }catch(e){} }
+function lsnName(id){ const r=lsnIdx().find(x=>x.id===id); return r?r.name:'درس'; }
+function lsnDateName(){
+let base='درس';
+try{ base='درس '+new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long'}); }catch(e){ base='درس '+new Date().toLocaleDateString(); }
+const used=lsnIdx().map(x=>x.name);
+if(!used.includes(base)) return base;
+let k=2; while(used.includes(base+' ('+k+')')) k++;
+return base+' ('+k+')';
+}
+function lsnCreate(name,data){
+const id='L'+Date.now()+Math.floor(Math.random()*900+100);
+const a=lsnIdx(); a.unshift({id:id,name:name||lsnDateName(),at:Date.now()});
+lsnSetIdx(a); lsnSetCur(id);
+if(data) lsnWrite(id,data);
+return id;
+}
+function lsnEnsureCur(){
+let id=lsnCur();
+if(id && lsnIdx().some(x=>x.id===id)) return id;
+const a=lsnIdx();
+if(a.length){ lsnSetCur(a[0].id); return a[0].id; }
+return lsnCreate(lsnDateName(), doc());
+}
+function lsnMigrate(){
+if(lsnIdx().length) return false;
+let old=null;
+try{ old=JSON.parse(localStorage.getItem(AUTOKEY)||'null'); }catch(e){ old=null; }
+const id=lsnCreate(old?lsnDateName():'درس ١', old||doc());
+if(!old) lsnWrite(id,doc());
+return !!old;
+}
 function scheduleAutosave(){ clearTimeout(autoT); autoT=setTimeout(doAutosave,900); }
 function doAutosave(){
 try{
-const d=doc();
-localStorage.setItem(AUTOKEY, JSON.stringify(d));
-const el=$('#autoState'); if(el) el.textContent='محفوظ تلقائيًا ✓';
+const id=lsnEnsureCur();
+lsnWrite(id,doc());
+const el=$('#autoState'); if(el) el.textContent='محفوظ في «'+lsnName(id)+'» ✓';
 }catch(e){
 try{
+const id=lsnEnsureCur();
 const d=doc();
 d.pages.forEach(p=>{ delete p.bgImage; p.objects=(p.objects||[]).filter(o=>o.type!=='image'); delete p.media; });
-localStorage.setItem(AUTOKEY, JSON.stringify(d));
+lsnWrite(id,d);
 const el=$('#autoState'); if(el) el.textContent='محفوظ (من غير الصور — المساحة مليانة)';
 }catch(e2){ const el=$('#autoState'); if(el) el.textContent='مش قادر يحفظ تلقائي (المساحة مليانة)'; }
 }
 }
 function restoreAutosave(){
 try{
-const s=localStorage.getItem(AUTOKEY);
-if(!s) return false;
-const d=JSON.parse(s);
-if(!d.pages||!d.pages.length) return false;
+lsnMigrate();
+const id=lsnEnsureCur();
+const d=lsnRead(id);
+if(!d||!d.pages||!d.pages.length) return false;
 d.pages.forEach(p=>{ (p.objects||[]).forEach(o=>{
 if(o.type==='image'&&o.src&&!IMG_CACHE[o.src]){ const im=new Image(); im.onload=render; im.src=o.src; IMG_CACHE[o.src]=im; }
 }); });
@@ -5653,9 +5729,9 @@ return true;
 }catch(e){ return false; }
 }
 function clearAutosave(){
-try{ localStorage.removeItem(AUTOKEY); }catch(e){}
-const el=$('#autoState'); if(el) el.textContent='اتمسح الحفظ التلقائي';
-toast('اتمسح الحفظ التلقائي');
+try{ lsnDrop(lsnEnsureCur()); }catch(e){}
+const el=$('#autoState'); if(el) el.textContent='اتمسح حفظ الدرس';
+toast('اتمسح حفظ الدرس');
 }
 (function(){
 const old=pushHistory;
@@ -9017,6 +9093,181 @@ $s('#d3labels').onclick=()=>{ showLabels=!showLabels; syncLbl(); paint(); };
 $s('#d3reset').onclick=()=>{ rx=-14; ry=20; paint(); };
 pick('cell'); start(); syncSpin(); syncLbl();
 }
+})();(function(){
+const F2='system-ui,Tahoma,Arial,sans-serif';
+function mk(html){
+const d=document.createElement('div');
+d.className='modal'; d.innerHTML='<div class="card" style="width:min(560px,94vw)"><div style="padding:14px 16px">'+html+'</div></div>';
+document.body.appendChild(d);
+return d;
+}
+function close(d){ d.classList.remove('open'); setTimeout(()=>{ try{ d.remove(); }catch(e){} },220); }
+function open(d){ requestAnimationFrame(()=>d.classList.add('open')); }
+let lsnModal=null;
+function lsnList(){
+const a=lsnIdx(), cur=lsnCur();
+let rows='';
+if(!a.length) rows='<div style="color:#9fb7bd;font:700 13px '+F2+';padding:10px">مفيش دروس محفوظة لسه.</div>';
+a.forEach(x=>{
+let dt=''; try{ dt=new Date(x.at).toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}); }catch(e){}
+rows+='<div class="lsnrow'+(x.id===cur?' cur':'')+'" data-id="'+x.id+'">'+
+'<div style="flex:1"><div class="nm">'+esc(x.name)+(x.id===cur?' — الحالي':'')+'</div><div class="dt">'+dt+'</div></div>'+
+'<button class="open" data-a="open">افتحي</button>'+
+'<button data-a="ren">غيّري الاسم</button>'+
+'<button class="del" data-a="del">امسحي</button></div>';
+});
+return rows;
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function openLessons(){
+if(lsnModal){ close(lsnModal); lsnModal=null; }
+lsnModal=mk('<div class="chead"><b>الدروس المحفوظة</b><button class="x" data-a="close">&#10005;</button></div>'+
+'<div class="hint" style="margin:6px 0 10px">كل درس بيتحفظ لوحده أول بأول. درس جديد بيبدأ صفحة بيضاء من غير ما يمسح اللي قبله.</div>'+
+'<button id="lsnNew" style="background:#ffd23f;color:#08222a;border:0;border-radius:10px;padding:10px 14px;font:800 14px '+F2+';cursor:pointer">+ درس جديد</button>'+
+'<div class="lsnwrap">'+lsnList()+'</div>');
+open(lsnModal);
+const box=lsnModal;
+box.addEventListener('click',e=>{
+const a=e.target.dataset.a;
+if(a==='close'){ close(box); lsnModal=null; return; }
+if(e.target.id==='lsnNew'){ newLesson(); return; }
+const row=e.target.closest('.lsnrow'); if(!row) return;
+const id=row.dataset.id;
+if(a==='open'){ loadLesson(id); close(box); lsnModal=null; }
+else if(a==='ren'){ renameLesson(id); }
+else if(a==='del'){ deleteLesson(id); }
+});
+}
+function refreshLessons(){ if(lsnModal){ const w=lsnModal.querySelector('.lsnwrap'); if(w) w.innerHTML=lsnList(); } }
+function blankDoc(){
+return {v:2,cur:0,pages:[newPage('صفحة 1')],names:[],used:[],poll:{q:'',opts:[]},teams:[]};
+}
+function newLesson(){
+doAutosave();
+const name=prompt('اسم الدرس الجديد:', lsnDateName());
+if(name===null) return;
+const id=lsnCreate((name||'').trim()||lsnDateName(), blankDoc());
+applyDoc(blankDoc()); pushHistory();
+toast('درس جديد: '+lsnName(id));
+refreshLessons();
+}
+function loadLesson(id){
+doAutosave();
+const d=lsnRead(id);
+if(!d||!d.pages||!d.pages.length){ toast('الدرس ده فاضي أو اتشال'); return; }
+d.pages.forEach(p=>{ (p.objects||[]).forEach(o=>{
+if(o.type==='image'&&o.src&&!IMG_CACHE[o.src]){ const im=new Image(); im.onload=render; im.src=o.src; IMG_CACHE[o.src]=im; }
+}); });
+lsnSetCur(id);
+applyDoc(d); pushHistory();
+toast('اتفتح: '+lsnName(id));
+}
+function renameLesson(id){
+const nm=prompt('الاسم الجديد:', lsnName(id));
+if(nm===null) return;
+const a=lsnIdx(); const r=a.find(x=>x.id===id); if(!r) return;
+r.name=(nm||'').trim()||r.name; lsnSetIdx(a);
+refreshLessons(); toast('اتغيّر الاسم');
+}
+function deleteLesson(id){
+if(!confirm('تمسحي «'+lsnName(id)+'» نهائي؟')) return;
+const a=lsnIdx().filter(x=>x.id!==id); lsnSetIdx(a); lsnDrop(id);
+if(lsnCur()===id){
+if(a.length){ lsnSetCur(a[0].id); const d=lsnRead(a[0].id); if(d&&d.pages&&d.pages.length) applyDoc(d); }
+else { const nid=lsnCreate(lsnDateName(), blankDoc()); applyDoc(blankDoc()); }
+}
+refreshLessons(); toast('اتمسح الدرس');
+}
+const bl=$('#btnLessons'); if(bl) bl.onclick=openLessons;
+let lnkModal=null;
+function openLinkModal(){
+if(lnkModal){ close(lnkModal); lnkModal=null; }
+lnkModal=mk('<div class="chead"><b>حطي لينك على السبورة</b><button class="x" data-a="close">&#10005;</button></div>'+
+'<div class="lnkrow"><label for="lnkUrl">اللينك (https://…)</label>'+
+'<input id="lnkUrl" dir="ltr" placeholder="https://drive.google.com/file/d/…">'+
+'<label for="lnkLabel">الاسم اللي هيظهر على الكارت</label>'+
+'<input id="lnkLabel" placeholder="مثال: فيديو دورة الماء">'+
+'<div class="lnksug"><button data-s="drive">ملف درايف</button><button data-s="yt">فيديو يوتيوب</button><button data-s="pdf">ملف PDF</button><button data-s="site">صفحة</button></div>'+
+'<div style="display:flex;gap:8px;margin-top:12px"><button id="lnkGo" style="background:#ffd23f;color:#08222a;border:0;border-radius:10px;padding:10px 16px;font:800 14px '+F2+';cursor:pointer">حطيها على السبورة</button>'+
+'<button data-a="close" style="background:#12434d;color:#dff6ef;border:1.5px solid #1d5b68;border-radius:10px;padding:10px 14px;font:800 13px '+F2+';cursor:pointer">إلغاء</button></div></div>');
+open(lnkModal);
+const box=lnkModal;
+box.addEventListener('click',e=>{
+if(e.target.dataset.a==='close'){ close(box); lnkModal=null; return; }
+const s=e.target.dataset.s;
+if(s==='drive'||s==='yt'||s==='pdf'||s==='site'){
+const u=box.querySelector('#lnkUrl');
+const ph={drive:'https://drive.google.com/file/d/…',yt:'https://www.youtube.com/watch?v=…',pdf:'https://…/file.pdf',site:'https://…'}[s];
+u.placeholder=ph; u.focus();
+}
+if(e.target.id==='lnkGo'){
+const url=(box.querySelector('#lnkUrl').value||'').trim();
+const label=(box.querySelector('#lnkLabel').value||'').trim();
+if(!/^https?:\/\//i.test(url)){ toast('اللينك لازم يبدأ بـhttp أو https'); return; }
+placeLink(url,label);
+close(box); lnkModal=null;
+}
+});
+}
+function placeLink(url,label){
+const v=state.view, W=state.W, H=state.H;
+const w=Math.min(320,Math.max(220,W*0.3)), h=96;
+const o={type:'link',url:url,label:label||url,x:(W/2-v.tx)/v.z-w/2,y:(H/2-v.ty)/v.z-h/2,w:w,h:h};
+pg().objects.push(o); state.selected=o; setTool('move'); render(); pushHistory();
+toast('اتحط الكارت — اسحبيه من مكانه أو كبّريه من مربع الركن');
+}
+const lk=$('#btnLink'); if(lk) lk.onclick=openLinkModal;
+function embedUrl(u){
+try{
+const url=new URL(u);
+const h=url.hostname.replace(/^www\./,'');
+let m=url.pathname.match(/\/file\/d\/([A-Za-z0-9_-]{10,})/);
+if(h==='drive.google.com'&&m) return 'https://drive.google.com/file/d/'+m[1]+'/preview';
+m=url.pathname.match(/\/document\/d\/([A-Za-z0-9_-]{10,})/);
+if(h==='docs.google.com'&&m) return 'https://docs.google.com/document/d/'+m[1]+'/preview';
+m=url.pathname.match(/\/presentation\/d\/([A-Za-z0-9_-]{10,})/);
+if(h==='docs.google.com'&&m) return 'https://docs.google.com/presentation/d/'+m[1]+'/embed';
+m=url.pathname.match(/\/spreadsheets\/d\/([A-Za-z0-9_-]{10,})/);
+if(h==='docs.google.com'&&m) return 'https://docs.google.com/spreadsheets/d/'+m[1]+'/preview';
+if(h==='youtube.com'||h==='youtu.be'){
+let vid=''; const vv=url.searchParams.get('v');
+if(vv) vid=vv; else if(h==='youtu.be') vid=url.pathname.slice(1);
+if(vid) return 'https://www.youtube.com/embed/'+vid;
+}
+if(/\.pdf($|\?)/i.test(url.pathname+url.search)) return u;
+return null;
+}catch(e){ return null; }
+}
+let viewModal=null;
+function openLinkObj(o){
+if(viewModal){ close(viewModal); viewModal=null; }
+const emb=embedUrl(o.url);
+viewModal=mk('<div class="chead"><b>'+esc(o.label||o.url)+'</b><button class="x" data-a="close">&#10005;</button></div>'+
+'<div style="display:flex;gap:8px;margin:8px 0"><button id="lnkTab" style="background:#12434d;color:#9be7c4;border:1.5px solid #9be7c4;border-radius:9px;padding:8px 12px;font:800 13px '+F2+';cursor:pointer">افتحي في تاب جديد</button>'+
+'<span style="color:#9fb7bd;font:700 12px '+F2+';align-self:center;direction:ltr;overflow:hidden;text-overflow:ellipsis;max-width:60%">'+esc(o.url)+'</span></div>'+
+(emb?'<iframe class="lnkview" src="'+esc(emb)+'" referrerpolicy="no-referrer"></iframe>'
+:'<div style="color:#dff6ef;font:700 14px '+F2+';padding:14px;border:1.5px dashed #1d5b68;border-radius:10px">الصفحة دي مش بتفتح جوه السبورة، افتحيها في تاب جديد من الزرار اللي فوق.</div>'));
+open(viewModal);
+const box=viewModal;
+box.addEventListener('click',e=>{
+if(e.target.dataset.a==='close'){ close(box); viewModal=null; return; }
+if(e.target.id==='lnkTab'){ window.open(o.url,'_blank','noopener'); }
+});
+}
+let lnkDown=null;
+drawC.addEventListener('pointerdown',e=>{
+lnkDown=null;
+if(state.tool!=='move') return;
+let o=null; try{ o=hitTest(toWorld(e)); }catch(err){ o=null; }
+if(o&&o.type==='link') lnkDown={o:o,x:e.clientX,y:e.clientY};
+});
+drawC.addEventListener('pointerup',e=>{
+if(!lnkDown) return;
+const d=Math.abs(e.clientX-lnkDown.x)+Math.abs(e.clientY-lnkDown.y);
+const o=lnkDown.o; lnkDown=null;
+if(d<=6) openLinkObj(o);
+});
+window.SB_LESSONS={open:openLessons,new:newLesson,load:loadLesson,list:lsnIdx,openLink:openLinkObj,placeLink:placeLink};
 })();
 </script>
 </body>
