@@ -12077,22 +12077,26 @@ na.__expWrapped=1; window.applyDoc=na;
 }
 }catch(e){ console.warn('exp doc hook',e); }
 window.SB_EXP={all:()=>items,add:(n,u)=>{ const it=clean({name:n,url:u}); items.push(it); persist(); draw(); return it; },draw:draw,open:player};
-})();</script>
+})();
+window.SB_LAZY_READY=true;</script>
 <script>
 (function(){
   var done=false, sched=false;
   function run(){ if(done) return; done=true; var el=document.getElementById('sbLazy'); if(!el) return;
-    var sc=document.createElement('script'); sc.textContent=el.textContent; document.body.appendChild(sc); }
+    try{ var sc=document.createElement('script'); sc.textContent=el.textContent; document.body.appendChild(sc); }
+    catch(e){ console.error('SB_LAZY failed: '+(e&&e.message)); }
+    if(!window.SB_LAZY_READY) console.error('SB_LAZY did not finish'); }
   function later(){ if(sched||done) return; sched=true;
     if(window.requestIdleCallback) requestIdleCallback(run,{timeout:2600}); else setTimeout(run,1200); }
   window.SB_LAZY={load:run,ready:function(){return done;}};
-  var SEL='#btnDrawer,#btnStudents,#btnGames,#btnTable,#btnImg,#btnImgSearch,#btnImgGen,#btnAnims,#btnQuiz,[data-open-games],.tab';
+  document.addEventListener('pointerdown',function(){ run(); },{capture:true,once:true});
+  var SEL='button,a,[data-open-games],.tab,.mini,.ltab,.ttab';
   document.addEventListener('click',function(e){
     if(done) return;
     var t=e.target.closest&&e.target.closest(SEL);
     if(!t) return;
     e.stopPropagation(); e.preventDefault();
-    run();
+    try{ run(); }catch(err){ console.error('SB_LAZY run: '+(err&&err.message)); }
     try{ t.click(); }catch(err){}
   },true);
   if(document.readyState==='complete') later(); else window.addEventListener('load',later,{once:true});
