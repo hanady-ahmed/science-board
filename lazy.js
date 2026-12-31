@@ -1792,15 +1792,19 @@ spinnerOff();
 fail(/three|GLTF/.test(String(e&&e.message)) ? 'مش قادر أحمّل عارض المجسمات — اتأكدي إن مجلد vendor موجود' : 'المجسم مش متحمّل — اتأكدي إن ملف '+ (m.file||'') +' موجود في مجلد models');
 });
 }
-let half=null, userZoom=false;
+let half=null, userZoom=false, fitPts=null, fitDirty=true;
+const SPIN_AMP=0.30; /* اللفة التلقائية ذهابًا وإيابًا حوالي ١٧ درجة */
 function applyFit(force){
 if(!half||!camera||!container) return;
 const T=window.THREE; if(!T) return;
 const W=container.clientWidth||300, H=container.clientHeight||280;
 camera.aspect=W/H; camera.updateProjectionMatrix();
 const lim=0.94; /* هامش ٦٪ من كل ناحية */
-const corners=[];
+let corners=fitPts;
+if(!corners||!corners.length){
+corners=[];
 for(let a=-1;a<=1;a+=2)for(let b=-1;b<=1;b+=2)for(let c=-1;c<=1;c+=2) corners.push(new T.Vector3(a*half.x,b*half.y,c*half.z));
+}
 function needDist(rx,ry){
 const cy=Math.cos(ry), sy=Math.sin(ry), cx=Math.cos(rx), sx=Math.sin(rx);
 let d=Math.max(half.x,half.y,half.z)*3+2;
@@ -1817,6 +1821,7 @@ return d;
 const ry0=rot0?rot0.y:0.6, rx0=rot0?rot0.x:0.3;
 let d=needDist(rx0,ry0);
 if(yawLimit){ d=Math.max(d, needDist(rx0,ry0+yawLimit), needDist(rx0,ry0-yawLimit)); }
+else { d=Math.max(d, needDist(rx0,ry0+SPIN_AMP), needDist(rx0,ry0-SPIN_AMP)); }
 dist=dist0=Math.max(1.2,d);
 if(force) userZoom=false;
 }
@@ -1824,7 +1829,7 @@ function fitView(){
 try{ if(!renderer||!container||!camera) return;
 const w=container.clientWidth||300, h=container.clientHeight||280;
 renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix();
-if(!userZoom) applyFit(false); }catch(e){}
+if(!userZoom){ fitDirty=true; applyFit(false); } }catch(e){}
 }
 function big(on){
 const v=document.getElementById('m3view'); if(!v) return;
@@ -1867,8 +1872,21 @@ try{ scene.add(new T.HemisphereLight(0xffffff,0x8fb3b8,0.7)); }catch(e){}
 const d1=new T.DirectionalLight(0xffffff,1.0); d1.position.set(3,5,4); scene.add(d1);
 const d2=new T.DirectionalLight(0xffffff,0.55); d2.position.set(-4,-2,-3); scene.add(d2);
 const d3=new T.DirectionalLight(0xffffff,0.35); d3.position.set(0,-4,2); scene.add(d3);
-window.addEventListener('resize',()=>{ if(!renderer||!container) return; renderer.setSize(container.clientWidth,container.clientHeight||280); camera.aspect=(container.clientWidth||300)/(container.clientHeight||280); camera.updateProjectionMatrix(); });
+window.addEventListener('resize',()=>{ fitDirty=true; if(!renderer||!container) return; renderer.setSize(container.clientWidth,container.clientHeight||280); camera.aspect=(container.clientWidth||300)/(container.clientHeight||280); camera.updateProjectionMatrix(); });
 wireTouch(renderer.domElement);
+}
+function samplePoints(mesh){
+const T=window.THREE, pts=[], v=new T.Vector3();
+try{
+mesh.updateMatrixWorld(true);
+mesh.traverse(o=>{
+if(!o.isMesh||!o.geometry||!o.geometry.attributes||!o.geometry.attributes.position) return;
+const pa=o.geometry.attributes.position, n=pa.count;
+const step=Math.max(1,Math.floor(n/600));
+for(let i=0;i<n;i+=step){ v.fromBufferAttribute(pa,i); o.localToWorld(v); pts.push(v.clone()); }
+});
+}catch(e){}
+return pts;
 }
 function loadModel(m){
 const T=window.THREE;
@@ -1888,8 +1906,9 @@ mesh.scale.setScalar(s);
 mesh.position.set(-ctr.x*s,-ctr.y*s,-ctr.z*s);
 scene.add(mesh);
 half={x:size.x*0.5*s,y:size.y*0.5*s,z:size.z*0.5*s};
-spin=true; applyFit(true);
-camera.near=maxd/1000; camera.far=maxd*50; camera.updateProjectionMatrix();
+fitPts=samplePoints(mesh);
+spin=true; fitDirty=true; applyFit(true);
+camera.near=0.05; camera.far=Math.max(50, dist*20); camera.updateProjectionMatrix();
 draw(); res();
 }, xhr=>{ if(xhr&&xhr.total) spinner('بيتحمّل '+Math.round(xhr.loaded/xhr.total*100)+'%'); }, err=>rej(err));
 });
@@ -1901,8 +1920,8 @@ const T=window.THREE;
 let _lastAsp=0;
 function frame(){
 raf=requestAnimationFrame(frame);
-try{ if(half&&!userZoom&&renderer) applyFit(false); }catch(e){}
-if(spin&&mesh){ if(yawLimit){ rot.y=Math.sin(performance.now()/1800)*yawLimit; } else { rot.y+=0.006; } }
+try{ if(fitDirty&&half&&!userZoom&&renderer){ fitDirty=false; applyFit(false); } }catch(e){}
+if(spin&&mesh){ if(yawLimit){ rot.y=Math.sin(performance.now()/1800)*yawLimit; } else { rot.y=rot0.y+Math.sin(performance.now()/2600)*SPIN_AMP; } }
 const r=dist, cy=Math.cos(rot.x)*r, cz=Math.sin(rot.x)*r;
 camera.position.set(Math.sin(rot.y)*cy, Math.sin(rot.x)*r, Math.cos(rot.y)*cy);
 camera.lookAt(0,0,0);

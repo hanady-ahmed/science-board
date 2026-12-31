@@ -5625,6 +5625,9 @@ im.src=cardCanvas(r[0],r[1],r[2][0],r[2][1]);
 IMGS[k]=im;
 }
 });
+let picsReady=false;
+function preloadPics(){
+if(picsReady) return; picsReady=true;
 PICS.forEach(p=>{
 const k='rp'+p[0];
 if(!IMGS[k]){
@@ -5634,6 +5637,14 @@ im.src='./stickers/'+p[0]+'.png';
 IMGS[k]=im;
 }
 });
+}
+function scanForPics(){
+try{ const p=(typeof pg==='function')?pg():null; if(!p) return;
+const need=(p.objects||[]).some(o=>o&&o.type==='sticker'&&String(o.kind||'').slice(0,2)==='rp');
+if(need) preloadPics();
+}catch(e){}
+}
+window.addEventListener('load',()=>{ setTimeout(scanForPics,1200); },{once:true});
 function place(k,w,h,label){
 const v=state.view, W=state.W, H=state.H;
 const cx=(W/2-v.tx)/v.z, cy=(H/2-v.ty)/v.z;
@@ -5669,6 +5680,7 @@ note.style.color='#ffd23f';
 }
 }
 function build(){
+preloadPics();
 const w=document.getElementById('reactWords'), p=document.getElementById('reactPics');
 if(!w||!p||w.dataset.built) return;
 w.dataset.built='1';
@@ -5682,9 +5694,8 @@ p.appendChild(tile(k,pic[1],'./stickers/'+pic[0]+'.png',true));
 });
 setTimeout(checkPics,1500);
 }
-build();
-document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-pane="paneReact"]')) setTimeout(build,30); });
-setTimeout(build,600);
+document.addEventListener('click',e=>{ if(!e.target.closest) return;
+if(e.target.closest('[data-pane="paneReact"]')||e.target.closest('#btnAnims')) setTimeout(build,30); });
 window.SB_REACT={place:place,keys:KEYS,pics:PICS};
 })();(function(){
 const $=s=>document.querySelector(s);
