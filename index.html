@@ -10697,6 +10697,75 @@ const u=$('#tidyUndo'); if(u) u.onclick=undo;
 }
 wireEraser(); wireToggle(); wireTidy();
 window.SB_TIDY={on:()=>autoOn,run:tidy,undo:undo};
+})();(function(){
+const R=40, MIN=60;
+function raw(o){ return (o&&o.points)||[]; }
+function bbOf(o){
+const p=raw(o); if(!p.length) return null;
+let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;
+p.forEach(q=>{ if(q.x<x1)x1=q.x; if(q.y<y1)y1=q.y; if(q.x>x2)x2=q.x; if(q.y>y2)y2=q.y; });
+return {x1,y1,x2,y2};
+}
+function dRect(bb,p){
+const dx=Math.max(bb.x1-p.x,0,p.x-bb.x2), dy=Math.max(bb.y1-p.y,0,p.y-bb.y2);
+return Math.hypot(dx,dy);
+}
+function nearStroke(bb,o){ return raw(o).some(p=>dRect(bb,p)<R); }
+function nearText(bb,t){
+const len=String(t.text||'').split('\n')[0].length||1;
+const w=Math.max(34,len*t.size*0.52), h=t.size*1.35;
+const r={x1:t.x,x2:t.x+w,y1:t.y,y2:t.y+h};
+return !(bb.x2<r.x1-R||bb.x1>r.x2+R||bb.y2<r.y1-R||bb.y1>r.y2+R);
+}
+function isolated(o){
+const bb=bbOf(o); if(!bb) return false;
+const objs=(typeof pg==='function')?pg().objects:[];
+for(const x of objs){
+if(x===o) continue;
+if(x.type==='stroke'&&x.tool!=='eraser'){ if(nearStroke(bb,x)) return false; }
+else if(x.type==='text'){ if(nearText(bb,x)) return false; }
+}
+return true;
+}
+window.__sbShapeDebug={isolated:isolated,bbOf:bbOf};
+const orig=window.maybeRecognize||function(){ return false; };
+window.maybeRecognize=function(o){
+if(!state.autoShapes||!o||o.type!=='stroke'||o.tool!=='pen') return false;
+const bb=bbOf(o); if(!bb) return false;
+if(Math.max(bb.x2-bb.x1,bb.y2-bb.y1)<MIN) return false;   // حرف صغير: مانلمسوش
+if(!isolated(o)) return false;                              // حواليه كتابة: مانلمسوش
+return orig(o);
+};
+const origClean=window.cleanMyDrawing;
+if(typeof origClean==='function'){
+window.cleanMyDrawing=function(){
+let n=0, skipped=0;
+(pg().objects||[]).forEach(o=>{
+if(o.type!=='stroke'||o.tool==='eraser') return;
+if(!isolated(o)){ skipped++; return; }                  // جزء من كتابة: مانلمسوش
+GEOM.delete(o); o.points=resample(o.points,2); n++;
+});
+render(); pushHistory();
+toast(skipped?('اتنعّمت '+n+' خط، وسيبت '+skipped+' خط كتابة زي ما هو'):('اتنعّمت '+n+' خط'));
+};
+}
+const origGeom=window.strokeGeom;
+if(typeof origGeom==='function'){
+window.strokeGeom=function(o){
+const c=GEOM.get(o);
+if(c&&c.n===o.points.length&&c.size===o.size) return c;
+let smooth=state.smooth;
+if(o.type==='stroke'&&o.tool==='pen'){
+if(o.__iso===undefined){
+const bb=bbOf(o);
+o.__iso=!bb?true:!(pg().objects||[]).some(x=>x!==o&&x.type==='stroke'&&x.tool!=='eraser'&&nearStroke(bb,x));
+}
+if(!o.__iso) smooth=false;                              // الكتابة مش بتتنعّم
+}
+const g={n:o.points.length,size:o.size,pts:smooth?resample(o.points,2):o.points.slice()};
+GEOM.set(o,g); return g;
+};
+}
 })();
 </script>
 </body>
