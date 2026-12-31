@@ -691,7 +691,9 @@ body[data-theme="light"] .backbtn{background:#f4f8fa; border-color:#cbd5e1; colo
 .synol li{margin-bottom:2px}
 .dhead{display:none; align-items:center; justify-content:space-between; padding:6px 10px; background:#0d3540; border-bottom:1px solid rgba(255,255,255,.10); flex:0 0 auto}
 .dhead span{color:#9be7c4;font:800 12.5px system-ui,Tahoma,Arial,sans-serif}
-.dhead button{width:46px;height:44px;display:grid;place-items:center;background:#ffd23f;color:#08222a;border:0;border-radius:10px;cursor:pointer}
+.dhead button{height:50px;min-width:104px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 14px;background:#ffd23f;color:#08222a;border:0;border-radius:12px;cursor:pointer;font:800 15px system-ui,Tahoma,Arial,sans-serif}
+#drawerVeil{position:fixed;inset:0;background:rgba(3,14,18,.55);z-index:39;display:none}
+#drawerVeil.on{display:block}
 @media (max-width:980px){
 .dhead{display:flex}
 .drawer{position:fixed; inset-inline-start:10px; inset-inline-end:auto; top:10px; bottom:10px; z-index:40;
@@ -837,7 +839,7 @@ main{min-width:0; padding:8px; gap:8px}
   </section>
 
   <aside class="drawer" id="drawer">
-    <div class="dhead"><span>الأدوات</span><button id="drawerClose" title="اقفلي اللوحة" aria-label="اقفلي اللوحة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dhead"><span>الأدوات</span><button id="drawerClose" title="اقفلي اللوحة" aria-label="اقفلي اللوحة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>إغلاق</span></button></div>
     <div class="tabs">
       <button class="tab active" data-pane="paneStickers">أشكال علمية</button>
       <button class="tab" data-pane="paneSymbols">رموز كيميائية</button>
@@ -4158,13 +4160,13 @@ SYM_GROUPS.forEach(g=>{
 const h=document.createElement('div'); h.className='grp-h'; h.textContent=g.h; sg.appendChild(h);
 g.items.forEach(s=>{
 const b=document.createElement('button'); b.className='sym'; b.textContent=s; b.title=s;
-b.onclick=()=>insertSymbol(s); sg.appendChild(b);
+b.onclick=()=>{ insertSymbol(s); autoCloseDrawer(); }; sg.appendChild(b);
 });
 });
 const cs=document.createElement('div'); cs.className='grp-h'; cs.textContent='تحويل المحدد لعلوي / سفلي'; sg.appendChild(cs);
 const wrap=document.createElement('div'); wrap.style.cssText='grid-column:1/-1;display:flex;gap:7px';
-const bs=document.createElement('button'); bs.className='mini'; bs.style.flex='1'; bs.textContent='علوي x²'; bs.onclick=()=>applyCase('sup');
-const bb=document.createElement('button'); bb.className='mini'; bb.style.flex='1'; bb.textContent='سفلي x₂'; bb.onclick=()=>applyCase('sub');
+const bs=document.createElement('button'); bs.className='mini'; bs.style.flex='1'; bs.textContent='علوي x²'; bs.onclick=()=>{ applyCase('sup'); autoCloseDrawer(); };
+const bb=document.createElement('button'); bb.className='mini'; bb.style.flex='1'; bb.textContent='سفلي x₂'; bb.onclick=()=>{ applyCase('sub'); autoCloseDrawer(); };
 wrap.appendChild(bs); wrap.appendChild(bb); sg.appendChild(wrap);
 const st=$('#stgrid'); st.innerHTML='';
 Object.keys(STICKERS).forEach(k=>{
@@ -4174,7 +4176,7 @@ const lb=document.createElement('span'); lb.textContent=STICKERS[k].label;
 b.appendChild(im); b.appendChild(lb);
 b.onclick=()=>{
 $$('#stgrid .st').forEach(x=>x.classList.remove('on')); b.classList.add('on');
-state.pendingSticker=k; toast('اضغطي على السبورة تحطي '+STICKERS[k].label);
+state.pendingSticker=k; toast('اضغطي على السبورة تحطي '+STICKERS[k].label); autoCloseDrawer();
 };
 st.appendChild(b);
 });
@@ -4210,9 +4212,24 @@ stage.classList.toggle('tool-text',t==='text');
 stage.classList.toggle('tool-pan',t==='pan');
 render();
 }
+function narrowScr(){ try{ return !!(window.matchMedia && window.matchMedia('(max-width:980px)').matches); }catch(e){ return false; } }
+function closeDrawer(){ $('#drawer').classList.add('hidden'); }
+function autoCloseDrawer(){ if(narrowScr()) closeDrawer(); }
+window.SB_DRAWER={close:closeDrawer,autoClose:autoCloseDrawer,narrow:narrowScr};
 $('#btnDrawer').onclick=()=>$('#drawer').classList.toggle('hidden');
-const _dc=$('#drawerClose'); if(_dc) _dc.onclick=()=>{ $('#drawer').classList.add('hidden'); };
-try{ if(window.matchMedia && window.matchMedia('(max-width:980px)').matches){ $('#drawer').classList.add('hidden'); } }catch(e){}
+const _dc=$('#drawerClose'); if(_dc) _dc.onclick=closeDrawer;
+const _veil=document.createElement('div'); _veil.id='drawerVeil'; document.body.appendChild(_veil);
+_veil.onclick=closeDrawer;
+function syncVeil(){
+try{
+const open=narrowScr() && !$('#drawer').classList.contains('hidden');
+_veil.classList.toggle('on',open);
+}catch(e){}
+}
+try{ new MutationObserver(syncVeil).observe($('#drawer'),{attributes:true,attributeFilter:['class']}); }catch(e){}
+window.addEventListener('resize',syncVeil);
+try{ if(narrowScr()) $('#drawer').classList.add('hidden'); }catch(e){}
+setTimeout(syncVeil,60);
 $('#btnNote').onclick=()=>{
 addNote();
 $('#drawer').classList.remove('hidden');
