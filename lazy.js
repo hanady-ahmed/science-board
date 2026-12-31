@@ -4715,6 +4715,27 @@ na.__qzWrapped=1; window.applyDoc=na;
 }catch(e){ console.warn('quiz doc hook',e); }
 window.SB_QUIZ={all:()=>qs,play:play,edit:openEditor,reset:()=>{ qs=defaults(); persist(); },save:persist};
 })();
+function expToBoard(it){
+try{
+const u=String(it.url||'');
+if(!u){ toast('مفيش لينك'); return; }
+const w=Math.min(720,state.W-60);
+const yt=/youtube\.com\/embed\/([\w-]+)/.exec(u);
+if(yt){
+pg().media={id:uid('m'),kind:'web',x:30,y:30,w:w,h:Math.round(w*0.58),
+src:'https://www.youtube.com/embed/'+yt[1]+'?rel=0&modestbranding=1'};
+ensureMedia(); pushHistory(); toast('الفيديو اتحط على السبورة');
+return;
+}
+if(/\.(mp4|webm|ogg|m4v)(\?|$)/i.test(u)){
+pg().media={id:uid('m'),kind:'video',x:30,y:30,w:w,h:Math.round(w*0.58),src:u};
+ensureMedia(); pushHistory(); toast('الفيديو اتحط على السبورة');
+return;
+}
+pushFit({type:'link',url:u,label:it.name||'تجربة',x:0,y:0,w:Math.min(330,state.W-60),h:98});
+render(); pushHistory(); toast('اتحطت على السبورة');
+}catch(e){ console.warn('exp board',e); toast('مش قادر أحطها'); }
+}
 (function(){
 const KEY='sb_exp_v1';
 const $=s=>document.querySelector(s);
@@ -4884,6 +4905,9 @@ if(!it.url) c.classList.add('nolink');
 open.onclick=()=>{ if(!it.url){ toast('التجربة دي مفيش لها لينك — دوسي «تعديل»'); return; } player(it); };
 c.appendChild(open);
 const row=document.createElement('div'); row.className='exprow';
+const bd=document.createElement('button'); bd.className='qzmini expboard'; bd.textContent='حطيها على السبورة';
+bd.onclick=()=>{ if(!it.url){ toast('التجربة دي مفيش لها لينك'); return; } expToBoard(it); };
+row.appendChild(bd);
 const ed=document.createElement('button'); ed.className='qzmini'; ed.textContent='تعديل';
 ed.onclick=()=>editForm(it,false);
 const del=document.createElement('button'); del.className='qzmini del'; del.textContent='مسح';
