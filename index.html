@@ -722,6 +722,8 @@ main{min-width:0; padding:8px; gap:8px}
 .sw{width:27px;height:27px}
 .szs{flex-wrap:wrap}
 }
+#btnReload svg{transition:transform .5s}
+#btnReload:active svg{transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -736,6 +738,9 @@ main{min-width:0; padding:8px; gap:8px}
     <button id="zIn" title="تكبير">+</button>
     <button id="zReset" title="إعادة الضبط" style="font-size:12px">ملاءمة</button>
   </div>
+  <button class="hbtn" id="btnReload" title="تحديث السبورة — بيحفظ الدرس الأول وبعدين يعيد التحميل">
+    <svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 11-2.6-6.1"/><path d="M20.8 3.5v5h-5"/></svg><span>تحديث</span>
+  </button>
   <button class="hbtn" id="btnUndo" title="تراجع (Ctrl+Z)">
     <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10H9"/></svg><span>تراجع</span>
   </button>
@@ -4219,6 +4224,11 @@ function narrowScr(){ try{ return !!(window.matchMedia && window.matchMedia('(ma
 function closeDrawer(){ $('#drawer').classList.add('hidden'); }
 function autoCloseDrawer(){ if(narrowScr()) closeDrawer(); }
 window.SB_DRAWER={close:closeDrawer,autoClose:autoCloseDrawer,narrow:narrowScr};
+const _rl=$('#btnReload'); if(_rl) _rl.onclick=()=>{
+try{ if(typeof doAutosave==='function') doAutosave(); }catch(e){}
+try{ const el=$('#autoState'); if(el) el.textContent='بيتحفظ قبل التحديث…'; }catch(e){}
+setTimeout(()=>{ try{ location.reload(); }catch(e){} },260);
+};
 $('#btnDrawer').onclick=()=>$('#drawer').classList.toggle('hidden');
 const _dc=$('#drawerClose'); if(_dc) _dc.onclick=closeDrawer;
 const _veil=document.createElement('div'); _veil.id='drawerVeil'; document.body.appendChild(_veil);
@@ -6312,9 +6322,34 @@ closeEditorNow();
 const url=boardPngUrl();
 const w=window.open('','_blank');
 if(!w){ toast('المتصفح منع فتح نافذة الطباعة'); return; }
-w.document.write('<html dir="rtl"><head><title>سبورة العلوم — '+stamp()+'</title>'+
-'<style>@page{size:landscape;margin:8mm}body{margin:0}img{width:100%;height:auto}</style></head>'+
-'<body><img src="'+url+'" onload="setTimeout(function(){window.print()},300)"></body></html>');
+const back=location.href.split('#')[0];
+w.document.write('<html dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
+'<title>سبورة العلوم — '+stamp()+'</title>'+
+'<style>@page{size:landscape;margin:8mm}html,body{margin:0;background:#08222a}'+
+'.pbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0d3540;border-bottom:2px solid #1d5b68}'+
+'.pbar .back{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:#ffd23f;color:#08222a;border:0;border-radius:12px;padding:14px 16px;font:800 16px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}'+
+'.pbar .pr{background:#12434d;color:#9be7c4;border:1.5px solid #9be7c4;border-radius:12px;padding:13px 16px;font:800 14px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}'+
+'.pbar .x{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#12434d;color:#dff6ef;border:1.5px solid #1d5b68;border-radius:12px;cursor:pointer}'+
+'img{width:100%;height:auto;display:block;background:#fff}'+
+'@media print{.pbar{display:none!important}}'+
+'</style></head><body>'+
+'<div class="pbar">'+
+'<button class="back" id="pBack">رجوع للسبورة &#8594;</button>'+
+'<button class="pr" id="pPrint">طباعة</button>'+
+'<button class="x" id="pX" title="إغلاق">&#10005;</button>'+
+'</div>'+
+'<img id="pImg" src="'+url+'">'+
+'<scr'+'ipt>'+
+'var BACK='+JSON.stringify(back)+';'+
+'function goBack(){ try{ if(window.opener&&!window.opener.closed){ window.close(); } }catch(e){}'+
+'  setTimeout(function(){ try{ if(!window.closed){ location.replace(BACK); } }catch(e){} },180); }'+
+'document.getElementById("pBack").onclick=goBack;'+
+'document.getElementById("pX").onclick=goBack;'+
+'document.getElementById("pPrint").onclick=function(){ try{ window.print(); }catch(e){} };'+
+'document.getElementById("pImg").onload=function(){ setTimeout(function(){ try{ window.print(); }catch(e){} },350); };'+
+'window.onbeforeprint=function(){};'+
+'</scr'+'ipt>'+
+'</body></html>');
 w.document.close();
 }
 $('#btnPrint').onclick=printBoard;
