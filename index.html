@@ -780,6 +780,13 @@ font:800 12.5px system-ui,Tahoma,Arial,sans-serif; cursor:pointer; margin-inline
 .stkdlgbox .row{display:flex;gap:10px}
 .stkdlgbox .row button{flex:1;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#0f3b47;color:#dff6ef;font:inherit;font-weight:700}
 .stkdlgbox .row #stkOk{background:#ffd23f;color:#08222a;border-color:#ffd23f}
+#tidyChip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 218px);z-index:70;display:flex;align-items:center;gap:10px;background:#0d3540;border:1px solid rgba(155,231,196,.5);border-radius:14px;padding:8px 10px 8px 14px;box-shadow:0 6px 18px rgba(0,0,0,.4);color:#dff6ef;font-weight:700;font-size:14px;white-space:nowrap}
+#tidyChip.hidden{display:none}
+#tidyChip button{height:38px;padding:0 14px;border-radius:10px;border:1px solid #ffd23f;background:#ffd23f;color:#08222a;font:inherit;font-weight:800}
+#eraseDlg .stkdlgbox{gap:12px}
+#eraseDlg .ebtn{width:100%;height:56px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:#0f3b47;color:#dff6ef;font:inherit;font-weight:800;font-size:17px;padding:0 14px;display:block}
+#eraseDlg .ebtn.danger{background:#d93a2b;border-color:#d93a2b;color:#fff}
+#eraseDlg .ebtn.ghost{height:46px;background:transparent;color:#9fb7bd;font-weight:700;font-size:15px}
 </style>
 </head>
 <body>
@@ -1180,6 +1187,9 @@ font:800 12.5px system-ui,Tahoma,Arial,sans-serif; cursor:pointer; margin-inline
         <button class="btn org" id="keyDrop">مسح المفتاح</button>
       </div>
       <div class="lbl" id="keyStatus">مش متوصل</div>
+      <div class="lbl" style="margin-top:12px">تحويل كتابتي تلقائيًا</div>
+      <button class="btn" id="autoTidyBtn" style="width:100%;height:48px;font-size:15px">مشغّل</button>
+      <div class="hint" style="margin-top:6px;color:#9fb7bd;font-weight:800">بعد ما تبطّلي كتابة ثانيتين، الكتابة بتتحول لنص مرتب بنفس اللون والمكان. لو القراءة مش مظبوطة، اضغطي «تراجع» وترجع كتابتك. لو المفتاح مش موجود أو النت واقع، مفيش أي حاجة بتحصل وكتابتك بتفضل زي ما هي.</div>
       <div class="lbl">الحفظ التلقائي</div>
       <div class="btnrow" style="margin-top:0">
         <span id="autoState" style="font-size:12px;color:#9be7c4;font-weight:700">شغال — بيتحفظ على الجهاز</span>
@@ -1336,6 +1346,13 @@ font:800 12.5px system-ui,Tahoma,Arial,sans-serif; cursor:pointer; margin-inline
 <div class="focuschip" id="focusChip" style="display:none"></div>
 <button id="btnSaveSticker" class="hidden">احفظيها في ستيكراتي</button>
 <input type="file" id="stkFile" accept="image/*" style="display:none">
+<div id="eraseDlg" class="stkdlg hidden"><div class="stkdlgbox">
+  <div class="lbl">الممحاة</div>
+  <button id="erasePart" class="ebtn">مسح جزء</button>
+  <button id="eraseAll" class="ebtn danger">مسح الكل</button>
+  <button id="eraseCancel" class="ebtn ghost">إلغاء</button>
+</div></div>
+<div id="tidyChip" class="hidden"><span>حوّلت كتابتك لنص</span><button id="tidyUndo">تراجع</button></div>
 <div id="stkDlg" class="stkdlg hidden"><div class="stkdlgbox">
   <div class="lbl">اسم الستيكر</div>
   <input id="stkName" type="text" maxlength="40" placeholder="مثال: ممتاز">
@@ -10520,6 +10537,166 @@ sb2.classList.toggle('hidden',!on);
 }
 openDB().then(async d=>{ db=d; await loadAll(); wire(); draw(); });
 window.SB_STICKERS={save:saveImage,draw:draw,all:()=>items};
+})();(function(){
+const $=s=>document.querySelector(s);
+const LS_ON='sb_autotidy_v1';
+let autoOn=true;
+try{ autoOn=localStorage.getItem(LS_ON)!=='0'; }catch(e){}
+let timer=null, burst=[], busy=false, lastSnap=null, chipTimer=null;
+function wireEraser(){
+const dlg=$('#eraseDlg');
+document.addEventListener('click',e=>{
+const b=e.target.closest&&e.target.closest('.tbtn[data-tool="eraser"]');
+if(!b) return;
+e.preventDefault(); e.stopPropagation();
+if(dlg) dlg.classList.remove('hidden');
+}, true);
+const part=$('#erasePart'), all=$('#eraseAll'), cancel=$('#eraseCancel');
+if(part) part.onclick=()=>{ dlg.classList.add('hidden'); setTool('eraser'); toast('امسحي بالإصبع اللي عايزة تشيليه'); };
+if(cancel) cancel.onclick=()=>dlg.classList.add('hidden');
+if(all) all.onclick=()=>{
+const n=pg().objects.length;
+if(!n){ dlg.classList.add('hidden'); toast('الصفحة فاضية أصلاً'); return; }
+if(!confirm('تمسحي كل اللي في الصفحة ('+n+' عنصر)؟')) return;
+dlg.classList.add('hidden');
+pg().objects=[]; state.selected=null; state.drawing=null;
+render(); pushHistory(); toast('اتمسحت الصفحة — تقدرى ترجعيها بزرار التراجع');
+};
+}
+function label(){
+const b=$('#autoTidyBtn'); if(!b) return;
+b.textContent = autoOn ? 'مشغّل — بتحوّل كتابتي لنص بعد ثانيتين' : 'مقفول — الكتابة بتفضل زي ما هي';
+b.classList.toggle('go',autoOn);
+}
+function wireToggle(){
+const b=$('#autoTidyBtn'); if(!b) return;
+b.onclick=()=>{
+autoOn=!autoOn;
+try{ localStorage.setItem(LS_ON, autoOn?'1':'0'); }catch(e){}
+label();
+toast(autoOn?'التحويل التلقائي اتشغّل':'التحويل التلقائي اتقفل — كتابتك هتفضل زي ما هي');
+};
+label();
+}
+function bbOf(objs){
+let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9,n=0;
+objs.forEach(o=>{
+const pts=(typeof strokeGeom==='function')?strokeGeom(o).pts:(o.points||[]);
+pts.forEach(p=>{ n++; if(p.x<x1)x1=p.x; if(p.y<y1)y1=p.y; if(p.x>x2)x2=p.x; if(p.y>y2)y2=p.y; });
+});
+if(!n) return null;
+const pad=8;
+return {x:x1-pad,y:y1-pad,w:(x2-x1)+pad*2,h:(y2-y1)+pad*2};
+}
+function regionPNG(objs,bb){
+const S=2;
+const c=document.createElement('canvas');
+c.width=Math.max(8,Math.round(bb.w*S)); c.height=Math.max(8,Math.round(bb.h*S));
+const x=c.getContext('2d');
+x.fillStyle='#ffffff'; x.fillRect(0,0,c.width,c.height);
+x.setTransform(S,0,0,S,-bb.x*S,-bb.y*S);
+objs.forEach(o=>{ try{ drawStroke(x,o); }catch(e){} });
+return c.toDataURL('image/png');
+}
+function clean(t){
+let s=String(t||'').replace(/\s+/g,' ').trim();
+s=s.replace(/^[\s"'«»:؛\-]+|[\s"'«»:؛\-]+$/g,'');
+if(!s||s.length>70) return null;
+if(/[?؟]{2,}/.test(s)||/\.{3,}/.test(s)) return null;
+const letters=(s.match(/[\u0600-\u06FFA-Za-z0-9]/g)||[]).length;
+if(letters<2) return null;
+const arabic=(s.match(/[\u0600-\u06FF]/g)||[]).length;
+if(arabic/letters<0.5) return null;
+if(/(.)\1{4,}/.test(s)) return null;
+return s;
+}
+async function readRegion(dataUrl){
+const key=(typeof getKey==='function')?getKey():'';
+if(!key) return null;
+const models=(typeof OCR_MODELS!=='undefined')?OCR_MODELS:['gemini-3.5-flash-lite'];
+const b64=dataUrl.split(',')[1];
+const prompt='الصورة دي فيها كتابة يد عربية على سبورة بيضاء. اكتب النص اللي فيها بس، من غير أي كلام تاني ولا شرح. لو مش قادر تقراها بثقة اكتب: ????';
+for(const m of models){
+let res;
+try{
+res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key),
+{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:'image/png',data:b64}}]}],
+generationConfig:{temperature:0,maxOutputTokens:80}})});
+}catch(e){ console.warn('tidy net',e); return null; }
+if(!res.ok){ console.warn('tidy http',res.status); continue; }
+let j=null; try{ j=await res.json(); }catch(e){ return null; }
+const parts=(((j.candidates||[])[0]||{}).content||{}).parts||[];
+const txt=parts.map(p=>p.text||'').join(' ').trim();
+if(txt) return txt;
+}
+return null;
+}
+function chip(show,snap){
+const c=$('#tidyChip'); if(!c) return;
+if(show){ c.classList.remove('hidden'); lastSnap=snap; clearTimeout(chipTimer); chipTimer=setTimeout(()=>c.classList.add('hidden'),9000); }
+else c.classList.add('hidden');
+}
+function layoutText(s,bb){
+const F=(typeof FONT!=='undefined')?FONT:'Tahoma, Arial, sans-serif';
+const maxW=Math.max(90,Math.min(Math.max(bb.w*1.45,170), state.W-bb.x-10));
+let size=Math.max(18,Math.min(110,Math.round(bb.h*0.82)));
+const c=document.createElement('canvas').getContext('2d');
+const meas=(t,sz)=>{ c.font='700 '+sz+'px '+F; return c.measureText(t).width; };
+if(meas(s,size)<=maxW) return {text:s,size:size};
+const k=maxW/meas(s,size);
+if(size*k>=18) return {text:s,size:Math.max(18,Math.round(size*k))};
+size=18;
+const words=s.split(' '); const lines=[]; let cur='';
+words.forEach(w=>{ const t=cur?cur+' '+w:w; if(meas(t,size)>maxW&&cur){ lines.push(cur); cur=w; } else cur=t; });
+if(cur) lines.push(cur);
+return {text:lines.join('\n'),size:size};
+}
+async function tidy(){
+const objs=burst.filter(o=>pg().objects.indexOf(o)>=0);
+burst=[];
+if(busy||!autoOn||!objs.length) return;
+if(typeof getKey==='function' && !getKey()) return;
+const bb=bbOf(objs);
+if(!bb||bb.w<36||bb.h<18) return;
+if(objs.length>60) return;
+busy=true;
+let txt=null;
+try{ txt=await readRegion(regionPNG(objs,bb)); }catch(e){ console.warn('tidy',e); }
+busy=false;
+const s=clean(txt);
+if(!s) return;
+const pgc=pg();
+const idxs=objs.map(o=>pgc.objects.indexOf(o)).filter(i=>i>=0).sort((a,b)=>a-b);
+const color=(objs.find(o=>o.color)||{}).color||'#08222a';
+const snap={strokes:objs.map((o,i)=>({o:o,i:idxs[i]})), text:null};
+objs.forEach(o=>{ const k=pgc.objects.indexOf(o); if(k>=0) pgc.objects.splice(k,1); });
+const lay=layoutText(s,bb);
+const tobj={type:'text',text:lay.text,x:bb.x+2,y:bb.y+2,size:lay.size,color:color};
+pgc.objects.push(tobj); snap.text=tobj;
+render(); pushHistory(); chip(true,snap);
+}
+function undo(){
+const snap=lastSnap; if(!snap) return;
+const pgc=pg();
+if(snap.text){ const k=pgc.objects.indexOf(snap.text); if(k>=0) pgc.objects.splice(k,1); }
+snap.strokes.slice().sort((a,b)=>a.i-b.i).forEach(it=>{ if(pgc.objects.indexOf(it.o)<0) pgc.objects.splice(Math.min(it.i,pgc.objects.length),0,it.o); });
+render(); pushHistory(); chip(false); toast('رجّعت كتابتك زي ما كانت');
+}
+function wireTidy(){
+const c=document.getElementById('drawCanvas');
+if(!c) return;
+c.addEventListener('pointerup',e=>{
+const o=state.drawing;
+if(!o||o.type!=='stroke'||o.tool!=='pen') return;
+burst.push(o);
+clearTimeout(timer);
+timer=setTimeout(tidy,2000);
+},true);
+const u=$('#tidyUndo'); if(u) u.onclick=undo;
+}
+wireEraser(); wireToggle(); wireTidy();
+window.SB_TIDY={on:()=>autoOn,run:tidy,undo:undo};
 })();
 </script>
 </body>
