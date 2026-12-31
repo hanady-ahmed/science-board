@@ -724,7 +724,7 @@ body[data-theme="light"] .backbtn{background:#f4f8fa; border-color:#cbd5e1; colo
 .curbar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
 .curq{flex:1;min-width:170px;background:#08222a;border:1.5px solid #1d5b68;border-radius:10px;color:#dff6ef;padding:9px 12px;font:700 13px system-ui,Tahoma,Arial,sans-serif}
 .curq::placeholder{color:#6d8b92}
-.curtab{background:#0d3540;color:#9fb7bd;border:1.5px solid #1d5b68;border-radius:10px;padding:8px 14px;font:800 13px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
+.curtab{background:#0d3540;color:#9fb7bd;border:1.5px solid #1d5b68;border-radius:10px;padding:7px 9px;font:800 12px system-ui,Tahoma,Arial,sans-serif;cursor:pointer;white-space:nowrap}
 .curtab.on{background:#9be7c4;color:#08222a;border-color:#9be7c4}
 .cascade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
 .cascade label{display:flex;flex-direction:column;gap:4px;color:#9fb7bd;font:700 11.5px system-ui,Tahoma,Arial,sans-serif}
@@ -1002,7 +1002,7 @@ border-radius:8px; padding:1px 7px}
 .askrow{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px; margin-top:5px;
 background:rgba(255,255,255,.05); border-radius:9px; font:700 12px system-ui,Tahoma,Arial,sans-serif; color:#dff6ef}
 .askmini{border:0; border-radius:8px; padding:6px 12px; background:#9be7c4; color:#08222a; font:800 11px system-ui,Tahoma,Arial,sans-serif}
-.curbar{flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; gap:6px; padding-bottom:4px; justify-content:center; -webkit-overflow-scrolling:touch}
+.curbar{flex-wrap:wrap; overflow:visible; gap:7px; padding-bottom:2px; justify-content:center}
 .curbar::-webkit-scrollbar{height:0}
 .curtab{flex:0 0 auto; white-space:nowrap; padding:8px 11px; font-size:12px}
 .curq{margin:0 0 10px; width:100%}
@@ -1054,9 +1054,9 @@ background:rgba(255,210,63,.85)!important; box-shadow:0 2px 8px rgba(0,0,0,.35);
 #stabRow .mini{min-height:38px; padding:8px 14px; border-radius:10px}
 .curcntrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 8px;flex-wrap:wrap}
 .curcntrow .curcnt{margin:0}
-.cursplit{display:inline-flex;align-items:center;gap:6px;background:#0d3540;color:#9fb7bd;border:1.5px solid #1d5b68;
-border-radius:10px;padding:7px 12px;font:800 12.5px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
-.cursplit svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7}
+.cursplit{display:inline-flex;align-items:center;gap:5px;background:#0d3540;color:#9fb7bd;border:1.5px solid #1d5b68;
+border-radius:10px;padding:7px 9px;font:800 12px system-ui,Tahoma,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.cursplit svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7}
 .cursplit.on{background:#ffd23f;color:#08222a;border-color:#ffd23f}
 .curgrp{border:1.5px solid #1d5b68;border-radius:12px;background:#0a2b34;margin:0 0 10px;padding:8px 8px 4px}
 .curgrph{display:flex;align-items:center;justify-content:space-between;gap:8px;font:800 14px system-ui,Tahoma,Arial,sans-serif;
@@ -1088,6 +1088,46 @@ box-shadow:0 10px 24px rgba(0,0,0,.45);max-width:88vw;
 animation:tin .18s ease-out}
 @keyframes tin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .tmsg.out{opacity:0;transition:opacity .18s}
+.curchiprow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.imgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:6px}
+.imcard{background:#0a2b34;border:1.5px solid #1d5b68;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.imthumb{aspect-ratio:4/3;background:#08222a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.imthumb img{width:100%;height:100%;object-fit:contain}
+.immeta{display:flex;flex-direction:column;gap:3px;padding:8px 9px 4px}
+.immeta .imt{font:800 12.5px system-ui,Tahoma,Arial,sans-serif;color:#dff6ef;line-height:1.25}
+.immeta .ims{font:700 11px system-ui,Tahoma,Arial,sans-serif;color:#7e9aa2}
+.immeta .imc{font:600 10px system-ui,Tahoma,Arial,sans-serif;color:#5f7d86}
+.imbtns{padding:6px 9px 9px}
+.imbtns .copen{width:100%;text-align:center;display:block}
+.pdfmodal{z-index:140}
+.pdfcard{width:min(760px,96vw);max-height:92vh;display:flex;flex-direction:column;background:#0a2b34;
+border:1.5px solid #1d5b68;border-radius:14px;overflow:hidden}
+.pdfhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;
+background:#08222a;border-bottom:1px solid #123c46;font:800 13.5px system-ui,Tahoma,Arial,sans-serif;color:#dff6ef}
+.pdfx{background:transparent;border:1px solid #1d5b68;color:#dff6ef;border-radius:9px;width:34px;height:34px;font-size:15px;cursor:pointer}
+.pdfbar{display:flex;align-items:center;gap:6px;padding:8px 10px;flex-wrap:wrap;border-bottom:1px solid #123c46}
+.pdfbar button{background:#0d3540;color:#dff6ef;border:1.5px solid #1d5b68;border-radius:9px;
+min-width:36px;height:34px;font:800 13px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
+.pdfbar button:active{background:#1d5b68}
+.pdfbar .pdfnew{background:#ffd23f;color:#08222a;border-color:#ffd23f;padding:0 12px}
+.pdfpg{display:inline-flex;align-items:center;gap:5px;font:800 12.5px system-ui,Tahoma,Arial,sans-serif;color:#9be7c4}
+.pdfpg input{width:52px;height:32px;text-align:center;background:#08222a;color:#dff6ef;border:1.5px solid #1d5b68;border-radius:8px;font:800 13px system-ui,Tahoma,Arial,sans-serif}
+.pdfsearch{display:flex;gap:6px;padding:8px 10px}
+.pdfsearch input{flex:1;min-width:0;height:36px;background:#08222a;color:#dff6ef;border:1.5px solid #1d5b68;border-radius:9px;padding:0 10px;font:700 13px system-ui,Tahoma,Arial,sans-serif}
+.pdfsearch button{background:#9be7c4;color:#08222a;border:0;border-radius:9px;padding:0 14px;font:800 13px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
+.pdfhits{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 8px}
+.pdfhit{background:rgba(255,210,63,.14);color:#ffd23f;border:1.5px solid #ffd23f;border-radius:8px;padding:5px 9px;font:800 11.5px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
+.pdfhint{font:700 11.5px system-ui,Tahoma,Arial,sans-serif;color:#7e9aa2;padding:4px 2px}
+.pdfstage{flex:1;overflow:auto;background:#061b22;display:flex;justify-content:center;padding:10px;min-height:220px}
+.pdfstage canvas{border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.5);max-width:100%}
+.pdfwait{color:#9fb7bd;font:700 13px system-ui,Tahoma,Arial,sans-serif;text-align:center;padding:40px 12px;line-height:1.6}
+.pdfbar{gap:10px}
+.pdfbar2{flex-wrap:wrap;gap:10px}
+.pdfbar .pdfsep{width:1px;height:24px;background:#1d5b68;margin:0 2px}
+.pdfbar2 .pdfsearch{flex:1 1 200px;min-width:0;padding:0}
+.pdfbar .pdfnew{flex:0 0 auto;padding:0 14px;height:36px}
+.pdfpg{gap:6px}
+.pdfpg #pdfTot{font:800 12.5px system-ui,Tahoma,Arial,sans-serif;color:#9be7c4}
 </style>
 </head>
 <body>
@@ -2511,6 +2551,15 @@ laserEl.style.left=e.clientX+'px'; laserEl.style.top=e.clientY+'px';
 laserEl.classList.add('on');
 clearTimeout(laserT); laserT=setTimeout(()=>laserEl.classList.remove('on'),1200);
 });
+function openLinkObj(o){
+try{
+const u=String(o.url||'');
+if(!/^https?:\/\//i.test(u)){ toast('اللينك مش مظبوط'); return; }
+if(/\.pdf(\?|#|$)/i.test(u) && window.SB_PDF){ window.SB_PDF.open(u,o.label||'كتاب'); return; }
+const w=window.open(u,'_blank','noopener');
+if(!w) toast('المتصفح منع الفتح — اضغطي تاني');
+}catch(e){ toast('مش قادر أفتح اللينك'); }
+}
 function writeOn(){ return state.writeOn!==false; }
 function paintWriteBtn(){
 const b=document.getElementById('btnWrite'); if(!b) return;
@@ -2695,7 +2744,13 @@ const o=state.resizing.o;
 if(o.w<0){ o.x+=o.w; o.w=-o.w; } if(o.h<0){ o.y+=o.h; o.h=-o.h; }
 state.resizing=null; render(); pushHistory(); return;
 }
-if(state.drag){ state.drag=null; pushHistory(); return; }
+if(state.drag){
+const d=state.drag; state.drag=null;
+if(d.o&&d.o.type==='link'&&d.o.url&&tapGuard&&(performance.now()-tapGuard.t)<500&&tapGuard.max<10){
+openLinkObj(d.o); pushHistory(); return;
+}
+pushHistory(); return;
+}
 if(state.drawing){
 const o=state.drawing;
 if(o.type==='stroke'&&tapGuard&&(performance.now()-tapGuard.t)<60&&tapGuard.max<3){
@@ -4223,19 +4278,22 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;',
 function openLessons(tab){
 if(lsnModal){ close(lsnModal); lsnModal=null; }
 lsnModal=mk('<div class="chead"><b>المكتبة</b><button class="x" data-a="close">&#10005;</button></div>'+
-'<div class="libtabs"><button class="libtab on" data-lt="lsn">الدروس</button><button class="libtab" data-lt="cur">المناهج</button></div>'+
+'<div class="libtabs"><button class="libtab on" data-lt="lsn">الدروس</button><button class="libtab" data-lt="cur">المناهج</button><button class="libtab" id="libtabImg" data-lt="img" style="display:none">مكتبة الصور</button></div>'+
 '<div class="libpane" data-lp="lsn">'+
 '<div class="hint" style="margin:6px 0 10px">كل درس بيتحفظ لوحده أول بأول. درس جديد بيبدأ صفحة بيضاء من غير ما يمسح اللي قبله.</div>'+
 '<button id="lsnNew" style="background:#ffd23f;color:#08222a;border:0;border-radius:10px;padding:10px 14px;font:800 14px '+F2+';cursor:pointer">+ درس جديد</button>'+
 '<div class="lsnwrap">'+lsnList()+'</div></div>'+
-'<div class="libpane" data-lp="cur" style="display:none"></div>',720);
+'<div class="libpane" data-lp="cur" style="display:none"></div>'+
+'<div class="libpane" data-lp="img" style="display:none"></div>',720);
 open(lsnModal);
+if(window.SB_SCIIMG&&window.SB_SCIIMG.probe) setTimeout(function(){ window.SB_SCIIMG.probe(); },60);
 const box=lsnModal;
 const cd=box.querySelector('.card'); if(cd){ cd.style.maxHeight='88vh'; cd.style.overflow='auto'; }
 function pick(t){
 box.querySelectorAll('.libtab').forEach(b=>b.classList.toggle('on',b.dataset.lt===t));
 box.querySelectorAll('.libpane').forEach(p=>{ p.style.display=(p.dataset.lp===t?'':'none'); });
 if(t==='cur'&&window.SB_CURRIC) window.SB_CURRIC.render();
+if(t==='img'&&window.SB_SCIIMG) window.SB_SCIIMG.render();
 }
 box.addEventListener('click',e=>{
 const lt=e.target.dataset.lt;
@@ -4394,12 +4452,38 @@ document.body.appendChild(d);
 return d;
 }
 function close(d){ d.classList.remove('open'); setTimeout(()=>{ try{ d.remove(); }catch(e){} },200); }
-const SCI_PREFIX='رسم توضيحي علمي لمادة العلوم والأحياء، أسلوب كتاب مدرسي واضح وبسيط، '+
-'مناسب لطلاب المدارس، ألوان هادية وتفاصيل دقيقة، بدون أشخاص حقيقيين، '+
-'بدون أي محتوى غير لائق أو عنيف، بدون رموز دينية أو سياسية، وبدون كتابة نص. الموضوع: ';
-function buildUrl(prompt,w,h,seed){
+const SCI_PREFIX='scientific educational diagram, textbook illustration style, clean labeled vector art, '+
+'flat colors, white background, biology/science subject, suitable for school students, '+
+'no people, no text, no watermark. ';
+const AR_GLOSS={'خلية نباتية':'plant cell','خلية حيوانية':'animal cell','دورة الماء':'water cycle','التركيب الضوئي':'photosynthesis',
+'القلب':'heart anatomy','الجهاز التنفسي':'respiratory system','الجهاز الهضمي':'digestive system','الخلية':'cell',
+'النواة':'nucleus','الميتوكوندريا':'mitochondria','البلاستيدة':'chloroplast','المناعة':'immune system',
+'الدورة الدموية':'blood circulation','الجهاز العصبي':'nervous system','الجهاز الإخراجي':'excretory system',
+'التكاثر':'reproduction','الوراثة':'genetics','التمثيل الغذائي':'metabolism','الحمض النووي':'DNA','البكتيريا':'bacteria',
+'الفيروسات':'virus','الطحالب':'algae','الفطريات':'fungi','الجهاز العضلي':'muscular system','الهيكل العظمي':'skeleton'};
+function glossArabic(t){
+const out=[];
+for(const k in AR_GLOSS){ if(String(t).indexOf(k)>=0) out.push(AR_GLOSS[k]); }
+return out;
+}
+function toEnglish(prompt){
+const sys='You turn an Arabic description into ONE short English image prompt for a scientific educational diagram. '+
+'Reply with the English prompt only, no quotes, no explanation, max 40 words.';
+const url='https://text.pollinations.ai/'+encodeURIComponent(prompt)+
+'?model=openai&system='+encodeURIComponent(sys)+'&private=true';
+return fetch(url,{cache:'no-store'}).then(function(r){
+if(!r.ok) throw new Error('http '+r.status);
+return r.text();
+}).then(function(t){
+t=String(t||'').trim().replace(/^["'\s]+|["'\s]+$/g,'');
+if(!t||t.length<6||/free limit|error|quota/i.test(t)) throw new Error('bad reply');
+return t;
+}).catch(function(){ return null; });
+}
+function buildUrl(prompt,w,h,seed,model){
 return 'https://image.pollinations.ai/prompt/'+encodeURIComponent(SCI_PREFIX+prompt)+
-'?width='+w+'&height='+h+'&nologo=true&safe=true&private=true&seed='+(seed||Math.floor(Math.random()*999999));
+'?width='+w+'&height='+h+'&nologo=true&safe=true&private=true&model='+(model||'flux')+
+'&seed='+(seed||Math.floor(Math.random()*999999));
 }
 function badge(src,w,h,done){
 const im=new Image();
@@ -4434,6 +4518,9 @@ modal=mk('<div class="chead" style="border:0;padding:0 0 10px"><b>ولّد صو�
 '<div class="hint" style="margin-bottom:8px">اكتبي وصف علمي بالعربي. كل صورة بتتولد كرسم توضيحي علمي، وعليها شارة إنها مولّدة بالذكاء الاصطناعي. **الصورة بتنزل على السبورة بس، ومش بتوصل للطلاب غير لما تشاركيها بنفسك.**</div>'+
 '<div class="lnkrow"><label for="imgP">الوصف</label>'+
 '<input id="imgP" placeholder="اكتبي وصف اللي عايزة ترسميه">'+
+'<label for="imgM">الموديل</label>'+
+'<select id="imgM" style="background:#08222a;color:#dff6ef;border:1.5px solid #1d5b68;border-radius:9px;padding:9px 10px;font:700 13px '+F2+'">'+
+'<option value="flux" selected>flux (أدق في التفاصيل)</option><option value="turbo">turbo (أسرع)</option></select>'+
 '<label for="imgS">المقاس</label>'+
 '<select id="imgS" style="background:#08222a;color:#dff6ef;border:1.5px solid #1d5b68;border-radius:9px;padding:9px 10px;font:700 13px '+F2+'">'+
 SIZES.map(s=>'<option value="'+s[0]+'">'+s[3]+' \u200e('+s[1]+'×'+s[2]+')</option>').join('')+'</select>'+
@@ -4462,7 +4549,16 @@ busy=true; lastUrl=null;
 if(retry) retry.style.display='none';
 if(st) st.textContent='بجهز الصورة… (ممكن تاخد ١٠-٢٠ ثانية)';
 if(prev) prev.innerHTML='';
-const url=buildUrl(prompt,sz[1],sz[2]);
+const model=(box.querySelector('#imgM')||{}).value||'flux';
+toEnglish(prompt).then(function(en){
+let final=prompt;
+if(en){ final=en; }
+else { const g=glossArabic(prompt); final=prompt+(g.length?' — '+g.join(', '):''); }
+const url=buildUrl(final,sz[1],sz[2],null,model);
+runGen(url,final,en,st,prev,retry);
+});
+}
+function runGen(url,final,en,st,prev,retry){
 const im=new Image();
 const done=()=>{ busy=false; };
 im.onload=()=>{
@@ -4554,6 +4650,8 @@ return '<div class="curban"><b>الروابط الرسمية متحقق منها
 '<button class="curtab'+(S.sub==='off'?' on':'')+'" data-sub="off">كتب رسمية</button>'+
 '<button class="curtab'+(S.sub==='rev'?' on':'')+'" data-sub="rev">مراجعة واختبارات</button>'+
 '<button class="curtab'+(S.sub==='sup'?' on':'')+'" data-sub="sup">مواقع مساعدة</button>'+
+'<button class="curtab'+(S.sub==='ex'?' on':'')+'" data-sub="ex">مواعيد الامتحانات</button>'+
+'<button class="cursplit'+(S.grp?' on':'')+'" data-split="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg>تقسيم</button>'+
 '</div>'+
 '<div class="cursearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>'+
 '<input id="curQ" class="curq" dir="auto" placeholder="دوّري في المناهج" value="'+esc(S.q)+'"></div>'+
@@ -4573,6 +4671,7 @@ return;
 }
 if(!D){ b.innerHTML='<div class="curnone">بيتحمّل…</div>'; return; }
 if(S.sub==='sup'){ b.innerHTML=supHTML(); return; }
+if(S.sub==='ex'){ b.innerHTML=exHTML(); return; }
 if(S.sub==='rev'){ b.innerHTML=revHTML(); return; }
 b.innerHTML=S.q?resHTML():offHTML();
 }
@@ -4718,8 +4817,7 @@ h+=chipRow('st',stages.filter(x=>x!=='كل الصفوف'),st);
 h+=chipRow('gr',grs,gr);
 h+=chipRow('subj',subs,sb);
 h+=chipRow('co',cos,co);
-h+='<div class="curcntrow"><span class="curcnt">'+list.length+' ملف'+(list.length>lim&&!S.grp?(' — بتشوف أول '+lim):'')+' · العربي الأول</span>'+
-'<button class="cursplit'+(S.grp?' on':'')+'" data-split="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg>'+(S.grp?'قايمة عادية':'تقسيم')+'</button></div>';
+h+='<div class="curcntrow"><span class="curcnt">'+list.length+' ملف'+(list.length>lim&&!S.grp?(' — بتشوف أول '+lim):'')+(S.grp?' · عرض مقسّم بالبلد والصف':' · العربي الأول')+'</span></div>';
 if(S.grp){ h+=grpHtml(list); h+='<div class="curregbox"><div class="curregh">بلدان كتبها محتاجة حساب رسمي</div>';
 (D.reg||[]).forEach(r=>{ h+='<div class="curregrow"><span class="rgc">'+esc(r[0])+'</span><span class="rgt">'+esc(r[1])+' — '+esc(r[2])+'</span><a class="copen" href="'+esc(r[3])+'" target="_blank" rel="noopener">افتح</a></div>'; });
 h+='</div>'; return h; }
@@ -4750,6 +4848,24 @@ try{
 pushFit({type:'link',url:url,label:label||'لينك',x:0,y:0,w:Math.min(330,state.W-60),h:98});
 render(); pushHistory(); toast('اتحطت على السبورة');
 }catch(e){ toast('مش قادر أحطها'); }
+}
+const OFFICIAL=[
+{c:'مصر',n:'وزارة التربية والتعليم',u:'https://moe.gov.eg/',w:'جدول الامتحانات الرسمي بينزل على بوابة الوزارة ومديريات التعليم.'},
+{c:'عُمان',n:'وزارة التربية والتعليم',u:'https://moe.gov.om/',w:'التقويم الدراسي وجداول الامتحانات على موقع الوزارة.'},
+{c:'الكويت',n:'وزارة التربية',u:'https://www.moe.edu.kw/',w:'جداول الامتحانات الرسمية على موقع الوزارة.'}
+];
+function exHTML(){
+let h='<div class="curban" style="margin-bottom:10px"><b>مبدأ ثابت: مفيش تاريخ هنا غير اللي مقروء من مصدر رسمي بلينك.</b>'+
+' لسه محطّتش أي موعد لأن مفيش جدول رسمي متحقق منه في الفترة دي.</div>';
+h+='<div class="curlist">';
+OFFICIAL.forEach(o=>{
+h+='<div class="curfile"><div class="curfx"><span class="ct">'+esc(o.c)+' — '+esc(o.n)+'</span>'+
+'<span class="cmeta">'+esc(o.w)+'</span></div>'+
+'<div class="curbtns"><a class="copen" href="'+esc(o.u)+'" target="_blank" rel="noopener">المصدر الرسمي</a></div></div>';
+});
+h+='</div>';
+h+='<div class="curnone" style="margin-top:10px">لما ينزل جدول رسمي، هيتحط هنا بتاريخه ولينك المصدر جنبه، مقسّم بالبلد والصف.</div>';
+return h;
 }
 function revHTML(){
 let h='<div class="curcnt">'+REVIEW.length+' منصات — كل اللينكات اتفتحت واتأكدت</div><div class="curlist">';
