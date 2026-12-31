@@ -383,6 +383,83 @@ window.open('https://www.google.com/search?q='+encodeURIComponent(q+' منهج �
 }
 window.SB_SRCH={render:render};
 })();
+(function(){
+let cv=null, ctx=null, lastPct=-1, lastCol='';
+const SZ=250;
+function host(){ return document.getElementById('tpTimer'); }
+function build(){
+const h=host(); if(!h||document.getElementById('vtWrap')) return;
+const w=document.createElement('div');
+w.id='vtWrap'; w.className='vtwrap';
+w.innerHTML='<canvas id="vtCv" width="'+SZ+'" height="'+SZ+'" aria-label="مؤقت دائري"></canvas>';
+const clock=h.querySelector('.clock');
+if(clock&&clock.parentNode===h) h.insertBefore(w,clock); else h.insertBefore(w,h.firstChild);
+cv=w.querySelector('#vtCv'); ctx=cv.getContext('2d');
+sizeCanvas();
+draw();
+}
+function sizeCanvas(){
+if(!cv) return;
+const box=cv.parentNode.getBoundingClientRect();
+const css=Math.max(180,Math.min(280,Math.floor(box.width||SZ)));
+const dpr=Math.min(2,window.devicePixelRatio||1);
+cv.style.width=css+'px'; cv.style.height=css+'px';
+cv.width=Math.floor(css*dpr); cv.height=Math.floor(css*dpr);
+ctx.setTransform(dpr,0,0,dpr,0,0);
+cv._css=css;
+}
+function fmt(sec){
+const s=Math.max(0,Number(sec)||0), m=Math.floor(s/60), r=Math.floor(s%60);
+return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
+}
+function stateOf(){
+const T=(typeof timer!=='undefined')?timer:null;
+if(!T) return null;
+const total=Math.max(1,T.total||300);
+const left=Math.max(0,Math.min(total,T.left==null?total:T.left));
+return {total,left,pct:left/total,running:!!T.running};
+}
+function colorFor(p){
+if(p<=0.10) return '#ff6b35';
+if(p<=0.30) return '#ffd23f';
+return '#9be7c4';
+}
+function draw(){
+if(!cv||!ctx) return;
+const st=stateOf(); if(!st) return;
+const w=cv._css||SZ, c=w/2, r=c-10, lw=Math.max(12,w*0.085);
+ctx.clearRect(0,0,w,w);
+ctx.beginPath(); ctx.arc(c,c,r,0,Math.PI*2);
+ctx.strokeStyle='rgba(255,255,255,.10)'; ctx.lineWidth=lw; ctx.stroke();
+const col=colorFor(st.pct);
+if(st.pct>0.0001){
+const start=-Math.PI/2, end=start+Math.PI*2*st.pct;
+ctx.beginPath(); ctx.arc(c,c,r,start,end);
+ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.lineCap='round'; ctx.stroke();
+}
+ctx.fillStyle=st.pct<=0.10?'#ff6b35':(st.pct<=0.30?'#ffd23f':'#dff6ef');
+ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.direction='ltr';
+ctx.font='800 '+(w*0.22)+'px system-ui,Tahoma,Arial,sans-serif';
+ctx.fillText(fmt(st.left), c, c-(w*0.02));
+ctx.font='700 '+(w*0.058)+'px system-ui,Tahoma,Arial,sans-serif';
+ctx.fillStyle='#7e9aa2';
+ctx.fillText(st.running?'شغال':'واقف', c, c+(w*0.15));
+lastPct=st.pct; lastCol=col;
+}
+function tickLoop(){
+if(!document.getElementById('vtWrap')){ build(); }
+draw();
+requestAnimationFrame(tickLoop);
+}
+build();
+window.addEventListener('resize',()=>{ sizeCanvas(); draw(); });
+document.addEventListener('click',e=>{
+if(e.target.closest&&e.target.closest('#btnClass')){ setTimeout(()=>{ build(); sizeCanvas(); draw(); },80); }
+if(e.target.closest&&e.target.closest('#tpTimer')===null){}
+},true);
+requestAnimationFrame(tickLoop);
+window.SB_VTIMER={draw:draw,build:build};
+})();
 const GAMES=[
 {id:'sort',level:'ابتدائي',title:'صنّف',desc:'اسحب الكلمة لمكانها الصح: حي / غير حي، أو صلب / سائل / غاز.'},
 {id:'match',level:'ابتدائي',title:'طابق',desc:'وصّلي كل صورة باسمها.'},
