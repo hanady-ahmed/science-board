@@ -1,1 +1,2559 @@
-{"_note":"بيانات المناهج لسبورة العلوم. الصفوف: [البلد، المرحلة، الصف، الفصل، النوع، اللينك]. toc: [البلد، الصف، الفصل، الدرس، الصفحة، لينك الكتاب].","v":1,"at":"2026-12-31","sup":[["أفدني","https://afedne.com","٨ دول"],["موقع المناهج","https://almanahj.com","٧ دول"],["I BOOK PRESS","https://www.ibookpress.com/curricula/lib/","١٠ دول"],["كتبي","https://ktbysa.net","السعودية"],["منهاجي","https://minhaji.net","٧ دول"],["مدرستي الكويتية","https://madrastykw.com","الكويت"],["منهجي","https://www.mnhaji.com","السعودية"],["Ency-Education","https://www.ency-education.net","الجزائر"],["ملزمتي","https://www.mlzamty.com","مصر"],["كتب مجانية","https://kutab10.com","الأردن"],["Devoir.TN","https://www.devoir.tn","تونس"],["AlloSchool","https://www.alloschool.com","المغرب"]],"reg":[["السعودية","الكتب محتاجة حساب رسمي","وزارة التعليم – خدمة «مقرراتي»","https://moe.gov.sa/ar/services/unified-services-guide/courses"],["الإمارات","الكتب محتاجة حساب رسمي","وزارة التربية – edushare","https://edushare.moe.gov.ae/"],["قطر","الكتب محتاجة حساب رسمي","وزارة التربية – «مكتبتي»","https://maktabaty.edu.gov.qa/ar/Pages/BookDetails.aspx"],["البحرين","الكتب محتاجة حساب رسمي","وزارة التربية – بوابة التعليم edunet.bh","https://www.edunet.bh/Econtent/Eduecontent_P"]],"rows":[["مصر","الابتدائية","الصف الرابع الابتدائي","الفصل الأول","كتاب الطالب","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"],["مصر","الابتدائية","الصف الخامس الابتدائي","الفصل الأول","كتاب الطالب","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Science_Ar_prim5_t1.pdf"],["مصر","الابتدائية","الصف السادس الابتدائي","الفصل الأول","كتاب الطالب","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"],["مصر","الإعدادية","الصف الأول الإعدادي","الفصل الأول","كتاب الطالب","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_Prep1_T1.pdf"],["مصر","الإعدادية","الصف الثاني الإعدادي","الفصل الأول","كتاب الطالب","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_Ar_prep2_t1.pdf"],["مصر","الإعدادية","الصف الثالث الإعدادي","الفصل الأول","كتاب الطالب","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_AR_Prp3_Tr1.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","كتاب الطالب — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","كتاب الطالب — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Physics_Arabic_2_Secondary_TR1.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","كتاب الطالب — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Chemistry_Arabic_2_Secondary_TR1.pdf"],["مصر","الثانوية","الصف الثالث الثانوي","الفصل الأول","كتاب الطالب — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_Arabic_Sec3.pdf"],["مصر","الثانوية","الصف الثالث الثانوي","الفصل الأول","كتاب الطالب — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_Arabic_Sec3.pdf"],["مصر","الثانوية","الصف الثالث الثانوي","الفصل الأول","كتاب الطالب — الأحياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_ARABIC_Sec3.pdf"],["مصر","الابتدائية","الصف الرابع الابتدائي","الفصل الأول","نسخة إنجليزي","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_EN_PRIM4_Tr1.pdf"],["مصر","الابتدائية","الصف الرابع الابتدائي","الفصل الأول","نسخة فرنسي","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_FR_prim4_TR1.pdf"],["مصر","الابتدائية","الصف الخامس الابتدائي","الفصل الأول","نسخة إنجليزي","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Science_EN_Prim5_TR1.pdf"],["مصر","الابتدائية","الصف الخامس الابتدائي","الفصل الأول","نسخة فرنسي","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Science_FR_prim5_TR1.pdf"],["مصر","الابتدائية","الصف السادس الابتدائي","الفصل الأول","نسخة إنجليزي","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_EN_prim6_TR1.pdf"],["مصر","الابتدائية","الصف السادس الابتدائي","الفصل الأول","نسخة فرنسي","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_FR_prim6_TR1.pdf"],["مصر","الإعدادية","الصف الأول الإعدادي","الفصل الأول","نسخة إنجليزي","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_EN_Prp1_TR1..pdf"],["مصر","الإعدادية","الصف الأول الإعدادي","الفصل الأول","نسخة فرنسي","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_FR_Prp1_TR1.pdf"],["مصر","الإعدادية","الصف الثاني الإعدادي","الفصل الأول","نسخة إنجليزي","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_EN_Pep2_T1.pdf"],["مصر","الإعدادية","الصف الثاني الإعدادي","الفصل الأول","نسخة فرنسي","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_FR_Pep2_T1.pdf"],["مصر","الإعدادية","الصف الثالث الإعدادي","الفصل الأول","نسخة إنجليزي","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_EN_Prp3_TR1.pdf"],["مصر","الإعدادية","الصف الثالث الإعدادي","الفصل الأول","نسخة فرنسي","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_FR_Prp3_TR1.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","نسخة إنجليزي — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_EN_1_Secondary_TR1.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","نسخة فرنسي — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_FR_1_Secondary_TR1.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","نسخة إنجليزي — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/chemistry_English_Sec2_TR1.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","نسخة فرنسي — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/chemistry_FR_Sec2_TR1.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","نسخة إنجليزي — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Physics_EN_Secondary2_TR1.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","نسخة فرنسي — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Physics_F_Secondary2_TR1.pdf"],["مصر","الثانوية","الصف الثالث الثانوي","الفصل الأول","نسخة إنجليزي — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_English_Sec3.pdf"],["مصر","الثانوية","الصف الثالث الثانوي","الفصل الأول","نسخة فرنسي — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_FR_Sec3.pdf"],["مصر","الثانوية","الصف الثالث الثانوي","الفصل الأول","نسخة إنجليزي — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_English_Sec3.pdf"],["مصر","الثانوية","الصف الثالث الثانوي","الفصل الأول","نسخة فرنسي — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_French_Sec3.pdf"],["مصر","الثانوية","الصف الثالث الثانوي","الفصل الأول","نسخة إنجليزي — الأحياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_English_Sec3.pdf"],["مصر","الثانوية","الصف الثالث الثانوي","الفصل الأول","نسخة فرنسي — الأحياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_FR_Sec3.pdf"],["مصر","الابتدائية","الصف الرابع الابتدائي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prim_4_5_6.pdf"],["مصر","الابتدائية","الصف الخامس الابتدائي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prim_4_5_6.pdf"],["مصر","الابتدائية","الصف السادس الابتدائي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prim_4_5_6.pdf"],["مصر","الإعدادية","الصف الأول الإعدادي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prep_all.pdf"],["مصر","الإعدادية","الصف الثاني الإعدادي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prep_all.pdf"],["مصر","الإعدادية","الصف الثالث الإعدادي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prep_all.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","مواصفات الامتحان — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Physics_sec_2.pdf"],["مصر","الابتدائية","الصف الرابع الابتدائي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prim_4_5_6.pdf"],["مصر","الابتدائية","الصف الخامس الابتدائي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prim_4_5_6.pdf"],["مصر","الابتدائية","الصف السادس الابتدائي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prim_4_5_6.pdf"],["مصر","الإعدادية","الصف الأول الإعدادي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prep_all.pdf"],["مصر","الإعدادية","الصف الثاني الإعدادي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prep_all.pdf"],["مصر","الإعدادية","الصف الثالث الإعدادي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prep_all.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","مواصفات الامتحان — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Integrated_science_sec_1.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","مواصفات الامتحان — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Physics_sec_2.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","مواصفات الامتحان — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/chemistry_sec_2.pdf"],["مصر","الابتدائية","الصف الرابع الابتدائي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prim_4_5_6.pdf"],["مصر","الابتدائية","الصف الخامس الابتدائي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prim_4_5_6.pdf"],["مصر","الابتدائية","الصف السادس الابتدائي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prim_4_5_6.pdf"],["مصر","الإعدادية","الصف الأول الإعدادي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prep_all.pdf"],["مصر","الإعدادية","الصف الثاني الإعدادي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prep_all.pdf"],["مصر","الإعدادية","الصف الثالث الإعدادي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prep_all.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","مواصفات الامتحان — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Integrated_science_sec_1.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","مواصفات الامتحان — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/chemistry_sec_2.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","مواصفات الامتحان — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Physics_sec_2.pdf"],["مصر","الإعدادية","الصف الثالث الإعدادي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Egyptian_path/Science_prep_3.pdf"],["مصر","الابتدائية","الصف الرابع الابتدائي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_blind.pdf"],["مصر","الابتدائية","الصف الخامس الابتدائي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_blind.pdf"],["مصر","الابتدائية","الصف السادس الابتدائي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_blind.pdf"],["مصر","الإعدادية","الصف الأول الإعدادي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_blind.pdf"],["مصر","الإعدادية","الصف الثاني الإعدادي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_blind.pdf"],["مصر","الإعدادية","الصف الثالث الإعدادي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_blind.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","مواصفات الامتحان — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Integrated_science_sec_1_blind.pdf"],["مصر","الابتدائية","الصف الرابع الابتدائي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_deaf.pdf"],["مصر","الابتدائية","الصف الخامس الابتدائي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_deaf.pdf"],["مصر","الابتدائية","الصف السادس الابتدائي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_deaf.pdf"],["مصر","الإعدادية","الصف الأول الإعدادي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_deaf.pdf"],["مصر","الإعدادية","الصف الثاني الإعدادي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_deaf.pdf"],["مصر","الإعدادية","الصف الثالث الإعدادي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_deaf.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_sec_1_2_tech_deaf.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","مواصفات الامتحان","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_sec_1_2_tech_deaf.pdf"],["مصر","الابتدائية","الصف الرابع الابتدائي","الفصل الأول","كتاب الأداءات والتقييمات","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/Book_of_Performance_and_Evaluations/Science_AR_prim4_t1_Assmt.pdf"],["مصر","الابتدائية","الصف الرابع الابتدائي","الفصل الأول","كتاب الأداءات والتقييمات (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/Book_of_Performance_and_Evaluations/Science_en_prim4_t1_Assmt.pdf"],["مصر","الابتدائية","الصف الرابع الابتدائي","الفصل الأول","كتاب الأداءات والتقييمات (فرنسي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/Book_of_Performance_and_Evaluations/Science_fr_prim4_t1_Assmt.pdf"],["مصر","الابتدائية","الصف الخامس الابتدائي","الفصل الأول","كتاب الأداءات والتقييمات (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/Book_of_Performance_and_Evaluations/Science_en_prim5_t1_Assmt.pdf"],["مصر","الابتدائية","الصف الخامس الابتدائي","الفصل الأول","كتاب الأداءات والتقييمات (فرنسي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/Book_of_Performance_and_Evaluations/Science_fr_prim5_t1_Assmt.pdf"],["مصر","الابتدائية","الصف السادس الابتدائي","الفصل الأول","كتاب الأداءات والتقييمات (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/Book_of_Performance_and_Evaluations/Science_en_prim6_t1_Assmt.pdf"],["مصر","الابتدائية","الصف السادس الابتدائي","الفصل الأول","كتاب الأداءات والتقييمات (فرنسي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/Book_of_Performance_and_Evaluations/Science_fr_prim6_t1_Assmt.pdf"],["مصر","الإعدادية","الصف الأول الإعدادي","الفصل الأول","كتاب الأداءات والتقييمات","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/Book_of_Performance_and_Evaluations/Science_ar_prep1_t1_Assmt.pdf"],["مصر","الإعدادية","الصف الأول الإعدادي","الفصل الأول","كتاب الأداءات والتقييمات (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/Book_of_Performance_and_Evaluations/Science_en_prep1_t1_Assmt.pdf"],["مصر","الإعدادية","الصف الأول الإعدادي","الفصل الأول","كتاب الأداءات والتقييمات (فرنسي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/Book_of_Performance_and_Evaluations/Science_fr_prep1_t1_Assmt.pdf"],["مصر","الإعدادية","الصف الثاني الإعدادي","الفصل الأول","كتاب الأداءات والتقييمات (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/Book_of_Performance_and_Evaluations/Science_en_prep2_t1_Assmt.pdf"],["مصر","الإعدادية","الصف الثاني الإعدادي","الفصل الأول","كتاب الأداءات والتقييمات (فرنسي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/Book_of_Performance_and_Evaluations/Science_fr_prep2_t1_Assmt.pdf"],["مصر","الإعدادية","الصف الثالث الإعدادي","الفصل الأول","كتاب الأداءات والتقييمات (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/Book_of_Performance_and_Evaluations/Science_en_prep3_t1_Assmt.pdf"],["مصر","الإعدادية","الصف الثالث الإعدادي","الفصل الأول","كتاب الأداءات والتقييمات (فرنسي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/Book_of_Performance_and_Evaluations/Science_fr_prep3_t1_Assmt.pdf"],["مصر","الابتدائية","الصف الرابع الابتدائي (دمج)","الفصل الأول","كتاب الأداءات والتقييمات (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/Book_of_Performance_and_Evaluations/Science_EN_Primary4_TR1_Performance_Assessment_InclusionCategories.pdf"],["مصر","الابتدائية","الصف الخامس الابتدائي (دمج)","الفصل الأول","كتاب الأداءات والتقييمات (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/Book_of_Performance_and_Evaluations/Science_EN_Primary5_TR1_Performance_Assessment_InclusionCategories.pdf"],["مصر","الابتدائية","الصف السادس الابتدائي (دمج)","الفصل الأول","كتاب الأداءات والتقييمات (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/Book_of_Performance_and_Evaluations/Science_EN_Primary6_TR1_Performance_Assessment_InclusionCategories.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 1 — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W1.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 1 — العلوم المتكاملة (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_English_Sec1_TR1_W1.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 1 — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/CHEMISTRY_ARABIC_Sec2_TR1_W1.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 1 — الكيمياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/CHEMISTRY_ENGLISH_Sec2_TR1_W1.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 1 — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ARABIC_Sec2_TR1_W1.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 1 — الفيزياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W1.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 2 — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W2.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 2 — العلوم المتكاملة (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W2.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 2 — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_ARABIC_Sec2_TR1_W2.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 2 — الكيمياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W2.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 2 — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ARABIC_Sec2_TR1_W2.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 2 — الفيزياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W2.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 3 — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W3.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 3 — العلوم المتكاملة (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W3.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 4 — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W4.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 4 — العلوم المتكاملة (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W4.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 5 — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W5.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 5 — العلوم المتكاملة (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W5.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 5 — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_ARABIC_Sec2_TR1_W5.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 5 — الكيمياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W5.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 5 — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ARABIC_Sec2_TR1_W5.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 5 — الفيزياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W5.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 6 — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_6W.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 6 — العلوم المتكاملة (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W6.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 6 — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ARABIC_Sec2_TR1_W6.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 6 — الفيزياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W6.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 7 — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_7.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 7 — العلوم المتكاملة (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W7.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 7 — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_ARABIC_Sec2_TR1_W7.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 7 — الكيمياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W7.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 7 — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W7.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 7 — الفيزياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W7.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 8 — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W8.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 8 — العلوم المتكاملة (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_English_Sec1_TR1_W8.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 8 — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_ARABIC_Sec2_TR1_W8.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 8 — الكيمياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W8.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 8 — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W8.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 8 — الفيزياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W8.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 9 — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W9.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 9 — العلوم المتكاملة (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_English_Sec1_TR1_W9.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 9 — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_ARABIC_Sec2_TR1_W9.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 9 — الكيمياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W9.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 9 — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W9.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 9 — الفيزياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W9.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 10 — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W10.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 10 — العلوم المتكاملة (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W10.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 10 — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W10.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 10 — الفيزياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W10.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 10 — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry__ARABIC_Sec2_TR1_W10.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 10 — الكيمياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W10.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 11 — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W11.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 11 — العلوم المتكاملة (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W11.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 11 — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W11.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 11 — الفيزياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W11.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 11 — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry__ARABIC_Sec2_TR1_W11.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 11 — الكيمياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W11.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 12 — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W12.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 12 — العلوم المتكاملة (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_English_Sec1_TR1_W12.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 12 — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_T_W12.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 12 — الفيزياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W12.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 12 — الكيمياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry__ARABIC_Sec2_TR1_W12.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 12 — الكيمياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W12.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 13 — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W13.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 13 — العلوم المتكاملة (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W13.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 13 — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W13.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 13 — الفيزياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W13.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 14 — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W14.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 14 — العلوم المتكاملة (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W14.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 14 — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W14.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 14 — الفيزياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W14.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 15 — العلوم المتكاملة","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W15.pdf"],["مصر","الثانوية","الصف الأول الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 15 — العلوم المتكاملة (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W15.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 15 — الفيزياء","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W15.pdf"],["مصر","الثانوية","الصف الثاني الثانوي","الفصل الأول","تقييم أسبوعي — أسبوع 15 — الفيزياء (إنجليزي)","https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W15.pdf"],["الكويت","الابتدائية","الأول الابتدائي","الفصل الأول (الملف فيه القسمين)","كتاب الطالب","https://elibrary.moe.edu.kw/api/File/download/book/3655"],["الكويت","الابتدائية","الثاني الابتدائي","الفصل الأول (الملف فيه القسمين)","كتاب الطالب","https://elibrary.moe.edu.kw/api/File/download/book/3656"],["الكويت","الابتدائية","الثالث الابتدائي","الفصل الأول (الملف فيه القسمين)","كتاب الطالب","https://elibrary.moe.edu.kw/api/File/download/book/3657"],["الكويت","الابتدائية","الرابع الابتدائي","الفصل الأول (الملف فيه القسمين)","كتاب الطالب","https://elibrary.moe.edu.kw/api/File/download/book/3658"],["الكويت","الابتدائية","الخامس الابتدائي","الفصل الأول (الملف فيه القسمين)","كتاب الطالب","https://elibrary.moe.edu.kw/api/File/download/book/3659"],["الكويت","المتوسطة","السادس المتوسط","الفصل الأول (الملف فيه القسمين)","كتاب الطالب","https://elibrary.moe.edu.kw/api/File/download/book/3584"],["الكويت","المتوسطة","السابع المتوسط","الفصل الأول (الملف فيه القسمين)","كتاب الطالب","https://elibrary.moe.edu.kw/api/File/download/book/3587"],["الكويت","المتوسطة","الثامن المتوسط","الفصل الأول (الملف فيه القسمين)","كتاب الطالب","https://elibrary.moe.edu.kw/api/File/download/book/3586"],["الكويت","المتوسطة","التاسع المتوسط","الفصل الأول (الملف فيه القسمين)","كتاب الطالب","https://elibrary.moe.edu.kw/api/File/download/book/3585"],["الكويت","الثانوية","العاشر","الفصل الأول (الملف فيه القسمين)","كتاب الطالب — الفيزياء","https://elibrary.moe.edu.kw/api/File/download/book/5149"],["الكويت","الثانوية","العاشر","الفصل الأول (الملف فيه القسمين)","كتاب الطالب — الكيمياء","https://elibrary.moe.edu.kw/api/File/download/book/3738"],["الكويت","الثانوية","العاشر","الفصل الأول (الملف فيه القسمين)","كتاب الطالب — الأحياء","https://elibrary.moe.edu.kw/api/File/download/book/3700"],["الكويت","الثانوية","الحادي عشر","الفصل الأول (الملف فيه القسمين)","كتاب الطالب — الفيزياء","https://elibrary.moe.edu.kw/api/File/download/book/3705"],["الكويت","الثانوية","الحادي عشر","الفصل الأول (الملف فيه القسمين)","كتاب التطبيقات — الفيزياء","https://elibrary.moe.edu.kw/api/File/download/book/3706"],["الكويت","الثانوية","الحادي عشر","الفصل الأول (الملف فيه القسمين)","كتاب التطبيقات — الكيمياء","https://elibrary.moe.edu.kw/api/File/download/book/3704"],["الكويت","الثانوية","الحادي عشر","الفصل الأول (الملف فيه القسمين)","كتاب الطالب — الكيمياء","https://elibrary.moe.edu.kw/api/File/download/book/4702"],["الكويت","الثانوية","الحادي عشر","الفصل الأول (الملف فيه القسمين)","كتاب التطبيقات — الأحياء","https://elibrary.moe.edu.kw/api/File/download/book/3707"],["الكويت","الثانوية","الحادي عشر","الفصل الأول (الملف فيه القسمين)","كتاب الطالب — الأحياء","https://elibrary.moe.edu.kw/api/File/download/book/3708"],["الكويت","الثانوية","الحادي عشر","الفصل الأول (الملف فيه القسمين)","كراسة التطبيقات — علوم الأرض","https://elibrary.moe.edu.kw/api/File/download/book/4615"],["الكويت","الثانوية","الحادي عشر","الفصل الأول (الملف فيه القسمين)","كتاب الطالب — علوم الأرض","https://elibrary.moe.edu.kw/api/File/download/book/4804"],["الكويت","الثانوية","الثاني عشر","الفصل الأول (الملف فيه القسمين)","كراسة التطبيقات — الفيزياء","https://elibrary.moe.edu.kw/api/File/download/book/3535"],["الكويت","الثانوية","الثاني عشر","الفصل الأول (الملف فيه القسمين)","كتاب الطالب — الفيزياء","https://elibrary.moe.edu.kw/api/File/download/book/3536"],["الكويت","الثانوية","الثاني عشر","الفصل الأول (الملف فيه القسمين)","كراسة التطبيقات — الكيمياء","https://elibrary.moe.edu.kw/api/File/download/book/3545"],["الكويت","الثانوية","الثاني عشر","الفصل الأول (الملف فيه القسمين)","كتاب الطالب — الكيمياء","https://elibrary.moe.edu.kw/api/File/download/book/3546"],["الكويت","الثانوية","الثاني عشر","الفصل الأول (الملف فيه القسمين)","كتاب الطالب — الأحياء","https://elibrary.moe.edu.kw/api/File/download/book/3533"],["الكويت","الثانوية","الثاني عشر","الفصل الأول (الملف فيه القسمين)","كراسة التطبيقات — الأحياء","https://elibrary.moe.edu.kw/api/File/download/book/3534"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الأول","الفصل الأول","كتاب الطالب","https://home.moe.gov.om/files/manaheg/ict-g01-sciencetahia-class1-p1.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الأول","الفصل الأول","كتاب النشاط","https://home.moe.gov.om/files/manaheg/ict-g01-science-nashat-class1-p1.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الأول","الفصل الثاني","كتاب الطالب","https://home.moe.gov.om/files/manaheg/ict-g01-cls1-scistudent-p2.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الأول","الفصل الثاني","كتاب النشاط","https://home.moe.gov.om/files/manaheg/ict-g01-cls1-sciactiv-p2.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الأول","كتاب النشاط","https://home.moe.gov.om/files/manaheg/ict-g02-science-nashat-class2-p1.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الأول","كتاب الطالب","https://home.moe.gov.om/files/manaheg/ict-g02-science-talmith-class2-p1.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الثاني","كتاب النشاط","https://home.moe.gov.om/files/manaheg/ict-g02-cls2-sciactiv-p2.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الثاني","كتاب الطالب","https://home.moe.gov.om/files/manaheg/ict-g02-cls2-scistudent-p2.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثالث","الفصل الأول","كتاب النشاط","https://home.moe.gov.om/files/manaheg/ict-g03-science-nashat-class3-p1.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثالث","الفصل الأول","كتاب الطالب","https://home.moe.gov.om/files/manaheg/ict-g03-science-talmith-class3-p1.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثالث","الفصل الثاني","كتاب النشاط","https://home.moe.gov.om/files/manaheg/ict-g03-cls3-sciactiv-p2.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثالث","الفصل الثاني","كتاب الطالب","https://home.moe.gov.om/files/manaheg/ict-g03-cls3-scistudent-p2.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الرابع","الفصل الأول","كتاب النشاط","https://home.moe.gov.om/files/manaheg/ict-g04-science-nashat-class-4-p1.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الرابع","الفصل الأول","كتاب الطالب","https://home.moe.gov.om/files/manaheg/ict-g04-science-talmith-class-4-p1.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الرابع","الفصل الثاني","كتاب النشاط","https://home.moe.gov.om/files/manaheg/ict-g04-cls4-sciactiv-p2.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الرابع","الفصل الثاني","كتاب الطالب","https://home.moe.gov.om/files/manaheg/ict-g04-cls4-scistudent-p2.pdf"],["عُمان","الحلقة الثانية","الصف الخامس","الفصل الأول","كتاب الطالب","https://home.moe.gov.om/files/manaheg/ict-g05-cls5-scistudent-p1.pdf"],["عُمان","الحلقة الثانية","الصف الخامس","الفصل الأول","كتاب النشاط","https://home.moe.gov.om/files/manaheg/ict-g05-cls5-sciactivity-p1.pdf"],["عُمان","الحلقة الثانية","الصف الخامس","الفصل الثاني","كتاب الطالب","https://home.moe.gov.om/files/manaheg/ict-g05-cls5-f2-science-studentbook.pdf"],["عُمان","الحلقة الثانية","الصف الخامس","الفصل الثاني","كتاب النشاط","https://home.moe.gov.om/files/manaheg/ict-g05-cls5-sci-ab-p2.pdf"],["عُمان","الحلقة الثانية","الصف السادس","الفصل الأول","كتاب الطالب","https://home.moe.gov.om/files/manaheg/ict-g06-cls6-scistudent-p1.pdf"],["عُمان","الحلقة الثانية","الصف السادس","الفصل الأول","كتاب النشاط","https://home.moe.gov.om/files/manaheg/ict-g06-science-nashat-cls6-p1.pdf"],["عُمان","الحلقة الثانية","الصف السادس","الفصل الثاني","كتاب الطالب","https://home.moe.gov.om/files/manaheg/ict-g06-cls6-f2-science-studentbook.pdf"],["عُمان","الحلقة الثانية","الصف السادس","الفصل الثاني","كتاب النشاط","https://home.moe.gov.om/files/manaheg/ict-g06-cls6-f2-science-exbook.pdf"],["عُمان","الحلقة الثانية","الصف السابع","الفصل الأول","كتاب النشاط","https://home.moe.gov.om/files/manaheg/ict-g07-cls7-science-nashat-p1.pdf"],["عُمان","الحلقة الثانية","الصف السابع","الفصل الأول","كتاب الطالب","https://home.moe.gov.om/files/manaheg/ict-g07-cls7-science-talib-p1.pdf"],["عُمان","الحلقة الثانية","الصف السابع","الفصل الثاني","كتاب النشاط","https://home.moe.gov.om/files/manaheg/ict-g07-cls7-p2-scienceskills.pdf"],["عُمان","الحلقة الثانية","الصف السابع","الفصل الثاني","كتاب الطالب","https://home.moe.gov.om/files/manaheg/ict-g07-cls7-p2-sciencestudent.pdf"],["عُمان","الحلقة الثانية","الصف الثامن","الفصل الأول","كتاب النشاط","https://home.moe.gov.om/files/manaheg/ict-g08-cls8-science-nashat-p1.pdf"],["عُمان","الحلقة الثانية","الصف الثامن","الفصل الأول","كتاب الطالب","https://home.moe.gov.om/files/manaheg/ict-g08-cls8-sci-sb-p1.pdf"],["عُمان","الحلقة الثانية","الصف الثامن","الفصل الثاني","كتاب النشاط","https://home.moe.gov.om/files/manaheg/ict-g08-cls8-sciskills-p2.pdf"],["عُمان","الحلقة الثانية","الصف الثامن","الفصل الثاني","كتاب الطالب","https://home.moe.gov.om/files/manaheg/ict-g08-cls8-sci-sb-p2.pdf"],["عُمان","الحلقة الثانية","الصف التاسع","الفصل الأول","كتاب النشاط — العلوم – الأحياء","https://home.moe.gov.om/files/manaheg/ict-g09-cls9-activity-p1-bio.pdf"],["عُمان","الحلقة الثانية","الصف التاسع","الفصل الأول","كتاب الطالب — العلوم – الأحياء","https://home.moe.gov.om/files/manaheg/ict-g09-cls9-student-p1-bio.pdf"],["عُمان","الحلقة الثانية","الصف التاسع","الفصل الأول","كتاب النشاط — العلوم – الكيمياء","https://home.moe.gov.om/files/manaheg/ict-g09-cls9-activity-p1-chemistry.pdf"],["عُمان","الحلقة الثانية","الصف التاسع","الفصل الأول","كتاب الطالب — العلوم – الكيمياء","https://home.moe.gov.om/files/manaheg/ict-g09-cls9-student-p1-chemistry.pdf"],["عُمان","الحلقة الثانية","الصف التاسع","الفصل الأول","كتاب النشاط — العلوم – الفيزياء","https://home.moe.gov.om/files/manaheg/ict-g09-cls9-activity-p1-physics.pdf"],["عُمان","الحلقة الثانية","الصف التاسع","الفصل الأول","كتاب الطالب — العلوم – الفيزياء","https://home.moe.gov.om/files/manaheg/ict-g09-cls9-student-p1-physics.pdf"],["عُمان","الحلقة الثانية","الصف التاسع","الفصل الثاني","كتاب النشاط — العلوم – الأحياء","https://home.moe.gov.om/files/manaheg/ict-g09-cls9-bio-p2-act.pdf"],["عُمان","الحلقة الثانية","الصف التاسع","الفصل الثاني","كتاب الطالب — العلوم – الأحياء","https://home.moe.gov.om/files/manaheg/ict-g09-cls9-bio-p2-student.pdf"],["عُمان","الحلقة الثانية","الصف التاسع","الفصل الثاني","كتاب النشاط — العلوم – الكيمياء","https://home.moe.gov.om/files/manaheg/ict-g09-cls9-chem-p2-act.pdf"],["عُمان","الحلقة الثانية","الصف التاسع","الفصل الثاني","كتاب الطالب — العلوم – الكيمياء","https://home.moe.gov.om/files/manaheg/ict-g09-cls9-chem-p2-student.pdf"],["عُمان","الحلقة الثانية","الصف التاسع","الفصل الثاني","كتاب النشاط — العلوم – الفيزياء","https://home.moe.gov.om/files/manaheg/ict-g09-cls9-phys-p2-act.pdf"],["عُمان","الحلقة الثانية","الصف التاسع","الفصل الثاني","كتاب الطالب — العلوم – الفيزياء","https://home.moe.gov.om/files/manaheg/ict-g09-cls9-phys-p2-student.pdf"],["عُمان","الحلقة الثانية","الصف العاشر","الفصل الأول","كتاب النشاط — العلوم – الأحياء","https://home.moe.gov.om/files/manaheg/ict-g10-cls10-bio-ab-p1.pdf"],["عُمان","الحلقة الثانية","الصف العاشر","الفصل الأول","كتاب الطالب — العلوم – الأحياء","https://home.moe.gov.om/files/manaheg/ict-g10-cls10-bio-sb-p1.pdf"],["عُمان","الحلقة الثانية","الصف العاشر","الفصل الأول","كتاب النشاط — العلوم – الكيمياء","https://home.moe.gov.om/files/manaheg/ict-g10-cls10-chem-ab-p1.pdf"],["عُمان","الحلقة الثانية","الصف العاشر","الفصل الأول","كتاب الطالب — العلوم – الكيمياء","https://home.moe.gov.om/files/manaheg/ict-g10-cls10-chem-sb-p1.pdf"],["عُمان","الحلقة الثانية","الصف العاشر","الفصل الأول","كتاب النشاط — العلوم – الفيزياء","https://home.moe.gov.om/files/manaheg/ict-g10-cls10-phys-ab-p1.pdf"],["عُمان","الحلقة الثانية","الصف العاشر","الفصل الأول","كتاب الطالب — العلوم – الفيزياء","https://home.moe.gov.om/files/manaheg/ict-g10-cls10-phys-sb-p1.pdf"],["عُمان","الحلقة الثانية","الصف العاشر","الفصل الثاني","كتاب النشاط — العلوم – الأحياء","https://home.moe.gov.om/files/manaheg/ict-g10-cls10-bio-ab-p2.pdf"],["عُمان","الحلقة الثانية","الصف العاشر","الفصل الثاني","كتاب الطالب — العلوم – الأحياء","https://home.moe.gov.om/files/manaheg/ict-g10-cls10-bio-talib-p2.pdf"],["عُمان","الحلقة الثانية","الصف العاشر","الفصل الثاني","كتاب النشاط — العلوم – الكيمياء","https://home.moe.gov.om/files/manaheg/ict-g10-cls10-chem-ab-p2.pdf"],["عُمان","الحلقة الثانية","الصف العاشر","الفصل الثاني","كتاب الطالب — العلوم – الكيمياء","https://home.moe.gov.om/files/manaheg/ict-g10-cls10-chem-sb-p2.pdf"],["عُمان","الحلقة الثانية","الصف العاشر","الفصل الثاني","كتاب النشاط — العلوم – الفيزياء","https://home.moe.gov.om/files/manaheg/ict-g10-cls10-physics-nshat-p2.pdf"],["عُمان","الحلقة الثانية","الصف العاشر","الفصل الثاني","كتاب الطالب — العلوم – الفيزياء","https://home.moe.gov.om/files/manaheg/ict-g10-cls10-physics-talib-p2.pdf"],["عُمان","الثانوية (دبلوم التعليم العام)","الصف الحادي عشر","الفصل الأول","كتاب الطالب — العلوم والبيئة","https://home.moe.gov.om/files/manaheg/ict-g11-cls11-student-science-environment.pdf"],["عُمان","الثانوية (دبلوم التعليم العام)","الصف الحادي عشر","الفصل الأول","كتاب النشاط — العلوم والبيئة","https://home.moe.gov.om/files/manaheg/ict-g11-cls11-environmentsciences-practical-experiments-activities-s1-book.pdf"],["عُمان","الثانوية (دبلوم التعليم العام)","الصف الحادي عشر","الفصل الثاني","كتاب الطالب — العلوم والبيئة","https://home.moe.gov.om/files/manaheg/ict-g11-cls11-student-science-environment-p2.pdf"],["عُمان","الثانوية (دبلوم التعليم العام)","الصف الحادي عشر","الفصل الثاني","كتاب النشاط — العلوم والبيئة","https://home.moe.gov.om/files/manaheg/ict-g11-cls11-environmentsciences-practical-experiments-activities-s2-book.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الأول","كتاب الطالب — الفيزياء","https://home.moe.gov.om/files/manaheg/ict-g12-cls12-phys-p1.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الأول","كتاب النشاط — الفيزياء","https://home.moe.gov.om/files/manaheg/ict-g12-cls12-physwb-p1.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الثاني","كتاب الطالب — الفيزياء","https://home.moe.gov.om/files/manaheg/ict-g12-cls12-phys-p2.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الثاني","كتاب النشاط — الفيزياء","https://home.moe.gov.om/files/manaheg/ict-g12-cls12-physwb-p2.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الأول","كتاب الطالب — الكيمياء","https://home.moe.gov.om/files/manaheg/ict-g12-cls12-chem-p1.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الأول","كتاب النشاط — الكيمياء","https://home.moe.gov.om/files/manaheg/ict-g12-cls12-chemwb-p1.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الثاني","كتاب الطالب — الكيمياء","https://home.moe.gov.om/files/manaheg/ict-g12-cls12-chem-p2.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الثاني","كتاب النشاط — الكيمياء","https://home.moe.gov.om/files/manaheg/ict-g12-cls12-chemwb-p2.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الأول","كتاب الطالب — الأحياء","https://home.moe.gov.om/files/manaheg/ict-g12-cls12-bio-p1.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الأول","كتاب النشاط — الأحياء","https://home.moe.gov.om/files/manaheg/ict-g12-cls12-biowb-p1.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الثاني","كتاب الطالب — الأحياء","https://home.moe.gov.om/files/manaheg/ict-g12-cls12-bio-p2.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الثاني","كتاب النشاط — الأحياء","https://home.moe.gov.om/files/manaheg/ict-g12-cls12-biowb-p2.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الأول","كتاب الطالب — الأحياء","https://home.moe.gov.om/files/manaheg/ict-g12-cls12-scistd-p1.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الأول","كتاب النشاط — الأحياء","https://home.moe.gov.om/files/manaheg/ict-g12-cls12-sciact-p1.pdf"],["عُمان","الحلقة الأولى (ابتدائي)","الصف الثاني","الفصل الثاني","كتاب النشاط — الأحياء","https://home.moe.gov.om/files/manaheg/ict-g12-cls12-sciact-p2.pdf"],["السعودية","كل الصفوف","كل الصفوف","كل الفصول","منصة رسمية — محتاجة حساب","https://moe.gov.sa/ar/services/unified-services-guide/courses"],["الإمارات","كل الصفوف","كل الصفوف","كل الفصول","منصة رسمية — محتاجة حساب","https://edushare.moe.gov.ae/"],["قطر","كل الصفوف","كل الصفوف","كل الفصول","منصة رسمية — محتاجة حساب","https://maktabaty.edu.gov.qa/ar/Pages/BookDetails.aspx"],["البحرين","كل الصفوف","كل الصفوف","كل الفصول","صفحة رسمية — من غير تحميل مباشر","https://www.edunet.bh/Econtent/Eduecontent_P"]],"toc":[["مصر","الصف الرابع الابتدائي","الفصل الأول","الطبيعة من حولنا",6,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"],["مصر","الصف الرابع الابتدائي","الفصل الأول","كيف تنمو الحشرات؟",26,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"],["مصر","الصف الرابع الابتدائي","الفصل الأول","كيف تنمو النباتات؟",36,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"],["مصر","الصف الرابع الابتدائي","الفصل الأول","خصائص الضوء",50,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"],["مصر","الصف الرابع الابتدائي","الفصل الأول","خصائص الصوت",68,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"],["مصر","الصف الرابع الابتدائي","الفصل الأول","قوة الرياح",78,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"],["مصر","الصف الرابع الابتدائي","الفصل الأول","قوة المطاط",84,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"],["مصر","الصف الرابع الابتدائي","الفصل الأول","التربة والماء والحياة في مصر",92,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"],["مصر","الصف السادس الابتدائي","الفصل الأول","شروط الاحتراق",0,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"],["مصر","الصف السادس الابتدائي","الفصل الأول","التنفس",0,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"],["مصر","الصف السادس الابتدائي","الفصل الأول","الهضم",0,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"],["مصر","الصف السادس الابتدائي","الفصل الأول","الدورة الدموية والإخراج",0,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"],["مصر","الصف السادس الابتدائي","الفصل الأول","البناء الضوئي",0,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"],["مصر","الصف السادس الابتدائي","الفصل الأول","انتقال الماء في النبات",0,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"],["مصر","الصف السادس الابتدائي","الفصل الأول","السلسلة الغذائية",0,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"],["مصر","الصف السادس الابتدائي","الفصل الأول","السلاسل الغذائية في مصر",0,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"],["مصر","الصف السادس الابتدائي","الفصل الأول","خصائص المحاليل",0,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"],["مصر","الصف السادس الابتدائي","الفصل الأول","تفاعل المحاليل مع الفلزات",0,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"],["مصر","الصف الأول الثانوي","الفصل الأول","الغلاف المائي على كوكب الأرض",5,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"],["مصر","الصف الأول الثانوي","الفصل الأول","الخواص الكيميائية للماء",8,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"],["مصر","الصف الأول الثانوي","الفصل الأول","الخواص الفيزيائية للماء",16,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"],["مصر","الصف الأول الثانوي","الفصل الأول","المحاليل المائية وخواصها",28,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"],["مصر","الصف الأول الثانوي","الفصل الأول","الأهمية البيولوجية للماء",31,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"],["مصر","الصف الأول الثانوي","الفصل الأول","التكيفات البيولوجية للكائنات الحية في البيئة المائية",37,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"],["مصر","الصف الأول الثانوي","الفصل الأول","تأثير غازات الهواء الجوي على البيئات المائية",43,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"],["مصر","الصف الأول الثانوي","الفصل الأول","تأثير الضوء والإشعاع الشمسي على البيئات المائية",50,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"],["مصر","الصف الأول الثانوي","الفصل الأول","تأثير الضغط المائي على الكائنات الحية",56,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"],["مصر","الصف الأول الثانوي","الفصل الأول","التوازن البيئي ودور الإنسان في استدامة الحياة المائية",60,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"],["مصر","الصف الأول الثانوي","الفصل الأول","مكونات وطبقات الغلاف الجوي",68,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"],["مصر","الصف الأول الثانوي","الفصل الأول","التفاعلات الكيميائية في الغلاف الجوي",78,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"],["مصر","الصف الأول الثانوي","الفصل الأول","العوامل الفيزيائية وتأثيرها في الغلاف الجوي",84,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"],["مصر","الصف الأول الثانوي","الفصل الأول","الغلاف الجوي ودور العلم في استدامته",98,"https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"]]}
+{
+ "_note": "بيانات المناهج لسبورة العلوم. الصفوف: [البلد، المرحلة، الصف، الفصل، النوع، اللينك]. toc: [البلد، الصف، الفصل، الدرس، الصفحة، لينك الكتاب].",
+ "v": 1,
+ "at": "2026-12-31",
+ "sup": [
+  [
+   "أفدني",
+   "https://afedne.com",
+   "٨ دول"
+  ],
+  [
+   "موقع المناهج",
+   "https://almanahj.com",
+   "٧ دول"
+  ],
+  [
+   "I BOOK PRESS",
+   "https://www.ibookpress.com/curricula/lib/",
+   "١٠ دول"
+  ],
+  [
+   "كتبي",
+   "https://ktbysa.net",
+   "السعودية"
+  ],
+  [
+   "منهاجي",
+   "https://minhaji.net",
+   "٧ دول"
+  ],
+  [
+   "مدرستي الكويتية",
+   "https://madrastykw.com",
+   "الكويت"
+  ],
+  [
+   "منهجي",
+   "https://www.mnhaji.com",
+   "السعودية"
+  ],
+  [
+   "Ency-Education",
+   "https://www.ency-education.net",
+   "الجزائر"
+  ],
+  [
+   "ملزمتي",
+   "https://www.mlzamty.com",
+   "مصر"
+  ],
+  [
+   "كتب مجانية",
+   "https://kutab10.com",
+   "الأردن"
+  ],
+  [
+   "Devoir.TN",
+   "https://www.devoir.tn",
+   "تونس"
+  ],
+  [
+   "AlloSchool",
+   "https://www.alloschool.com",
+   "المغرب"
+  ]
+ ],
+ "reg": [
+  [
+   "السعودية",
+   "الكتب محتاجة حساب رسمي",
+   "وزارة التعليم – خدمة «مقرراتي»",
+   "https://moe.gov.sa/ar/services/unified-services-guide/courses"
+  ],
+  [
+   "الإمارات",
+   "الكتب محتاجة حساب رسمي",
+   "وزارة التربية – edushare",
+   "https://edushare.moe.gov.ae/"
+  ],
+  [
+   "قطر",
+   "الكتب محتاجة حساب رسمي",
+   "وزارة التربية – «مكتبتي»",
+   "https://maktabaty.edu.gov.qa/ar/Pages/BookDetails.aspx"
+  ],
+  [
+   "البحرين",
+   "الكتب محتاجة حساب رسمي",
+   "وزارة التربية – بوابة التعليم edunet.bh",
+   "https://www.edunet.bh/Econtent/Eduecontent_P"
+  ]
+ ],
+ "rows": [
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "كتاب الطالب",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الخامس الابتدائي",
+   "الفصل الأول",
+   "كتاب الطالب",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Science_Ar_prim5_t1.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "كتاب الطالب",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الأول الإعدادي",
+   "الفصل الأول",
+   "كتاب الطالب",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_Prep1_T1.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثاني الإعدادي",
+   "الفصل الأول",
+   "كتاب الطالب",
+   "books/sci-g8.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثالث الإعدادي",
+   "الفصل الأول",
+   "كتاب الطالب",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_AR_Prp3_Tr1.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "كتاب الطالب — العلوم المتكاملة",
+   "books/sci-g10.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "كتاب الطالب — الفيزياء",
+   "books/phys-g11.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "كتاب الطالب — الكيمياء",
+   "books/chem-g11.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثالث الثانوي",
+   "الفصل الأول",
+   "كتاب الطالب — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_Arabic_Sec3.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثالث الثانوي",
+   "الفصل الأول",
+   "كتاب الطالب — الكيمياء",
+   "books/chem-g12.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثالث الثانوي",
+   "الفصل الأول",
+   "كتاب الطالب — الأحياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_ARABIC_Sec3.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "نسخة إنجليزي",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_EN_PRIM4_Tr1.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "نسخة فرنسي",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_FR_prim4_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الخامس الابتدائي",
+   "الفصل الأول",
+   "نسخة إنجليزي",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Science_EN_Prim5_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الخامس الابتدائي",
+   "الفصل الأول",
+   "نسخة فرنسي",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Science_FR_prim5_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "نسخة إنجليزي",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_EN_prim6_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "نسخة فرنسي",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_FR_prim6_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الأول الإعدادي",
+   "الفصل الأول",
+   "نسخة إنجليزي",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_EN_Prp1_TR1..pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الأول الإعدادي",
+   "الفصل الأول",
+   "نسخة فرنسي",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_FR_Prp1_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثاني الإعدادي",
+   "الفصل الأول",
+   "نسخة إنجليزي",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_EN_Pep2_T1.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثاني الإعدادي",
+   "الفصل الأول",
+   "نسخة فرنسي",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_FR_Pep2_T1.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثالث الإعدادي",
+   "الفصل الأول",
+   "نسخة إنجليزي",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_EN_Prp3_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثالث الإعدادي",
+   "الفصل الأول",
+   "نسخة فرنسي",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_FR_Prp3_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "نسخة إنجليزي — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_EN_1_Secondary_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "نسخة فرنسي — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_FR_1_Secondary_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "نسخة إنجليزي — الكيمياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/chemistry_English_Sec2_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "نسخة فرنسي — الكيمياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/chemistry_FR_Sec2_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "نسخة إنجليزي — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Physics_EN_Secondary2_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "نسخة فرنسي — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Physics_F_Secondary2_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثالث الثانوي",
+   "الفصل الأول",
+   "نسخة إنجليزي — الكيمياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_English_Sec3.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثالث الثانوي",
+   "الفصل الأول",
+   "نسخة فرنسي — الكيمياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_FR_Sec3.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثالث الثانوي",
+   "الفصل الأول",
+   "نسخة إنجليزي — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_English_Sec3.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثالث الثانوي",
+   "الفصل الأول",
+   "نسخة فرنسي — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_French_Sec3.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثالث الثانوي",
+   "الفصل الأول",
+   "نسخة إنجليزي — الأحياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_English_Sec3.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثالث الثانوي",
+   "الفصل الأول",
+   "نسخة فرنسي — الأحياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_FR_Sec3.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prim_4_5_6.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الخامس الابتدائي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prim_4_5_6.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prim_4_5_6.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الأول الإعدادي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prep_all.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثاني الإعدادي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prep_all.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثالث الإعدادي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prep_all.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "مواصفات الامتحان — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Physics_sec_2.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prim_4_5_6.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الخامس الابتدائي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prim_4_5_6.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prim_4_5_6.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الأول الإعدادي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prep_all.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثاني الإعدادي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prep_all.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثالث الإعدادي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prep_all.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "مواصفات الامتحان — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Integrated_science_sec_1.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "مواصفات الامتحان — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Physics_sec_2.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "مواصفات الامتحان — الكيمياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/chemistry_sec_2.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prim_4_5_6.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الخامس الابتدائي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prim_4_5_6.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prim_4_5_6.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الأول الإعدادي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prep_all.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثاني الإعدادي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prep_all.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثالث الإعدادي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prep_all.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "مواصفات الامتحان — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Integrated_science_sec_1.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "مواصفات الامتحان — الكيمياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/chemistry_sec_2.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "مواصفات الامتحان — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Physics_sec_2.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثالث الإعدادي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Egyptian_path/Science_prep_3.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_blind.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الخامس الابتدائي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_blind.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_blind.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الأول الإعدادي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_blind.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثاني الإعدادي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_blind.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثالث الإعدادي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_blind.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "مواصفات الامتحان — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Integrated_science_sec_1_blind.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_deaf.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الخامس الابتدائي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_deaf.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_deaf.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الأول الإعدادي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_deaf.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثاني الإعدادي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_deaf.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثالث الإعدادي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_deaf.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_sec_1_2_tech_deaf.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "مواصفات الامتحان",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_sec_1_2_tech_deaf.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/Book_of_Performance_and_Evaluations/Science_AR_prim4_t1_Assmt.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/Book_of_Performance_and_Evaluations/Science_en_prim4_t1_Assmt.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات (فرنسي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/Book_of_Performance_and_Evaluations/Science_fr_prim4_t1_Assmt.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الخامس الابتدائي",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/Book_of_Performance_and_Evaluations/Science_en_prim5_t1_Assmt.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الخامس الابتدائي",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات (فرنسي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/Book_of_Performance_and_Evaluations/Science_fr_prim5_t1_Assmt.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/Book_of_Performance_and_Evaluations/Science_en_prim6_t1_Assmt.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات (فرنسي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/Book_of_Performance_and_Evaluations/Science_fr_prim6_t1_Assmt.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الأول الإعدادي",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/Book_of_Performance_and_Evaluations/Science_ar_prep1_t1_Assmt.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الأول الإعدادي",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/Book_of_Performance_and_Evaluations/Science_en_prep1_t1_Assmt.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الأول الإعدادي",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات (فرنسي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/Book_of_Performance_and_Evaluations/Science_fr_prep1_t1_Assmt.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثاني الإعدادي",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/Book_of_Performance_and_Evaluations/Science_en_prep2_t1_Assmt.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثاني الإعدادي",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات (فرنسي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/Book_of_Performance_and_Evaluations/Science_fr_prep2_t1_Assmt.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثالث الإعدادي",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/Book_of_Performance_and_Evaluations/Science_en_prep3_t1_Assmt.pdf"
+  ],
+  [
+   "مصر",
+   "الإعدادية",
+   "الصف الثالث الإعدادي",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات (فرنسي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/Book_of_Performance_and_Evaluations/Science_fr_prep3_t1_Assmt.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الرابع الابتدائي (دمج)",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/Book_of_Performance_and_Evaluations/Science_EN_Primary4_TR1_Performance_Assessment_InclusionCategories.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف الخامس الابتدائي (دمج)",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/Book_of_Performance_and_Evaluations/Science_EN_Primary5_TR1_Performance_Assessment_InclusionCategories.pdf"
+  ],
+  [
+   "مصر",
+   "الابتدائية",
+   "الصف السادس الابتدائي (دمج)",
+   "الفصل الأول",
+   "كتاب الأداءات والتقييمات (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/Book_of_Performance_and_Evaluations/Science_EN_Primary6_TR1_Performance_Assessment_InclusionCategories.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 1 — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W1.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 1 — العلوم المتكاملة (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_English_Sec1_TR1_W1.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 1 — الكيمياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/CHEMISTRY_ARABIC_Sec2_TR1_W1.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 1 — الكيمياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/CHEMISTRY_ENGLISH_Sec2_TR1_W1.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 1 — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ARABIC_Sec2_TR1_W1.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 1 — الفيزياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W1.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 2 — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W2.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 2 — العلوم المتكاملة (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W2.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 2 — الكيمياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_ARABIC_Sec2_TR1_W2.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 2 — الكيمياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W2.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 2 — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ARABIC_Sec2_TR1_W2.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 2 — الفيزياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W2.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 3 — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W3.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 3 — العلوم المتكاملة (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W3.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 4 — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W4.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 4 — العلوم المتكاملة (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W4.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 5 — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W5.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 5 — العلوم المتكاملة (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W5.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 5 — الكيمياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_ARABIC_Sec2_TR1_W5.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 5 — الكيمياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W5.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 5 — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ARABIC_Sec2_TR1_W5.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 5 — الفيزياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W5.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 6 — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_6W.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 6 — العلوم المتكاملة (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W6.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 6 — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ARABIC_Sec2_TR1_W6.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 6 — الفيزياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W6.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 7 — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_7.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 7 — العلوم المتكاملة (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W7.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 7 — الكيمياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_ARABIC_Sec2_TR1_W7.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 7 — الكيمياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W7.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 7 — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W7.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 7 — الفيزياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W7.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 8 — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W8.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 8 — العلوم المتكاملة (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_English_Sec1_TR1_W8.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 8 — الكيمياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_ARABIC_Sec2_TR1_W8.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 8 — الكيمياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W8.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 8 — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W8.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 8 — الفيزياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W8.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 9 — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W9.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 9 — العلوم المتكاملة (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_English_Sec1_TR1_W9.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 9 — الكيمياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_ARABIC_Sec2_TR1_W9.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 9 — الكيمياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W9.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 9 — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W9.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 9 — الفيزياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W9.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 10 — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W10.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 10 — العلوم المتكاملة (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W10.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 10 — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W10.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 10 — الفيزياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W10.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 10 — الكيمياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry__ARABIC_Sec2_TR1_W10.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 10 — الكيمياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W10.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 11 — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W11.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 11 — العلوم المتكاملة (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W11.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 11 — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W11.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 11 — الفيزياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W11.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 11 — الكيمياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry__ARABIC_Sec2_TR1_W11.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 11 — الكيمياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W11.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 12 — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W12.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 12 — العلوم المتكاملة (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_English_Sec1_TR1_W12.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 12 — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_T_W12.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 12 — الفيزياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W12.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 12 — الكيمياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry__ARABIC_Sec2_TR1_W12.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 12 — الكيمياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W12.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 13 — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W13.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 13 — العلوم المتكاملة (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W13.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 13 — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W13.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 13 — الفيزياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W13.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 14 — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W14.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 14 — العلوم المتكاملة (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W14.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 14 — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W14.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 14 — الفيزياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W14.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 15 — العلوم المتكاملة",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W15.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 15 — العلوم المتكاملة (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W15.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 15 — الفيزياء",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W15.pdf"
+  ],
+  [
+   "مصر",
+   "الثانوية",
+   "الصف الثاني الثانوي",
+   "الفصل الأول",
+   "تقييم أسبوعي — أسبوع 15 — الفيزياء (إنجليزي)",
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W15.pdf"
+  ],
+  [
+   "الكويت",
+   "الابتدائية",
+   "الأول الابتدائي",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3655"
+  ],
+  [
+   "الكويت",
+   "الابتدائية",
+   "الثاني الابتدائي",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3656"
+  ],
+  [
+   "الكويت",
+   "الابتدائية",
+   "الثالث الابتدائي",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3657"
+  ],
+  [
+   "الكويت",
+   "الابتدائية",
+   "الرابع الابتدائي",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3658"
+  ],
+  [
+   "الكويت",
+   "الابتدائية",
+   "الخامس الابتدائي",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3659"
+  ],
+  [
+   "الكويت",
+   "المتوسطة",
+   "السادس المتوسط",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3584"
+  ],
+  [
+   "الكويت",
+   "المتوسطة",
+   "السابع المتوسط",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3587"
+  ],
+  [
+   "الكويت",
+   "المتوسطة",
+   "الثامن المتوسط",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3586"
+  ],
+  [
+   "الكويت",
+   "المتوسطة",
+   "التاسع المتوسط",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3585"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "العاشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب — الفيزياء",
+   "https://elibrary.moe.edu.kw/api/File/download/book/5149"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "العاشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب — الكيمياء",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3738"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "العاشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب — الأحياء",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3700"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "الحادي عشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب — الفيزياء",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3705"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "الحادي عشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب التطبيقات — الفيزياء",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3706"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "الحادي عشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب التطبيقات — الكيمياء",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3704"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "الحادي عشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب — الكيمياء",
+   "https://elibrary.moe.edu.kw/api/File/download/book/4702"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "الحادي عشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب التطبيقات — الأحياء",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3707"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "الحادي عشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب — الأحياء",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3708"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "الحادي عشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كراسة التطبيقات — علوم الأرض",
+   "https://elibrary.moe.edu.kw/api/File/download/book/4615"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "الحادي عشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب — علوم الأرض",
+   "https://elibrary.moe.edu.kw/api/File/download/book/4804"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "الثاني عشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كراسة التطبيقات — الفيزياء",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3535"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "الثاني عشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب — الفيزياء",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3536"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "الثاني عشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كراسة التطبيقات — الكيمياء",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3545"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "الثاني عشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب — الكيمياء",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3546"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "الثاني عشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كتاب الطالب — الأحياء",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3533"
+  ],
+  [
+   "الكويت",
+   "الثانوية",
+   "الثاني عشر",
+   "الفصل الأول (الملف فيه القسمين)",
+   "كراسة التطبيقات — الأحياء",
+   "https://elibrary.moe.edu.kw/api/File/download/book/3534"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الأول",
+   "الفصل الأول",
+   "كتاب الطالب",
+   "https://home.moe.gov.om/files/manaheg/ict-g01-sciencetahia-class1-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الأول",
+   "الفصل الأول",
+   "كتاب النشاط",
+   "https://home.moe.gov.om/files/manaheg/ict-g01-science-nashat-class1-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الأول",
+   "الفصل الثاني",
+   "كتاب الطالب",
+   "https://home.moe.gov.om/files/manaheg/ict-g01-cls1-scistudent-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الأول",
+   "الفصل الثاني",
+   "كتاب النشاط",
+   "https://home.moe.gov.om/files/manaheg/ict-g01-cls1-sciactiv-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الأول",
+   "كتاب النشاط",
+   "https://home.moe.gov.om/files/manaheg/ict-g02-science-nashat-class2-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الأول",
+   "كتاب الطالب",
+   "https://home.moe.gov.om/files/manaheg/ict-g02-science-talmith-class2-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الثاني",
+   "كتاب النشاط",
+   "https://home.moe.gov.om/files/manaheg/ict-g02-cls2-sciactiv-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الثاني",
+   "كتاب الطالب",
+   "https://home.moe.gov.om/files/manaheg/ict-g02-cls2-scistudent-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثالث",
+   "الفصل الأول",
+   "كتاب النشاط",
+   "https://home.moe.gov.om/files/manaheg/ict-g03-science-nashat-class3-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثالث",
+   "الفصل الأول",
+   "كتاب الطالب",
+   "https://home.moe.gov.om/files/manaheg/ict-g03-science-talmith-class3-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثالث",
+   "الفصل الثاني",
+   "كتاب النشاط",
+   "https://home.moe.gov.om/files/manaheg/ict-g03-cls3-sciactiv-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثالث",
+   "الفصل الثاني",
+   "كتاب الطالب",
+   "https://home.moe.gov.om/files/manaheg/ict-g03-cls3-scistudent-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الرابع",
+   "الفصل الأول",
+   "كتاب النشاط",
+   "https://home.moe.gov.om/files/manaheg/ict-g04-science-nashat-class-4-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الرابع",
+   "الفصل الأول",
+   "كتاب الطالب",
+   "https://home.moe.gov.om/files/manaheg/ict-g04-science-talmith-class-4-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الرابع",
+   "الفصل الثاني",
+   "كتاب النشاط",
+   "https://home.moe.gov.om/files/manaheg/ict-g04-cls4-sciactiv-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الرابع",
+   "الفصل الثاني",
+   "كتاب الطالب",
+   "https://home.moe.gov.om/files/manaheg/ict-g04-cls4-scistudent-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف الخامس",
+   "الفصل الأول",
+   "كتاب الطالب",
+   "https://home.moe.gov.om/files/manaheg/ict-g05-cls5-scistudent-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف الخامس",
+   "الفصل الأول",
+   "كتاب النشاط",
+   "https://home.moe.gov.om/files/manaheg/ict-g05-cls5-sciactivity-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف الخامس",
+   "الفصل الثاني",
+   "كتاب الطالب",
+   "https://home.moe.gov.om/files/manaheg/ict-g05-cls5-f2-science-studentbook.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف الخامس",
+   "الفصل الثاني",
+   "كتاب النشاط",
+   "https://home.moe.gov.om/files/manaheg/ict-g05-cls5-sci-ab-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف السادس",
+   "الفصل الأول",
+   "كتاب الطالب",
+   "https://home.moe.gov.om/files/manaheg/ict-g06-cls6-scistudent-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف السادس",
+   "الفصل الأول",
+   "كتاب النشاط",
+   "https://home.moe.gov.om/files/manaheg/ict-g06-science-nashat-cls6-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف السادس",
+   "الفصل الثاني",
+   "كتاب الطالب",
+   "https://home.moe.gov.om/files/manaheg/ict-g06-cls6-f2-science-studentbook.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف السادس",
+   "الفصل الثاني",
+   "كتاب النشاط",
+   "https://home.moe.gov.om/files/manaheg/ict-g06-cls6-f2-science-exbook.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف السابع",
+   "الفصل الأول",
+   "كتاب النشاط",
+   "https://home.moe.gov.om/files/manaheg/ict-g07-cls7-science-nashat-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف السابع",
+   "الفصل الأول",
+   "كتاب الطالب",
+   "https://home.moe.gov.om/files/manaheg/ict-g07-cls7-science-talib-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف السابع",
+   "الفصل الثاني",
+   "كتاب النشاط",
+   "https://home.moe.gov.om/files/manaheg/ict-g07-cls7-p2-scienceskills.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف السابع",
+   "الفصل الثاني",
+   "كتاب الطالب",
+   "https://home.moe.gov.om/files/manaheg/ict-g07-cls7-p2-sciencestudent.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف الثامن",
+   "الفصل الأول",
+   "كتاب النشاط",
+   "https://home.moe.gov.om/files/manaheg/ict-g08-cls8-science-nashat-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف الثامن",
+   "الفصل الأول",
+   "كتاب الطالب",
+   "https://home.moe.gov.om/files/manaheg/ict-g08-cls8-sci-sb-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف الثامن",
+   "الفصل الثاني",
+   "كتاب النشاط",
+   "https://home.moe.gov.om/files/manaheg/ict-g08-cls8-sciskills-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف الثامن",
+   "الفصل الثاني",
+   "كتاب الطالب",
+   "https://home.moe.gov.om/files/manaheg/ict-g08-cls8-sci-sb-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف التاسع",
+   "الفصل الأول",
+   "كتاب النشاط — العلوم – الأحياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-activity-p1-bio.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف التاسع",
+   "الفصل الأول",
+   "كتاب الطالب — العلوم – الأحياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-student-p1-bio.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف التاسع",
+   "الفصل الأول",
+   "كتاب النشاط — العلوم – الكيمياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-activity-p1-chemistry.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف التاسع",
+   "الفصل الأول",
+   "كتاب الطالب — العلوم – الكيمياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-student-p1-chemistry.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف التاسع",
+   "الفصل الأول",
+   "كتاب النشاط — العلوم – الفيزياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-activity-p1-physics.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف التاسع",
+   "الفصل الأول",
+   "كتاب الطالب — العلوم – الفيزياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-student-p1-physics.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف التاسع",
+   "الفصل الثاني",
+   "كتاب النشاط — العلوم – الأحياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-bio-p2-act.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف التاسع",
+   "الفصل الثاني",
+   "كتاب الطالب — العلوم – الأحياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-bio-p2-student.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف التاسع",
+   "الفصل الثاني",
+   "كتاب النشاط — العلوم – الكيمياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-chem-p2-act.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف التاسع",
+   "الفصل الثاني",
+   "كتاب الطالب — العلوم – الكيمياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-chem-p2-student.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف التاسع",
+   "الفصل الثاني",
+   "كتاب النشاط — العلوم – الفيزياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-phys-p2-act.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف التاسع",
+   "الفصل الثاني",
+   "كتاب الطالب — العلوم – الفيزياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-phys-p2-student.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف العاشر",
+   "الفصل الأول",
+   "كتاب النشاط — العلوم – الأحياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-bio-ab-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف العاشر",
+   "الفصل الأول",
+   "كتاب الطالب — العلوم – الأحياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-bio-sb-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف العاشر",
+   "الفصل الأول",
+   "كتاب النشاط — العلوم – الكيمياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-chem-ab-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف العاشر",
+   "الفصل الأول",
+   "كتاب الطالب — العلوم – الكيمياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-chem-sb-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف العاشر",
+   "الفصل الأول",
+   "كتاب النشاط — العلوم – الفيزياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-phys-ab-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف العاشر",
+   "الفصل الأول",
+   "كتاب الطالب — العلوم – الفيزياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-phys-sb-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف العاشر",
+   "الفصل الثاني",
+   "كتاب النشاط — العلوم – الأحياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-bio-ab-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف العاشر",
+   "الفصل الثاني",
+   "كتاب الطالب — العلوم – الأحياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-bio-talib-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف العاشر",
+   "الفصل الثاني",
+   "كتاب النشاط — العلوم – الكيمياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-chem-ab-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف العاشر",
+   "الفصل الثاني",
+   "كتاب الطالب — العلوم – الكيمياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-chem-sb-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف العاشر",
+   "الفصل الثاني",
+   "كتاب النشاط — العلوم – الفيزياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-physics-nshat-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الثانية",
+   "الصف العاشر",
+   "الفصل الثاني",
+   "كتاب الطالب — العلوم – الفيزياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-physics-talib-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الثانوية (دبلوم التعليم العام)",
+   "الصف الحادي عشر",
+   "الفصل الأول",
+   "كتاب الطالب — العلوم والبيئة",
+   "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-student-science-environment.pdf"
+  ],
+  [
+   "عُمان",
+   "الثانوية (دبلوم التعليم العام)",
+   "الصف الحادي عشر",
+   "الفصل الأول",
+   "كتاب النشاط — العلوم والبيئة",
+   "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-environmentsciences-practical-experiments-activities-s1-book.pdf"
+  ],
+  [
+   "عُمان",
+   "الثانوية (دبلوم التعليم العام)",
+   "الصف الحادي عشر",
+   "الفصل الثاني",
+   "كتاب الطالب — العلوم والبيئة",
+   "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-student-science-environment-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الثانوية (دبلوم التعليم العام)",
+   "الصف الحادي عشر",
+   "الفصل الثاني",
+   "كتاب النشاط — العلوم والبيئة",
+   "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-environmentsciences-practical-experiments-activities-s2-book.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الأول",
+   "كتاب الطالب — الفيزياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-phys-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الأول",
+   "كتاب النشاط — الفيزياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-physwb-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الثاني",
+   "كتاب الطالب — الفيزياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-phys-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الثاني",
+   "كتاب النشاط — الفيزياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-physwb-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الأول",
+   "كتاب الطالب — الكيمياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-chem-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الأول",
+   "كتاب النشاط — الكيمياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-chemwb-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الثاني",
+   "كتاب الطالب — الكيمياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-chem-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الثاني",
+   "كتاب النشاط — الكيمياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-chemwb-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الأول",
+   "كتاب الطالب — الأحياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-bio-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الأول",
+   "كتاب النشاط — الأحياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-biowb-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الثاني",
+   "كتاب الطالب — الأحياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-bio-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الثاني",
+   "كتاب النشاط — الأحياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-biowb-p2.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الأول",
+   "كتاب الطالب — الأحياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-scistd-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الأول",
+   "كتاب النشاط — الأحياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-sciact-p1.pdf"
+  ],
+  [
+   "عُمان",
+   "الحلقة الأولى (ابتدائي)",
+   "الصف الثاني",
+   "الفصل الثاني",
+   "كتاب النشاط — الأحياء",
+   "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-sciact-p2.pdf"
+  ],
+  [
+   "السعودية",
+   "كل الصفوف",
+   "كل الصفوف",
+   "كل الفصول",
+   "منصة رسمية — محتاجة حساب",
+   "https://moe.gov.sa/ar/services/unified-services-guide/courses"
+  ],
+  [
+   "الإمارات",
+   "كل الصفوف",
+   "كل الصفوف",
+   "كل الفصول",
+   "منصة رسمية — محتاجة حساب",
+   "https://edushare.moe.gov.ae/"
+  ],
+  [
+   "قطر",
+   "كل الصفوف",
+   "كل الصفوف",
+   "كل الفصول",
+   "منصة رسمية — محتاجة حساب",
+   "https://maktabaty.edu.gov.qa/ar/Pages/BookDetails.aspx"
+  ],
+  [
+   "البحرين",
+   "كل الصفوف",
+   "كل الصفوف",
+   "كل الفصول",
+   "صفحة رسمية — من غير تحميل مباشر",
+   "https://www.edunet.bh/Econtent/Eduecontent_P"
+  ]
+ ],
+ "toc": [
+  [
+   "مصر",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "الطبيعة من حولنا",
+   6,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "كيف تنمو الحشرات؟",
+   26,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "كيف تنمو النباتات؟",
+   36,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "خصائص الضوء",
+   50,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "خصائص الصوت",
+   68,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "قوة الرياح",
+   78,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "قوة المطاط",
+   84,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الرابع الابتدائي",
+   "الفصل الأول",
+   "التربة والماء والحياة في مصر",
+   92,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "شروط الاحتراق",
+   0,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "التنفس",
+   0,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "الهضم",
+   0,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "الدورة الدموية والإخراج",
+   0,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "البناء الضوئي",
+   0,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "انتقال الماء في النبات",
+   0,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "السلسلة الغذائية",
+   0,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "السلاسل الغذائية في مصر",
+   0,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "خصائص المحاليل",
+   0,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف السادس الابتدائي",
+   "الفصل الأول",
+   "تفاعل المحاليل مع الفلزات",
+   0,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "الغلاف المائي على كوكب الأرض",
+   5,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "الخواص الكيميائية للماء",
+   8,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "الخواص الفيزيائية للماء",
+   16,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "المحاليل المائية وخواصها",
+   28,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "الأهمية البيولوجية للماء",
+   31,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "التكيفات البيولوجية للكائنات الحية في البيئة المائية",
+   37,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تأثير غازات الهواء الجوي على البيئات المائية",
+   43,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تأثير الضوء والإشعاع الشمسي على البيئات المائية",
+   50,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "تأثير الضغط المائي على الكائنات الحية",
+   56,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "التوازن البيئي ودور الإنسان في استدامة الحياة المائية",
+   60,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "مكونات وطبقات الغلاف الجوي",
+   68,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "التفاعلات الكيميائية في الغلاف الجوي",
+   78,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "العوامل الفيزيائية وتأثيرها في الغلاف الجوي",
+   84,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"
+  ],
+  [
+   "مصر",
+   "الصف الأول الثانوي",
+   "الفصل الأول",
+   "الغلاف الجوي ودور العلم في استدامته",
+   98,
+   "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"
+  ]
+ ],
+ "local_books": [
+  {
+   "row": 4,
+   "file": "books/sci-g8.pdf"
+  },
+  {
+   "row": 6,
+   "file": "books/sci-g10.pdf"
+  },
+  {
+   "row": 7,
+   "file": "books/phys-g11.pdf"
+  },
+  {
+   "row": 8,
+   "file": "books/chem-g11.pdf"
+  },
+  {
+   "row": 10,
+   "file": "books/chem-g12.pdf"
+  }
+ ]
+}
