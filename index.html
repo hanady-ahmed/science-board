@@ -801,6 +801,13 @@ font:800 12.5px system-ui,Tahoma,Arial,sans-serif; cursor:pointer; margin-inline
 .pgrip.bottom{width:104px;height:24px;border-radius:12px;background:rgba(255,210,63,.92);border:2px solid #08222a;cursor:ns-resize;box-shadow:0 4px 14px rgba(0,0,0,.35);transform:translate(-50%,-50%)}
 .pgrip.bottom span{height:4px;width:52px;border-radius:2px;background:#08222a;opacity:.55}
 @media (max-width:980px){ .pgrip.edge{width:30px;height:132px;margin-left:-15px} .pgrip.bottom{width:112px;height:30px} .pgrip.corner{width:56px;height:56px} }
+.memeph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;
+border:2px dashed rgba(155,231,196,.55); border-radius:12px; color:#9be7c4; background:#0d3540;
+font:800 12px system-ui,Tahoma,Arial,sans-serif; padding:8px; text-align:center}
+.reactcard.off2{pointer-events:none}
+.memead{background:#0d3540;border:2px dashed #ffd23f;border-radius:12px;min-height:120px;display:flex;align-items:center;justify-content:center}
+.memeadbox{display:flex;flex-direction:column;align-items:center;gap:6px;color:#ffd23f;font:800 13px system-ui,Tahoma,Arial,sans-serif;padding:10px}
+.reactcard.fresh{outline:3px solid #9be7c4;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -950,6 +957,8 @@ font:800 12.5px system-ui,Tahoma,Arial,sans-serif; cursor:pointer; margin-inline
       <div class="pane" id="paneReact">
         <h4>ستيكرات المدرسة</h4>
         <div class="reactgrid" id="reactSchool"></div>
+        <h4 style="margin-top:14px">ميمز</h4>
+        <div class="reactgrid" id="reactMemes"></div>
         <h4 style="margin-top:14px">كلام وإيموجي</h4>
         <div class="reactgrid" id="reactWords"></div>
         <h4 style="margin-top:14px">صور</h4>
@@ -10483,15 +10492,18 @@ pending=res;
 });
 }
 function closeDlg(val){ const dlg=$('#stkDlg'); if(dlg) dlg.classList.add('hidden'); const cb=pending; pending=null; if(cb) cb(val); }
-async function saveImage(src,defName){
-const data=await toData(src);
+async function saveImage(src,defName,opts){
+opts=opts||{};
+const data=opts.raw?src:await toData(src);
 if(!data){ toast('الصورة دي مش مقروءة'); return false; }
-const name=await askName(defName||('ستيكر '+(items.length+1)));
+const name=opts.skipAsk?String(defName||('ستيكر '+(items.length+1))).slice(0,40):await askName(defName||('ستيكر '+(items.length+1)));
 if(name===null) return false;
 const r=await put({id:'s'+Date.now().toString(36),name:String(name||'ستيكر').slice(0,40),data:data,ts:Date.now()});
 if(r==='full'){ toast('ستيكراتي مليانة ('+CAP+' ستيكر) — امسحي واحدة الأول'); return false; }
 if(r==='quota'){ toast('مكان التخزين مليان — امسحي كام ستيكر'); return false; }
-toast('اتحفظت في ستيكراتي'); draw(); return true;
+toast('اتحفظت في ستيكراتي'); draw();
+if(typeof opts.then==='function'){ try{ opts.then(items[items.length-1]); }catch(e){} }
+return true;
 }
 function placeOnBoard(it){
 const im=new Image();
@@ -11142,6 +11154,192 @@ build();
 document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-pane="paneReact"]')) setTimeout(build,30); });
 setTimeout(build,700);
 window.SB_SCHOOL={set:SET,keys:KEYS,place:place,card:cardCanvas};
+})();(function(){
+/* سطر واحد لكل ميم: [الاسم، أقصى عرض على السبورة أو 0].
+عشان تضيفي ميم جديد: حطّي الملف stickers/meme-NN.jpg وأضيفي سطر هنا. */
+const MEMES=[
+['قطة مش مصدقة',0],
+['وينك',0],
+['لا إسكوزمي بقي',0],
+['اديني مستنية',0],
+['يا مسهل',0],
+['ياختي ياختي',0],
+['حبيبي ورنّا',0],
+['إحنا هناكل ضرب',0],
+['أنا لا ماشتم ولا مانعتب',0],
+['لا',0],
+['أوووووه',0],
+['أنا باتت أتروخش',0],
+['شكلك فاهمة يا نصيحة',180],
+['يا عيني ده اتظلم',0],
+['تعديلي',180],
+['سنتك طين',0],
+['لا أفرد وشك كدا',0],
+['يا لاهوي',0],
+['مش فاهم',0],
+['شكرًا على ثقتك',0],
+['بامبايه زرقا',0],
+['أقسم بالله هقود',0],
+['الشبشب',0],
+['شاطرة وقمرة',0],
+['غرغروووطة',0],
+['سعيد بزيارتكم',0]
+];
+function src(i){ return './stickers/meme-'+String(i+1).padStart(2,'0')+'.jpg'; }
+function ph(b,label){
+b.classList.add('off2');
+b.innerHTML='';
+const d=document.createElement('div');
+d.className='memeph';
+d.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg><span></span>';
+d.querySelector('span').textContent=label||'الصورة مش موجودة';
+b.appendChild(d);
+}
+function place(i,label,cap,im){
+if(typeof addImage!=='function'){ toast('مش قادرة أحط الصورة دلوقتي'); return; }
+let w=0,h=0;
+if(cap&&im&&im.naturalWidth&&im.naturalWidth>cap){
+w=cap; h=Math.round(im.naturalHeight*(cap/im.naturalWidth));
+}
+addImage(src(i),w,h);
+try{ if(window.SB_DRAWER&&SB_DRAWER.autoClose) SB_DRAWER.autoClose(); }catch(e){}
+toast('اتحط: '+(label||'ميم'));
+}
+function build(){
+const box=document.getElementById('reactMemes');
+if(!box||box.dataset.built) return;
+box.dataset.built='1';
+MEMES.forEach((m,i)=>{
+const b=document.createElement('button');
+b.className='reactcard'; b.title=m[0]; b.setAttribute('data-meme',String(i));
+const im=document.createElement('img');
+im.alt=m[0]; im.loading='lazy'; im.decoding='async';
+im.onerror=()=>ph(b,m[0]);
+im.src=src(i);
+b.appendChild(im);
+b.onclick=()=>{
+if(!im.complete||!im.naturalWidth){ toast('الصورة دي لسه بتتحمّل — جرّبي تاني بعد لحظة'); return; }
+place(i,m[0],m[1],im);
+};
+box.appendChild(b);
+});
+}
+build();
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-pane="paneReact"]')) setTimeout(build,30); });
+setTimeout(build,800);
+window.SB_MEMES={list:MEMES,place:place,src:src};
+})();(function(){
+const $=s=>document.querySelector(s);
+function dataFor(file){
+return new Promise(res=>{
+const fr=new FileReader();
+fr.onload=()=>{
+const im=new Image();
+im.onload=()=>{
+try{
+const MAXS=1400;
+let w=im.naturalWidth, h=im.naturalHeight;
+const sc=Math.min(1,MAXS/Math.max(w,h));
+const cw=Math.max(1,Math.round(w*sc)), ch=Math.max(1,Math.round(h*sc));
+const c=document.createElement('canvas'); c.width=cw; c.height=ch;
+const x=c.getContext('2d'); x.drawImage(im,0,0,cw,ch);
+const d=x.getImageData(0,0,cw,ch).data;
+const br=d[0], bg=d[1], bb=d[2];
+let minx=cw,miny=ch,maxx=0,maxy=0;
+for(let y=0;y<ch;y+=2){
+for(let xx=0;xx<cw;xx+=2){
+const k=(y*cw+xx)*4;
+if(Math.abs(d[k]-br)+Math.abs(d[k+1]-bg)+Math.abs(d[k+2]-bb)>36){
+if(xx<minx)minx=xx; if(xx>maxx)maxx=xx; if(y<miny)miny=y; if(y>maxy)maxy=y;
+}
+}
+}
+let sx=0, sy=0, sw=cw, sh=ch;
+if(maxx>minx+8 && maxy>miny+8){ sx=minx; sy=miny; sw=maxx-minx+1; sh=maxy-miny+1; }
+const LONG=420;
+const k2=Math.min(1,LONG/Math.max(sw,sh));
+const ow=Math.max(1,Math.round(sw*k2)), oh=Math.max(1,Math.round(sh*k2));
+const o=document.createElement('canvas'); o.width=ow; o.height=oh;
+const oc=o.getContext('2d');
+oc.fillStyle='#ffffff'; oc.fillRect(0,0,ow,oh);
+oc.drawImage(c,sx,sy,sw,sh,0,0,ow,oh);
+res(o.toDataURL('image/jpeg',0.82));
+}catch(e){ console.warn('meme add',e); res(null); }
+};
+im.onerror=()=>res(null);
+im.src=fr.result;
+};
+fr.onerror=()=>res(null);
+fr.readAsDataURL(file);
+});
+}
+function placeData(data,name){
+const im=new Image();
+im.onload=()=>{
+IMG_CACHE[data]=im;
+const maxW=Math.min(state.W*0.6,240);
+let w=im.naturalWidth, h=im.naturalHeight;
+if(w>maxW){ h=h*(maxW/w); w=maxW; }
+pg().objects.push({type:'image',src:data,x:(state.W/2-state.view.tx)/state.view.z-w/2,y:(state.H/2-state.view.ty)/state.view.z-h/2,w:w,h:h});
+render(); pushHistory(); toast('اتحط: '+name);
+try{ if(window.SB_DRAWER&&SB_DRAWER.autoClose) SB_DRAWER.autoClose(); }catch(e){}
+};
+im.src=data;
+}
+function tileFor(it){
+const b=document.createElement('button');
+b.className='reactcard'; b.title=it.name;
+const im=document.createElement('img'); im.alt=it.name; im.src=it.data;
+b.appendChild(im);
+b.onclick=()=>placeData(it.data,it.name);
+return b;
+}
+function insertAfterPlus(it){
+const box=$('#reactMemes'); if(!box) return;
+const t=tileFor(it);
+const plus=box.querySelector('.memead');
+if(plus&&plus.nextSibling) box.insertBefore(t,plus.nextSibling); else box.appendChild(t);
+try{ t.scrollIntoView({block:'center'}); }catch(e){}
+t.classList.add('fresh');
+setTimeout(()=>{ try{ t.classList.remove('fresh'); }catch(e){} },2600);
+}
+async function onFile(file){
+if(!file){ return; }
+toast('بجهّز الستيكر…');
+const data=await dataFor(file);
+if(!data){ toast('الصورة دي مش مقروءة — جرّبي صورة تانية'); return; }
+const n=(window.SB_STICKERS&&SB_STICKERS.all)?SB_STICKERS.all().length+1:1;
+if(!window.SB_STICKERS||!SB_STICKERS.save){ toast('مش قادرة أحفظ دلوقتي'); return; }
+await SB_STICKERS.save(data,'ستيكر '+n,{raw:true,skipAsk:true,then:it=>{ insertAfterPlus(it); toast('اتضافت — دوسي عليها تحطيها على السبورة'); }});
+}
+function wire(){
+const f=$('#stkFile');
+if(f && !f.dataset.memeWired){
+f.dataset.memeWired='1';
+f.addEventListener('change',e=>{
+const file=e.target.files&&e.target.files[0]; e.target.value='';
+if(file) onFile(file);
+});
+}
+}
+function ensure(){
+const box=$('#reactMemes'); if(!box) return;
+if(box.querySelector('.memead')) return;
+const b=document.createElement('button');
+b.className='reactcard memead'; b.title='ضيفي ستيكر من موبايلي';
+b.innerHTML='<div class="memeadbox"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>ضيفي ستيكر</span></div>';
+b.onclick=()=>{
+const f=$('#stkFile');
+if(!f){ toast('مش لاقية أداة الإضافة'); return; }
+f.value=''; f.click();
+};
+box.insertBefore(b,box.firstChild);
+wire();
+}
+ensure();
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-pane="paneReact"]')) setTimeout(ensure,40); });
+setTimeout(ensure,900); setTimeout(ensure,1800);
+window.SB_MEMEADD={ensure:ensure,onFile:onFile};
 })();
 </script>
 </body>
