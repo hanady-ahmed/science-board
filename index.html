@@ -9601,7 +9601,7 @@ window.SB_CURRIC={open:openCurric, render:function(){ load(); }, data:function()
 const F2='system-ui,Tahoma,Arial,sans-serif';
 const CK='sb_sync_cfg', MK='sb_sync_meta', DK='sb_sync_dirty';
 let cfg={}, meta={v:1,items:{}}, dirty={};
-let st='off', lastAt=0, busy=false, deb=null, panel=null;
+let st='off', lastAt=0, busy=false, deb=null, panel=null, lastErr='';
 function $(s){ return document.querySelector(s); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function readJSON(k,def){ try{ const v=JSON.parse(localStorage.getItem(k)||'null'); return v==null?def:v; }catch(e){ return def; } }
@@ -9631,8 +9631,9 @@ setTimeout(()=>fin(false,new Error('TIMEOUT')), ms||16000);
 });
 }
 function qs(o){ return Object.keys(o).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(o[k])).join('&'); }
-function api(params){ return jsonp(cfg.url+'?'+qs(params)); }
+function api(params){ params=params||{}; params.k=cfg.pw||''; return jsonp(cfg.url+'?'+qs(params)); }
 function post(obj){
+obj=obj||{}; obj.k=cfg.pw||'';
 return fetch(cfg.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj),redirect:'follow'});
 }
 async function waitRev(id,before,at){
@@ -9672,6 +9673,7 @@ busy=true; setState('busy');
 let failed=false;
 try{
 const L=await api({op:'list'});
+if(L&&L.ok===false) throw new Error(L.err==='auth'?'AUTH':(L.err==='nopass'?'NOPASS':'SERVER'));
 const items=L.items||[];
 const remote={}; items.forEach(it=>remote[it.id]=it);
 let local=lsnIdx();
@@ -9736,8 +9738,10 @@ lastAt=Date.now(); cfg.last=lastAt; saveCfg();
 setState('ok');
 }catch(e){
 failed=true;
-console.warn('sync failed:',e&&e.message);
-setState('off');
+const m=String(e&&e.message||'');
+lastErr=m;
+console.warn('sync failed:',m);
+setState(m==='AUTH'||m==='NOPASS'?'auth':'off');
 }
 busy=false;
 if(panel) paintPanel();
@@ -9747,6 +9751,7 @@ function setState(s){ st=s; const b=$('#btnSync'); if(!b) return;
 const sp=b.querySelector('span');
 if(s==='busy'){ if(sp) sp.textContent='بزامن…'; b.style.borderColor='#ffd23f'; }
 else if(s==='ok'){ if(sp) sp.textContent='متزامن'; b.style.borderColor='#9be7c4'; }
+else if(s==='auth'){ if(sp) sp.textContent='كلمة السر'; b.style.borderColor='#ff6b35'; }
 else if(s==='off'&&cfg.url){ if(sp) sp.textContent='مش متصل'; b.style.borderColor='#ff6b35'; }
 else { if(sp) sp.textContent='مزامنة'; b.style.borderColor=''; }
 }
@@ -9758,6 +9763,9 @@ deb=setTimeout(()=>{ if(cfg.url&&!busy) syncNow(false); }, ms||6000);
 function statusLine(){
 if(!cfg.url) return 'المزامنة مقفولة. الصقي لينك التطبيق اللي هتعمليه في جوجل وابدأي.';
 if(st==='busy') return 'جاري المزامنة…';
+if(st==='auth') return lastErr==='NOPASS'
+? 'التطبيق مش متظبط: لازم صاحب التطبيق يحط كلمة السر في إعدادات المشروع (SYNC_PASSWORD).'
+: 'كلمة سر المزامنة مش صح. راجعيها تحت وخليها زي اللي في التطبيق بالظبط.';
 if(st==='off') return 'مش قادر أوصل بالخدمة. الشغل محفوظ عندك، وهجرّب تاني لوحدي.';
 if(lastAt) return 'متزامن — آخر مزامنة '+fmtTime(lastAt);
 return 'متصل. اضغطي «زامن دلوقتي».';
@@ -9768,6 +9776,7 @@ const s=p.querySelector('#synState'); if(s) s.textContent=statusLine();
 const d=p.querySelector('#synDot'); if(d){ d.style.background = (!cfg.url?'#6d8b92': st==='ok'?'#9be7c4': st==='busy'?'#ffd23f':'#ff6b35'); }
 const u=p.querySelector('#synUrl'); if(u&&document.activeElement!==u) u.value=cfg.url||'';
 const n=p.querySelector('#synDev'); if(n&&document.activeElement!==n) n.value=cfg.dev||'';
+const w=p.querySelector('#synPw'); if(w&&document.activeElement!==w) w.value=cfg.pw||'';
 const dv=p.querySelector('#synDirty'); if(dv) dv.textContent = Object.keys(dirty).length? ('فيه '+Object.keys(dirty).length+' درس لسه هيترفع') : '';
 }
 function openPanel(){
@@ -9781,6 +9790,8 @@ panel.innerHTML='<div class="card" style="width:min(520px,94vw)"><div style="pad
 '<div class="synrow"><button id="synNow" class="synb">زامن دلوقتي</button></div>'+
 '<label class="synlbl" for="synUrl">لينك التطبيق (بينتهي بـ exec)</label>'+
 '<input id="synUrl" class="synin" dir="ltr" placeholder="https://script.google.com/macros/s/…/exec">'+
+'<label class="synlbl" for="synPw">كلمة سر المزامنة</label>'+
+'<input id="synPw" class="synin" type="password" dir="ltr" autocomplete="off" placeholder="••••••">'+
 '<label class="synlbl" for="synDev">اسم الجهاز</label>'+
 '<input id="synDev" class="synin" placeholder="اللابتوب">'+
 '<div class="synrow"><button id="synSave" class="synb go">اربط الجهاز</button><button id="synOff" class="synb">افصل</button></div>'+
@@ -9790,7 +9801,7 @@ panel.innerHTML='<div class="card" style="width:min(520px,94vw)"><div style="pad
 '<li>افتحي <span dir="ltr">script.google.com</span> واعملي مشروع جديد.</li>'+
 '<li>امسحي الكود اللي فيه والصقي الكود اللي وصلك مني.</li>'+
 '<li>نشر ← نشر كتطبيق ويب ← «Anyone» ← نشر، ووافقي على الأذونات.</li>'+
-'<li>انسخي اللينك اللي بينتهي بـ <span dir="ltr">/exec</span> وحطيه فوق واضغطي «اربط الجهاز».</li>'+
+'<li>انسخي اللينك اللي بينتهي بـ <span dir="ltr">/exec</span> وحطيه فوق مع كلمة السر واضغطي «اربط الجهاز».</li>'+
 '<li>على الجهاز التاني: افتحي نفس السبورة، والصقي نفس اللينك مرة واحدة.</li>'+
 '</ol></details>'+
 '</div></div>';
@@ -9803,13 +9814,15 @@ if(e.target.id==='synNow'){ syncNow(true); }
 if(e.target.id==='synSave'){
 const u=(box.querySelector('#synUrl').value||'').trim();
 const n=(box.querySelector('#synDev').value||'').trim();
+const pw=(box.querySelector('#synPw').value||'').trim();
 if(!/^https:\/\/script\.google\.com\//.test(u)&&!/^https:\/\/script\.googleusercontent\.com\//.test(u)){ toast('اللينك لازم يكون لينك تطبيق جوجل اللي بينتهي بـ exec'); return; }
-cfg.url=u; cfg.dev=n||devName(); saveCfg();
+if(!pw){ toast('اكتبي كلمة سر المزامنة'); return; }
+cfg.url=u; cfg.dev=n||devName(); cfg.pw=pw; saveCfg();
 toast('اتربط. هجرّب أوصل دلوقتي');
 syncNow(true);
 }
 if(e.target.id==='synOff'){
-cfg.url=''; cfg.dev=cfg.dev||devName(); saveCfg(); setState('off'); paintPanel();
+cfg.url=''; cfg.pw=''; cfg.dev=cfg.dev||devName(); saveCfg(); lastErr=''; setState('off'); paintPanel();
 toast('المزامنة اتقفلت على الجهاز ده');
 }
 });
