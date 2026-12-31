@@ -82,6 +82,8 @@
   #balOut .bad{color:#ff9d7a}
   #balOut .good{color:#9be7c4}
   #balOut .big{font-size:15px; margin-top:8px}
+  #tools{flex-wrap:wrap}
+  #tools .tb{flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -116,6 +118,16 @@
   </div>
 </div>
 
+<div id="askSheet">
+  <div class="shcard">
+    <div class="shhead"><b>سؤالك للمدرّسة</b><button id="askClose" aria-label="اقفلي">&#10005;</button></div>
+    <div class="shlbl">اكتب سؤالك بسرعة — بيوصل للمدرّسة لوحدها</div>
+    <textarea id="askText" rows="3" maxlength="160" style="width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#08222a;color:#eaf7f4;font:700 15px system-ui,Tahoma,Arial,sans-serif"></textarea>
+    <button class="shbtn" id="askSend">ابعت للمدرّسة</button>
+    <div id="askOut" style="margin-top:10px;font:700 13px system-ui,Tahoma,Arial,sans-serif"></div>
+  </div>
+</div>
+
 <div id="balSheet">
   <div class="shcard">
     <div class="shhead"><b>وازن المعادلة</b><button id="balClose" aria-label="اقفلي">&#10005;</button></div>
@@ -137,6 +149,10 @@
     <svg viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M5 8h14"/><path d="M5 8l-2 6h4z"/><path d="M19 8l-2 6h4z"/></svg>وازن</button>
   <button class="tb" id="saveBtn" title="احفظ السبورة على فونك">
     <svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M5 19h14"/></svg>احفظ</button>
+  <button class="tb" id="handBtn" title="ارفع إيدك">
+    <svg viewBox="0 0 24 24"><path d="M8 12V6a1.5 1.5 0 013 0v5"/><path d="M11 11V4.5a1.5 1.5 0 013 0V11"/><path d="M14 11V6a1.5 1.5 0 013 0v7"/><path d="M8 11v3a6 6 0 0012 0v-3"/></svg>ارفع إيدك</button>
+  <button class="tb" id="askBtn" title="عندي سؤال">
+    <svg viewBox="0 0 24 24"><path d="M21 15a3 3 0 01-3 3H8l-5 3V6a3 3 0 013-3h12a3 3 0 013 3z"/></svg>عندي سؤال</button>
   <button class="tb" id="lostBtn" title="مش فاهم">
     <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-4.5-7.8"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>مش فاهم</button>
 </div>
@@ -372,6 +388,7 @@ function onData(d){
       const me=$('#me'); if(d.color) me.style.borderColor=d.color;
     }
     if(d.mirror===false){ mirrorOn=false; mirrorImg=null; }
+    if(typeof d.balOk==='boolean') setBalOk(d.balOk);
     setLocked(!!d.locked);
   }
   if(d.t==='name'&&d.name){
@@ -389,6 +406,7 @@ function onData(d){
     }
   }
   if(d.t==='lock') setLocked(!!d.v);
+  if(d.t==='bal') setBalOk(!!d.ok);
   if(d.t==='star'){ $('#starTxt').textContent='نجمة من أ. هنادي'+(d.n?' ('+d.n+')':''); showStar(); }
   if(d.t==='bye'){ connected=false; chip('المدرّسة قفلت السبورة',false); showWait('المدرّسة قفلت السبورة — بجرب أرجع'); setTimeout(()=>{ if(!connected) connect(LSG(K_CODE)); },8000); }
 }
@@ -518,7 +536,10 @@ function balRender(){
   const send=$('#balSend');
   if(send) send.onclick=()=>{ send({t:'balance',eq:eq.replace(/->/g,'→')}); send.textContent='اتبعتت للمدرّسة ✓'; send.disabled=true; };
 }
-$('#balBtn').onclick=()=>{ $('#balSheet').classList.add('on'); try{ $('#balEq').focus(); }catch(e){} };
+$('#balBtn').onclick=()=>{
+  if(!balOk){ chip('نموذج الموازنة مقفول من المدرّسة',false); setTimeout(()=>chip(connected?'متوصل ✓':'الاتصال وقع',connected),2400); return; }
+  $('#balSheet').classList.add('on'); try{ $('#balEq').focus(); }catch(e){}
+};
 $('#balClose').onclick=()=>$('#balSheet').classList.remove('on');
 $('#balTry').onclick=balRender;
 $('#balEq').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); balRender(); } });
@@ -540,9 +561,37 @@ $('#saveBtn').onclick=()=>{
 $('#lostBtn').onclick=()=>{
   send({t:'lost'});
   $('#lostBtn').classList.add('on');
-  chip('وصلت للمدرّسة ✓',true);
+  chip('وصلت للمدرّسة لوحدها ✓',true);
   setTimeout(()=>{ chip(connected?'متوصل ✓':'الاتصال وقع',connected); },2600);
 };
+
+
+/* ---------- hand raise + question ---------- */
+let handUp=false, balOk=true;
+$('#handBtn').onclick=()=>{
+  handUp=!handUp;
+  send({t:'hand',up:handUp});
+  $('#handBtn').classList.toggle('on',handUp);
+  $('#handBtn').lastChild.textContent=handUp?'إيدك مرفوعة':'ارفع إيدك';
+  chip(handUp?'إيدك مرفوعة — المدرّسة شايفاها ✓':'إيدك نزلت',true);
+  setTimeout(()=>{ chip(connected?'متوصل ✓':'الاتصال وقع',connected); },2600);
+};
+$('#askBtn').onclick=()=>{ $('#askSheet').classList.add('on'); $('#askOut').textContent=''; setTimeout(()=>{ try{ $('#askText').focus(); }catch(e){} },80); };
+$('#askClose').onclick=()=>$('#askSheet').classList.remove('on');
+$('#askSend').onclick=()=>{
+  const q=($('#askText').value||'').trim();
+  if(!q){ $('#askOut').innerHTML='<span style="color:#ff9d7a">اكتب سؤالك الأول</span>'; return; }
+  send({t:'ask',q:q});
+  $('#askText').value='';
+  $('#askOut').innerHTML='<span style="color:#9be7c4">سؤالك وصل للمدرّسة لوحدها ✓</span>';
+  setTimeout(()=>{ $('#askSheet').classList.remove('on'); },1200);
+};
+function setBalOk(v){
+  balOk=!!v;
+  const b=$('#balBtn');
+  if(b){ b.classList.toggle('locked',!balOk); }
+  if(!balOk) $('#balSheet').classList.remove('on');
+}
 
 window.SB_TEST={msg:d=>onData(d), show:()=>showBoard()};
 window.addEventListener('resize',()=>{ if($('#boardWrap').style.display!=='none') fitCanvas(); placeMediaHot(); });
