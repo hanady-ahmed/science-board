@@ -3518,13 +3518,14 @@ return o.tag===mediaTag(m);
 /* PDF.js is loaded from a CDN only when a PDF is opened, so the board file stays small.
 Everything else in the board still works with no internet at all. */
 const PDF_VER='6.5.438';
+const PDF_LOCAL={lib:new URL('pdfjs/pdf.min.mjs',location.href).href,
+wrk:new URL('pdfjs/pdf.worker.min.mjs',location.href).href};
 const PDF_SOURCES=[
+PDF_LOCAL,
 {lib:'https://cdn.jsdelivr.net/npm/pdfjs-dist@'+PDF_VER+'/build/pdf.min.mjs',
 wrk:'https://cdn.jsdelivr.net/npm/pdfjs-dist@'+PDF_VER+'/build/pdf.worker.min.mjs'},
 {lib:'https://unpkg.com/pdfjs-dist@'+PDF_VER+'/build/pdf.min.mjs',
-wrk:'https://unpkg.com/pdfjs-dist@'+PDF_VER+'/build/pdf.worker.min.mjs'},
-{lib:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/'+PDF_VER+'/pdf.min.mjs',
-wrk:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/'+PDF_VER+'/pdf.worker.min.mjs'}
+wrk:'https://unpkg.com/pdfjs-dist@'+PDF_VER+'/build/pdf.worker.min.mjs'}
 ];
 async function loadPdfLib(){
 if(PDFLIB) return PDFLIB;
