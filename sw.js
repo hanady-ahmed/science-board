@@ -1,7 +1,7 @@
 /* سبورة العلوم — service worker
    الطريقة: الصفحة (navigation) بتتجاب من الشبكة الأول وبعدين الكاش،
    فالتحديث بيوصل مع أول reload. باقي الملفات من الكاش وبعدين الشبكة. */
-const VER = 'sb-v3';
+const VER = 'sb-v4';
 const SHELL = ['./', './index.html', './lazy.js', './manifest.json',
                './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 
