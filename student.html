@@ -64,6 +64,8 @@
   #mediaHot a.mhopen{display:inline-flex; align-items:center; gap:6px; background:#ffd23f; color:#08222a;
     font:800 13px system-ui,Tahoma,Arial,sans-serif; text-decoration:none; padding:8px 14px; border-radius:10px}
 
+  #askSheet{position:fixed; inset:0; z-index:41; display:none; align-items:flex-end; justify-content:center; background:rgba(3,14,18,.6)}
+  #askSheet.on{display:flex}
   #balSheet{position:fixed; inset:0; z-index:40; display:none; align-items:flex-end; justify-content:center; background:rgba(3,14,18,.6)}
   #balSheet.on{display:flex}
   .shcard{width:100%; max-width:520px; background:#0b2a33; border:1px solid rgba(155,231,196,.25); border-radius:18px 18px 0 0;
@@ -84,6 +86,10 @@
   #balOut .big{font-size:15px; margin-top:8px}
   #tools{flex-wrap:wrap}
   #tools .tb{flex:0 0 auto}
+  #waitSpin{margin:0 auto 14px}
+  .spin{width:44px; height:44px; border-radius:50%; border:4px solid rgba(155,231,196,.22); border-top-color:#9be7c4;
+    animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -93,6 +99,7 @@
 </header>
 
 <div id="wait">
+  <div id="waitSpin" style="display:none"><div class="spin"></div></div>
   <div id="waitMsg">بتصل بالسبورة…</div>
   <div id="failBox">
     <div style="font:700 14px system-ui,Tahoma,Arial,sans-serif; color:#9fb7bd; margin-bottom:8px">
@@ -335,8 +342,52 @@ function dropConnection(){
   conn=null; peer=null; connected=false; silent=false;
   $('#lost').classList.remove('show');
 }
+
+/* ---------- quiet waiting: the student never sees a technical error ---------- */
+const WAIT={on:false,t0:0,code:'',timer:null,limit:120000,every:10000};
+function waitMsgSafe(t){ const m=$('#waitMsg'); if(m) m.textContent=t; }
+function startWaiting(code){
+  if(connected) return;
+  if(!WAIT.on){ WAIT.on=true; WAIT.t0=Date.now(); WAIT.code=code||LSG(K_CODE)||''; }
+  WAIT.code=code||WAIT.code;
+  showWait('مستني المدرّسة تفتح الحصة…');
+  const sp=$('#waitSpin'); if(sp) sp.style.display='block';
+  const fb=$('#failBox'); if(fb) fb.style.display='none';
+  chip('مستني الحصة',false);
+  if(WAIT.timer) return;
+  WAIT.timer=setInterval(()=>{
+    if(connected){ stopWaiting(); return; }
+    if(Date.now()-WAIT.t0>WAIT.limit){
+      stopWaiting(true);
+      return;
+    }
+    const c=WAIT.code||LSG(K_CODE)||'';
+    if(c.length>=3){ connecting=false; connect(c); }
+    else { stopWaiting(true); }
+  },WAIT.every);
+}
+function stopWaiting(giveUp){
+  WAIT.on=false;
+  if(WAIT.timer){ clearInterval(WAIT.timer); WAIT.timer=null; }
+  const sp=$('#waitSpin'); if(sp) sp.style.display='none';
+  if(giveUp&&!connected){
+    showWait('لسه مفيش حصة مفتوحة. لو المدرّسة قالتلك كود، اكتبه هنا');
+    const fb=$('#failBox'); if(fb) fb.style.display='flex';
+    chip('مستني الكود',false);
+  }
+}
+
 function failWith(msg,code){
-  connected=false; chip('مش متوصل',false);
+  connected=false;
+  if(WAIT.on){
+    showWait('مستني المدرّسة تفتح الحصة…');
+    const sp=$('#waitSpin'); if(sp) sp.style.display='block';
+    const fb=$('#failBox'); if(fb) fb.style.display='none';
+    chip('مستني الحصة',false);
+    if(code) $('#code').value=code;
+    return;
+  }
+  chip('مش متوصل',false);
   showWait(msg);
   $('#failBox').style.display='flex';
   if(code) $('#code').value=code;
@@ -347,7 +398,7 @@ function connect(code){
   if(!navigator.onLine){ failWith('مفيش نت — أول ما يرجع هحاول لوحدي',code); chip('مفيش نت',false); return; }
   connecting=true;
   dropConnection();
-  showWait('بتصل بالسبورة…'); chip('بتصل…',false);
+  showWait(WAIT.on?'مستني المدرّسة تفتح الحصة…':'بتصل بالسبورة…'); chip(WAIT.on?'مستني الحصة':'بتصل…',false);
   LSS(K_CODE,code);
   try{ peer=new Peer(); }
   catch(e){ connecting=false; failWith('المتصفح مش بيدعم الاتصال',code); return; }
@@ -356,6 +407,8 @@ function connect(code){
     conn=peer.connect('hn-sci-'+code,{reliable:true});
     conn.on('open',()=>{
       clearTimeout(t); connecting=false; connected=true;
+      stopWaiting();
+      const fb0=$('#failBox'); if(fb0) fb0.style.display='none';
       chip('متوصل ✓',true); setSilent(false); startHeartbeat();
       send({t:'hi'});
       showBoard();
@@ -411,7 +464,8 @@ function onData(d){
   if(d.t==='lock') setLocked(!!d.v);
   if(d.t==='bal') setBalOk(!!d.ok);
   if(d.t==='star'){ $('#starTxt').textContent='نجمة من أ. هنادي'+(d.n?' ('+d.n+')':''); showStar(); }
-  if(d.t==='bye'){ connected=false; chip('المدرّسة قفلت السبورة',false); showWait('المدرّسة قفلت السبورة — بجرب أرجع'); setTimeout(()=>{ if(!connected) connect(LSG(K_CODE)); },8000); }
+  if(d.t==='bye'){ connected=false; chip('المدرّسة قفلت السبورة',false);
+    WAIT.on=false; WAIT.t0=Date.now(); startWaiting(LSG(K_CODE)); }
 }
 function setLocked(v){
   locked=v;
@@ -611,7 +665,7 @@ lagTimer=setInterval(()=>{
   try{ code=(new URLSearchParams(location.search).get('code')||'').replace(/\D/g,'').slice(0,4); }catch(e){}
   if(code.length<3) code=LSG(K_CODE)||'';
   buildColors(); refreshTools();
-  if(code&&code.length>=3){ showWait('بتصل بالسبورة…'); connect(code); }
+  if(code&&code.length>=3){ startWaiting(code); connect(code); }
   else { showWait('اكتبي كود الدرس اللي المدرّسة قالته'); $('#failBox').style.display='flex'; }
 })();
 </script>
