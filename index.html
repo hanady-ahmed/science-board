@@ -1145,6 +1145,8 @@ padding-bottom:4px;border-bottom:1px dashed rgba(255,255,255,.12);text-align:sta
 .curpctog{background:transparent;color:#7e9aa2;border:1.5px dashed #2a4750;border-radius:10px;
 padding:6px 10px;font:700 11px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
 .curpctog.on{color:#ffd23f;border-color:#ffd23f}
+#tStart,#tPause,#tReset,#swGo,#swReset{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#tPause:disabled{opacity:.45}
 </style>
 </head>
 <body>
@@ -2796,7 +2798,7 @@ drawC.addEventListener('contextmenu',e=>e.preventDefault());
 drawC.addEventListener('wheel',e=>{ e.preventDefault(); zoomAt(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY); },{passive:false});
 $('#zIn').onclick=()=>zoomAt(1.2, drawC.getBoundingClientRect().left+state.W/2, drawC.getBoundingClientRect().top+state.H/2);
 $('#zOut').onclick=()=>zoomAt(1/1.2, drawC.getBoundingClientRect().left+state.W/2, drawC.getBoundingClientRect().top+state.H/2);
-$('#zReset').onclick=resetView;$('#btnClass').onclick=()=>{ $('#classModal').classList.add('open'); drawWheel(); };
+$('#zReset').onclick=resetView;$('#btnClass').onclick=()=>{ $('#classModal').classList.add('open'); drawWheel(); try{ bindTimerUI(); renderClock(); }catch(e){} };
 $('#classClose').onclick=()=>$('#classModal').classList.remove('open');
 $('#classModal').addEventListener('click',e=>{ if(e.target.id==='classModal') e.currentTarget.classList.remove('open'); });
 $$('.ttab').forEach(t=>t.onclick=()=>{
@@ -2837,12 +2839,23 @@ timer.left-=0.1;
 if(timer.left<=0){ timer.left=0; timer.running=false; clearInterval(timer.id); timer.id=null; beep(3); toast('خلص الوقت'); }
 renderClock();
 }
-function startTimer(){ if(timer.running) return; timer.running=true; timer.id=setInterval(tick,100); }
-function pauseTimer(){ timer.running=false; clearInterval(timer.id); timer.id=null; }
-function setTimer(sec){ pauseTimer(); timer.total=sec; timer.left=sec; renderClock(); }
-$('#tStart').onclick=()=>{ if(timer.left<=0) timer.left=timer.total||300; startTimer(); };
-$('#tPause').onclick=pauseTimer;
-$('#tReset').onclick=()=>setTimer(timer.total||300);
+function timerLabels(){
+const g=$('#tStart'), pz=$('#tPause'), r=$('#tReset');
+if(g) g.textContent = timer.running ? 'شغال…' : ((timer.left>0 && timer.left<(timer.total||300)) ? 'كمّلي' : 'ابدأ');
+if(pz){ pz.disabled = !timer.running; pz.style.opacity = timer.running?'':' .45'; }
+if(r) r.disabled = false;
+}
+function startTimer(){ if(timer.running) return; timer.running=true; timer.id=setInterval(tick,100); timerLabels(); }
+function pauseTimer(){ timer.running=false; if(timer.id){ clearInterval(timer.id); timer.id=null; } renderClock(); timerLabels(); }
+function setTimer(sec){ pauseTimer(); timer.total=sec; timer.left=sec; renderClock(); timerLabels(); }
+function bindTimerUI(){
+const g=$('#tStart'), pz=$('#tPause'), r=$('#tReset');
+if(g) g.onclick=()=>{ if(timer.left<=0) timer.left=timer.total||300; startTimer(); };
+if(pz) pz.onclick=pauseTimer;
+if(r) r.onclick=()=>setTimer(timer.total||300);
+timerLabels();
+}
+bindTimerUI();
 $$('#tPresets .btn').forEach(b=>b.onclick=()=>setTimer(parseInt(b.dataset.min,10)*60));
 $('#tSet').onclick=()=>{ const m=parseInt($('#tCustom').value,10); if(m>0&&m<=180) setTimer(m*60); };
 function syncNames(){
