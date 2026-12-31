@@ -1261,6 +1261,26 @@ body[data-theme="light"] #cmdPanel button{background:#f4f8fa;color:#0f172a;borde
 #cmdPanel .cm-row{flex-wrap:wrap}
 #cmdPanel .cm-row span{flex:1 1 100%}
 #cmdPanel .cm-row button{padding:5px 9px;font-size:11px}
+#findBox{padding:8px 10px 6px;border-bottom:1px solid rgba(255,255,255,.08)}
+#findBox .fb-in{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:4px 8px}
+#findBox .fb-in svg{width:16px;height:16px;fill:none;stroke:#9be7c4;stroke-width:2.2;stroke-linecap:round}
+#findBox input{flex:1;min-width:0;border:0;background:transparent;color:#eaf7f4;font:700 12px system-ui,Tahoma;outline:none;padding:5px 2px}
+#findBox #findClr{border:0;background:transparent;color:#8fb3b8;font-size:16px;cursor:pointer;line-height:1;padding:0 2px}
+#findRes{display:none;max-height:46vh;overflow-y:auto;margin-top:6px}
+#findRes.open{display:block}
+#findRes .fd-sub{font:800 10.5px system-ui,Tahoma;color:#9be7c4;margin:6px 2px 3px}
+#findRes .fd-sub i{font-style:normal;color:#7fa3a8}
+#findRes .fd-row{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;text-align:right;
+border:0;background:rgba(255,255,255,.05);border-radius:9px;padding:7px 9px;margin-bottom:3px;cursor:pointer;color:#eaf7f4;font:700 11.5px system-ui,Tahoma}
+#findRes .fd-row:hover{background:rgba(155,231,196,.16)}
+#findRes .fd-c{font:600 9.5px system-ui,Tahoma;color:#8fb3b8}
+#findRes .fd-none{font:700 11.5px system-ui,Tahoma;color:#ffd23f;margin:4px 2px}
+body[data-theme="light"] #findBox .fb-in{background:#f4f8fa;border-color:#cbd5e1}
+body[data-theme="light"] #findBox input{color:#0f172a}
+body[data-theme="light"] #findRes .fd-row{background:#f4f8fa;color:#0f172a}
+#cmdPanel .cm-fx{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:2px 0 6px}
+#cmdPanel .cm-fx button{align-items:center;text-align:center;padding:8px 4px;font:700 11px system-ui,Tahoma;background:rgba(255,210,63,.10);border-color:rgba(255,210,63,.35);color:#ffd23f}
+#cmdPanel .cm-fx button:hover{background:#ffd23f;color:#08222a}
 </style>
 </head>
 <body>
