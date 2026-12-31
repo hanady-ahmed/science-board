@@ -1488,10 +1488,7 @@ body[data-theme="light"] #cmdPanel button{background:#f4f8fa;color:#0f172a;borde
       </div>
       <div class="pane" id="pane3d">
         <h4>مجسم بيلف بإيدك — اسحبي عليه وشوفيه من كل ناحية</h4>
-        <div class="d3pick">
-          <button id="d3cell" class="active">خلية</button>
-          <button id="d3dna">DNA</button>
-        </div>
+        <div class="d3pick" id="d3pick"></div>
         <div class="scene" id="scene"><div class="world" id="world"></div></div>
         <div class="animctl">
           <button id="d3spin" class="ap">❚❚ إيقاف الدوران</button>
@@ -4419,9 +4416,39 @@ function syncSpin(){ const b=$s('#d3spin'); if(b) b.textContent=spin?'❚❚ إ�
 function syncLbl(){ const b=$s('#d3labels'); if(b) b.textContent=showLabels?'إخفاء الأسماء':'إظهار الأسماء'; }
 function pick(m){
 mode=m; paint();
-$s('#d3cell').classList.toggle('active',m==='cell');
-$s('#d3dna').classList.toggle('active',m==='dna');
+const c1=$s('#d3cell'), c2=$s('#d3dna');
+if(c1) c1.classList.toggle('active',m==='cell');
+if(c2) c2.classList.toggle('active',m==='dna');
 }
+const SCENES={cell:cellScene, dna:dnaScene};
+window.SB_3D={pick:pick, scenes:Object.keys(SCENES)};
+(function(){
+const box=document.getElementById('d3pick'); if(!box) return;
+let current=null;
+function draw(list){
+box.innerHTML='';
+list.forEach((m,i)=>{
+if(!m||!SCENES[m.scene]) return;
+const b=document.createElement('button');
+b.type='button'; b.textContent=m.name||m.id; b.dataset.mid=m.id;
+if(m.desc) b.title=m.desc;
+if(i===0||!current){ current=m; }
+if(m.id===current.id){ b.classList.add('active'); pick(m.scene); }
+b.onclick=()=>{ current=m; pick(m.scene); Array.prototype.forEach.call(box.children,function(c){ c.classList.toggle('active',c===b); }); };
+box.appendChild(b);
+});
+if(current) pick(current.scene);
+}
+function fallback(){
+draw([{id:'dna',name:'الحمض النووي DNA',scene:'dna',desc:'سلسلتان ملفوفتان'},
+{id:'cell',name:'الخلية',scene:'cell',desc:'مكونات الخلية'}]);
+}
+try{
+fetch('models.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(list=>{
+if(Array.isArray(list)&&list.length) draw(list); else fallback();
+}).catch(()=>fallback());
+}catch(e){ fallback(); }
+})();
 if($s('#d3cell')){
 $s('#d3cell').onclick=()=>pick('cell');
 $s('#d3dna').onclick=()=>pick('dna');
