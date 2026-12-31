@@ -1126,6 +1126,21 @@ g.beginPath(); g.moveTo(x-s*0.45,y-s*0.35); g.lineTo(x-s*0.12,y-s*0.12); g.strok
 g.beginPath(); g.moveTo(x+s*0.45,y-s*0.35); g.lineTo(x+s*0.12,y-s*0.12); g.stroke();
 g.beginPath(); g.arc(x,y+s*0.55,s*0.42,Math.PI*1.15,Math.PI*1.85); g.stroke();
 }
+function rr(g,x,y,w,h,r){ g.beginPath(); if(g.roundRect){ g.roundRect(x,y,w,h,r); } else { g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); } }
+function drawHand(g,x,y,s,flip){
+g.save(); g.translate(x,y); g.scale(flip,1);
+g.fillStyle='#f4fbf8'; g.strokeStyle='#0d3540'; g.lineWidth=Math.max(2,s*0.045); g.lineJoin='round';
+const pw=s*0.80, ph=s*0.92, r=s*0.24;
+rr(g,-pw/2,-s*0.04,pw,ph,r); g.fill(); g.stroke();
+const fw=s*0.17, gapf=s*0.035;
+for(let i=0;i<4;i++){
+const fh=s*(0.62-i*0.07);
+const fx=-pw/2+s*0.055+i*(fw+gapf);
+rr(g,fx,-s*0.04-fh,fw,fh+s*0.12,fw*0.5); g.fill(); g.stroke();
+}
+rr(g,-pw/2-s*0.19,s*0.14,s*0.24,s*0.44,s*0.11); g.fill(); g.stroke();
+g.restore();
+}
 function start(k){
 ensure(); size(); cv.style.display='block';
 kind=k; t0=performance.now(); parts=[];
@@ -1137,8 +1152,7 @@ const W2=W,H2=H;
 .forEach(b=>{ parts.push({kind:'rocket',t0:b.t,dur:0.52,tx:b.x,ty:b.y,x0:W2*0.5+(b.x-W2*0.5)*0.35,y0:H2+24}); });
 }
 if(k==='stars'){ for(let i=0;i<26;i++) parts.push({x:Math.random()*W,y:Math.random()*H,s:8+Math.random()*16,c:i%2?'#ffd23f':'#9be7c4',tw:Math.random()*6.28}); }
-if(k==='clap'){ for(let i=0;i<7;i++) parts.push({kind:'ring',x:W/2,y:H/2,s:26+i*26,c:i%2?'#9be7c4':'#ffffff'});
-for(let i=0;i<40;i++){ const a=Math.random()*Math.PI*2, sp=140+Math.random()*260; parts.push({kind:'spark',x:W/2,y:H/2,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,s:2.4+Math.random()*2.2,c:['#ffffff','#9be7c4','#ffd23f'][i%3],trail:[],ttl:0.9}); } }
+if(k==='clap'){ window.__clapBeat=-1; }
 sound(k);
 if(!raf) loop();
 }
@@ -1182,7 +1196,19 @@ ctx2.beginPath(); p.trail.forEach((q,i)=>{ i?ctx2.lineTo(q.x,q.y):ctx2.moveTo(q.
 ctx2.globalAlpha=a; ctx2.fillStyle=p.c;
 ctx2.beginPath(); ctx2.arc(p.x,p.y,Math.max(0.8,p.s*a),0,6.283); ctx2.fill();
 });
-if(k==='clap'){ parts.filter(p=>p.kind==='ring').forEach((p,i)=>{ const ph=((t*2.2+i*0.18)%1); ctx2.globalAlpha=fade*(1-ph)*0.8; ctx2.strokeStyle=p.c; ctx2.lineWidth=3.5*(1-ph); ctx2.beginPath(); ctx2.arc(W/2,H/2,p.s+ph*230,0,6.283); ctx2.stroke(); }); }
+if(k==='clap'){
+const period=0.72, bi=Math.floor(t/period), ph=(t%period)/period;
+if(bi!==window.__clapBeat){ window.__clapBeat=bi;
+for(let i=0;i<26;i++){ const a=Math.random()*Math.PI*2, sp=120+Math.random()*220;
+parts.push({kind:'spark',x:W/2,y:H/2,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,s:2.2+Math.random()*2.4,
+c:['#ffffff','#9be7c4','#ffd23f'][i%3],trail:[],ttl:0.75}); }
+}
+ctx2.globalAlpha=fade;
+const gap=90+ (1-Math.min(1,ph*1.6))*120;
+const sz=Math.min(W,H)*0.16;
+drawHand(ctx2, W/2-gap, H/2, sz, 1);
+drawHand(ctx2, W/2+gap, H/2, sz, -1);
+}
 ctx2.globalAlpha=fade;
 }
 else if(k==='stars'){ parts.forEach(p=>{ ctx2.fillStyle=p.c; ctx2.globalAlpha=fade*(0.55+0.45*Math.sin(t*9+p.tw)); star(ctx2,p.x,p.y,p.s,5); }); ctx2.globalAlpha=fade; }
@@ -1291,6 +1317,14 @@ return fetch('equations.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.
 .catch(()=>{ DATA=SAMPLE; return DATA; });
 }
 function nrm(s){ return String(s==null?'':s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim(); }
+function htmlEq(text){
+return tokens(text).map(t=>{
+const e=String(t.s).replace(/[&<>]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
+if(t.m==='sub') return '<sub>'+e+'</sub>';
+if(t.m==='small') return '<span class="stt">'+e+'</span>';
+return e;
+}).join('');
+}
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function paint(){
 const p=document.getElementById('paneEq'); if(!p) return;
@@ -1314,7 +1348,7 @@ return hay.indexOf(q)>=0;
 if(!arr.length){ body.innerHTML='<div class="curnone">مفيش معادلة بالاسم ده</div>'; return; }
 body.innerHTML=arr.map((it,i)=>
 '<div class="eqcard"><div class="eqt">'+esc(it.name||'')+'</div>'+
-'<div class="eqs" dir="ltr">'+esc(it.eq||'')+'</div>'+
+'<div class="eqs" dir="ltr">'+htmlEq(it.eq||'')+'</div>'+
 '<div class="eqm">'+esc([it.type,it.stage].filter(Boolean).join(' · '))+'</div>'+
 '<button class="copen" data-eq="'+i+'">حطيها على السبورة</button></div>').join('');
 body.querySelectorAll('[data-eq]').forEach(b=>{
