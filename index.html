@@ -918,6 +918,20 @@ background:#12434d;color:#ffd23f;font:800 13.5px system-ui,Tahoma,Arial,sans-ser
 .ltab{height:38px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);
 background:rgba(255,255,255,.06);color:#b9d6d9;font:800 12.5px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
 .ltab.active{background:#ffd23f;border-color:#ffd23f;color:#08222a}
+.mediaBar{flex-wrap:wrap; justify-content:center; max-width:calc(100vw - 24px); row-gap:6px}
+.mediaBar .mseek{width:96px}
+@media (max-width:520px){
+.mediaBar{left:8px; right:8px; transform:none; max-width:none; padding:6px 8px}
+.mediaBar button{min-width:30px; height:30px; font-size:12px; padding:0 6px}
+.mediaBar .mpage{min-width:48px}
+.mediaBar .mseek{width:72px}
+.mediaBar #mShare{padding:0 10px}
+}
+.expstage{grid-column:1/-1; margin:12px 0 2px; font:800 13px system-ui,Tahoma,Arial,sans-serif; color:#ffd23f;
+border-bottom:1px solid rgba(255,210,63,.25); padding-bottom:6px}
+.expdur{display:inline-block; margin-inline-start:6px; font:800 11px system-ui,Tahoma,Arial,sans-serif;
+color:#9be7c4; background:rgba(155,231,196,.12); border:1px solid rgba(155,231,196,.35);
+border-radius:8px; padding:1px 7px}
 </style>
 </head>
 <body>
@@ -4064,6 +4078,7 @@ dctx.fillStyle='#ffd23f'; dctx.fillRect(b.x+b.w+4-hs/2, b.y+b.h+4-hs/2, hs, hs);
 dctx.restore();
 if(typeof drawRotHandle==='function' && (state.selected.type==='tool'||state.selected.type==='image'||state.selected.type==='sticker')) drawRotHandle(dctx,state.selected);
 }
+try{ if(typeof updateShareChip==='function') updateShareChip(); }catch(e){}
 }
 let __fitCtx=null;
 function fitOnBoard(o){
@@ -4094,7 +4109,32 @@ o.y=Math.round(Math.min(Math.max((H-h)/2,M),Math.max(M,H-h-M)));
 }catch(e){}
 return o;
 }
-function pushFit(o){ fitOnBoard(o); pg().objects.push(o); return o; }const MINT='#9be7c4', YEL='#ffd23f', ORG='#ff6b35', SKY='#7dd3fc', PINK='#f9a8d4';
+function pushFit(o){ fitOnBoard(o); pg().objects.push(o); return o; }
+function updateShareChip(){
+let el=document.getElementById('shareChip');
+const o=state.selected;
+const show=!!(o&&o.type==='image'&&state.pages&&state.pages[state.cur]&&state.pages[state.cur].objects.indexOf(o)>=0);
+if(!show){ if(el) el.style.display='none'; return; }
+if(!el){
+el=document.createElement('button'); el.id='shareChip';
+el.style.cssText='position:fixed; left:50%; transform:translateX(-50%); bottom:96px; z-index:60;'+
+'border:0; border-radius:12px; padding:11px 18px; font:800 13px system-ui,Tahoma,Arial,sans-serif;'+
+'box-shadow:0 8px 22px rgba(0,0,0,.45); cursor:pointer';
+el.onclick=()=>{
+const t=state.selected; if(!t) return;
+t.share=!t.share;
+updateShareChip(); render();
+try{ pushHistory(); }catch(e){}
+try{ if(typeof studMirrorSend==='function'&&window.MIR&&MIR.on) studMirrorSend(); }catch(e){}
+try{ toast(t.share?'الطلاب هيشوفوا الصورة دلوقتي':'الصورة دي ليكي لوحدك'); }catch(e){}
+};
+document.body.appendChild(el);
+}
+el.style.display='block';
+el.textContent=o.share===true?'ظاهر للطلاب ✓':'ليا لوحدي';
+el.style.background=o.share===true?'#9be7c4':'#ff6b35';
+el.style.color=o.share===true?'#08222a':'#fff';
+}const MINT='#9be7c4', YEL='#ffd23f', ORG='#ff6b35', SKY='#7dd3fc', PINK='#f9a8d4';
 const svgHead='<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">';
 const STICKERS = {
 plantcell:{ label:'خلية نباتية', svg: svgHead
@@ -5437,7 +5477,7 @@ const lib=await loadPdfLib();
 const buf=await file.arrayBuffer();
 const pdf=await lib.getDocument({data:buf}).promise;
 MEDIA.pdf=pdf;
-pg().media={id:uid('m'),kind:'pdf',x:40,y:14,w:600,h:800,page:1,pages:pdf.numPages};
+pg().media={id:uid('m'),kind:'pdf',x:40,y:14,w:600,h:800,page:1,pages:pdf.numPages,share:false};
 ensureMedia(); await renderPdfPage(); pushHistory();
 toast('الكتاب اتفتح — ارسمي فوقه، والرسم بيتبع الصفحة');
 }catch(err){
@@ -5449,7 +5489,7 @@ openPdfFallback(file);
 function openPdfFallback(file){
 try{
 const url=URL.createObjectURL(file);
-pg().media={id:uid('m'),kind:'pdframe',x:40,y:14,w:Math.min(620,state.W-90),h:Math.min(720,state.H-40),src:url,interact:false};
+pg().media={id:uid('m'),kind:'pdframe',x:40,y:14,w:Math.min(620,state.W-90),h:Math.min(720,state.H-40),src:url,interact:false,share:false};
 ensureMedia(); render(); pushHistory();
 toast('فتحت الكتاب بعارض المتصفح — استخدمي «تفاعل» للتقليب، و«صورة للرسم» للكتابة فوقه');
 }catch(e){ toast('مش عارف أفتح الملف'); }
@@ -5457,7 +5497,7 @@ toast('فتحت الكتاب بعارض المتصفح — استخدمي «تف
 function openVideoFile(file){
 if(mediaDoc()) closeMedia(true);
 const src=URL.createObjectURL(file);
-pg().media={id:uid('m'),kind:'video',x:40,y:40,w:Math.min(640,state.W-80),h:Math.min(380,(state.W-80)*9/16),src:src,volatile:true,name:file&&file.name||''};
+pg().media={id:uid('m'),kind:'video',x:40,y:40,w:Math.min(640,state.W-80),h:Math.min(380,(state.W-80)*9/16),src:src,volatile:true,name:file&&file.name||'',share:false};
 ensureMedia(); pushHistory();
 toast('الفيديو اتحط — شغّليه من الشريط. ملاحظة: الفيديو مش بيتحفظ مع ملف السبورة');
 }
@@ -5481,6 +5521,14 @@ const m=mediaDoc(); if(!m) return;
 m.interact=!m.interact; applyInteract(); updateMediaBar();
 toast(m.interact?'تفاعل مع الكتاب: تقدر تقلّب الصفحات جوه الإطار':'رسم: القلم شغال فوق الكتاب');
 }
+function toggleShare(){
+const m=mediaDoc(); if(!m) return;
+m.share=!m.share;
+updateMediaBar();
+try{ if(typeof studMirrorSend==='function'&&MIR&&MIR.on) studMirrorSend(); }catch(e){}
+try{ pushHistory(); }catch(e){}
+toast(m.share?'الطلاب هيشوفوا ده دلوقتي':'ده ليكي لوحدك — الطلاب مش هيشوفوه');
+}
 function togglePlay(){ const v=MEDIA.vid; if(!v) return; if(v.paused) v.play(); else v.pause(); }
 function showMediaBar(){
 if(!MEDIA.bar){
@@ -5492,6 +5540,7 @@ b.innerHTML='<button data-a="prev" title="الصفحة السابقة">&#9664;</
 '<button data-a="zo" title="تصغير">&#8722;</button>'+
 '<button data-a="zi" title="تكبير">+</button>'+
 '<button data-a="interact" id="mInt" title="تفاعل/رسم">تفاعل</button>'+
+'<button data-a="share" id="mShare" class="mshare" title="هل الطلاب يشوفوا ده؟">ليا لوحدي</button>'+
 '<span class="msep" id="mPlaySep"></span>'+
 '<button data-a="play" id="mPlay" title="تشغيل/إيقاف">&#9654;</button>'+
 '<input type="range" id="mSeek" min="0" max="1000" value="0" class="mseek">'+
@@ -5508,6 +5557,7 @@ else if(a==='zi'||a==='zo'){ const f=a==='zi'?1.12:1/1.12; m.w*=f; m.h*=f; updat
 else if(a==='close') closeMedia();
 else if(a==='play') togglePlay();
 else if(a==='interact') toggleInteract();
+else if(a==='share') toggleShare();
 else if(a==='shot'){ toast('اعملي سكرين شوت للصفحة وارفعيها كخلفية، وبعدها ترسمي عليها'); $('#fileBg').click(); }
 });
 const s=$('#mSeek');
@@ -5526,6 +5576,10 @@ ib.textContent=m.interact?'رسم':'تفاعل';
 ib.style.background=m.interact?'rgba(255,210,63,.9)':'rgba(255,255,255,.07)';
 ib.style.color=m.interact?'#08222a':'#dbeef0'; }
 const sh=$('#mShot'); if(sh) sh.style.display=(isPdf||isVid)?'none':'inline-block';
+const sb=$('#mShare');
+if(sb){ sb.textContent=m.share?'ظاهر للطلاب':'ليا لوحدي';
+sb.style.background=m.share?'#9be7c4':'rgba(255,107,53,.85)';
+sb.style.color=m.share?'#08222a':'#fff'; }
 ['mPlay','mSeek','mTime','mPlaySep'].forEach(id=>{ const el=$('#'+id); if(el) el.style.display=isVid?(el.tagName==='INPUT'?'inline-block':'flex'):'none'; });
 }
 setInterval(()=>{
@@ -8592,6 +8646,7 @@ if(typeof drawBgImage==='function') drawBgImage(c,page);
 if(typeof drawWatermark==='function') drawWatermark(c,W,H);
 c.save(); c.beginPath(); c.rect(0,0,W,H); c.clip();
 page.objects.forEach(o=>{ if(o.type==='curtain') return;
+if(o.type==='image'&&o.share!==true) return;   /* الصور بتفضل خاصة لحد ما تشاركيها */
 if(typeof objectVisible==='function'&&!objectVisible(o)) return; drawObject(c,o); });
 c.restore();
 drawNotesTo(c);
@@ -8600,7 +8655,7 @@ return out.toDataURL('image/jpeg',q);
 function studMediaPayload(){
 try{
 const m=(typeof mediaDoc==='function')?mediaDoc():null;
-if(!m) return null;
+if(!m||m.share!==true) return null;
 const W=state.W||1, H=state.H||1;
 let name=m.name||'';
 if(!name){
@@ -8616,6 +8671,44 @@ const fx=cl(m.x/W), fy=cl(m.y/H);
 return {fx:+fx.toFixed(4), fy:+fy.toFixed(4), fw:+(cl(m.w/W)).toFixed(4), fh:+(cl(m.h/H)).toFixed(4),
 kind:m.kind||'file', name:String(name).slice(0,60), url:url};
 }catch(e){ return null; }
+}
+function studGotLost(st){
+try{ st.lost=(st.lost||0)+1; }catch(e){}
+const n=(st&&st.num)?('طالب رقم '+st.num):'طالب';
+toast(n+' مش فاهم — ممكن تسأليه');
+studRenderList&&studRenderList();
+const chip=document.getElementById('studStat');
+if(chip){ chip.textContent='إشارة: '+n+' مش فاهم'; }
+}
+function studGotBalance(st,eq){
+try{
+let m=document.getElementById('balChip');
+if(!m){
+m=document.createElement('div'); m.id='balChip';
+m.style.cssText='position:fixed; left:50%; transform:translateX(-50%); bottom:96px; z-index:70; display:flex; gap:8px; align-items:center;'+
+'background:#0b2a33; border:1px solid rgba(155,231,196,.4); border-radius:14px; padding:10px 12px; box-shadow:0 12px 30px rgba(0,0,0,.5);'+
+'font:800 12px system-ui,Tahoma,Arial,sans-serif; color:#dff6ef; max-width:calc(100vw - 24px)';
+document.body.appendChild(m);
+}
+m.innerHTML='<span style="direction:ltr">'+String(eq).slice(0,40)+'</span>';
+const b=document.createElement('button');
+b.textContent='حطيها على السبورة';
+b.style.cssText='border:0; border-radius:9px; padding:8px 12px; background:#ffd23f; color:#08222a; font:800 12px system-ui,Tahoma,Arial,sans-serif';
+b.onclick=()=>{
+try{
+pushFit({type:'text',text:eq,x:0,y:0,color:'#ffd23f',size:40});
+render(); pushHistory(); m.remove();
+toast('المعادلة اتحطت على السبورة');
+}catch(e){ toast('مش قادر أحطها'); }
+};
+m.appendChild(b);
+const x=document.createElement('button');
+x.textContent='×';
+x.style.cssText='border:0; border-radius:8px; padding:8px 10px; background:rgba(255,255,255,.1); color:#dff6ef; font:800 12px system-ui';
+x.onclick=()=>m.remove();
+m.appendChild(x);
+toast('طالب وزّن معادلة — دوسي «حطيها على السبورة»');
+}catch(e){ console.warn('balance chip',e); }
 }
 function studMirrorSend(){
 if(!MIR.on||!STUD.on) return;
@@ -8875,6 +8968,8 @@ STUD.focus=null; studFocusChip(); render(); studRenderList();
 }
 }
 function studOnData(st,d){
+if(d&&d.t==='lost'){ studGotLost(st); return; }
+if(d&&d.t==='balance'&&d.eq){ studGotBalance(st,d.eq); return; }
 if(!d||typeof d!=='object') return;
 st.lastSeen=Date.now();
 if(!st.live){ st.live=true; st.lost=false; studRenderList(); studSay(studSummary(),false); }
@@ -11942,10 +12037,22 @@ function clean(e){
 e=e||{};
 return {id:String(e.id||('x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6))),
 name:String(e.name||'').slice(0,80), url:String(e.url||'').slice(0,600),
-kind:(e.kind==='long'?'long':'exp')};
+kind:(e.kind==='long'?'long':'exp'),
+stage:(e.stage==='ابتدائي'||e.stage==='إعدادي'||e.stage==='ثانوي')?e.stage:'',
+topic:String(e.topic||'').slice(0,50), dur:String(e.dur||'').slice(0,10)};
 }
+const SEEDED_KEY='sb_exp_seeded_v1';
+const SEED=[{"s":"ابتدائي","t":"المادة وحالاتها","n":"تحوّلات حالات المادة","d":"2:01","u":"https://www.youtube.com/embed/qLE4k9uWP4k"},{"s":"ابتدائي","t":"التغيرات الكيميائية","n":"صدأ الحديد","d":"1:23","u":"https://www.youtube.com/embed/ad1nJCqeaEU"},{"s":"ابتدائي","t":"التغيرات الكيميائية","n":"تفاعل الخل مع بيكربونات الصوديوم","d":"1:53","u":"https://www.youtube.com/embed/AuwiKRMbj-s"},{"s":"ابتدائي","t":"النبات","n":"انتقال الماء في النبات (الكرفس)","d":"1:28","u":"https://www.youtube.com/embed/Yl4PO8oQcQM"},{"s":"ابتدائي","t":"النبات","n":"استجابة النبات للضوء","d":"1:05","u":"https://www.youtube.com/embed/LqFZq6lv2FE"},{"s":"ابتدائي","t":"الحرارة","n":"انتقال الحرارة بالتوصيل","d":"1:43","u":"https://www.youtube.com/embed/y9TJP-u129M"},{"s":"ابتدائي","t":"الحرارة","n":"التمدد الحراري","d":"1:53","u":"https://www.youtube.com/embed/D09mWGZ-REE"},{"s":"ابتدائي","t":"الكهرباء","n":"المواد الموصلة والمواد العازلة","d":"2:05","u":"https://www.youtube.com/embed/FJ8C1qC4zic"},{"s":"ابتدائي","t":"المغناطيس","n":"ماذا يجذب المغناطيس؟","d":"1:37","u":"https://www.youtube.com/embed/B5HlnWrsjiw"},{"s":"ابتدائي","t":"المغناطيس","n":"التجاذب والتنافر بين الأقطاب","d":"1:48","u":"https://www.youtube.com/embed/VSfiaRlPhU8"},{"s":"ابتدائي","t":"الضوء","n":"تكوّن الظل","d":"2:00","u":"https://www.youtube.com/embed/JvIsesS26gw"},{"s":"ابتدائي","t":"الضوء","n":"انكسار الضوء: خمس تجارب","d":"2:00","u":"https://www.youtube.com/embed/nH_z30jZc3A"},{"s":"ابتدائي","t":"الصوت","n":"اهتزاز المسطرة: مصدر الصوت","d":"0:41","u":"https://www.youtube.com/embed/j4B4iVNW0Ko"},{"s":"ابتدائي","t":"الماء والهواء","n":"الضغط الجوي","d":"1:00","u":"https://www.youtube.com/embed/8s2NeMM4fwk"},{"s":"إعدادي","t":"الخلية","n":"مشاهدة الخلايا تحت المجهر","d":"3:05","u":"https://www.youtube.com/embed/Rgxep1PP3M4"},{"s":"إعدادي","t":"الأنسجة","n":"زراعة الأنسجة النباتية","d":"2:32","u":"https://www.youtube.com/embed/RvpYKuT-yhQ"},{"s":"إعدادي","t":"التكاثر في النبات","n":"تراكيب التكاثر في النبات","d":"1:20","u":"https://www.youtube.com/embed/gs9YNZrp7TY"},{"s":"إعدادي","t":"الجهاز الهضمي","n":"هضم النشا باللعاب (الأميليز)","d":"1:16","u":"https://www.youtube.com/embed/Va1l9bPR1G4"},{"s":"إعدادي","t":"الجهاز التنفسي","n":"ماء الجير وهواء الزفير","d":"1:35","u":"https://www.youtube.com/embed/r3diXTRY8Mc"},{"s":"إعدادي","t":"الجهاز الدوري","n":"تشريح القلب","d":"3:44","u":"https://www.youtube.com/embed/4XK0e9Z-OxY"},{"s":"إعدادي","t":"الأسموزية والانتشار","n":"الأسموزية في درنة البطاطس","d":"2:36","u":"https://www.youtube.com/embed/xV5KgAsV7TE"},{"s":"إعدادي","t":"التفاعلات الكيميائية","n":"مؤشرات حدوث تفاعل كيميائي","d":"2:55","u":"https://www.youtube.com/embed/63fkHCc0uBo"},{"s":"إعدادي","t":"الأحماض والقواعد","n":"الأحماض والقواعد بكاشف الملفوف الأحمر","d":"3:48","u":"https://www.youtube.com/embed/QGoxnJ110iQ"},{"s":"إعدادي","t":"القوى والحركة","n":"الاحتكاك السكوني والاحتكاك الحركي","d":"1:27","u":"https://www.youtube.com/embed/Qd4dHf3RpGY"},{"s":"إعدادي","t":"الضغط","n":"قوة الضغط الجوي","d":"1:29","u":"https://www.youtube.com/embed/70ze24FQhvI"},{"s":"إعدادي","t":"العدسات","n":"تعيين قوة عدسة محدبة","d":"3:36","u":"https://www.youtube.com/embed/FRDpzQ1oVQ0"},{"s":"ثانوي","t":"الخلية والانقسام","n":"الانقسام المتساوي في قمة الجذر","d":"2:09","u":"https://www.youtube.com/embed/Fum1p4Nu0yc"},{"s":"ثانوي","t":"الوراثة","n":"استخلاص DNA من الفراولة","d":"2:08","u":"https://www.youtube.com/embed/hMVsVOyyhWQ"},{"s":"ثانوي","t":"الهرمونات","n":"عمل هرمون الأكسين في القمة النامية","d":"1:55","u":"https://www.youtube.com/embed/YNI3P_gDGLs"},{"s":"ثانوي","t":"المناعة","n":"الكشف عن فصائل الدم","d":"3:10","u":"https://www.youtube.com/embed/EueFC7yaM-Y"},{"s":"ثانوي","t":"الجهاز العصبي","n":"الانعكاس الشوكي","d":"1:45","u":"https://www.youtube.com/embed/aWVgPPT6G1c"},{"s":"ثانوي","t":"التمثيل الضوئي والتنفس الخلوي","n":"ربط البناء الضوئي بالتنفس الخلوي","d":"1:40","u":"https://www.youtube.com/embed/7ZHsiGV7CRc"},{"s":"ثانوي","t":"التفاعلات الكيميائية","n":"أثر مساحة السطح على معدل التفاعل","d":"1:26","u":"https://www.youtube.com/embed/tjdfta7_EgQ"},{"s":"ثانوي","t":"الاتزان الكيميائي","n":"مبدأ لوشاتيلييه في الاتزان","d":"3:20","u":"https://www.youtube.com/embed/tmoOAucSqY0"},{"s":"ثانوي","t":"الكشف عن الشقوق","n":"الكشف عن كاتيونات المجموعة الأولى","d":"2:28","u":"https://www.youtube.com/embed/hrtLs1WIgSM"},{"s":"ثانوي","t":"التحليل الكهربي","n":"التحليل الكهربائي","d":"3:06","u":"https://www.youtube.com/embed/AokWclkDJTo"},{"s":"ثانوي","t":"الحركة","n":"السقوط الحر","d":"1:26","u":"https://www.youtube.com/embed/ccAMgibqPLw"},{"s":"ثانوي","t":"الموجات","n":"التضاغط والتخلخل في الموجات","d":"1:41","u":"https://www.youtube.com/embed/8fLD6Dat9PU"},{"s":"ثانوي","t":"الكهرباء والمغناطيسية","n":"الحث الكهرومغناطيسي (تجربة فاراداي)","d":"1:34","u":"https://www.youtube.com/embed/QRW7yqsA3ug"},{"s":"ثانوي","t":"الضوء","n":"تحليل الضوء بالمنشور","d":"2:48","u":"https://www.youtube.com/embed/mtR-neTDjzU"}];
 function load(){
 try{ const raw=localStorage.getItem(KEY); if(raw){ const a=JSON.parse(raw); if(Array.isArray(a)) return a.map(clean); } }catch(e){}
+try{
+if(!localStorage.getItem(SEEDED_KEY)){
+const seeded=SEED.map(x=>clean({name:x.n,url:x.u,kind:'exp',stage:x.s,topic:x.t,dur:x.d}));
+localStorage.setItem(KEY,JSON.stringify(seeded));
+localStorage.setItem(SEEDED_KEY,'1');
+return seeded;
+}
+}catch(e){}
 return [];
 }
 let items=load();
@@ -12021,6 +12128,8 @@ m.innerHTML='<div class="card expcard"><div class="chead"><b id="expEditTitle"><
 '<input class="expinp" id="expUrl" type="url" inputmode="url" autocomplete="off" dir="ltr">'+
 '<div class="qzlabel">نوع الفيديو</div>'+
 '<div class="expkind" id="expKind"><button type="button" data-k="exp" class="on">تجربة قصيرة</button><button type="button" data-k="long">شرح طويل</button></div>'+
+'<div class="qzlabel">المرحلة</div>'+
+'<div class="expkind" id="expStage"><button type="button" data-s="" class="on">بدون</button><button type="button" data-s="ابتدائي">ابتدائي</button><button type="button" data-s="إعدادي">إعدادي</button><button type="button" data-s="ثانوي">ثانوي</button></div>'+
 '<div class="qzlabel">اللينك ينفع يوتيوب أو درايف أو أي فيديو على النت.</div>'+
 '</div>'+
 '<div class="qzfoot"><button class="btn" id="expCancel">إلغاء</button><button class="btn go" id="expSave">حفظ</button></div></div>';
@@ -12039,13 +12148,20 @@ const paint=()=>{ [...kb.querySelectorAll('button')].forEach(b=>b.classList.togg
 [...kb.querySelectorAll('button')].forEach(b=>{ b.onclick=()=>{ kind=b.dataset.k; paint(); }; });
 paint();
 }
+let stage=exp.stage||'';
+const sb=m.querySelector('#expStage');
+if(sb){
+const paintS=()=>{ [...sb.querySelectorAll('button')].forEach(b=>b.classList.toggle('on',(b.dataset.s||'')===stage)); };
+[...sb.querySelectorAll('button')].forEach(b=>{ b.onclick=()=>{ stage=b.dataset.s||''; paintS(); }; });
+paintS();
+}
 const save=m.querySelector('#expSave');
 save.onclick=()=>{
 const n=name.value.trim(), u=url.value.trim();
 if(!n){ toast('اكتبي اسم التجربة الأول'); try{ name.focus(); }catch(e){} return; }
 if(u && !/^https?:\/\//i.test(u)){ toast('اللينك لازم يبدأ بـ http'); return; }
-if(exp._new){ const it=clean({name:n,url:u,kind:kind}); items.push(it); }
-else { exp.name=n; exp.url=u; exp.kind=kind; }
+if(exp._new){ const it=clean({name:n,url:u,kind:kind,stage:stage}); items.push(it); }
+else { exp.name=n; exp.url=u; exp.kind=kind; exp.stage=stage; }
 persist(); hist(); m.classList.remove('open'); draw();
 toast(isNew?'اتضافت التجربة':'اتحفظ التعديل');
 };
@@ -12060,15 +12176,24 @@ add.className='expcardbtn add'; add.id='expAddTile';
 add.innerHTML='<div class="expaddbox"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>تجربة جديدة</span></div>';
 add.onclick=()=>editForm({_new:true,name:'',url:''},true);
 box.appendChild(add);
-items.slice().reverse().forEach(it=>{
+const STAGES=['ابتدائي','إعدادي','ثانوي',''];
+STAGES.forEach(st=>{
+const list=items.filter(it=>(it.stage||'')===st);
+if(!list.length) return;
+const h=document.createElement('div'); h.className='expstage';
+h.textContent=(st||'تجاربك')+' ('+list.length+')';
+box.appendChild(h);
+list.forEach(it=>{
 const c=document.createElement('div'); c.className='expitem';
 const open=document.createElement('button'); open.className='expopen';
 const host=hostOf(it.url);
 open.innerHTML='<span class="expico"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>'+
-'<span class="expname"></span><span class="exphost"></span>';
+'<span class="expname"></span><span class="expdur"></span><span class="exphost"></span>';
 open.querySelector('.expname').textContent=it.name||'تجربة';
-if(it.kind==='long'){ const bd=document.createElement('span'); bd.className='expbadge'; bd.textContent='شرح طويل'; open.insertBefore(bd,open.querySelector('.exphost')); }
-open.querySelector('.exphost').textContent=it.url?(host||'لينك'):'مفيش لينك لسه';
+const durEl=open.querySelector('.expdur');
+if(it.dur){ durEl.textContent='مدة الفيديو '+it.dur; } else { durEl.style.display='none'; }
+if(it.kind==='long'){ const bd=document.createElement('span'); bd.className='expbadge'; bd.textContent='شرح طويل'; open.insertBefore(bd,open.querySelector('.expdur')); }
+open.querySelector('.exphost').textContent=it.topic?it.topic:(it.url?(host||'لينك'):'مفيش لينك لسه');
 if(!it.url) c.classList.add('nolink');
 open.onclick=()=>{ if(!it.url){ toast('التجربة دي مفيش لها لينك — دوسي «تعديل»'); return; } player(it); };
 c.appendChild(open);
@@ -12086,8 +12211,9 @@ row.appendChild(ed); row.appendChild(del);
 c.appendChild(row);
 box.appendChild(c);
 });
+});
 const note=$('#expNote2');
-if(note) note.textContent=items.length?('عندك '+items.length+' تجربة. دوسي على التجربة يفتح الفيديو.'):'لسه مفيش تجارب. دوسي «تجربة جديدة» وحطي اسم التجربة ولينك الفيديو.';
+if(note) note.textContent=items.length?('عندك '+items.length+' تجربة جاهزة. دوسي على التجربة يفتح الفيديو.'):'لسه مفيش تجارب. دوسي «تجربة جديدة» وحطي اسم التجربة ولينك الفيديو.';
 }
 function undoDel(){
 if(!lastDel){ toast('مفيش حاجة أرجّعها'); return; }
