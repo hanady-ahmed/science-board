@@ -889,6 +889,18 @@ display:flex; flex-direction:column; align-items:center; justify-content:center;
 .tblgrid{grid-template-columns:repeat(18,44px)}
 .elcell b{font-size:15px}
 }
+.tblmodebtn{display:block;margin:0 auto 8px;min-height:42px;padding:0 18px;border-radius:12px;border:1.5px solid #ffd23f;
+background:#12434d;color:#ffd23f;font:800 13.5px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
+.tblmodebtn:active{transform:scale(.97)}
+.tblscroll.fit{overflow:hidden}
+.tblscroll.fit .tblgrid{grid-template-columns:repeat(18,minmax(0,1fr));width:100%;gap:2px}
+.tblscroll.fit .elcell{border-radius:4px;border-width:1px;padding:0}
+.tblscroll.fit .elcell b{font-size:clamp(5px,2.05vw,13px);letter-spacing:0}
+.tblscroll.fit .elcell .z{font-size:clamp(4px,1.25vw,9px);top:0;right:1px}
+.tblscroll.fit .elcell .m{display:none}
+.tblscroll.fit .elph{border-radius:4px}
+.tblscroll.fit .elph .phr{font-size:clamp(4px,1.15vw,8px)}
+.tblscroll.fit .elph b{font-size:clamp(5px,1.5vw,10px)}
 </style>
 </head>
 <body>
@@ -7444,6 +7456,28 @@ const INK='#08202a';
 const CAT_AR={'diatomic nonmetal':'لافلز ثنائي','polyatomic nonmetal':'لافلز متعدد','noble gas':'غاز نبيل',
 'alkali metal':'فلز قلوي','alkaline earth metal':'فلز قلوي أرضي','transition metal':'فلز انتقالي',
 'post-transition metal':'فلز بعد انتقالي','metalloid':'شبه فلز','lanthanide':'لانثانيد','actinide':'أكتينيد','unknown':'غير معروف'};
+let fit=false;
+function modeBtn(){
+const w=$('#tblGrid'); if(!w) return;
+let b=$('#tblMode');
+if(!b){
+b=document.createElement('button');
+b.id='tblMode'; b.className='tblmodebtn';
+const host=w.parentElement.parentElement||w.parentElement;
+host.insertBefore(b,host.firstChild);
+b.onclick=()=>{ fit=!fit; applyMode(); };
+}
+return b;
+}
+function applyMode(){
+const sc=$('#tblGrid')&&$('#tblGrid').parentElement;
+const b=$('#tblMode');
+if(sc) sc.classList.toggle('fit',fit);
+if(b) b.textContent=fit?'مقروء':'الجدول كله';
+const hint=document.querySelector('.tblhint');
+if(hint) hint.textContent=fit?'عشان تكبّري، استخدمي إصبعين على الشاشة':'اسحبي الجدول يمين وشمال عشان تشوفي كل العناصر';
+try{ localStorage.setItem('sb_tbl_fit',fit?'1':'0'); }catch(e){}
+}
 function wrap(){
 const g=$('#tblGrid'); if(!g) return null;
 let w=g.parentElement;
@@ -7479,6 +7513,8 @@ c.style.borderStyle='dashed';
 c.style.color=col;
 });
 legend(g);
+modeBtn();
+applyMode();
 const sc=$('#tblGrid')&&$('#tblGrid').parentElement;
 if(sc&&sc.classList.contains('tblscroll')&&!sc.dataset.pos){ sc.dataset.pos='1'; try{ sc.scrollLeft=0; }catch(e){} }
 }
@@ -7501,6 +7537,7 @@ function go(){
 if($('#tblGrid')&&$('#tblGrid').querySelector('.elcell')){ paint(); return; }
 if(tries++<40) setTimeout(go,150);
 }
+try{ fit=localStorage.getItem('sb_tbl_fit')==='1'; }catch(e){}
 document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#btnTable')){ tries=0; setTimeout(go,200); setTimeout(go,700); } },true);
 setInterval(()=>{ const m=$('#tableModal'); if(m&&m.classList.contains('open')){ const c=$('#tblGrid'); if(c&&c.querySelector('.elcell')&&!c.querySelector('.elcell').style.background) paint(); } },700);
 window.SB_TABLE={paint:paint};
