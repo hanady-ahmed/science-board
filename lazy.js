@@ -125,13 +125,31 @@ window.SB_SCIIMG={render:load,probe:probe};
 const F2='system-ui,Tahoma,Arial,sans-serif';
 let lib=null, loading=null, modal=null, doc=null, pageNo=1, scale=1.2, textCache=null, curUrl='', curLabel='';
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+const VER='6.5.438';
+function sources(){
+const local={lib:new URL('pdfjs/pdf.min.mjs',location.href).href,
+wrk:new URL('pdfjs/pdf.worker.min.mjs',location.href).href};
+return [local,
+{lib:'https://cdn.jsdelivr.net/npm/pdfjs-dist@'+VER+'/build/pdf.min.mjs',
+wrk:'https://cdn.jsdelivr.net/npm/pdfjs-dist@'+VER+'/build/pdf.worker.min.mjs'},
+{lib:'https://unpkg.com/pdfjs-dist@'+VER+'/build/pdf.min.mjs',
+wrk:'https://unpkg.com/pdfjs-dist@'+VER+'/build/pdf.worker.min.mjs'}];
+}
 function loadLib(){
 if(lib) return Promise.resolve(lib);
 if(loading) return loading;
-loading=import(new URL('pdfjs/pdf.min.mjs', location.href).href).then(function(m){
-try{ m.GlobalWorkerOptions.workerSrc=new URL('pdfjs/pdf.worker.min.mjs', location.href).href; }catch(e){}
+const list=sources();
+loading=(async function(){
+let last=null;
+for(const src of list){
+try{
+const m=await import(src.lib);
+try{ m.GlobalWorkerOptions.workerSrc=src.wrk; }catch(e){}
 lib=m; return m;
-}).catch(function(e){ loading=null; throw e; });
+}catch(e){ last=e; }
+}
+throw last||new Error('pdf lib');
+})().catch(function(e){ loading=null; throw e; });
 return loading;
 }
 function shell(url,label){
