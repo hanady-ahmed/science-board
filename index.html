@@ -680,6 +680,15 @@ body[data-theme="light"] .backbtn{background:#f4f8fa; border-color:#cbd5e1; colo
 .rgt{flex:1;color:#9fb7bd;font:700 11.5px system-ui,Tahoma,Arial,sans-serif}
 .curnone{color:#dff6ef;font:700 13px system-ui,Tahoma,Arial,sans-serif;padding:14px;border:1.5px dashed #1d5b68;border-radius:10px;line-height:1.9}
 .curretry{background:#ffd23f;color:#08222a;border:0;border-radius:10px;padding:9px 16px;font:800 13px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
+.synstat{display:flex;align-items:center;color:#dff6ef;font:800 13px system-ui,Tahoma,Arial,sans-serif;background:#0d3540;border:1.5px solid #1d5b68;border-radius:10px;padding:9px 12px;margin:8px 0 6px}
+.synrow{display:flex;gap:8px;margin:10px 0}
+.synb{background:#12434d;color:#9be7c4;border:1.5px solid #9be7c4;border-radius:10px;padding:9px 16px;font:800 13px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
+.synb.go{background:#ffd23f;color:#08222a;border-color:#ffd23f}
+.synlbl{display:block;color:#9fb7bd;font:700 11.5px system-ui,Tahoma,Arial,sans-serif;margin:10px 0 4px}
+.synin{width:100%;background:#08222a;border:1.5px solid #1d5b68;border-radius:10px;color:#dff6ef;padding:9px 12px;font:700 13px system-ui,Tahoma,Arial,sans-serif;box-sizing:border-box}
+.synder{background:#0d3540;border:1.5px dashed #1d5b68;border-radius:10px;padding:8px 12px;margin-top:12px;color:#9be7c4;font:800 12.5px system-ui,Tahoma,Arial,sans-serif}
+.synol{margin:8px 16px 4px 0;color:#dff6ef;font:700 12.5px system-ui,Tahoma,Arial,sans-serif;line-height:2}
+.synol li{margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -9588,6 +9597,256 @@ function openCurric(){
 if(window.SB_LESSONS&&window.SB_LESSONS.open) window.SB_LESSONS.open('cur');
 }
 window.SB_CURRIC={open:openCurric, render:function(){ load(); }, data:function(){ return D; }};
+})();(function(){
+const F2='system-ui,Tahoma,Arial,sans-serif';
+const CK='sb_sync_cfg', MK='sb_sync_meta', DK='sb_sync_dirty';
+let cfg={}, meta={v:1,items:{}}, dirty={};
+let st='off', lastAt=0, busy=false, deb=null, panel=null;
+function $(s){ return document.querySelector(s); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function readJSON(k,def){ try{ const v=JSON.parse(localStorage.getItem(k)||'null'); return v==null?def:v; }catch(e){ return def; } }
+function writeJSON(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function devName(){
+const ua=navigator.userAgent||'';
+return /iPhone|Android.*Mobile|iPad|Mobile Safari/i.test(ua)?'الفون':'اللابتوب';
+}
+function loadCfg(){ cfg=readJSON(CK,{}); if(!cfg.dev) cfg.dev=devName(); }
+function saveCfg(){ writeJSON(CK,cfg); }
+function loadMeta(){ meta=readJSON(MK,{v:1,items:{}}); if(!meta.items) meta.items={}; }
+function saveMeta(){ writeJSON(MK,meta); }
+function loadDirty(){ dirty=readJSON(DK,{}); }
+function saveDirty(){ writeJSON(DK,dirty); }
+function fmtTime(ts){ try{ return new Date(ts).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'}); }catch(e){ return ''; } }
+function jsonp(url,ms){
+return new Promise((res,rej)=>{
+const cb='sbCB'+Math.random().toString(36).slice(2)+Date.now().toString(36);
+const s=document.createElement('script');
+let done=false;
+function fin(ok,val){ if(done) return; done=true; try{ delete window[cb]; }catch(e){ window[cb]=undefined; } try{ s.remove(); }catch(e){} ok?res(val):rej(val); }
+window[cb]=d=>fin(true,d);
+s.onerror=()=>fin(false,new Error('NET'));
+s.src=url+(url.indexOf('?')<0?'?':'&')+'callback='+cb+'&t='+Date.now();
+document.head.appendChild(s);
+setTimeout(()=>fin(false,new Error('TIMEOUT')), ms||16000);
+});
+}
+function qs(o){ return Object.keys(o).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(o[k])).join('&'); }
+function api(params){ return jsonp(cfg.url+'?'+qs(params)); }
+function post(obj){
+return fetch(cfg.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj),redirect:'follow'});
+}
+async function waitRev(id,before,at){
+for(let i=0;i<10;i++){
+await new Promise(r=>setTimeout(r,i<3?500:1200));
+try{
+const L=await api({op:'list'});
+const it=(L.items||[]).find(x=>x.id===id);
+if(it&&it.rev>before&&(!at||it.at===at)) return it.rev;
+}catch(e){}
+}
+return 0;
+}
+function baseName(n){ return String(n||'درس').replace(/\s*\(نسخة[^)]*\)\s*$/,'').trim()||'درس'; }
+function copyName(n){
+let t=''; try{ t=new Date().toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'}); }catch(e){}
+return baseName(n)+' (نسخة '+t+')';
+}
+function adopt(id,name,doc,at){
+const a=lsnIdx();
+if(!a.some(x=>x.id===id)){ a.unshift({id:id,name:name||'درس',at:at||Date.now()}); lsnSetIdx(a); }
+lsnWrite(id,doc);
+}
+function dropLocal(id){
+try{ lsnDrop(id); }catch(e){}
+lsnSetIdx(lsnIdx().filter(x=>x.id!==id));
+if(lsnCur()===id){
+const a=lsnIdx();
+if(a.length){ lsnSetCur(a[0].id); const d=lsnRead(a[0].id); if(d) applyDoc(d); }
+else { const nid=lsnCreate(lsnDateName(), doc()); applyDoc(doc()); }
+}
+}
+async function syncNow(manual){
+if(!cfg.url){ if(manual) openPanel(); return; }
+if(busy) return;
+busy=true; setState('busy');
+let failed=false;
+try{
+const L=await api({op:'list'});
+const items=L.items||[];
+const remote={}; items.forEach(it=>remote[it.id]=it);
+let local=lsnIdx();
+const ids0=local.map(x=>x.id);
+const pendDel=Object.keys(meta.items).filter(id=>{
+if(ids0.indexOf(id)>=0) return false;
+const r=remote[id];
+if(!r) return true;
+if(r.del) return true;
+return (r.rev||0)<=(meta.items[id].rev||0);
+});
+for(const it of items){
+if(pendDel.indexOf(it.id)>=0) continue;
+const l=local.find(x=>x.id===it.id);
+const m=meta.items[it.id]||{rev:0};
+if(it.del){
+if(l&&!dirty[it.id]){ dropLocal(it.id); delete meta.items[it.id]; local=lsnIdx(); }
+continue;
+}
+if(!l){
+const g=await api({op:'get',id:it.id});
+if(g&&g.doc){ adopt(it.id,it.name,g.doc,it.at); meta.items[it.id]={rev:it.rev,at:it.at}; local=lsnIdx(); }
+continue;
+}
+if(it.rev>(m.rev||0)){
+const g=await api({op:'get',id:it.id});
+if(!g||!g.doc) continue;
+if(dirty[it.id]){
+const localAt=dirty[it.id]||0;
+if(localAt>=(it.at||0)){
+lsnCreate(copyName(it.name), g.doc);
+} else {
+lsnCreate(copyName(l.name), lsnRead(it.id));
+adopt(it.id,it.name,g.doc,it.at);
+delete dirty[it.id];
+}
+} else {
+adopt(it.id,it.name,g.doc,it.at);
+}
+meta.items[it.id]={rev:it.rev,at:it.at};
+}
+}
+for(const id of pendDel){
+try{ await post({op:'del',id:id,at:Date.now()}); delete meta.items[id]; }catch(e){}
+}
+local=lsnIdx();
+for(const l of local){
+const id=l.id;
+const isNew=!meta.items[id];
+if(!dirty[id]&&!isNew) continue;
+const d=lsnRead(id); if(!d){ delete dirty[id]; continue; }
+const at=dirty[id]||Date.now();
+const before=(meta.items[id]||{}).rev||0;
+try{ await post({op:'put',id:id,name:l.name,at:at,doc:d}); }catch(e){ throw new Error('POST'); }
+const rev=await waitRev(id,before,at);
+if(!rev) throw new Error('VERIFY');
+meta.items[id]={rev:rev,at:at};
+delete dirty[id];
+}
+saveMeta(); saveDirty();
+lastAt=Date.now(); cfg.last=lastAt; saveCfg();
+setState('ok');
+}catch(e){
+failed=true;
+console.warn('sync failed:',e&&e.message);
+setState('off');
+}
+busy=false;
+if(panel) paintPanel();
+return !failed;
+}
+function setState(s){ st=s; const b=$('#btnSync'); if(!b) return;
+const sp=b.querySelector('span');
+if(s==='busy'){ if(sp) sp.textContent='بزامن…'; b.style.borderColor='#ffd23f'; }
+else if(s==='ok'){ if(sp) sp.textContent='متزامن'; b.style.borderColor='#9be7c4'; }
+else if(s==='off'&&cfg.url){ if(sp) sp.textContent='مش متصل'; b.style.borderColor='#ff6b35'; }
+else { if(sp) sp.textContent='مزامنة'; b.style.borderColor=''; }
+}
+function tick(){ if(cfg.url&&!busy) syncNow(false); }
+function scheduleSync(ms){
+clearTimeout(deb);
+deb=setTimeout(()=>{ if(cfg.url&&!busy) syncNow(false); }, ms||6000);
+}
+function statusLine(){
+if(!cfg.url) return 'المزامنة مقفولة. الصقي لينك التطبيق اللي هتعمليه في جوجل وابدأي.';
+if(st==='busy') return 'جاري المزامنة…';
+if(st==='off') return 'مش قادر أوصل بالخدمة. الشغل محفوظ عندك، وهجرّب تاني لوحدي.';
+if(lastAt) return 'متزامن — آخر مزامنة '+fmtTime(lastAt);
+return 'متصل. اضغطي «زامن دلوقتي».';
+}
+function paintPanel(){
+const p=panel; if(!p) return;
+const s=p.querySelector('#synState'); if(s) s.textContent=statusLine();
+const d=p.querySelector('#synDot'); if(d){ d.style.background = (!cfg.url?'#6d8b92': st==='ok'?'#9be7c4': st==='busy'?'#ffd23f':'#ff6b35'); }
+const u=p.querySelector('#synUrl'); if(u&&document.activeElement!==u) u.value=cfg.url||'';
+const n=p.querySelector('#synDev'); if(n&&document.activeElement!==n) n.value=cfg.dev||'';
+const dv=p.querySelector('#synDirty'); if(dv) dv.textContent = Object.keys(dirty).length? ('فيه '+Object.keys(dirty).length+' درس لسه هيترفع') : '';
+}
+function openPanel(){
+if(panel){ panel.remove(); panel=null; }
+panel=document.createElement('div');
+panel.className='modal';
+panel.innerHTML='<div class="card" style="width:min(520px,94vw)"><div style="padding:14px 16px">'+
+'<div class="chead"><b>مزامنة بين الأجهزة</b><button class="x" data-a="close">&#10005;</button></div>'+
+'<div class="synstat"><span id="synDot" style="width:10px;height:10px;border-radius:50%;display:inline-block;margin-left:8px"></span><span id="synState"></span></div>'+
+'<div id="synDirty" style="min-height:18px;color:#9be7c4;font:800 12px '+F2+';margin:2px 0 0"></div>'+
+'<div class="synrow"><button id="synNow" class="synb">زامن دلوقتي</button></div>'+
+'<label class="synlbl" for="synUrl">لينك التطبيق (بينتهي بـ exec)</label>'+
+'<input id="synUrl" class="synin" dir="ltr" placeholder="https://script.google.com/macros/s/…/exec">'+
+'<label class="synlbl" for="synDev">اسم الجهاز</label>'+
+'<input id="synDev" class="synin" placeholder="اللابتوب">'+
+'<div class="synrow"><button id="synSave" class="synb go">اربط الجهاز</button><button id="synOff" class="synb">افصل</button></div>'+
+'<div class="hint" style="margin-top:10px;line-height:1.9">المزامنة بتخلي نفس الدروس على الفون واللابتوب. لو جهازين اتغيّروا في نفس الدرس قبل ما يتزامنوا، الاتنين بيتحفظوا: واحد بيفضل مكانه والتاني بيتحفظ كدرس جديد اسمه «اسم الدرس (نسخة الوقت)». مفيش درس بيضيع.</div>'+
+'<details class="syndet"><summary>إزاي أظبطها؟ (مرة واحدة)</summary>'+
+'<ol class="synol">'+
+'<li>افتحي <span dir="ltr">script.google.com</span> واعملي مشروع جديد.</li>'+
+'<li>امسحي الكود اللي فيه والصقي الكود اللي وصلك مني.</li>'+
+'<li>نشر ← نشر كتطبيق ويب ← «Anyone» ← نشر، ووافقي على الأذونات.</li>'+
+'<li>انسخي اللينك اللي بينتهي بـ <span dir="ltr">/exec</span> وحطيه فوق واضغطي «اربط الجهاز».</li>'+
+'<li>على الجهاز التاني: افتحي نفس السبورة، والصقي نفس اللينك مرة واحدة.</li>'+
+'</ol></details>'+
+'</div></div>';
+document.body.appendChild(panel);
+requestAnimationFrame(()=>panel.classList.add('open'));
+const box=panel;
+box.addEventListener('click',e=>{
+if(e.target.dataset.a==='close'){ box.classList.remove('open'); setTimeout(()=>{ try{ box.remove(); }catch(e){} },220); panel=null; return; }
+if(e.target.id==='synNow'){ syncNow(true); }
+if(e.target.id==='synSave'){
+const u=(box.querySelector('#synUrl').value||'').trim();
+const n=(box.querySelector('#synDev').value||'').trim();
+if(!/^https:\/\/script\.google\.com\//.test(u)&&!/^https:\/\/script\.googleusercontent\.com\//.test(u)){ toast('اللينك لازم يكون لينك تطبيق جوجل اللي بينتهي بـ exec'); return; }
+cfg.url=u; cfg.dev=n||devName(); saveCfg();
+toast('اتربط. هجرّب أوصل دلوقتي');
+syncNow(true);
+}
+if(e.target.id==='synOff'){
+cfg.url=''; cfg.dev=cfg.dev||devName(); saveCfg(); setState('off'); paintPanel();
+toast('المزامنة اتقفلت على الجهاز ده');
+}
+});
+paintPanel();
+}
+function installButton(){
+const bl=document.getElementById('btnLessons'); if(!bl||document.getElementById('btnSync')) return;
+const b=document.createElement('button');
+b.className=bl.className; b.id='btnSync'; b.title='مزامنة بين الفون واللابتوب';
+b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4.5 10a7.5 7.5 0 0112.6-4.3"/><path d="M17.6 3.2v3.1h-3.1"/><path d="M19.5 14a7.5 7.5 0 01-12.6 4.3"/><path d="M6.4 20.8v-3.1h3.1"/></svg><span>مزامنة</span>';
+bl.parentNode.insertBefore(b, bl.nextSibling);
+b.onclick=openPanel;
+setState(cfg.url?'ok':'off');
+if(cfg.url) setState('off');
+}
+function touch(id){
+if(!id) return;
+dirty[id]=Date.now(); saveDirty();
+if(cfg.url) scheduleSync(6000);
+}
+loadCfg(); loadMeta(); loadDirty();
+try{
+const _auto=window.doAutosave;
+if(typeof _auto==='function'){
+window.doAutosave=function(){
+const r=_auto.apply(this,arguments);
+try{ touch(lsnCur()); }catch(e){}
+return r;
+};
+}
+}catch(e){}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',installButton);
+else installButton();
+setTimeout(installButton,1200);
+setTimeout(()=>{ if(cfg.url) syncNow(false); },3000);
+setInterval(tick,90000);
+window.SB_SYNC={open:openPanel, now:syncNow, state:()=>st, cfg:()=>cfg, meta:()=>meta, dirty:()=>dirty, touch:touch, sync:syncNow};
 })();
 </script>
 </body>
