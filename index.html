@@ -1310,9 +1310,12 @@ background:rgba(255,255,255,.05); border-radius:9px; font:700 12px system-ui,Tah
             </div>
             <div class="studqr-note" id="studQrNote"></div>
             <div class="btnrow" style="margin-top:8px">
+              <button class="btn go" id="studSend">ابعتي اللينك</button>
+              <button class="btn" id="studCopyLink">انسخي اللينك</button>
               <button class="btn" id="studCopy">انسخي التعليمات</button>
               <button class="btn" id="studNew">كود جديد</button>
             </div>
+            <div class="lbl" style="margin-top:6px">الكود ثابت ومحفوظ — مش لازم تبعتيه كل حصة، أول مرة بس. والطالب بيدخل تاني لوحده من غير ما يكتب حاجة.</div>
             <div class="lbl" style="margin-top:6px">الكود ده محفوظ على جهازك — هيظهر هو هو كل حصة. غيّريه بس لو عايزة كود مختلف.</div>
           </div>
           <div class="studstat" id="studStat"></div>
@@ -9132,11 +9135,32 @@ const txt='سبورة أ. هنادي — كود الدرس: '+STUD.code+'\n'+
 try{ navigator.clipboard.writeText(txt); toast('التعليمات اتنسخت'); }
 catch(e){ toast('مش قادر أنسخ — اكتبي الكود: '+STUD.code); }
 }
+function studParentText(){
+const t=studQrTarget();
+if(!t) return '';
+return 'سبورة العلوم — أ. هنادي أحمد.\nافتح اللينك ده وهتدخل على طول من غير ما تكتب أي حاجة:\n'+t;
+}
+function studSendLink(){
+const t=studQrTarget();
+if(!t){ toast('حطي لينك صفحة الطالب الأول (فوق)'); return; }
+const url='https://wa.me/?text='+encodeURIComponent(studParentText());
+try{ window.open(url,'_blank','noopener'); }catch(e){}
+toast('هتفتح واتساب بالرسالة جاهزة');
+}
+function studCopyLink(){
+const t=studQrTarget();
+if(!t){ toast('حطي لينك صفحة الطالب الأول (فوق)'); return; }
+try{
+navigator.clipboard.writeText(t).then(()=>toast('اللينك اتنسخ — حطيه في أي مكان'))
+.catch(()=>toast('مش قادر أنسخ — اللينك: '+t));
+}catch(e){ toast('مش قادر أنسخ — اللينك: '+t); }
+}
 $('#studToggle').onclick=()=>{ STUD.on?studStop():studStart(); };
 { const sb=$('#studBal'); if(sb) sb.onclick=()=>studBalSet(!ASK.balOk); }
 $('#studLock').onclick=()=>studLock();
 $('#studNew').onclick=()=>{ studClearCode(); if(!STUD.on){ studStart(); return; } studStop(); setTimeout(studStart,150); };
 $('#studCopy').onclick=studInstructions;
+{ const a=$('#studSend'); if(a) a.onclick=studSendLink; const b=$('#studCopyLink'); if(b) b.onclick=studCopyLink; }
 $('#studLinkSave').onclick=()=>{
 const v=$('#studLink').value.trim();
 if(v&&!/^https?:\/\//i.test(v)){ toast('اللينك لازم يبدأ بـ https://'); return; }
