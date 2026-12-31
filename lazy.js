@@ -1778,8 +1778,10 @@ st.lastSeen=Date.now();
 if(!st.live){ st.live=true; st.lost=false; studRenderList(); studSay(studSummary(),false); }
 if(d.t==='ping'){ try{ st.conn.send({t:'pong'}); }catch(e){} return; }
 if(d.t==='pong') return;
+if(d.t==='who'&&d.name){ st.realName=String(d.name).trim().slice(0,24); studNameToRoster(st); studRenderList(); return; }
 if(d.t==='hi'){
 st.ready=true; st.live=true;
+if(d.name){ st.realName=String(d.name).trim().slice(0,24); studNameToRoster(st); }
 [...STUD.conns.values()].forEach(o=>{
 if(o!==st&&!o.live&&o.name===st.name){ try{ o.conn.close(); }catch(e){} STUD.conns.delete(o.sid); }
 });
@@ -1845,17 +1847,31 @@ $('#studLock').textContent=STUD.locked?'افتحي الكتابة تاني':'ق�
 $('#studLock').classList.toggle('on',STUD.locked);
 toast(STUD.locked?'الكتابة عند الطلاب اتقفلت':'الكتابة اتفتحت للطلاب');
 }
+function studNameToRoster(st){
+if(!st||!st.realName) return;
+const box=document.getElementById('namesBox'); if(!box) return;
+const cur=box.value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
+if(cur.indexOf(st.realName)>=0){ st.rosterName=st.realName; return; }
+let nm=st.realName, i=2;
+while(cur.indexOf(nm)>=0){ nm=st.realName+' ('+(i++)+')'; }
+cur.push(nm);
+box.value=cur.join('\n');
+st.rosterName=nm;
+try{ if(typeof syncNames==='function') syncNames(); }catch(e){}
+try{ if(typeof renderNamesCount==='function') renderNamesCount(); }catch(e){}
+}
 function studRenderList(){
 const box=$('#studList'); if(!box) return;
 const all=[...STUD.conns.values()].sort((a,b)=>a.joined-b.joined);
 if(!all.length){ box.innerHTML='<div class="studempty">مفيش طلاب دخلوا لسه.</div>'; return; }
 const seen={};
-all.forEach(st=>{ seen[st.name]=(seen[st.name]||0)+1; });
+all.forEach(st=>{ const k=(st.realName||st.name); seen[k]=(seen[k]||0)+1; });
 const used={};
 box.innerHTML=all.map(st=>{
 const focus=(STUD.focus===st.sid);
-let label=st.name;
-if(seen[st.name]>1){ used[st.name]=(used[st.name]||0)+1; label=st.name+' '+used[st.name]; }
+let label=(st.realName||st.name);
+const key=(st.realName||st.name);
+if(seen[key]>1){ used[key]=(used[key]||0)+1; label=key+' '+used[key]; }
 return '<div class="strow'+(st.live?'':' off')+(focus?' focus':'')+'">'+
 '<span class="sdot" style="background:'+st.color+'"></span>'+
 '<b>'+label.replace(/[<>&]/g,'')+'</b>'+

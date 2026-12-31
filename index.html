@@ -286,7 +286,7 @@ border:1px solid rgba(255,255,255,.14); border-radius:12px; padding:3px 4px; hei
 font-size:16px;font-weight:800;border-radius:8px;cursor:pointer}
 .zoom button:hover{background:rgba(255,255,255,.14)}
 .zoom span{font-size:11px;font-weight:800;color:#b9d6d9;min-width:38px;text-align:center}
-.modal{position:fixed; inset:0; background:rgba(3,15,19,.55); z-index:40; display:none;
+.modal{position:fixed; inset:0; background:rgba(3,15,19,.55); z-index:120; display:none;
 align-items:center; justify-content:center; padding:20px}
 .modal.open{display:flex}
 .card{width:min(720px,96vw); max-height:90vh; overflow:auto; background:var(--panel);
@@ -1147,6 +1147,11 @@ padding:6px 10px;font:700 11px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
 .curpctog.on{color:#ffd23f;border-color:#ffd23f}
 #tStart,#tPause,#tReset,#swGo,#swReset{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #tPause:disabled{opacity:.45}
+body:has(.modal.open) #shareChip,
+body:has(.modal.open) #btnSaveSticker,
+body:has(.modal.open) #toastStack{ display:none !important; }
+#tStart,#tPause,#tReset{min-height:46px;font-size:14px;user-select:none;-webkit-user-select:none}
+#tPause.off{opacity:.45}
 </style>
 </head>
 <body>
@@ -2042,7 +2047,8 @@ function pushFit(o){ fitOnBoard(o); pg().objects.push(o); return o; }
 function updateShareChip(){
 let el=document.getElementById('shareChip');
 const o=state.selected;
-const show=!!(o&&o.type==='image'&&state.pages&&state.pages[state.cur]&&state.pages[state.cur].objects.indexOf(o)>=0);
+const modalOpen=!!document.querySelector('.modal.open');
+const show=!modalOpen&&!!(o&&o.type==='image'&&state.pages&&state.pages[state.cur]&&state.pages[state.cur].objects.indexOf(o)>=0);
 if(!show){ if(el) el.style.display='none'; return; }
 if(!el){
 el=document.createElement('button'); el.id='shareChip';
@@ -2842,8 +2848,7 @@ renderClock();
 function timerLabels(){
 const g=$('#tStart'), pz=$('#tPause'), r=$('#tReset');
 if(g) g.textContent = timer.running ? 'شغال…' : ((timer.left>0 && timer.left<(timer.total||300)) ? 'كمّلي' : 'ابدأ');
-if(pz){ pz.disabled = !timer.running; pz.style.opacity = timer.running?'':' .45'; }
-if(r) r.disabled = false;
+if(pz){ pz.classList.toggle('off', !timer.running); pz.removeAttribute('disabled'); }
 }
 function startTimer(){ if(timer.running) return; timer.running=true; timer.id=setInterval(tick,100); timerLabels(); }
 function pauseTimer(){ timer.running=false; if(timer.id){ clearInterval(timer.id); timer.id=null; } renderClock(); timerLabels(); }
@@ -2851,8 +2856,8 @@ function setTimer(sec){ pauseTimer(); timer.total=sec; timer.left=sec; renderClo
 function bindTimerUI(){
 const g=$('#tStart'), pz=$('#tPause'), r=$('#tReset');
 if(g) g.onclick=()=>{ if(timer.left<=0) timer.left=timer.total||300; startTimer(); };
-if(pz) pz.onclick=pauseTimer;
-if(r) r.onclick=()=>setTimer(timer.total||300);
+if(pz){ pz.onclick=()=>{ if(timer.running) pauseTimer(); }; pz.addEventListener('pointerup',()=>{ if(timer.running) pauseTimer(); }); }
+if(r){ const rs=()=>setTimer(timer.total||300); r.onclick=rs; r.addEventListener('pointerup',rs); }
 timerLabels();
 }
 bindTimerUI();
