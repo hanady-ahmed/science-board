@@ -8812,18 +8812,29 @@ sc.src=url; sc.onload=()=>res(true); sc.onerror=()=>rej(new Error('مكتبة ا
 document.head.appendChild(sc);
 });
 }
+const STUD_PAGE_DEFAULT='https://hanady-ahmed.github.io/science-board/student.html';
+function fixStudentUrl(u){
+const t=String(u||'').trim();
+if(!t) return '';
+return t.replace(/student-board\.html/gi,'student.html');
+}
 function studPageUrl(){
-const link=studSavedLink().trim();
-if(link) return link;
+const saved=fixStudentUrl(studSavedLink());
+if(saved) return saved;
 try{
 const u=new URL(location.href);
 if(u.protocol==='file:'){
 u.hash=''; u.search='';
-u.pathname=u.pathname.replace(/[^/]*$/,'student-board.html');
+u.pathname=u.pathname.replace(/[^/]*$/,'student.html');
+return u.href;
+}
+if(u.protocol==='http:'||u.protocol==='https:'){
+u.hash=''; u.search='';
+u.pathname=u.pathname.replace(/[^/]*$/,'student.html');
 return u.href;
 }
 }catch(e){}
-return '';
+return STUD_PAGE_DEFAULT;
 }
 function studQrTarget(){
 const base=studPageUrl();
@@ -9130,7 +9141,7 @@ function studInstructions(){
 const link=studPageUrl();
 const txt='سبورة أ. هنادي — كود الدرس: '+STUD.code+'\n'+
 (link?('افتحي اللينك: '+link+(link.indexOf('?')>=0?'&':'?')+'code='+STUD.code+'\n'):'')+
-'أو افتحي ملف student-board.html وصوّري كود الـQR بكاميرا التلفون — هتدخلي على طول.\n'+
+'أو افتحي ملف student.html وصوّري كود الـQR بكاميرا التلفون — هتدخلي على طول.\n'+
 'مش محتاجة تكتبي اسمك ولا الكود، بتاخدي رقم على طول.';
 try{ navigator.clipboard.writeText(txt); toast('التعليمات اتنسخت'); }
 catch(e){ toast('مش قادر أنسخ — اكتبي الكود: '+STUD.code); }
