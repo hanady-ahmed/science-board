@@ -85,6 +85,8 @@
   #balOut .good{color:#9be7c4}
   #balOut .big{font-size:15px; margin-top:8px}
   #tools{flex-wrap:wrap}
+  body.waiting #tools{display:none!important}
+  body.waiting #colors{display:none}
   #tools .tb{flex:0 0 auto}
   #waitSpin{margin:0 auto 14px}
   .spin{width:44px; height:44px; border-radius:50%; border:4px solid rgba(155,231,196,.22); border-top-color:#9be7c4;
@@ -193,8 +195,10 @@ const K_CODE='sb_code';
 
 function chip(t,ok){ const c=$('#chip'); c.textContent=t; c.className=ok?'ok':''; }
 function waitMsg(t){ $('#waitMsg').textContent=t||''; }
-function showWait(msg){ $('#wait').style.display='flex'; $('#boardWrap').style.display='none'; waitMsg(msg); }
-function showBoard(){ $('#wait').style.display='none'; $('#boardWrap').style.display='flex'; fitCanvas(); }
+function setWaiting(on){ document.body.classList.toggle('waiting',!!on);
+  $('#wait').style.display=on?'flex':'none'; $('#boardWrap').style.display=on?'none':'flex'; }
+function showWait(msg){ setWaiting(true); waitMsg(msg); }
+function showBoard(){ setWaiting(false); fitCanvas(); }
 function setSilent(v){
   if(silent===v) return;
   silent=v;
@@ -343,40 +347,36 @@ function dropConnection(){
   $('#lost').classList.remove('show');
 }
 
-/* ---------- quiet waiting: the student never sees a technical error ---------- */
-const WAIT={on:false,t0:0,code:'',timer:null,limit:120000,every:10000};
+/* ---------- quiet waiting: no timer, no code box, no technical errors ---------- */
+const WAIT={on:false,code:'',timer:null,t0:0};
 function waitMsgSafe(t){ const m=$('#waitMsg'); if(m) m.textContent=t; }
+function scheduleRetry(){
+  if(!WAIT.on||connected) return;
+  if(WAIT.timer) return;
+  const fast=(Date.now()-WAIT.t0)<120000;
+  WAIT.timer=setTimeout(()=>{
+    WAIT.timer=null;
+    if(!WAIT.on||connected) return;
+    const c=WAIT.code||LSG(K_CODE)||'';
+    if(c.length>=3){ connecting=false; try{ connect(c); }catch(e){} }
+    scheduleRetry();
+  }, fast?10000:25000);
+}
 function startWaiting(code){
   if(connected) return;
-  if(!WAIT.on){ WAIT.on=true; WAIT.t0=Date.now(); WAIT.code=code||LSG(K_CODE)||''; }
-  WAIT.code=code||WAIT.code;
+  if(!WAIT.on){ WAIT.on=true; WAIT.t0=Date.now(); }
+  if(code) WAIT.code=code;
   showWait('مستني المدرّسة تفتح الحصة…');
   const sp=$('#waitSpin'); if(sp) sp.style.display='block';
   const fb=$('#failBox'); if(fb) fb.style.display='none';
   chip('مستني الحصة',false);
-  if(WAIT.timer) return;
-  WAIT.timer=setInterval(()=>{
-    if(connected){ stopWaiting(); return; }
-    if(Date.now()-WAIT.t0>WAIT.limit){
-      stopWaiting(true);
-      return;
-    }
-    const c=WAIT.code||LSG(K_CODE)||'';
-    if(c.length>=3){ connecting=false; connect(c); }
-    else { stopWaiting(true); }
-  },WAIT.every);
+  scheduleRetry();
 }
-function stopWaiting(giveUp){
+function stopWaiting(){
   WAIT.on=false;
-  if(WAIT.timer){ clearInterval(WAIT.timer); WAIT.timer=null; }
+  if(WAIT.timer){ clearTimeout(WAIT.timer); WAIT.timer=null; }
   const sp=$('#waitSpin'); if(sp) sp.style.display='none';
-  if(giveUp&&!connected){
-    showWait('لسه مفيش حصة مفتوحة. لو المدرّسة قالتلك كود، اكتبه هنا');
-    const fb=$('#failBox'); if(fb) fb.style.display='flex';
-    chip('مستني الكود',false);
-  }
 }
-
 function failWith(msg,code){
   connected=false;
   if(WAIT.on){
@@ -384,7 +384,7 @@ function failWith(msg,code){
     const sp=$('#waitSpin'); if(sp) sp.style.display='block';
     const fb=$('#failBox'); if(fb) fb.style.display='none';
     chip('مستني الحصة',false);
-    if(code) $('#code').value=code;
+    scheduleRetry();
     return;
   }
   chip('مش متوصل',false);
@@ -465,7 +465,7 @@ function onData(d){
   if(d.t==='bal') setBalOk(!!d.ok);
   if(d.t==='star'){ $('#starTxt').textContent='نجمة من أ. هنادي'+(d.n?' ('+d.n+')':''); showStar(); }
   if(d.t==='bye'){ connected=false; chip('المدرّسة قفلت السبورة',false);
-    WAIT.on=false; WAIT.t0=Date.now(); startWaiting(LSG(K_CODE)); }
+    WAIT.on=false; WAIT.t0=0; startWaiting(LSG(K_CODE)); }
 }
 function setLocked(v){
   locked=v;
