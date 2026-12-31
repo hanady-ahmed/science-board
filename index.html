@@ -901,6 +901,23 @@ background:#12434d;color:#ffd23f;font:800 13.5px system-ui,Tahoma,Arial,sans-ser
 .tblscroll.fit .elph{border-radius:4px}
 .tblscroll.fit .elph .phr{font-size:clamp(4px,1.15vw,8px)}
 .tblscroll.fit .elph b{font-size:clamp(5px,1.5vw,10px)}
+.modal{padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px)); align-items:center}
+.card{max-height:calc(100dvh - 24px); width:min(720px,calc(100vw - 24px))}
+@supports not (height: 100dvh){ .card{max-height:calc(100vh - 24px)} }
+.lbl{display:block; margin:16px 0 8px; line-height:1.55; font-size:12.5px; clear:both}
+.lbl+.inp, .lbl+input{ margin-top:0 }
+#labModal .inp{max-width:100%}
+#labModal #swVal{width:160px; max-width:60vw; display:block}
+#labModal .clock{font-size:clamp(38px,12vw,52px); line-height:1.1; margin:4px 0 6px}
+#labModal .btnrow{gap:8px; flex-wrap:wrap}
+#labModal .tbody{padding:12px 14px 16px}
+@media (max-width:420px){
+#labModal .card{max-height:calc(100dvh - 16px)}
+#labModal .chead b{font-size:13.5px}
+}
+.ltab{height:38px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);
+background:rgba(255,255,255,.06);color:#b9d6d9;font:800 12.5px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
+.ltab.active{background:#ffd23f;border-color:#ffd23f;color:#08222a}
 </style>
 </head>
 <body>
@@ -1377,7 +1394,7 @@ background:#12434d;color:#ffd23f;font:800 13.5px system-ui,Tahoma,Arial,sans-ser
           <button class="btn" id="swReset">تصفير</button>
         </div>
         <div class="lbl">القراءة عند اللفّة (اختياري — بتتحول لصف في الجدول)</div>
-        <input class="inp" id="swVal" type="number" step="any" placeholder="مثال: 25" style="max-width:180px">
+        <input class="inp" id="swVal" type="number" step="any" style="max-width:180px">
         <div class="lbl">اللفّات</div>
         <div id="swLaps"></div>
       </div>
