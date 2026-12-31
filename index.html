@@ -1,6 +1,71 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>
+(function(){
+  var done=false, loading=false, queue=[];
+  var pendingUnlock=false, pendingSel=null;
+  function flush(){ var q=queue.slice(); queue.length=0; q.forEach(function(f){ try{ f(); }catch(e){} }); }
+  function run(cb){
+    if(typeof cb==='function') queue.push(cb);
+    if(done){ flush(); return; }
+    if(loading) return;
+    loading=true;
+    var el=document.getElementById('sbLazy');
+    var src=(el&&el.getAttribute('data-external'))||'lazy.js';
+    var sc=document.createElement('script');
+    sc.onload=function(){ done=true; loading=false;
+      if(!window.SB_LAZY_READY) console.error('SB_LAZY did not finish');
+      if(pendingUnlock){ pendingUnlock=false; try{ var su=document.getElementById('spStart'); if(su) su.click(); }catch(e){} }
+      if(pendingSel){ var ps=pendingSel; pendingSel=null;
+        setTimeout(function(){ try{ var el=document.querySelector(ps); if(el) el.click(); }catch(e){} }, 260); }
+      flush(); };
+    sc.onerror=function(){
+      loading=false;
+      if(el&&el.textContent&&el.textContent.length>2000){
+        try{ var inl=document.createElement('script'); inl.textContent=el.textContent; document.body.appendChild(inl); done=true; flush(); return; }catch(e){}
+      }
+      window.SB_LAZY_FAILED=true;
+      console.error('SB_LAZY failed to load '+src);
+      flush();
+    };
+    sc.src=src;
+    document.body.appendChild(sc);
+  }
+  function later(){ if(done||loading) return;
+    if(window.requestIdleCallback) requestIdleCallback(function(){ run(); },{timeout:900}); else setTimeout(function(){ run(); },700); }
+  window.SB_LAZY={load:run,ready:function(){return done;}};
+  document.addEventListener('pointerdown',function(){ run(); },{capture:true,once:true});
+  document.addEventListener('click',function(e){
+    if(done) return;
+    var t=e.target.closest&&e.target.closest('button,a,[data-open-games],.tab');
+    if(!t) return;
+    if(t.id==='spStart'){ pendingUnlock=true; }
+    else if(t.id){ pendingSel='#'+t.id; if(t.tagName==='BUTTON'){ t.dataset.waiting='1'; t.setAttribute('data-label',t.textContent); } }
+    else return;
+    e.stopPropagation(); e.preventDefault();
+    run();
+  },true);
+  if(document.readyState==='complete') later(); else window.addEventListener('load',later,{once:true});
+  /* أي لمسة أو أي تحميل خامل بيفتح موديولات الأقسام — من غير ما نبلع أي ضغطة */
+  if(document.readyState==='complete') later(); else window.addEventListener('load',later,{once:true});
+  var SEL='button,a,[data-open-games],.tab,.mini,.ltab,.ttab';
+  document.addEventListener('click',function(e){
+    if(done) return;
+    var t=e.target.closest&&e.target.closest(SEL);
+    if(!t) return;
+    e.stopPropagation(); e.preventDefault();
+    var sel=t.id?('#'+t.id):null;
+    run(function(){
+      var el=sel?document.querySelector(sel):t;
+      if(!el||!el.isConnected) el=t;
+      try{ el.click(); }catch(err){}
+    });
+  },true);
+  if(document.readyState==='complete') later(); else window.addEventListener('load',later,{once:true});
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -561,7 +626,7 @@ border-radius:14px; background:radial-gradient(circle at 50% 45%, #103f49, #0a2b
 .scene:active{cursor:grabbing}
 .world{position:relative; width:220px; height:220px; transform-style:preserve-3d; will-change:transform}
 .ring{position:absolute; inset:0; border:2px solid rgba(155,231,196,.42); border-radius:50%; transform-style:preserve-3d}
-.org{position:absolute; border-radius:50%; transform-style:preserve-3d}
+.world .org{position:absolute; border-radius:50%; transform-style:preserve-3d}
 .nucleus{background:radial-gradient(circle at 34% 28%, #fff0a8, #e0a800 70%); box-shadow:0 0 18px rgba(255,210,63,.45)}
 .mito{background:radial-gradient(circle at 35% 30%, #ffb08a, #d1451a); box-shadow:0 0 10px rgba(255,107,53,.4)}
 .chloro{background:radial-gradient(circle at 35% 30%, #9ff0a8, #1f7a35); box-shadow:0 0 10px rgba(76,175,80,.4)}
@@ -978,6 +1043,15 @@ box-shadow:0 12px 26px rgba(0,0,0,.45)}
 background:rgba(255,210,63,.85)!important; box-shadow:0 2px 8px rgba(0,0,0,.35); opacity:.9}
 .note .nres svg{width:14px!important; height:14px!important}
 .note .txt{padding-bottom:34px}
+#setModal .tbody{padding:10px 14px 18px}
+#setModal .lbl{margin:14px 0 7px; display:block}
+#setModal .hint{margin:8px 0 0; display:block}
+#setModal .btnrow{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; align-items:center; clear:both}
+#setModal .btnrow .btn{flex:1 1 auto; min-width:0; height:auto; min-height:44px; padding:10px 14px; line-height:1.25}
+#setModal .inp{width:100%}
+#stabRow{display:block; margin:4px 0 0}
+#stabRow .stabbtns{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 4px}
+#stabRow .mini{min-height:38px; padding:8px 14px; border-radius:10px}
 </style>
 </head>
 <body>
@@ -3080,8 +3154,8 @@ const box=document.getElementById('setModal');
 if(!box||document.getElementById('stabRow')) return;
 const card=box.querySelector('.card')||box;
 const d=document.createElement('div');
-d.id='stabRow'; d.className='row2'; d.style.cssText='margin-top:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap';
-d.innerHTML='<div class="lbl" style="width:100%;margin:0 0 4px">مثبّت الخط (كل ما يزيد، الخط يبقى أنعم وأثبت)</div>';
+d.id='stabRow'; d.className='stabrow';
+d.innerHTML='<div class="lbl" style="margin:14px 0 8px">مثبّت الخط (كل ما يزيد، الخط يبقى أنعم وأثبت)</div><div class="stabbtns"></div>';
 NAMES.forEach((n,i)=>{
 const b=document.createElement('button');
 b.className='mini'+(state.penStab===i?' on':'');
@@ -3092,9 +3166,9 @@ try{ localStorage.setItem(KEY,String(i)); }catch(e){}
 d.querySelectorAll('.mini').forEach(x=>x.classList.toggle('on',x.textContent===n));
 toast('مثبّت الخط: '+n);
 };
-d.appendChild(b);
+d.querySelector('.stabbtns').appendChild(b);
 });
-card.appendChild(d);
+(box.querySelector('.tbody')||card).appendChild(d);
 }
 setInterval(row,1500);
 document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#btnSettings')) setTimeout(row,120); });
@@ -5568,69 +5642,6 @@ window.SB_TABLE={paint:paint};
 })();
 </script>
 <script id="sbLazy" type="text/plain" data-external="lazy.js"></script>
-<script>
-(function(){
-  var done=false, loading=false, queue=[];
-  var pendingUnlock=false, pendingSel=null;
-  function flush(){ var q=queue.slice(); queue.length=0; q.forEach(function(f){ try{ f(); }catch(e){} }); }
-  function run(cb){
-    if(typeof cb==='function') queue.push(cb);
-    if(done){ flush(); return; }
-    if(loading) return;
-    loading=true;
-    var el=document.getElementById('sbLazy');
-    var src=(el&&el.getAttribute('data-external'))||'lazy.js';
-    var sc=document.createElement('script');
-    sc.onload=function(){ done=true; loading=false;
-      if(!window.SB_LAZY_READY) console.error('SB_LAZY did not finish');
-      if(pendingUnlock){ pendingUnlock=false; try{ var su=document.getElementById('spStart'); if(su) su.click(); }catch(e){} }
-      if(pendingSel){ var ps=pendingSel; pendingSel=null;
-        setTimeout(function(){ try{ var el=document.querySelector(ps); if(el) el.click(); }catch(e){} }, 260); }
-      flush(); };
-    sc.onerror=function(){
-      loading=false;
-      if(el&&el.textContent&&el.textContent.length>2000){
-        try{ var inl=document.createElement('script'); inl.textContent=el.textContent; document.body.appendChild(inl); done=true; flush(); return; }catch(e){}
-      }
-      window.SB_LAZY_FAILED=true;
-      console.error('SB_LAZY failed to load '+src);
-      flush();
-    };
-    sc.src=src;
-    document.body.appendChild(sc);
-  }
-  function later(){ if(done||loading) return;
-    if(window.requestIdleCallback) requestIdleCallback(function(){ run(); },{timeout:900}); else setTimeout(function(){ run(); },700); }
-  window.SB_LAZY={load:run,ready:function(){return done;}};
-  document.addEventListener('pointerdown',function(){ run(); },{capture:true,once:true});
-  document.addEventListener('click',function(e){
-    if(done) return;
-    var t=e.target.closest&&e.target.closest('button,a,[data-open-games],.tab');
-    if(!t) return;
-    if(t.id==='spStart'){ pendingUnlock=true; }
-    else if(t.id){ pendingSel='#'+t.id; if(t.tagName==='BUTTON'){ t.dataset.waiting='1'; t.setAttribute('data-label',t.textContent); } }
-    else return;
-    e.stopPropagation(); e.preventDefault();
-    run();
-  },true);
-  if(document.readyState==='complete') later(); else window.addEventListener('load',later,{once:true});
-  /* أي لمسة أو أي تحميل خامل بيفتح موديولات الأقسام — من غير ما نبلع أي ضغطة */
-  if(document.readyState==='complete') later(); else window.addEventListener('load',later,{once:true});
-  var SEL='button,a,[data-open-games],.tab,.mini,.ltab,.ttab';
-  document.addEventListener('click',function(e){
-    if(done) return;
-    var t=e.target.closest&&e.target.closest(SEL);
-    if(!t) return;
-    e.stopPropagation(); e.preventDefault();
-    var sel=t.id?('#'+t.id):null;
-    run(function(){
-      var el=sel?document.querySelector(sel):t;
-      if(!el||!el.isConnected) el=t;
-      try{ el.click(); }catch(err){}
-    });
-  },true);
-  if(document.readyState==='complete') later(); else window.addEventListener('load',later,{once:true});
-})();
-</script>
+
 </body>
 </html>
