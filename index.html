@@ -4719,14 +4719,22 @@ else { const t=await r.text(); toast('المفتاح مش شغال ('+r.status+'
 }catch(e){ toast('مش عارف أوصل: '+e.message); }
 };
 const OCR_PROMPT='Transcribe every piece of handwritten or printed text in this image exactly as written. Keep Arabic as Arabic and English as English, keep line breaks. Convert chemical formulas to proper notation: subscript digits for atom counts and superscript for charges (e.g. H2O -> H₂O, SO4-2 -> SO₄²⁻). Return only the transcription, no commentary, no quotes.';
-const OCR_MODELS=['gemini-3.5-flash-lite','gemini-2.5-flash','gemini-2.0-flash','gemini-flash-latest'];
+const OCR_MODELS=['gemini-3.5-flash-lite','gemini-flash-lite-latest','gemini-2.5-flash','gemini-flash-latest'];
+async function gxFetch(url,opt,ms){
+const c=(typeof AbortController!=='undefined')?new AbortController():null;
+const t=setTimeout(()=>{ try{ if(c) c.abort(); }catch(e){} }, ms||12000);
+try{ return await fetch(url,Object.assign({},opt,c?{signal:c.signal}:{})); }
+finally{ clearTimeout(t); }
+}
 async function ocrRequest(b64){
 const key=getKey();
 let lastErr=null;
 for(const m of OCR_MODELS){
 const url='https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key);
-const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
-body:JSON.stringify({contents:[{parts:[{text:OCR_PROMPT},{inline_data:{mime_type:'image/png',data:b64}}]}]})});
+let res;
+try{ res=await gxFetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({contents:[{parts:[{text:OCR_PROMPT},{inline_data:{mime_type:'image/png',data:b64}}]}]})},14000); }
+catch(e){ if(e&&e.name==='AbortError'){ lastErr=new Error('الموديل '+m+' وقّع'); continue; } throw e; }
 if(res.status===404){ lastErr=new Error('الموديل '+m+' مش متاح'); continue; }
 if(!res.ok){ const t=await res.text(); throw new Error('HTTP '+res.status+': '+t.slice(0,160)); }
 const j=await res.json();
@@ -8845,7 +8853,7 @@ setTimeout(step,260);
 };
 step();
 }
-const GX_MODELS=(typeof OCR_MODELS!=='undefined')?OCR_MODELS:['gemini-2.0-flash'];
+const GX_MODELS=(typeof OCR_MODELS!=='undefined')?OCR_MODELS:['gemini-3.5-flash-lite','gemini-flash-lite-latest'];
 let GX_PLAIN='';
 function gxKey(){ try{ return (typeof getKey==='function')?getKey():''; }catch(e){ return ''; } }
 async function gxAsk(prompt){
@@ -8855,9 +8863,9 @@ let last=null;
 for(const m of GX_MODELS){
 const url='https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key);
 let res;
-try{ res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
-body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.65}})}); }
-catch(e){ throw new Error('NET'); }
+try{ res=await gxFetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.65}})},14000); }
+catch(e){ if(e&&e.name==='AbortError'){ last=new Error('TIMEOUT'); continue; } throw new Error('NET'); }
 if(res.status===404){ last=new Error('MODEL'); continue; }
 if(!res.ok){ throw new Error('HTTP'+res.status); }
 let j=null; try{ j=await res.json(); }catch(e){ throw new Error('PARSE'); }
@@ -8885,7 +8893,7 @@ const m=String(e&&e.message||'');
 let msg='حصلت مشكلة، جرّبي تاني بعد شوية.';
 if(m==='NOKEY') msg='محتاج مفتاح Gemini. من الإعدادات (زرار الإعدادات) الصقي المفتاح واحفظيه، وبعدها ارجعي هنا.';
 else if(m==='NET') msg='مش عارف أوصل بالإنترنت. اتأكدي من الاتصال وجرّبي تاني.';
-else if(m==='MODEL'||m==='EMPTY') msg='موديل Gemini مش متاح للمفتاح ده. جرّبي مفتاح تاني أو بعد شوية.';
+else if(m==='MODEL'||m==='EMPTY'||m==='TIMEOUT') msg='خدمة الذكاء الاصطناعي اتغيّرت من عند جوجل. جرّبي تاني بعد شوية، ولو المشكلة كملت قولّيلي أحدّثها.';
 else if(/^HTTP401|^HTTP403/.test(m)) msg='المفتاح مرفوض. راجعي المفتاح في الإعدادات.';
 else if(/^HTTP429/.test(m)) msg='ضغط على المفتاح (429). استني دقيقة وجرّبي تاني.';
 const b=$s('#gxBody'); if(b) b.textContent=msg;
