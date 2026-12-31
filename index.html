@@ -1128,6 +1128,14 @@ min-width:36px;height:34px;font:800 13px system-ui,Tahoma,Arial,sans-serif;curso
 .pdfbar .pdfnew{flex:0 0 auto;padding:0 14px;height:36px}
 .pdfpg{gap:6px}
 .pdfpg #pdfTot{font:800 12.5px system-ui,Tahoma,Arial,sans-serif;color:#9be7c4}
+.drawer{display:flex;flex-direction:column;overflow:hidden}
+.drawer > .dhead{flex:0 0 auto}
+.drawer > .tabs{flex:0 0 auto;flex-wrap:wrap;overflow:visible;align-content:flex-start}
+.drawer > .panes{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden}
+.expitem{overflow:hidden}
+.exprow{flex-wrap:wrap;gap:6px}
+.exprow .qzmini{flex:1 1 0;min-width:0;white-space:normal;line-height:1.2;padding:7px 6px;font-size:11.5px}
+.exprow .expboard{flex:1 1 100%;order:-1}
 </style>
 </head>
 <body>
@@ -4861,7 +4869,8 @@ h+='<div class="curlist">';
 OFFICIAL.forEach(o=>{
 h+='<div class="curfile"><div class="curfx"><span class="ct">'+esc(o.c)+' — '+esc(o.n)+'</span>'+
 '<span class="cmeta">'+esc(o.w)+'</span></div>'+
-'<div class="curbtns"><a class="copen" href="'+esc(o.u)+'" target="_blank" rel="noopener">المصدر الرسمي</a></div></div>';
+'<div class="curbtns"><a class="copen" href="'+esc(o.u)+'" target="_blank" rel="noopener">المصدر الرسمي</a>'+
+boardBtn(o.u,o.c+' — '+o.n)+'</div></div>';
 });
 h+='</div>';
 h+='<div class="curnone" style="margin-top:10px">لما ينزل جدول رسمي، هيتحط هنا بتاريخه ولينك المصدر جنبه، مقسّم بالبلد والصف.</div>';
@@ -4883,7 +4892,8 @@ let h='<div class="curcnt">مواقع غير رسمية بتجمّع كتب وم
 (D.sup||[]).forEach(s=>{
 h+='<div class="curfile"><div class="curfx"><span class="ct">'+esc(s[0])+'</span>'+
 '<span class="cmeta">'+esc(s[2])+' · غير رسمي — مش تابع للوزارة</span></div>'+
-'<div class="curbtns"><a class="copen" href="'+esc(s[1])+'" target="_blank" rel="noopener">افتح</a></div></div>';
+'<div class="curbtns"><a class="copen" href="'+esc(s[1])+'" target="_blank" rel="noopener">افتح</a>'+
+boardBtn(s[1],s[0])+'</div></div>';
 });
 h+='</div>';
 return h;
