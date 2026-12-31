@@ -650,6 +650,36 @@ body[data-theme="light"] .backbtn{background:#f4f8fa; border-color:#cbd5e1; colo
 .lnksug{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .lnksug button{background:#12434d;color:#9be7c4;border:1.5px solid #1d5b68;border-radius:8px;padding:5px 8px;font:800 11px system-ui,Tahoma,Arial;cursor:pointer}
 .lnkview{width:100%;height:64vh;border:0;border-radius:10px;background:#fff}
+.libtabs{display:flex;gap:8px;margin:2px 0 10px;border-bottom:1.5px solid #1d5b68;padding-bottom:8px}
+.libtab{background:#0d3540;color:#9fb7bd;border:1.5px solid #1d5b68;border-radius:10px;padding:8px 18px;font:800 14px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
+.libtab.on{background:#ffd23f;color:#08222a;border-color:#ffd23f}
+.curban{background:#12434d;border:1.5px solid #ffd23f;border-radius:10px;padding:9px 12px;color:#dff6ef;font:700 12.5px system-ui,Tahoma,Arial,sans-serif;line-height:1.7;margin-bottom:10px}
+.curban b{color:#ffd23f}
+.curdt{color:#9fb7bd;font-size:11.5px;margin-top:2px}
+.curbar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.curq{flex:1;min-width:170px;background:#08222a;border:1.5px solid #1d5b68;border-radius:10px;color:#dff6ef;padding:9px 12px;font:700 13px system-ui,Tahoma,Arial,sans-serif}
+.curq::placeholder{color:#6d8b92}
+.curtab{background:#0d3540;color:#9fb7bd;border:1.5px solid #1d5b68;border-radius:10px;padding:8px 14px;font:800 13px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
+.curtab.on{background:#9be7c4;color:#08222a;border-color:#9be7c4}
+.cascade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.cascade label{display:flex;flex-direction:column;gap:4px;color:#9fb7bd;font:700 11.5px system-ui,Tahoma,Arial,sans-serif}
+.cascade select{background:#08222a;border:1.5px solid #1d5b68;border-radius:9px;color:#dff6ef;padding:8px 6px;font:700 12.5px system-ui,Tahoma,Arial,sans-serif;width:100%}
+.curcnt{color:#9be7c4;font:800 12px system-ui,Tahoma,Arial,sans-serif;margin:2px 0 6px}
+.curlist{max-height:26vh;overflow:auto;border:1.5px solid #1d5b68;border-radius:10px;background:#0a2b34}
+.curfile{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid #123c46}
+.curfile:last-child{border-bottom:0}
+.curfx{flex:1;min-width:0}
+.ct{display:block;color:#dff6ef;font:800 13px system-ui,Tahoma,Arial,sans-serif}
+.cmeta{display:block;color:#8fa9b0;font:700 11.5px system-ui,Tahoma,Arial,sans-serif;margin-top:2px}
+.copen{background:#12434d;color:#9be7c4;border:1.5px solid #9be7c4;border-radius:9px;padding:7px 14px;font:800 12.5px system-ui,Tahoma,Arial,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+.copen:hover{background:#9be7c4;color:#08222a}
+.curregbox{margin-top:12px;border-top:1.5px dashed #1d5b68;padding-top:10px}
+.curregh{color:#ffd23f;font:800 12.5px system-ui,Tahoma,Arial,sans-serif;margin-bottom:6px}
+.curregrow{display:flex;align-items:center;gap:8px;padding:5px 0}
+.rgc{color:#ffd23f;font:800 12px system-ui,Tahoma,Arial,sans-serif;min-width:58px}
+.rgt{flex:1;color:#9fb7bd;font:700 11.5px system-ui,Tahoma,Arial,sans-serif}
+.curnone{color:#dff6ef;font:700 13px system-ui,Tahoma,Arial,sans-serif;padding:14px;border:1.5px dashed #1d5b68;border-radius:10px;line-height:1.9}
+.curretry{background:#ffd23f;color:#08222a;border:0;border-radius:10px;padding:9px 16px;font:800 13px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -733,6 +763,7 @@ body[data-theme="light"] .backbtn{background:#f4f8fa; border-color:#cbd5e1; colo
     <button class="tbtn" id="btnNote" title="استيكي نوت — ورقة ملاحظات تتحرك وتتكبر"><svg viewBox="0 0 24 24"><path d="M5 4h14v10l-5 6H5z"/><path d="M14 20v-6h5"/><path d="M8 9h8M8 12.5h5"/></svg><span>استيكي</span></button>
     <div class="rg" data-g="وسائط">وسائط وملفات</div>
     <button class="tbtn" id="btnAddFile" title="إضافة صورة أو PDF أو فيديو من جهازك"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg><span>إضافة من جهازك</span></button>
+    <button class="tbtn" id="btnImgGen" title="ولّد صورة بالذكاء الاصطناعي من وصف بالعربي"><svg viewBox="0 0 24 24"><path d="M12 3l1.6 3.8L17.5 8.5l-3.9 1.7L12 14l-1.6-3.8L6.5 8.5l3.9-1.7z"/><path d="M18 14l.8 1.9 1.9.8-1.9.8L18 19.4l-.8-1.9-1.9-.8 1.9-.8z"/><path d="M5 14l.7 1.6 1.6.7-1.6.7L5 18.6l-.7-1.6-1.6-.7 1.6-.7z"/></svg><span>ولّد صورة</span></button>
     <button class="tbtn" id="btnLink" title="حطي لينك على السبورة — فيديو، ملف درايف، أو أي صفحة"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg><span>لينك</span></button>
     <button class="tbtn" id="btnImgSearch" title="بحث عن صورة أو فيديو من مكتبات مفتوحة"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8 11a3 3 0 016 0"/></svg><span>بحث عن صورة</span></button>
     <button class="tbtn" id="btnImg" title="استيكرات علمية جاهزة (خلية، ورقة، ميكروسكوب…)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg><span>صورة</span></button>
@@ -7360,6 +7391,7 @@ TARGETS.push({kind:'hdr',el,id,label:lbl,syn:SYN[id]||'',hay:''});
 });
 DRAWINGS.forEach(d=>TARGETS.push({kind:'drawing',id:d[0],label:d[1],syn:d[2],hay:''}));
 TARGETS.push({kind:'animall',id:'animall',label:'رسومات متحركة',syn:'رسومات متحركه رسم خطوه خطوه صوره بتترسم شرح متحرك انيميشن انيميشن تعليمي',hay:''});
+TARGETS.push({kind:'curric',id:'curric',label:'المناهج',syn:'منهج مناهج كتاب كتب pdf كتاب المدرسة كتاب المدرسه رسمي فهرس دروس مواصفات امتحان تقييم اسبوعي',hay:''});
 TARGETS.forEach(t=>{
 t.lab=norm(t.label+' '+t.id+' '+t.id.replace(/^btn/,''));
 t.hay=t.lab+' '+norm(t.syn||'');
@@ -7418,6 +7450,7 @@ function runTarget(t){
 if(t.kind==='rail'){ t.el.click(); t.el.scrollIntoView({block:'nearest'}); }
 else if(t.kind==='hdr'){ t.el.click(); }
 else if(t.kind==='drawing'||t.kind==='animall'){ openAnim(t.id); }
+else if(t.kind==='curric'){ if(window.SB_CURRIC) window.SB_CURRIC.open(); }
 searchBox.value=''; doSearch();
 toast('تم: '+t.label);
 }
@@ -9095,9 +9128,9 @@ pick('cell'); start(); syncSpin(); syncLbl();
 }
 })();(function(){
 const F2='system-ui,Tahoma,Arial,sans-serif';
-function mk(html){
+function mk(html,w){
 const d=document.createElement('div');
-d.className='modal'; d.innerHTML='<div class="card" style="width:min(560px,94vw)"><div style="padding:14px 16px">'+html+'</div></div>';
+d.className='modal'; d.innerHTML='<div class="card" style="width:min('+(w||560)+'px,96vw)"><div style="padding:14px 16px">'+html+'</div></div>';
 document.body.appendChild(d);
 return d;
 }
@@ -9119,15 +9152,26 @@ rows+='<div class="lsnrow'+(x.id===cur?' cur':'')+'" data-id="'+x.id+'">'+
 return rows;
 }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-function openLessons(){
+function openLessons(tab){
 if(lsnModal){ close(lsnModal); lsnModal=null; }
-lsnModal=mk('<div class="chead"><b>الدروس المحفوظة</b><button class="x" data-a="close">&#10005;</button></div>'+
+lsnModal=mk('<div class="chead"><b>المكتبة</b><button class="x" data-a="close">&#10005;</button></div>'+
+'<div class="libtabs"><button class="libtab on" data-lt="lsn">الدروس</button><button class="libtab" data-lt="cur">المناهج</button></div>'+
+'<div class="libpane" data-lp="lsn">'+
 '<div class="hint" style="margin:6px 0 10px">كل درس بيتحفظ لوحده أول بأول. درس جديد بيبدأ صفحة بيضاء من غير ما يمسح اللي قبله.</div>'+
 '<button id="lsnNew" style="background:#ffd23f;color:#08222a;border:0;border-radius:10px;padding:10px 14px;font:800 14px '+F2+';cursor:pointer">+ درس جديد</button>'+
-'<div class="lsnwrap">'+lsnList()+'</div>');
+'<div class="lsnwrap">'+lsnList()+'</div></div>'+
+'<div class="libpane" data-lp="cur" style="display:none"></div>',720);
 open(lsnModal);
 const box=lsnModal;
+const cd=box.querySelector('.card'); if(cd){ cd.style.maxHeight='88vh'; cd.style.overflow='auto'; }
+function pick(t){
+box.querySelectorAll('.libtab').forEach(b=>b.classList.toggle('on',b.dataset.lt===t));
+box.querySelectorAll('.libpane').forEach(p=>{ p.style.display=(p.dataset.lp===t?'':'none'); });
+if(t==='cur'&&window.SB_CURRIC) window.SB_CURRIC.render();
+}
 box.addEventListener('click',e=>{
+const lt=e.target.dataset.lt;
+if(lt){ pick(lt); return; }
 const a=e.target.dataset.a;
 if(a==='close'){ close(box); lsnModal=null; return; }
 if(e.target.id==='lsnNew'){ newLesson(); return; }
@@ -9137,6 +9181,7 @@ if(a==='open'){ loadLesson(id); close(box); lsnModal=null; }
 else if(a==='ren'){ renameLesson(id); }
 else if(a==='del'){ deleteLesson(id); }
 });
+if(tab==='cur') pick('cur');
 }
 function refreshLessons(){ if(lsnModal){ const w=lsnModal.querySelector('.lsnwrap'); if(w) w.innerHTML=lsnList(); } }
 function blankDoc(){
@@ -9268,6 +9313,273 @@ const o=lnkDown.o; lnkDown=null;
 if(d<=6) openLinkObj(o);
 });
 window.SB_LESSONS={open:openLessons,new:newLesson,load:loadLesson,list:lsnIdx,openLink:openLinkObj,placeLink:placeLink};
+})();(function(){
+const F2='system-ui,Tahoma,Arial,sans-serif';
+const SIZES=[['square',1024,1024,'مربّع'],['wide',1280,720,'أفقي'],['tall',720,1280,'رأسي']];
+let modal=null, lastUrl=null, busy=false;
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function mk(html){
+const d=document.createElement('div');
+d.className='modal';
+d.innerHTML='<div class="card" style="width:min(600px,94vw)"><div style="padding:14px 16px">'+html+'</div></div>';
+document.body.appendChild(d);
+return d;
+}
+function close(d){ d.classList.remove('open'); setTimeout(()=>{ try{ d.remove(); }catch(e){} },200); }
+function buildUrl(prompt,w,h,seed){
+return 'https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+
+'?width='+w+'&height='+h+'&nologo=true&seed='+(seed||Math.floor(Math.random()*999999));
+}
+function badge(src,w,h,done){
+const im=new Image();
+im.crossOrigin='anonymous';
+im.referrerPolicy='no-referrer';
+im.onload=()=>{
+try{
+const c=document.createElement('canvas');
+const maxW=1100, sc=Math.min(1,maxW/im.naturalWidth);
+c.width=Math.round(im.naturalWidth*sc); c.height=Math.round(im.naturalHeight*sc);
+const g=c.getContext('2d');
+g.drawImage(im,0,0,c.width,c.height);
+const bh=Math.max(34,Math.round(c.height*0.075));
+g.fillStyle='rgba(8,34,42,.85)';
+g.fillRect(0,c.height-bh,c.width,bh);
+g.fillStyle='#ffd23f';
+const txt='مولّدة بالذكاء الاصطناعي — راجعيها قبل العرض';
+let fs=Math.round(bh*0.5);
+g.textAlign='center'; g.textBaseline='middle'; g.direction='rtl';
+g.font='700 '+fs+'px '+F2;
+while(fs>9 && g.measureText(txt).width>c.width*0.9){ fs--; g.font='700 '+fs+'px '+F2; }
+g.fillText(txt, c.width/2, c.height-bh/2);
+done(c.toDataURL('image/png'), c.width, c.height);
+}catch(e){ done(null, im.naturalWidth||w, im.naturalHeight||h); }
+};
+im.onerror=()=>done(null, w, h);
+im.src=src;
+}
+function openModal(){
+if(modal){ close(modal); modal=null; }
+modal=mk('<div class="chead" style="border:0;padding:0 0 10px"><b>ولّد صورة</b><button class="x" data-a="close">&#10005;</button></div>'+
+'<div class="hint" style="margin-bottom:8px">اكتبي اللي عايزاه بالعربي — الصورة بتتحط على السبورة وبيكون عليها شارة إنها مولّدة بالذكاء الاصطناعي.</div>'+
+'<div class="lnkrow"><label for="imgP">الوصف</label>'+
+'<input id="imgP" placeholder="مثال: خلية نباتية بألوان واضحة لطلاب إعدادي">'+
+'<label for="imgS">المقاس</label>'+
+'<select id="imgS" style="background:#08222a;color:#dff6ef;border:1.5px solid #1d5b68;border-radius:9px;padding:9px 10px;font:700 13px '+F2+'">'+
+SIZES.map(s=>'<option value="'+s[0]+'">'+s[3]+' \u200e('+s[1]+'×'+s[2]+')</option>').join('')+'</select>'+
+'<div style="display:flex;gap:8px;margin-top:12px;align-items:center">'+
+'<button id="imgGo" style="background:#ffd23f;color:#08222a;border:0;border-radius:10px;padding:10px 16px;font:800 14px '+F2+';cursor:pointer">ولّد</button>'+
+'<button id="imgRetry" style="display:none;background:#12434d;color:#ffb08a;border:1.5px solid #ff6b35;border-radius:10px;padding:9px 14px;font:800 13px '+F2+';cursor:pointer">جرّب تاني</button>'+
+'<span id="imgState" style="color:#9fb7bd;font:700 12px '+F2+'"></span></div>'+
+'<div id="imgPrev" style="margin-top:12px"></div></div>');
+requestAnimationFrame(()=>modal.classList.add('open'));
+const box=modal;
+box.addEventListener('click',e=>{
+if(e.target.dataset.a==='close'){ close(box); modal=null; return; }
+if(e.target.id==='imgGo') generate();
+if(e.target.id==='imgRetry') generate();
+});
+const p=box.querySelector('#imgP'); if(p) p.focus();
+}
+function generate(){
+const box=modal; if(!box||busy) return;
+const prompt=(box.querySelector('#imgP').value||'').trim();
+const key=box.querySelector('#imgS').value;
+const sz=SIZES.find(s=>s[0]===key)||SIZES[0];
+const st=box.querySelector('#imgState'), prev=box.querySelector('#imgPrev'), retry=box.querySelector('#imgRetry');
+if(!prompt){ if(st) st.textContent='اكتبي وصف الأول'; return; }
+busy=true; lastUrl=null;
+if(retry) retry.style.display='none';
+if(st) st.textContent='بجهز الصورة… (ممكن تاخد ١٠-٢٠ ثانية)';
+if(prev) prev.innerHTML='';
+const url=buildUrl(prompt,sz[1],sz[2]);
+const im=new Image();
+const done=()=>{ busy=false; };
+im.onload=()=>{
+done();
+lastUrl=url;
+if(st) st.textContent='جاهزة';
+badge(url,sz[1],sz[2],(badged,w,h)=>{
+const show=badged||url;
+if(prev){
+prev.innerHTML='<img src="'+show+'" style="width:100%;border-radius:12px;border:1.5px solid #1d5b68">'+
+(badged?'':'<div style="color:#ffd23f;font:800 12px '+F2+';margin-top:6px">مولّدة بالذكاء الاصطناعي — راجعيها قبل العرض</div>')+
+'<div style="display:flex;gap:8px;margin-top:10px"><button id="imgBoard" style="background:#ffd23f;color:#08222a;border:0;border-radius:10px;padding:10px 14px;font:800 13px '+F2+';cursor:pointer">حطيها على السبورة</button></div>';
+const b=prev.querySelector('#imgBoard');
+if(b) b.onclick=()=>{
+try{
+addImage(show,w,h);
+if(!badged){
+const v=state.view, W=state.W, H=state.H;
+BOARD.addText('مولّدة بالذكاء الاصطناعي — راجعيها قبل العرض',
+(W/2-v.tx)/v.z-150, (H/2-v.ty)/v.z+130, 20, '#ffd23f');
+}
+toast('اتحطت على السبورة');
+}
+catch(e){ console.warn('img board',e); toast('مقدرتش أحطها، جرّبي تاني'); }
+};
+}
+});
+};
+im.onerror=()=>{
+done();
+if(st) st.textContent='الطلب فشل — يمكن ضغط على الخدمة. جرّبي تاني بعد شوية.';
+if(retry) retry.style.display='inline-block';
+toast('توليد الصورة فشل، جرّبي تاني');
+};
+im.src=url;
+setTimeout(()=>{ if(busy){ busy=false; if(st&&/بجهز/.test(st.textContent)) st.textContent='خد وقت أكتر من المتوقع… جرّبي تاني لو مفيش صورة'; if(retry) retry.style.display='inline-block'; } },45000);
+}
+const btn=document.getElementById('btnImgGen');
+if(btn) btn.onclick=openModal;
+window.SB_IMG={open:openModal,gen:generate,badge:badge,url:buildUrl};
+})();(function(){
+const F2='system-ui,Tahoma,Arial,sans-serif';
+const CK='sb.curric.v1';
+const REGN=['السعودية','الإمارات','قطر','البحرين'];
+let D=null, err=false, busy=false, refreshTried=false;
+const S={sub:'off',c:'',s:'',g:'',t:'',q:''};
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function nrm(s){ return String(s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().replace(/\s+/g,' ').trim(); }
+function uniq(a){ const o=[]; a.forEach(x=>{ if(o.indexOf(x)<0) o.push(x); }); return o; }
+function pane(){ const a=document.querySelectorAll('.libpane[data-lp="cur"]'); return a.length?a[a.length-1]:null; }
+function arDate(s){ try{ return new Date(s+'T12:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return s||''; } }
+function fetchData(){
+if(busy) return;
+busy=true;
+let url='curricula.json';
+try{ url=new URL('curricula.json', location.href).href; }catch(e){}
+fetch(url,{cache:'no-cache'})
+.then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+.then(j=>{ D=j; busy=false; err=false; try{ localStorage.setItem(CK, JSON.stringify(j)); }catch(e){} paint(); })
+.catch(e=>{ busy=false; err=true; console.warn('curricula load failed:', e&&e.message); paint(); });
+}
+function load(){
+if(D){ paint(); return; }
+let cached=null; try{ cached=localStorage.getItem(CK); }catch(e){}
+if(cached){ try{ D=JSON.parse(cached); }catch(e){ D=null; } }
+paint();
+if(!refreshTried){ refreshTried=true; fetchData(); }
+}
+function shell(){
+return '<div class="curban"><b>الروابط الرسمية متحقق منها بتحميل فعلي.</b> الفصل الدراسي الثاني ٢٠٢٦/٢٠٢٧ لسه مش منشور.'+
+(D?'<div class="curdt">آخر تحديث للبيانات: '+esc(arDate(D.at))+'</div>':'')+'</div>'+
+'<div class="curbar">'+
+'<input id="curQ" class="curq" dir="auto" placeholder="دوّري: الخلية، البناء الضوئي…" value="'+esc(S.q)+'">'+
+'<button class="curtab'+(S.sub==='off'?' on':'')+'" data-sub="off">رسمي</button>'+
+'<button class="curtab'+(S.sub==='sup'?' on':'')+'" data-sub="sup">مواقع مساعدة</button>'+
+'</div>'+
+'<div id="curBody"></div>';
+}
+function paint(){
+const p=pane(); if(!p) return;
+if(!p.querySelector('#curBody')){ p.innerHTML=shell(); wire(p); }
+const ban=p.querySelector('.curban');
+if(ban&&D){ let dt=ban.querySelector('.curdt'); if(!dt){ dt=document.createElement('div'); dt.className='curdt'; ban.appendChild(dt); } dt.textContent='آخر تحديث للبيانات: '+arDate(D.at); }
+const b=p.querySelector('#curBody'); if(!b) return;
+if(err&&!D){
+b.innerHTML='<div class="curnone">ملف المناهج مش متحمّل.<br>لو السبورة مفتوحة من على الجهاز، حطّي ملف <span dir="ltr">curricula.json</span> جنبها في نفس الفولدر. ولو مفتوحة من اللينك، جرّبي تاني لما النت يرجع.'+
+'<div style="margin-top:10px"><button class="curretry" id="curRetry">جرّب تاني</button></div></div>';
+const r=b.querySelector('#curRetry'); if(r) r.onclick=()=>{ err=false; busy=false; b.innerHTML='<div class="curnone">بيتحمّل…</div>'; fetchData(); };
+return;
+}
+if(!D){ b.innerHTML='<div class="curnone">بيتحمّل…</div>'; return; }
+if(S.sub==='sup'){ b.innerHTML=supHTML(); return; }
+b.innerHTML=S.q?resHTML():offHTML();
+}
+function wire(p){
+p.addEventListener('click',e=>{
+const sub=e.target.dataset&&e.target.dataset.sub;
+if(sub){ S.sub=sub; S.q=''; p.querySelectorAll('.curtab').forEach(x=>x.classList.toggle('on',x.dataset.sub===sub)); const qi=p.querySelector('#curQ'); if(qi) qi.value=''; paint(); return; }
+});
+p.addEventListener('change',e=>{
+const id=e.target.id;
+if(id==='cC'){ S.c=e.target.value; S.s=''; S.g=''; S.t=''; paint(); }
+else if(id==='cS'){ S.s=e.target.value; S.g=''; S.t=''; paint(); }
+else if(id==='cG'){ S.g=e.target.value; S.t=''; paint(); }
+else if(id==='cT'){ S.t=e.target.value; paint(); }
+});
+let tm=null;
+p.addEventListener('input',e=>{
+if(e.target.id!=='curQ') return;
+S.q=e.target.value;
+clearTimeout(tm); tm=setTimeout(()=>{ const b=pane(); if(!b) return; const body=b.querySelector('#curBody'); if(body) body.innerHTML=S.q?resHTML():offHTML(); },160);
+});
+}
+function fileRow(r,withMeta){
+return '<div class="curfile"><div class="curfx"><span class="ct">'+esc(r[4])+'</span>'+
+(withMeta?'<span class="cmeta">'+esc(r[0]+' · '+r[1]+' · '+r[2]+' · '+r[3])+'</span>':'')+
+'</div><a class="copen" href="'+esc(r[5])+'" target="_blank" rel="noopener">افتح</a></div>';
+}
+function opts(list,cur){ return list.map(v=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(v)+'</option>').join(''); }
+function offHTML(){
+const rows=D.rows||[];
+const cs=uniq(rows.map(r=>r[0])).filter(c=>REGN.indexOf(c)<0);
+if(!cs.length) return '<div class="curnone">مفيش بيانات.</div>';
+if(cs.indexOf(S.c)<0) S.c=cs[0];
+const stages=uniq(rows.filter(r=>r[0]===S.c).map(r=>r[1]));
+if(stages.indexOf(S.s)<0) S.s=stages[0]||'';
+const grades=uniq(rows.filter(r=>r[0]===S.c&&r[1]===S.s).map(r=>r[2]));
+if(grades.indexOf(S.g)<0) S.g=grades[0]||'';
+const terms=uniq(rows.filter(r=>r[0]===S.c&&r[1]===S.s&&r[2]===S.g).map(r=>r[3]));
+if(terms.indexOf(S.t)<0) S.t=terms[0]||'';
+const files=rows.filter(r=>r[0]===S.c&&r[1]===S.s&&r[2]===S.g&&r[3]===S.t);
+let h='<div class="cascade">'+
+'<label>البلد<select id="cC">'+opts(cs,S.c)+'</select></label>'+
+'<label>المرحلة<select id="cS">'+opts(stages,S.s)+'</select></label>'+
+'<label>الصف<select id="cG">'+opts(grades,S.g)+'</select></label>'+
+'<label>الفصل<select id="cT">'+opts(terms,S.t)+'</select></label></div>'+
+'<div class="curcnt">'+files.length+' ملف</div><div class="curlist">';
+files.forEach(r=>{ h+=fileRow(r,false); });
+h+='</div>';
+h+='<div class="curregbox"><div class="curregh">بلدان كتبها محتاجة حساب رسمي</div>';
+(D.reg||[]).forEach(r=>{
+h+='<div class="curregrow"><span class="rgc">'+esc(r[0])+'</span><span class="rgt">'+esc(r[1])+' — '+esc(r[2])+'</span>'+
+'<a class="copen" href="'+esc(r[3])+'" target="_blank" rel="noopener">افتح</a></div>';
+});
+h+='</div>';
+return h;
+}
+function supHTML(){
+let h='<div class="curcnt">مواقع غير رسمية بتجمّع كتب ومذكرات — مش تابع للوزارة.</div><div class="curlist">';
+(D.sup||[]).forEach(s=>{
+h+='<div class="curfile"><div class="curfx"><span class="ct">'+esc(s[0])+'</span>'+
+'<span class="cmeta">'+esc(s[2])+' · غير رسمي — مش تابع للوزارة</span></div>'+
+'<a class="copen" href="'+esc(s[1])+'" target="_blank" rel="noopener">افتح</a></div>';
+});
+h+='</div>';
+return h;
+}
+function resHTML(){
+const qn=nrm(S.q);
+const toc=(D.toc||[]).filter(t=>nrm(t[1]+' '+t[2]+' '+t[3]).indexOf(qn)>=0);
+const rows=(D.rows||[]).filter(r=>nrm(r.join(' ')).indexOf(qn)>=0);
+const cap=40;
+let h='';
+if(toc.length){
+h+='<div class="curcnt">دروس فيها «'+esc(S.q)+'» — '+toc.length+'</div><div class="curlist">';
+toc.slice(0,cap).forEach(t=>{
+h+='<div class="curfile"><div class="curfx"><span class="ct">'+esc(t[3])+'</span>'+
+'<span class="cmeta">'+esc(t[1]+' · '+t[2]+(t[4]?' · صفحة '+t[4]:''))+'</span></div>'+
+'<a class="copen" href="'+esc(t[5])+'" target="_blank" rel="noopener">افتح الكتاب</a></div>';
+});
+h+='</div>';
+}
+if(rows.length){
+h+='<div class="curcnt">ملفات مطابقة — '+rows.length+(rows.length>cap?' (أول '+cap+')':'')+'</div><div class="curlist">';
+rows.slice(0,cap).forEach(r=>{ h+=fileRow(r,true); });
+h+='</div>';
+}
+if(!toc.length&&!rows.length){
+const books=(D.rows||[]).filter(r=>r[0]===S.c&&/كتاب الطالب/.test(r[4])).slice(0,12);
+h+='<div class="curnone">مفيش نتيجة لـ «'+esc(S.q)+'» في الفهارس اللي عندنا (٤ و٦ ابتدائي و١ ثانوي).<br>دي كتب الطالب لـ«'+esc(S.c)+'»:</div>';
+h+='<div class="curlist">'; books.forEach(r=>{ h+=fileRow(r,true); }); h+='</div>';
+}
+return h;
+}
+function openCurric(){
+if(window.SB_LESSONS&&window.SB_LESSONS.open) window.SB_LESSONS.open('cur');
+}
+window.SB_CURRIC={open:openCurric, render:function(){ load(); }, data:function(){ return D; }};
 })();
 </script>
 </body>
