@@ -1,3 +1,249 @@
+(function(){
+const F2='system-ui,Tahoma,Arial,sans-serif';
+const CK='sb.sciimg.v1';
+let D=null, busy=false, err=false, tried=false;
+const S={q:'',subj:'',stage:'',lim:48};
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function nrm(s){ return String(s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().replace(/\s+/g,' ').trim(); }
+function uniq(a){ const o=[]; a.forEach(x=>{ if(x&&o.indexOf(x)<0) o.push(x); }); return o; }
+function pane(){ const a=document.querySelectorAll('.libpane[data-lp="img"]'); return a.length?a[a.length-1]:null; }
+function base(){ try{ return new URL('images/', location.href).href; }catch(e){ return 'images/'; } }
+function load(){
+if(D){ paint(); return; }
+let c=null; try{ c=localStorage.getItem(CK); }catch(e){}
+if(c){ try{ D=JSON.parse(c); }catch(e){ D=null; } }
+paint();
+if(!tried){ tried=true; fetchData(); }
+}
+function fetchData(){
+if(busy) return Promise.resolve(); busy=true;
+let url='science-images.json'; try{ url=new URL('science-images.json',location.href).href; }catch(e){}
+return fetch(url,{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+.then(j=>{ D=j; busy=false; err=false; try{ localStorage.setItem(CK, JSON.stringify(j)); }catch(e){} paint(); })
+.catch(e=>{ busy=false; err=true; console.warn('science-images load failed:', e&&e.message); paint(); });
+}
+function items(){ return (D&&(D.images||D.items))||[]; }
+function fields(it){ return nrm([it.title,it.name,(it.alt||[]).join(' '),(it.kw||[]).join(' '),it.desc,it.subj,it.stage].join(' ')); }
+function paint(){
+const p=pane(); if(!p) return;
+if(!p.querySelector('#imgBody')){
+p.innerHTML='<div class="curban"><b>رسومات علمية من مصادر برخص مفتوحة — كل صورة معاها اسمها ومصدرها.</b>'+
+'<div class="curdt" id="imgDt"></div></div>'+
+'<div class="cursearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>'+
+'<input id="imgQ" class="curq" dir="auto" placeholder="دوّري في مكتبة الصور" value="'+esc(S.q)+'"></div>'+
+'<div id="imgBody"></div>';
+wire(p);
+}
+const dt=p.querySelector('#imgDt'); if(dt&&D&&D.at){ try{ dt.textContent='آخر تحديث: '+new Date(D.at+'T12:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}); }catch(e){} }
+const b=p.querySelector('#imgBody'); if(!b) return;
+if(err&&!D){ b.innerHTML='<div class="curnone">ملف مكتبة الصور مش متحمّل.<br>حطّي <span dir="ltr">science-images.json</span> ومجلد <span dir="ltr">images/</span> جنب السبورة.</div>'; return; }
+if(!D){ b.innerHTML='<div class="curnone">بيتحمّل…</div>'; return; }
+b.innerHTML=listHTML();
+}
+function listHTML(){
+const all=items();
+if(!all.length) return '<div class="curnone">مكتبة الصور لسه فاضية.</div>';
+const subs=uniq(all.map(x=>x.subj)), stgs=uniq(all.map(x=>x.stage));
+const q=nrm(S.q);
+let list=all.filter(it=>{
+if(S.subj&&it.subj!==S.subj) return false;
+if(S.stage&&it.stage!==S.stage) return false;
+if(q&&fields(it).indexOf(q)<0) return false;
+return true;
+});
+let h='';
+h+='<div class="curchiprow">';
+h+='<button class="curchip'+(S.subj===''?' on':'')+'" data-f="subj" data-v="">كل المواد</button>';
+subs.forEach(v=>{ h+='<button class="curchip'+(S.subj===v?' on':'')+'" data-f="subj" data-v="'+esc(v)+'">'+esc(v)+'</button>'; });
+h+='</div><div class="curchiprow">';
+h+='<button class="curchip'+(S.stage===''?' on':'')+'" data-f="stage" data-v="">كل المراحل</button>';
+stgs.forEach(v=>{ h+='<button class="curchip'+(S.stage===v?' on':'')+'" data-f="stage" data-v="'+esc(v)+'">'+esc(v)+'</button>'; });
+h+='</div>';
+h+='<div class="curcnt">'+list.length+' صورة'+(list.length>S.lim?(' — بتشوف أول '+S.lim):'')+'</div>';
+h+='<div class="imgrid">';
+list.slice(0,S.lim).forEach(it=>{
+const src=(it.file?(base()+it.file):(it.url||''));
+h+='<div class="imcard">'+
+'<div class="imthumb"><img loading="lazy" src="'+esc(src)+'" alt="'+esc(it.title||it.name||'')+'"></div>'+
+'<div class="immeta"><span class="imt">'+esc(it.title||it.name||'')+'</span>'+
+'<span class="ims">'+esc([it.subj,it.stage].filter(Boolean).join(' · '))+'</span>'+
+(it.credit?'<span class="imc">'+esc(it.credit)+(it.license?' · '+esc(it.license):'')+'</span>':'')+
+'</div>'+
+'<div class="imbtns"><button class="copen cimgboard" data-i="'+esc(it.id||'')+'">حطيها على السبورة</button></div>'+
+'</div>';
+});
+h+='</div>';
+if(list.length>S.lim) h+='<div class="btnrow"><button class="copen curmore" id="imgMore">شوف '+Math.min(48,list.length-S.lim)+' كمان</button></div>';
+return h;
+}
+function put(it){
+try{
+const src=(it.file?(base()+it.file):(it.url||''));
+const im=new Image();
+im.crossOrigin='anonymous'; im.referrerPolicy='no-referrer';
+im.onload=()=>{ try{ addImage(src,im.naturalWidth,im.naturalHeight); render(); pushHistory(); toast('اتحطت على السبورة'); }catch(e){ toast('مش قادر أحطها'); } };
+im.onerror=()=>{ toast('الصورة مش متحمّلة — اتأكدي إن مجلد images موجود'); };
+im.src=src;
+}catch(e){ toast('مش قادر أحطها'); }
+}
+function wire(p){
+p.addEventListener('click',e=>{
+const ch=e.target.closest&&e.target.closest('.curchip');
+if(ch){ const f=ch.dataset.f; if(f) S[f]=ch.dataset.v||''; paint(); return; }
+if(e.target.id==='imgMore'){ S.lim+=48; paint(); return; }
+const bd=e.target.closest&&e.target.closest('.cimgboard');
+if(bd){ const it=items().find(x=>String(x.id)===bd.dataset.i); if(it) put(it); return; }
+});
+let tm=null;
+p.addEventListener('input',e=>{
+if(e.target.id!=='imgQ') return;
+S.q=e.target.value;
+clearTimeout(tm); tm=setTimeout(()=>{ const b=pane(); if(b){ const body=b.querySelector('#imgBody'); if(body) body.innerHTML=listHTML(); } },160);
+});
+}
+function usable(d){
+if(!d) return false;
+if(d.sample===true) return false;
+const arr=(d.images||d.items||[]);
+if(!arr.length) return false;
+const withMeta=arr.filter(function(x){ return x && x.title && (x.credit||x.license); }).length;
+return arr.length>=8 && withMeta>=Math.min(8,Math.ceil(arr.length*0.8));
+}
+function probe(){
+const tab=document.getElementById('libtabImg');
+if(!tab) return;
+const show=function(ok){ tab.style.display=ok?'':'none'; };
+if(D){ show(usable(D)); return; }
+let c=null; try{ c=localStorage.getItem(CK); }catch(e){}
+if(c){ try{ D=JSON.parse(c); }catch(e){ D=null; } }
+if(D){ show(usable(D)); if(!tried){ tried=true; fetchData(); } return; }
+fetchData().then(function(){ show(usable(D)); });
+}
+window.SB_SCIIMG={render:load,probe:probe};
+})();
+(function(){
+const F2='system-ui,Tahoma,Arial,sans-serif';
+let lib=null, loading=null, modal=null, doc=null, pageNo=1, scale=1.2, textCache=null, curUrl='', curLabel='';
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function loadLib(){
+if(lib) return Promise.resolve(lib);
+if(loading) return loading;
+loading=import(new URL('pdfjs/pdf.min.mjs', location.href).href).then(function(m){
+try{ m.GlobalWorkerOptions.workerSrc=new URL('pdfjs/pdf.worker.min.mjs', location.href).href; }catch(e){}
+lib=m; return m;
+}).catch(function(e){ loading=null; throw e; });
+return loading;
+}
+function shell(url,label){
+const d=document.createElement('div');
+d.className='modal open pdfmodal';
+d.innerHTML='<div class="card pdfcard">'+
+'<div class="pdfhead"><b>'+esc(label||'كتاب')+'</b>'+
+'<button class="pdfx" data-a="close" aria-label="إغلاق">✕</button></div>'+
+'<div class="pdfbar">'+
+'<button data-a="prev" title="الصفحة السابقة">▶</button>'+
+'<button data-a="next" title="الصفحة التالية">◀</button>'+
+'<span class="pdfpg"><input id="pdfNo" type="number" min="1" value="1" aria-label="رقم الصفحة"><span id="pdfTot">من …</span></span>'+
+'<span class="pdfsep"></span>'+
+'<button data-a="zo" title="تصغير">−</button>'+
+'<button data-a="zi" title="تكبير">+</button>'+
+'</div>'+
+'<div class="pdfbar pdfbar2">'+
+'<div class="pdfsearch"><input id="pdfQ" dir="auto" placeholder="دوّري جوه الكتاب"><button data-a="find">دوّري</button></div>'+
+'<button data-a="new" class="pdfnew">افتحي في تاب جديد</button>'+
+'</div>'+
+'<div id="pdfHits" class="pdfhits"></div>'+
+'<div id="pdfStage" class="pdfstage"><div class="pdfwait">بيتحمّل الكتاب…</div></div>'+
+'</div>';
+document.body.appendChild(d);
+return d;
+}
+function openPdf(url,label){
+curUrl=url; curLabel=label||'كتاب';
+if(modal){ try{ modal.remove(); }catch(e){} modal=null; }
+doc=null; textCache=null; pageNo=1;
+modal=shell(url,label);
+const st=modal.querySelector('#pdfStage');
+modal.addEventListener('click',function(e){
+const a=e.target.closest&&e.target.closest('[data-a]');
+if(!a) return;
+const act=a.dataset.a;
+if(act==='close'){ close(); return; }
+if(act==='new'){ window.open(url,'_blank','noopener'); return; }
+if(act==='prev'){ go(pageNo-1); return; }
+if(act==='next'){ go(pageNo+1); return; }
+if(act==='zi'){ scale=Math.min(4,scale*1.2); render(); return; }
+if(act==='zo'){ scale=Math.max(.5,scale/1.2); render(); return; }
+if(act==='find'){ find(); return; }
+});
+modal.querySelector('#pdfNo').addEventListener('change',function(e){ go(+e.target.value); });
+modal.querySelector('#pdfQ').addEventListener('keydown',function(e){ if(e.key==='Enter') find(); });
+loadLib().then(function(m){
+return m.getDocument({url:url, cMapPacked:true}).promise;
+}).then(function(d){
+doc=d; pageNo=1;
+modal.querySelector('#pdfTot').textContent='من '+d.numPages;
+modal.querySelector('#pdfNo').max=d.numPages;
+render();
+}).catch(function(err){
+console.warn('pdf open failed',err&&err.message);
+st.innerHTML='<div class="pdfwait">الكتاب مش متحمّل هنا — ممكن يكون محتاج نت أو الملف مش متاح.<br>'+
+'<button class="copen" data-a="new" style="margin-top:10px">افتحي في تاب جديد</button></div>';
+});
+}
+function close(){ if(modal){ try{ modal.remove(); }catch(e){} } modal=null; doc=null; textCache=null; }
+function go(n){
+if(!doc) return;
+pageNo=Math.max(1,Math.min(doc.numPages,n));
+const inp=modal&&modal.querySelector('#pdfNo'); if(inp) inp.value=pageNo;
+render();
+}
+function render(){
+if(!doc||!modal) return;
+const st=modal.querySelector('#pdfStage');
+doc.getPage(pageNo).then(function(p){
+const vp=p.getViewport({scale:scale});
+const c=document.createElement('canvas');
+const dpr=Math.min(2,window.devicePixelRatio||1);
+c.width=Math.floor(vp.width*dpr); c.height=Math.floor(vp.height*dpr);
+c.style.width=vp.width+'px'; c.style.height=vp.height+'px';
+const ctx=c.getContext('2d');
+ctx.scale(dpr,dpr);
+return p.render({canvasContext:ctx,viewport:vp}).promise.then(function(){ return c; });
+}).then(function(c){
+if(!modal) return;
+const st=modal.querySelector('#pdfStage');
+st.innerHTML=''; st.appendChild(c);
+st.scrollTop=0;
+}).catch(function(e){ console.warn('pdf render',e&&e.message); });
+}
+function find(){
+if(!doc||!modal) return;
+const q=(modal.querySelector('#pdfQ').value||'').trim();
+const hits=modal.querySelector('#pdfHits');
+if(!q){ hits.innerHTML=''; return; }
+hits.innerHTML='<span class="pdfhint">بدوّر…</span>';
+const needle=q.replace(/[\u064B-\u0652]/g,'').toLowerCase();
+const jobs=[];
+const from=textCache?1:1;
+for(let i=from;i<=doc.numPages;i++){
+jobs.push(doc.getPage(i).then(function(p){ return p.getTextContent(); }).then(function(tc){
+const t=(tc.items||[]).map(function(it){ return it.str; }).join(' ').replace(/[\u064B-\u0652]/g,'').toLowerCase();
+return t.indexOf(needle)>=0?i:0;
+}).catch(function(){ return 0; }));
+}
+Promise.all(jobs).then(function(res){
+if(!modal) return;
+const pages=res.filter(Boolean);
+if(!pages.length){ hits.innerHTML='<span class="pdfhint">مفيش نتائج لـ «'+esc(q)+'»</span>'; return; }
+hits.innerHTML=pages.slice(0,12).map(function(n){
+return '<button class="pdfhit" data-p="'+n+'">صفحة '+n+'</button>';
+}).join('')+(pages.length>12?'<span class="pdfhint">+'+ (pages.length-12) +' صفحة</span>':'');
+hits.querySelectorAll('.pdfhit').forEach(function(b){ b.onclick=function(){ go(+b.dataset.p); }; });
+});
+}
+window.SB_PDF={open:openPdf,close:close};
+})();
 const GAMES=[
 {id:'sort',level:'ابتدائي',title:'صنّف',desc:'اسحب الكلمة لمكانها الصح: حي / غير حي، أو صلب / سائل / غاز.'},
 {id:'match',level:'ابتدائي',title:'طابق',desc:'وصّلي كل صورة باسمها.'},
