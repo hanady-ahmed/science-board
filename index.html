@@ -1052,6 +1052,32 @@ background:rgba(255,210,63,.85)!important; box-shadow:0 2px 8px rgba(0,0,0,.35);
 #stabRow{display:block; margin:4px 0 0}
 #stabRow .stabbtns{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 4px}
 #stabRow .mini{min-height:38px; padding:8px 14px; border-radius:10px}
+.curcntrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 8px;flex-wrap:wrap}
+.curcntrow .curcnt{margin:0}
+.cursplit{display:inline-flex;align-items:center;gap:6px;background:#0d3540;color:#9fb7bd;border:1.5px solid #1d5b68;
+border-radius:10px;padding:7px 12px;font:800 12.5px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
+.cursplit svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7}
+.cursplit.on{background:#ffd23f;color:#08222a;border-color:#ffd23f}
+.curgrp{border:1.5px solid #1d5b68;border-radius:12px;background:#0a2b34;margin:0 0 10px;padding:8px 8px 4px}
+.curgrph{display:flex;align-items:center;justify-content:space-between;gap:8px;font:800 14px system-ui,Tahoma,Arial,sans-serif;
+color:#9be7c4;padding:2px 4px 6px}
+.curgrph .cgn{font-size:11.5px;color:#7e9aa2;font-weight:700}
+.curgrpsub{display:flex;align-items:center;justify-content:space-between;gap:8px;font:800 12px system-ui,Tahoma,Arial,sans-serif;
+color:#ffd23f;border-top:1px dashed rgba(255,255,255,.1);padding:7px 4px 4px;margin-top:2px}
+.curgrpsub .cgn{color:#7e9aa2;font-weight:700}
+.curmoreline{font:700 11.5px system-ui,Tahoma,Arial,sans-serif;color:#7e9aa2;padding:6px 6px 8px}
+.curgrp .curfile{border-bottom:1px solid #123c46}
+.curgrp .curfile:last-of-type{border-bottom:0}
+#btnWrite{position:relative;min-height:56px;padding:4px 2px 5px}
+#btnWrite span{font-size:9px;line-height:1.2;white-space:normal;text-align:center}
+#btnWrite.on{background:rgba(155,231,196,.16);border-color:rgba(155,231,196,.55);color:#9be7c4}
+#btnWrite.off{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#7e9aa2}
+#btnWrite.off svg{opacity:.75}
+#btnWrite .wdot{position:absolute;top:4px;inset-inline-start:5px;width:6px;height:6px;border-radius:50%;background:#ff6b35}
+#btnWrite.on .wdot{background:#9be7c4}
+.tbtn.dim{opacity:.42;filter:grayscale(.5)}
+#btnWrite.on .wslash{display:none}
+#btnWrite.off svg .wslash{display:inline}
 </style>
 </head>
 <body>
@@ -2454,10 +2480,83 @@ laserEl.style.left=e.clientX+'px'; laserEl.style.top=e.clientY+'px';
 laserEl.classList.add('on');
 clearTimeout(laserT); laserT=setTimeout(()=>laserEl.classList.remove('on'),1200);
 });
+function writeOn(){ return state.writeOn!==false; }
+function paintWriteBtn(){
+const b=document.getElementById('btnWrite'); if(!b) return;
+const on=writeOn();
+b.classList.toggle('on',on); b.classList.toggle('off',!on);
+const lbl=b.querySelector('span'); if(lbl) lbl.innerHTML='الكتابة<br>'+(on?'شغالة':'مقفولة');
+b.title=on?'الكتابة شغالة — دوسي تقفليها':'الكتابة مقفولة — دوسي تشغليها';
+document.querySelectorAll('.tbtn[data-tool="pen"],.tbtn[data-tool="highlighter"],.tbtn[data-tool="eraser"]')
+.forEach(x=>x.classList.toggle('dim',!on));
+}
+function setWrite(on){
+state.writeOn=!!on;
+try{ localStorage.setItem('sb_write_on_v1',on?'1':'0'); }catch(e){}
+paintWriteBtn();
+toast(on?'الكتابة شغالة':'الكتابة مقفولة — اللمس بيحرّك بس');
+}
+function mountWriteBtn(){
+const pen=document.querySelector('.tbtn[data-tool="pen"]');
+if(!pen||document.getElementById('btnWrite')) return;
+const b=document.createElement('button');
+b.className='tbtn'; b.id='btnWrite'; b.type='button';
+b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/><path class="wslash" d="M4 4l16 16"/></svg><span>الكتابة<br>شغالة</span><i class="wdot"></i>';
+pen.parentNode.insertBefore(b,pen.nextSibling);
+b.onclick=()=>setWrite(!writeOn());
+paintWriteBtn();
+}
+try{ state.writeOn=(localStorage.getItem('sb_write_on_v1')!=='0'); }catch(e){ state.writeOn=true; }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mountWriteBtn);
+else mountWriteBtn();
+setTimeout(mountWriteBtn,400);
 let pointerDownAt=null;
+const PTR=new Map();
+let pinch=null, tapGuard=null;
+function pdist(a,b){ return Math.hypot(a.x-b.x,a.y-b.y); }
+function pmid(a,b){ return {x:(a.x+b.x)/2,y:(a.y+b.y)/2}; }
+const MOVEABLE={image:1,sticker:1,text:1,link:1,tool:1,note:1};
+function penHit(p){
+const objs=pg().objects;
+for(let i=objs.length-1;i>=0;i--){
+const o=objs[i];
+if(!MOVEABLE[o.type]) continue;
+const b=bbox(o);
+if(p.x>=b.x-8&&p.x<=b.x+b.w+8&&p.y>=b.y-8&&p.y<=b.y+b.h+8) return o;
+}
+return null;
+}
+function abortStroke(){
+if(state.drawing&&state.drawing.type==='stroke'){
+const arr=pg().objects, i=arr.indexOf(state.drawing);
+if(i>=0) arr.splice(i,1);
+}
+state.drawing=null; render();
+}
+function startPinch(){
+abortStroke();
+state.drag=null; state.resizing=null; state.rotating=null; state.panning=null;
+const ids=Array.from(PTR.keys());
+if(ids.length<2) return;
+const a=PTR.get(ids[0]), b=PTR.get(ids[1]);
+const r=drawC.getBoundingClientRect(), c=pmid(a,b), v=state.view;
+pinch={d0:pdist(a,b)||1, z0:v.z, w0:{x:(c.x-r.left-v.tx)/v.z, y:(c.y-r.top-v.ty)/v.z}};
+}
+function movePinch(){
+const ids=Array.from(PTR.keys());
+if(!pinch||ids.length<2) return;
+const a=PTR.get(ids[0]), b=PTR.get(ids[1]);
+const r=drawC.getBoundingClientRect(), c=pmid(a,b);
+let z=pinch.z0*(pdist(a,b)/pinch.d0);
+z=Math.min(4,Math.max(.3,z));
+setView(z,(c.x-r.left)-pinch.w0.x*z,(c.y-r.top)-pinch.w0.y*z);
+}
 drawC.addEventListener('pointerdown',e=>{
 if(e.button===2) return;
+PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(PTR.size>=2){ try{ drawC.setPointerCapture(e.pointerId); }catch(err){} startPinch(); return; }
 const p=toWorld(e); state.lastPoint=p; pointerDownAt={x:e.clientX,y:e.clientY,t:Date.now()};
+tapGuard={t:performance.now(),x:e.clientX,y:e.clientY,max:0};
 if(ocrMode){ startOcrBox(e); return; }
 if(e.button===1||state.tool==='pan'){
 state.panning={sx:e.clientX,sy:e.clientY,tx:state.view.tx,ty:state.view.ty};
@@ -2496,6 +2595,17 @@ if(state.tool==='curtain'){
 pg().objects.push({type:'curtain',x:p.x,y:p.y,w:1,h:1,hidden:false});
 state.drawing=pg().objects[pg().objects.length-1]; drawC.setPointerCapture(e.pointerId); render(); return;
 }
+if((state.tool==='pen'||state.tool==='highlighter'||state.tool==='eraser')&&!writeOn()){
+const h=penHit(p);
+if(h){ state.selected=h; state.drag={o:h,last:p}; try{ drawC.setPointerCapture(e.pointerId); }catch(err){} render(); return; }
+state.panning={sx:e.clientX,sy:e.clientY,tx:state.view.tx,ty:state.view.ty};
+try{ drawC.setPointerCapture(e.pointerId); }catch(err){}
+return;
+}
+if(state.tool==='pen'||state.tool==='highlighter'){
+const h=penHit(p);
+if(h){ state.selected=h; state.drag={o:h,last:p}; try{ drawC.setPointerCapture(e.pointerId); }catch(err){} render(); return; }
+}
 if(state.tool==='pen'||state.tool==='highlighter'||state.tool==='eraser'){
 const pr0=(e.pointerType==='pen'&&e.pressure>0)?e.pressure:0.5;
 const o={type:'stroke',tool:state.tool,color:state.color,size:state.size,points:[{x:p.x,y:p.y,t:Math.round(performance.now()),pr:Math.round(pr0*100)/100}]};
@@ -2508,6 +2618,9 @@ pg().objects.push(o); state.drawing=o; drawC.setPointerCapture(e.pointerId); ren
 }
 });
 drawC.addEventListener('pointermove',e=>{
+if(PTR.has(e.pointerId)) PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(pinch){ movePinch(); return; }
+if(tapGuard){ tapGuard.max=Math.max(tapGuard.max,Math.hypot(e.clientX-tapGuard.x,e.clientY-tapGuard.y)); }
 if(state.panning){
 const d=state.panning;
 setView(state.view.z, d.tx+(e.clientX-d.sx), d.ty+(e.clientY-d.sy)); return;
@@ -2554,6 +2667,10 @@ state.resizing=null; render(); pushHistory(); return;
 if(state.drag){ state.drag=null; pushHistory(); return; }
 if(state.drawing){
 const o=state.drawing;
+if(o.type==='stroke'&&tapGuard&&(performance.now()-tapGuard.t)<60&&tapGuard.max<3){
+const arr=pg().objects, i=arr.indexOf(o); if(i>=0) arr.splice(i,1);
+state.drawing=null; tapGuard=null; render(); return;   /* لمسة سريعة = مش خط */
+}
 if(o.type==='curtain'){ if(o.w<0){o.x+=o.w;o.w=-o.w;} if(o.h<0){o.y+=o.h;o.h=-o.h;} }
 state.drawing=null;
 const fixed=maybeRecognize(o);
@@ -2561,8 +2678,15 @@ render(); pushHistory();
 if(fixed) toast('الشكل اتصحح — Ctrl+Z يرجّعه خط');
 }
 }
-drawC.addEventListener('pointerup',endDraw);
-drawC.addEventListener('pointercancel',endDraw);
+function upPtr(e){
+PTR.delete(e.pointerId);
+if(PTR.size<2) pinch=null;
+if(pinch){ tapGuard=null; return; }
+endDraw();
+if(PTR.size===0) tapGuard=null;
+}
+drawC.addEventListener('pointerup',upPtr);
+drawC.addEventListener('pointercancel',upPtr);
 drawC.addEventListener('pointerleave',()=>{ if(state.drawing||state.drag||state.resizing) endDraw(); });
 drawC.addEventListener('contextmenu',e=>e.preventDefault());
 drawC.addEventListener('wheel',e=>{ e.preventDefault(); zoomAt(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY); },{passive:false});
@@ -4369,7 +4493,7 @@ const REVIEW=[
 {n:'PhET',d:'محاكيات علمية تفاعلية للفيزياء والكيمياء والأحياء',s:'إعدادي وثانوي',u:'https://phet.colorado.edu/ar/'},
 {n:'وزارة التربية والتعليم — مصر',d:'المناهج والنماذج الاسترشادية الرسمية',s:'كل المراحل',u:'https://moe.gov.eg/'}
 ];
-const S={sub:'off',c:'',s:'',g:'',t:'',q:'',st:'',subj:'',co:'',gr:'',lim:60};
+const S={sub:'off',c:'',s:'',g:'',t:'',q:'',st:'',subj:'',co:'',gr:'',lim:60,grp:0};
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function nrm(s){ return String(s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().replace(/\s+/g,' ').trim(); }
 function uniq(a){ const o=[]; a.forEach(x=>{ if(o.indexOf(x)<0) o.push(x); }); return o; }
@@ -4431,6 +4555,7 @@ if(ch){ const f=ch.dataset.f, v=ch.dataset.v||'';
 if(f==='st'){ S.st=v; S.gr=''; } else if(f==='subj') S.subj=v; else if(f==='co') S.co=v; else if(f==='gr') S.gr=v;
 S.lim=60; paint(); return; }
 if(e.target.id==='curMore'){ S.lim=(S.lim||60)+60; paint(); return; }
+if(e.target.closest&&e.target.closest('[data-split]')){ S.grp=S.grp?0:1; paint(); return; }
 const bd=e.target.closest&&e.target.closest('.cboard');
 if(bd){ putOnBoard(bd.dataset.url,bd.dataset.label); return; }
 if(sub){ S.sub=sub; S.q=''; p.querySelectorAll('.curtab').forEach(x=>x.classList.toggle('on',x.dataset.sub===sub)); const qi=p.querySelector('#curQ'); if(qi) qi.value=''; paint(); return; }
@@ -4489,6 +4614,44 @@ const t=String(g||'');
 for(const k in ORD){ if(t.indexOf(k)>=0) return ORD[k]; }
 return 20;
 }
+function grpHtml(list){
+const stages=['ابتدائي','إعدادي','ثانوي','كل الصفوف'];
+const cnt={}; list.forEach(r=>{ cnt[r[0]]=(cnt[r[0]]||0)+1; });
+const cos=uniq(list.map(r=>r[0])).sort((a,b)=>cnt[b]-cnt[a]||String(a).localeCompare(String(b),'ar'));
+let h='';
+cos.forEach(co=>{
+const rc=list.filter(r=>r[0]===co);
+h+='<div class="curgrp"><div class="curgrph"><span>'+esc(co)+'</span><span class="cgn">'+rc.length+' ملف</span></div>';
+const grs=uniq(rc.map(r=>r[2])).sort((a,b)=>{
+const ra=rc.find(r=>r[2]===a), rb=rc.find(r=>r[2]===b);
+const sa=stages.indexOf(STAGEMAP(ra[1])), sb=stages.indexOf(STAGEMAP(rb[1]));
+if(sa!==sb) return sa-sb;
+const ga=gradeRank(a), gb=gradeRank(b);
+if(ga!==gb) return ga-gb;
+return String(a).localeCompare(String(b),'ar');
+});
+grs.forEach(g=>{
+const rs=rc.filter(r=>r[2]===g).sort((a,b)=>{
+const la=LANGOF(a)==='عربي'?0:1, lb=LANGOF(b)==='عربي'?0:1;
+if(la!==lb) return la-lb;
+return String(a[4]).localeCompare(String(b[4]),'ar');
+});
+const stg=STAGEMAP(rs[0][1]);
+const gl=String(g);
+const lab=(/ابتدائ|إعدادي|المتوسط|ثانوي|دبلوم/.test(gl))?gl:(stg+' · '+gl);
+h+='<div class="curgrpsub"><span>'+esc(lab)+'</span><span class="cgn">'+rs.length+' ملف</span></div>';
+rs.slice(0,8).forEach(r=>{
+const lang=LANGOF(r);
+h+='<div class="curfile"><div class="curfx"><span class="ct">'+esc(r[4])+(lang!=='عربي'?'<span class="clang">'+esc(lang)+'</span>':'')+'</span>'+
+'<span class="cmeta">'+esc(r[3])+'</span></div>'+
+'<div class="curbtns"><a class="copen" href="'+esc(r[5])+'" target="_blank" rel="noopener">افتح</a>'+boardBtn(r[5],r[4]+' — '+r[2])+'</div></div>';
+});
+if(rs.length>8) h+='<div class="curmoreline">و'+(rs.length-8)+' ملف كمان في الصف ده — استخدمي البحث</div>';
+});
+h+='</div>';
+});
+return h;
+}
 function offHTML(){
 const rows=D.rows||[];
 const stages=['ابتدائي','إعدادي','ثانوي','كل الصفوف'];
@@ -4524,7 +4687,11 @@ h+=chipRow('st',stages.filter(x=>x!=='كل الصفوف'),st);
 h+=chipRow('gr',grs,gr);
 h+=chipRow('subj',subs,sb);
 h+=chipRow('co',cos,co);
-h+='<div class="curcnt">'+list.length+' ملف'+(list.length>lim?(' — بتشوف أول '+lim):'')+' · العربي الأول</div>';
+h+='<div class="curcntrow"><span class="curcnt">'+list.length+' ملف'+(list.length>lim&&!S.grp?(' — بتشوف أول '+lim):'')+' · العربي الأول</span>'+
+'<button class="cursplit'+(S.grp?' on':'')+'" data-split="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg>'+(S.grp?'قايمة عادية':'تقسيم')+'</button></div>';
+if(S.grp){ h+=grpHtml(list); h+='<div class="curregbox"><div class="curregh">بلدان كتبها محتاجة حساب رسمي</div>';
+(D.reg||[]).forEach(r=>{ h+='<div class="curregrow"><span class="rgc">'+esc(r[0])+'</span><span class="rgt">'+esc(r[1])+' — '+esc(r[2])+'</span><a class="copen" href="'+esc(r[3])+'" target="_blank" rel="noopener">افتح</a></div>'; });
+h+='</div>'; return h; }
 h+='<div class="curlist">';
 list.slice(0,lim).forEach(r=>{
 const lang=LANGOF(r);
