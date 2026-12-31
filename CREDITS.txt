@@ -1,0 +1,90 @@
+مكتبة الصور العلمية — بيانات المصادر والتراخيص
+Science image library — credits
+
+كل الصور من ويكيميديا كومنز (Wikimedia Commons) وكلها برخصة مفتوحة.
+
+amoeba.webp | الأميبا | Public domain | Pearson Scott Foresman | https://commons.wikimedia.org/wiki/File:Amoeba_(PSF).png
+animal-cell.webp | الخلية الحيوانية | Public domain | Mohammed Qays Kazem | https://commons.wikimedia.org/wiki/File:Animal_cell_structure_ar.svg
+bacteria.webp | البكتيريا | Public domain | Mariana Ruiz LadyofHats | https://commons.wikimedia.org/wiki/File:Prokaryote_cell_diagram.svg
+blood-components.webp | مكونات الدم | CC BY-SA 3.0 | MesserWoland | https://commons.wikimedia.org/wiki/File:Illu_blood_components.svg
+cell-membrane.webp | الغشاء البلازمي | CC BY-SA 4.0 | LadyofHats Mariana Ruiz translated by: Momas | https://commons.wikimedia.org/wiki/File:Cell_membrane_detailed_diagram_ar.svg
+cellular-respiration.webp | التنفس الخلوي | CC BY-SA 4.0 | Christinelmiller | https://commons.wikimedia.org/wiki/File:Cellular_Respiration_Simple.png
+chloroplast.webp | البلاستيدات الخضراء | CC BY-SA 4.0 | Kelvin13 translated by: Momas | https://commons.wikimedia.org/wiki/File:Chloroplast-cyanobacterium_comparison_ar.svg
+circulatory-system.webp | الدورة الدموية | Public domain | Original: LadyofHats , Mariana Ruiz Villarreal Derivative: باسم | https://commons.wikimedia.org/wiki/File:Circulatory_System_ar.svg
+diffusion.webp | الانتشار | CC BY 3.0 | BruceBlaus | https://commons.wikimedia.org/wiki/File:Blausen_0315_Diffusion.png
+digestive-system.webp | الجهاز الهضمي | CC BY-SA 3.0 | Mariana Ruiz , Jmarchn | https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_ar.svg
+dna.webp | الحمض النووي DNA | CC BY-SA 3.0 | No machine-readable author provided. A Obeidat~commonswiki assumed (based on copyright claims). | https://commons.wikimedia.org/wiki/File:DNA_Chemical_Structure_Arabic.jpg
+dna-replication.webp | تضاعف DNA | Public domain | LadyofHats Mariana Ruiz | https://commons.wikimedia.org/wiki/File:DNA_replication_en.svg
+ear.webp | الأذن | CC BY 2.5 | Lars Chittka; Axel Brockmann | https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Human_Ear.svg
+eye.webp | العين | CC BY-SA 3.0 | Original: Rhcastilhos / Derivative: باسم , Jmarchn | https://commons.wikimedia.org/wiki/File:Schematic_diagram_of_the_human_eye-ar.svg
+flower.webp | الزهرة | Public domain | Mariana Ruiz LadyofHats | https://commons.wikimedia.org/wiki/File:Mature_flower_diagram-ar.svg
+fungi.webp | الفطريات | Public domain | Pearson Scott Foresman | https://commons.wikimedia.org/wiki/File:Mushroom_(PSF).png
+heart.webp | القلب | CC BY-SA 3.0 | Translated to Arabic by AhmadSherif | https://commons.wikimedia.org/wiki/File:Diagram_of_the_human_heart_(cropped)-ar.svg
+kidney.webp | الكلية | CC BY-SA 4.0 | من ترجمة Benseid Seid . | https://commons.wikimedia.org/wiki/File:Blausen_0592_KidneyAnatomy_01_ar.png
+leaf.webp | الورقة | CC BY-SA 4.0 | من ترجمة Benseid Seid ، الصورة الأصلية تعود لـ Mariana Ruiz Zephyris . | https://commons.wikimedia.org/wiki/File:Leaf_Structure_ar.svg
+meiosis.webp | الانقسام الميوزي | CC BY-SA 4.0 | Ali Zifan | https://commons.wikimedia.org/wiki/File:Meiosis_Stages.svg
+mitochondrion.webp | الميتوكوندريا | CC BY-SA 3.0 | Kelvinsong ; modified by Sowlos Derivative: Momas | https://commons.wikimedia.org/wiki/File:Mitochondrion_structure_ar.svg
+mitosis.webp | الانقسام الميتوزي | CC BY-SA 4.0 | Ali Zifan | https://commons.wikimedia.org/wiki/File:Mitosis_Stages.svg
+muscle.webp | العضلات | CC BY 3.0 | BruceBlaus . When using this image in external sources it can be cited as: Blausen.com staff (2014). " Medical gallery of Blausen Medical 20 | https://commons.wikimedia.org/wiki/File:Blausen_0801_SkeletalMuscle-ar.png
+nervous-system.webp | الجهاز العصبي | CC BY-SA 4.0 | Medium69 , Jmarchn | https://commons.wikimedia.org/wiki/File:Nervous_system_diagram-ar.svg
+neuron.webp | الخلية العصبية | Public domain | LadyofHats (English original); Momas (Arabic translation) | https://commons.wikimedia.org/wiki/File:Complete_neuron_cell_diagram_ar.svg
+nucleus.webp | النواة | Public domain | Mariana Ruiz LadyofHats / Derivative: علاء | https://commons.wikimedia.org/wiki/File:Diagram_human_cell_nucleus_ar.svg
+osmosis.webp | الأسموزية | CC0 | KDS4444 | https://commons.wikimedia.org/wiki/File:Osmosis_diagram.svg
+photosynthesis.webp | التركيب الضوئي | CC BY-SA 4.0 | Daniel Mayer (mav) - original image Vector version by Yerpo | https://commons.wikimedia.org/wiki/File:Simple_photosynthesis_overview_-_Ar.png
+plant-cell.webp | الخلية النباتية | CC BY 4.0 | LadyofHats translated by: Momas | https://commons.wikimedia.org/wiki/File:Plant_cell_structure_ar.svg
+plant-transport.webp | النقل في النبات | CC BY-SA 4.0 | Nefronus | https://commons.wikimedia.org/wiki/File:Xylem_and_phloem_diagram.svg
+pollination.webp | التلقيح | CC BY-SA 3.0 | Brocken Inaglory | https://commons.wikimedia.org/wiki/File:Bee_carpenter_with_pollen.jpg
+protein-synthesis.webp | تخليق البروتين | CC BY-SA 4.0 | Kelvin13 | https://commons.wikimedia.org/wiki/File:Protein_synthesis_ar.svg
+respiratory-system.webp | الجهاز التنفسي | Public domain | LadyofHats (Author) user:histolo2 (Arabic Translation), Jmarchn | https://commons.wikimedia.org/wiki/File:Respiratory_system_complete_ar.svg
+root.webp | الجذر | CC BY-SA 3.0 | Loki 66 | https://commons.wikimedia.org/wiki/File:Root_(cross_section).svg
+seed-germination.webp | إنبات البذرة | CC BY-SA 4.0 | Aslyntodd | https://commons.wikimedia.org/wiki/File:Stages_of_germination_in_pea_plants.svg
+skeleton.webp | الهيكل العظمي | Public domain | Human_skeleton_front_en.svg : LadyofHats Mariana Ruiz Villarreal derivative work: Ayoub bouaziza | https://commons.wikimedia.org/wiki/File:%D9%87%D9%8A%D9%83%D9%84_%D8%B9%D8%B8%D9%85%D9%8A_%D8%A3%D9%85%D8%A7%D9%85%D9%8A.jpg
+stem.webp | الساق | Public domain | Pearson Scott Foresman | https://commons.wikimedia.org/wiki/File:Stem_(PSF).png
+stomata.webp | الثغور | CC BY-SA 3.0 | Lmackay2013 | https://commons.wikimedia.org/wiki/File:Stoma_Opening_Closing.svg
+virus.webp | الفيروس | CC BY-SA 3.0 | Graham Colm Talk | https://commons.wikimedia.org/wiki/File:Virus_structure_simple.png
+carbon-cycle.webp | دورة الكربون | Public domain | Carbon_cycle-cute_diagram.jpeg : User Kevin Saff on en.wikipedia Derivative work: FischX Arabic Version: باسم | https://commons.wikimedia.org/wiki/File:Carbon_cycle-cute_diagram_ar.svg
+cloud-types.webp | أنواع السحب | CC BY-SA 4.0 | Cloud_types_en.svg : Valentin de Bruyn / Coton derivative work: وهراني | https://commons.wikimedia.org/wiki/File:Cloud_types_(arabic_version).svg
+earth-layers.webp | طبقات الأرض | CC BY-SA 3.0 | Earth-crust-cutaway-english.svg : Surachit derivative work: Bassem ( talk ) | https://commons.wikimedia.org/wiki/File:Earth-crust-cutaway-arabic.png
+eclipse.webp | الكسوف | Public domain | Fastfission | https://commons.wikimedia.org/wiki/File:Solar_eclipse.svg
+fault.webp | الصدوع | Public domain | Fault-Horst-Graben.svg : * Horst_graben.jpg : U.S. Geological Survey derivative work: Gregors ( talk ) 11:17, 7 June 2011 (UTC) derivative w | https://commons.wikimedia.org/wiki/File:Fault-Horst-Graben-ar.svg
+fossil.webp | الحفريات | Public domain | Pearson Scott Foresman | https://commons.wikimedia.org/wiki/File:Fossil_(PSF).png
+geologic-time.webp | الزمن الجيولوجي | Public domain | Waso99 at Arabic Wikipedia | https://commons.wikimedia.org/wiki/File:Geologic_Clock_with_events_and_periods_ar.svg
+greenhouse.webp | الاحتباس الحراري | CC0 | Physikinger | https://commons.wikimedia.org/wiki/File:Greenhouse-effect.svg
+moon-phases.webp | أطوار القمر | CC BY-SA 3.0 | Original: Orion 8 Derivative: Rami radwan | https://commons.wikimedia.org/wiki/File:Moon_phases_-ar.jpg
+nitrogen-cycle.webp | دورة النيتروجين | CC BY-SA 3.0 | Cicle_del_nitrogen_de.svg : * Cicle_del_nitrogen_ca.svg : Johann Dréo ( User:Nojhan ), traduction de Joanjoc d'après Image:Cycle azote fr.sv | https://commons.wikimedia.org/wiki/File:Nitrogen_Cycle.svg
+plate-tectonics.webp | الصفائح الأرضية | Public domain | AlexCovarrubias | https://commons.wikimedia.org/wiki/File:Plate_tectonics_Americas.svg
+rock-cycle.webp | دورة الصخور | CC BY-SA 3.0 | Kreislauf_der_gesteine.png : The original uploader was Chd at German Wikipedia . derivative work: Awickert ( talk ) | https://commons.wikimedia.org/wiki/File:Rock_cycle.svg
+seasons.webp | الفصول الأربعة | CC0 | Tauʻolunga | https://commons.wikimedia.org/wiki/File:North_season.jpg
+soil-profile.webp | قطاع التربة | Public domain | US Department of Agriculture | https://commons.wikimedia.org/wiki/File:Soil_profile.png
+solar-system.webp | النظام الشمسي | Public domain | Edits by Farry . Source image on English Wikipedia credited by original uploader to "Martin Kornmesser", and later an anonymous edit re-cred | https://commons.wikimedia.org/wiki/File:Planets2008-ar.jpg
+star-life.webp | دورة حياة النجوم | CC BY-SA 4.0 | cmglee, NASA Goddard Space Flight Center | https://commons.wikimedia.org/wiki/File:Star_life_cycles_red_dwarf_en.svg
+sun.webp | الشمس | Public domain | derivative work: باسم ( talk ) Sun parts big blank.jpg : Hic et nunc | https://commons.wikimedia.org/wiki/File:Sun_parts_big-ar.png
+universe-scale.webp | مقياس الكون | Public domain | Original: NASA, ESA, and Z. Levay (STScI) Derivative: باسم | https://commons.wikimedia.org/wiki/File:XDF-scale-ar.jpg
+volcano.webp | البركان | Public domain | Pearson Scott Foresman | https://commons.wikimedia.org/wiki/File:Volcano_(PSF).png
+water-cycle.webp | دورة الماء | Public domain | j4p4n (NASA Precipitation Measurement Missions) | https://commons.wikimedia.org/wiki/File:Water_cycle.svg
+atom-structure.webp | تركيب الذرة | Public domain | Pearson Scott Foresman | https://commons.wikimedia.org/wiki/File:Atom_(PSF).png
+circuit-simple.webp | الدائرة الكهربائية البسيطة | CC0 | Maxmath12 | https://commons.wikimedia.org/wiki/File:Circuit_diagram.svg
+electromagnet.webp | المغناطيس الكهربي | CC BY-SA 3.0 | Geek3 | https://commons.wikimedia.org/wiki/File:VFPt_Solenoid_correct2.svg
+energy-life.webp | الطاقة والحياة | Public domain | Original: Mikael Häggström Derivative: باسم | https://commons.wikimedia.org/wiki/File:Energy_and_life-ar.svg
+lens.webp | العدسات | Public domain | Pearson Scott Foresman | https://commons.wikimedia.org/wiki/File:Lens_(PSF).png
+magnet.webp | المغناطيس | CC BY-SA 4.0 | Original version: Yzarc-pan This version: Chetvorno | https://commons.wikimedia.org/wiki/File:Bar_magnet_on_compass_board.png
+mirror.webp | المرايا | CC BY-SA 3.0 | Cronholm144 | https://commons.wikimedia.org/wiki/File:Concave_mirror.svg
+ohms-law.webp | قانون أوم | CC0 | Vesa Linja-aho | https://commons.wikimedia.org/wiki/File:Ohm%27s_law.svg
+pressure.webp | الضغط | CC BY-SA 3.0 | Becarlson | https://commons.wikimedia.org/wiki/File:Pressure_exerted_by_collisions.svg
+prism.webp | المنشور وتحلل الضوء | Public domain | Lucas Vieira | https://commons.wikimedia.org/wiki/File:Light_dispersion_conceptual_waves.gif
+projectile.webp | حركة المقذوفات | CC0 | Maxmath12 | https://commons.wikimedia.org/wiki/File:Projectile_motion.svg
+refraction.webp | انكسار الضوء | CC0 | PhysicsEtc | https://commons.wikimedia.org/wiki/File:Common_plane_law_of_refraction.svg
+series-parallel.webp | التوالي والتوازي | CC BY-SA 3.0 | No machine-readable author provided. Xyzzy n assumed (based on copyright claims). | https://commons.wikimedia.org/wiki/File:Series_and_parallel_circuits.svg
+sound-wave.webp | الموجات الصوتية | Public domain | No machine-readable author provided. LucasVB assumed (based on copyright claims). | https://commons.wikimedia.org/wiki/File:Sine_waves_different_frequencies.svg
+wave-parts.webp | أجزاء الموجة | CC BY-SA 3.0 | Ysangkok at English Wikipedia | https://commons.wikimedia.org/wiki/File:Wavelength.svg
+acids-bases.webp | الأحماض والقواعد | CC0 | Tristanevanslee | https://commons.wikimedia.org/wiki/File:PH_scale.svg
+chemical-reaction.webp | التفاعلات الكيميائية | CC BY-SA 3.0 | Daniele Pugliesi | https://commons.wikimedia.org/wiki/File:Chemical_reactions.svg
+covalent-bond.webp | الرابطة التساهمية | CC BY-SA 3.0 | Jacek FH | https://commons.wikimedia.org/wiki/File:Covalent_bond_hydrogen.svg
+distillation.webp | التقطير | Public domain | Pearson Scott Foresman | https://commons.wikimedia.org/wiki/File:Distillation_(PSF).png
+electrolysis.webp | التحليل الكهربي | CC BY-SA 3.0 | Nevit Dilmen ( talk ) | https://commons.wikimedia.org/wiki/File:Electrolysis.svg
+ionic-bond.webp | الرابطة الأيونية | CC BY-SA 3.0 | EliseEtc / vectorised from Ionic bonding.png | https://commons.wikimedia.org/wiki/File:Ionic_bonding.svg
+periodic-table.webp | الجدول الدوري | Public domain | Cepheus | https://commons.wikimedia.org/wiki/File:Periodic_table.svg
+salt-crystal.webp | بلورة ملح الطعام | Public domain | Benjah-bmm27 ( talk · contribs ) | https://commons.wikimedia.org/wiki/File:Sodium-chloride-3D-ionic.png
+solutions.webp | المحاليل | CC BY-SA 3.0 | Picture taken by me -- Chris 73 14:12, 11 Dec 2004 (UTC) | https://commons.wikimedia.org/wiki/File:SaltInWaterSolutionLiquid.jpg
+states-of-matter.webp | حالات المادة | CC BY 2.5 | Luis Javier Rodriguez Lopez, done for wikipedia, might be found at my webpage in a future; http://www.coroflot.com/yupi666 ( Yupi666 ) / con | https://commons.wikimedia.org/wiki/File:Solid_liquid_gas.svg
+water-molecule.webp | جزيء الماء | Public domain | Sakurambo | https://commons.wikimedia.org/wiki/File:Water_molecule.svg
