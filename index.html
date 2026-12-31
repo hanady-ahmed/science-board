@@ -1078,6 +1078,16 @@ color:#ffd23f;border-top:1px dashed rgba(255,255,255,.1);padding:7px 4px 4px;mar
 .tbtn.dim{opacity:.42;filter:grayscale(.5)}
 #btnWrite.on .wslash{display:none}
 #btnWrite.off svg .wslash{display:inline}
+#toast{display:none!important}
+#toastStack{position:fixed;left:50%;transform:translateX(-50%);top:92px;z-index:130;
+display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;
+width:max-content;max-width:92vw}
+.tmsg{background:#ffd23f;color:#08222a;border-radius:12px;padding:10px 18px;
+font:800 12.5px system-ui,Tahoma,Arial,sans-serif;line-height:1.35;text-align:center;
+box-shadow:0 10px 24px rgba(0,0,0,.45);max-width:88vw;
+animation:tin .18s ease-out}
+@keyframes tin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tmsg.out{opacity:0;transition:opacity .18s}
 </style>
 </head>
 <body>
@@ -1766,8 +1776,14 @@ const w=(p&&p.pw)||state.W, h=(p&&p.ph)||state.H;
 return {w:w, h:h};
 }
 function toast(msg){
-const t=$('#toast'); t.textContent=msg; t.classList.add('show');
-clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2200);
+let box=document.getElementById('toastStack');
+if(!box){ box=document.createElement('div'); box.id='toastStack'; document.body.appendChild(box); }
+const cv=document.getElementById('drawCanvas');
+if(cv){ const r=cv.getBoundingClientRect(); if(r.top>0) box.style.top=Math.round(r.top+8)+'px'; }
+const el=document.createElement('div'); el.className='tmsg'; el.textContent=msg;
+box.appendChild(el);
+while(box.children.length>3) box.removeChild(box.firstChild);
+setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>{ if(el.parentNode) el.parentNode.removeChild(el); },200); },2200);
 }
 function isArabic(t){ return /[\u0600-\u06FF]/.test(t||''); }
 function toWorld(e){
@@ -1985,6 +2001,21 @@ try{ toast(t.share?'الطلاب هيشوفوا الصورة دلوقتي':'ال
 document.body.appendChild(el);
 }
 el.style.display='block';
+(function place(tries){
+if(!el||el.style.display==='none') return;
+let topMost=window.innerHeight-140;
+['dock','pageGrip','btnSaveSticker','mediaBar','stkSaveBtn'].forEach(function(id){
+const e2=document.getElementById(id);
+if(!e2) return;
+const cs=getComputedStyle(e2);
+if(cs.display==='none'||cs.visibility==='hidden') return;
+const rr=e2.getBoundingClientRect();
+if(rr.height<8||rr.top<200) return;
+if(rr.top<topMost) topMost=rr.top;
+});
+el.style.bottom=Math.round(window.innerHeight-topMost+12)+'px';
+if(tries>0) setTimeout(function(){ place(tries-1); },90);
+})(8);
 el.textContent=o.share===true?'ظاهر للطلاب ✓':'ليا لوحدي';
 el.style.background=o.share===true?'#9be7c4':'#ff6b35';
 el.style.color=o.share===true?'#08222a':'#fff';
