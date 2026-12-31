@@ -954,6 +954,20 @@ background:rgba(255,255,255,.05); border-radius:9px; font:700 12px system-ui,Tah
 stroke:#7fa0a6; fill:none; stroke-width:2.2; stroke-linecap:round; pointer-events:none}
 .cursearch .curq{width:100%; margin:0; padding:10px 36px 10px 12px; font-size:12.5px; border-radius:11px}
 .curcnt{white-space:nowrap; overflow:hidden; text-overflow:clip}
+.curchips{display:flex; gap:5px; margin:0 0 7px; padding:0 3px; flex-wrap:wrap}
+.curchip{flex:0 1 auto; white-space:nowrap; max-width:100%; background:#0d3540; color:#9fb7bd; border:1.5px solid #1d5b68;
+border-radius:999px; padding:5px 10px; font:800 10.5px system-ui,Tahoma,Arial,sans-serif; cursor:pointer}
+.curchip.on{background:#9be7c4; color:#08222a; border-color:#9be7c4}
+.clang{display:inline-block; margin-inline-start:6px; font:800 10.5px system-ui,Tahoma,Arial,sans-serif;
+color:#ffb59d; background:rgba(255,107,53,.14); border:1px solid rgba(255,107,53,.4); border-radius:7px; padding:1px 6px}
+.curmore{display:block; width:100%; margin-top:10px}
+.curacc{margin:0 0 6px; border:1px solid rgba(255,255,255,.1); border-radius:11px; background:rgba(255,255,255,.03); overflow:hidden}
+.curaccbtn{display:flex; width:100%; align-items:center; justify-content:space-between; gap:8px; background:none; border:0;
+padding:9px 12px; color:#cfe0e2; font:800 12px system-ui,Tahoma,Arial,sans-serif; cursor:pointer}
+.curaccbtn b{color:#ffd23f}
+.curaccbtn svg{width:15px; height:15px; stroke:#7fa0a6; fill:none; stroke-width:2.4; stroke-linecap:round; transition:transform .15s}
+.curacc.open .curaccbtn svg{transform:rotate(180deg)}
+.curacc .curchips{padding:0 10px 9px; margin:0}
 </style>
 </head>
 <body>
@@ -6456,7 +6470,7 @@ const REVIEW=[
 {n:'PhET',d:'محاكيات علمية تفاعلية للفيزياء والكيمياء والأحياء',s:'إعدادي وثانوي',u:'https://phet.colorado.edu/ar/'},
 {n:'وزارة التربية والتعليم — مصر',d:'المناهج والنماذج الاسترشادية الرسمية',s:'كل المراحل',u:'https://moe.gov.eg/'}
 ];
-const S={sub:'off',c:'',s:'',g:'',t:'',q:''};
+const S={sub:'off',c:'',s:'',g:'',t:'',q:'',st:'',subj:'',co:'',gr:'',lim:60};
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function nrm(s){ return String(s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().replace(/\s+/g,' ').trim(); }
 function uniq(a){ const o=[]; a.forEach(x=>{ if(o.indexOf(x)<0) o.push(x); }); return o; }
@@ -6511,6 +6525,13 @@ b.innerHTML=S.q?resHTML():offHTML();
 function wire(p){
 p.addEventListener('click',e=>{
 const sub=e.target.dataset&&e.target.dataset.sub;
+const ac=e.target.closest&&e.target.closest('.curaccbtn');
+if(ac){ const k=ac.dataset.acc; ACC[k]=!ACC[k]; paint(); return; }
+const ch=e.target.closest&&e.target.closest('.curchip');
+if(ch){ const f=ch.dataset.f, v=ch.dataset.v||'';
+if(f==='st'){ S.st=v; S.gr=''; } else if(f==='subj') S.subj=v; else if(f==='co') S.co=v; else if(f==='gr') S.gr=v;
+S.lim=60; paint(); return; }
+if(e.target.id==='curMore'){ S.lim=(S.lim||60)+60; paint(); return; }
 const bd=e.target.closest&&e.target.closest('.cboard');
 if(bd){ putOnBoard(bd.dataset.url,bd.dataset.label); return; }
 if(sub){ S.sub=sub; S.q=''; p.querySelectorAll('.curtab').forEach(x=>x.classList.toggle('on',x.dataset.sub===sub)); const qi=p.querySelector('#curQ'); if(qi) qi.value=''; paint(); return; }
@@ -6535,27 +6556,87 @@ return '<div class="curfile"><div class="curfx"><span class="ct">'+esc(r[4])+'</
 '</div><div class="curbtns"><a class="copen" href="'+esc(r[5])+'" target="_blank" rel="noopener">افتح</a>'+
 boardBtn(r[5],r[4]+' — '+r[2])+'</div></div>';
 }
-function opts(list,cur){ return list.map(v=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(v)+'</option>').join(''); }
+const STAGEMAP=st=>{
+if(/الحلقة الأولى|ابتدائ/.test(st)) return 'ابتدائي';
+if(/الحلقة الثانية|إعدادي|المتوسطة/.test(st)) return 'إعدادي';
+if(/ثانوي|دبلوم/.test(st)) return 'ثانوي';
+return 'كل الصفوف';
+};
+const SUBJOF=k=>{
+const S2=['الفيزياء','الكيمياء','الأحياء','العلوم المتكاملة','العلوم','الرياضيات'];
+for(const x of S2) if(String(k).indexOf(x)>=0) return x;
+return 'عام';
+};
+const LANGOF=r=>/فرنسي/.test(r[4])?'فرنسي':(/إنجليزي/.test(r[4])?'إنجليزي':'عربي');
+const ACC={st:false,gr:false,subj:false,co:false};
+const LBL={st:'المرحلة',gr:'الصف',subj:'المادة',co:'البلد'};
+function chipRow(kind,items,cur){
+const open=!!ACC[kind];
+let h='<div class="curacc'+(open?' open':'')+'">';
+h+='<button class="curaccbtn" data-acc="'+kind+'"><span>'+LBL[kind]+': <b>'+esc(cur||'الكل')+'</b></span>'+
+'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>';
+if(open){
+h+='<div class="curchips">';
+h+='<button class="curchip'+(cur===''?' on':'')+'" data-f="'+kind+'" data-v="">الكل</button>';
+items.forEach(v=>{ h+='<button class="curchip'+(cur===v?' on':'')+'" data-f="'+kind+'" data-v="'+esc(v)+'">'+esc(v)+'</button>'; });
+h+='</div>';
+}
+h+='</div>';
+return h;
+}
+const ORD={'الأول':1,'الاول':1,'الثاني':2,'الثالث':3,'الرابع':4,'الخامس':5,'السادس':6,'السابع':7,'الثامن':8,'التاسع':9,'العاشر':10,'الحادي':11,'الثاني عشر':12};
+function gradeRank(g){
+const t=String(g||'');
+for(const k in ORD){ if(t.indexOf(k)>=0) return ORD[k]; }
+return 20;
+}
 function offHTML(){
 const rows=D.rows||[];
-const cs=uniq(rows.map(r=>r[0])).filter(c=>REGN.indexOf(c)<0);
-if(!cs.length) return '<div class="curnone">مفيش بيانات.</div>';
-if(cs.indexOf(S.c)<0) S.c=cs[0];
-const stages=uniq(rows.filter(r=>r[0]===S.c).map(r=>r[1]));
-if(stages.indexOf(S.s)<0) S.s=stages[0]||'';
-const grades=uniq(rows.filter(r=>r[0]===S.c&&r[1]===S.s).map(r=>r[2]));
-if(grades.indexOf(S.g)<0) S.g=grades[0]||'';
-const terms=uniq(rows.filter(r=>r[0]===S.c&&r[1]===S.s&&r[2]===S.g).map(r=>r[3]));
-if(terms.indexOf(S.t)<0) S.t=terms[0]||'';
-const files=rows.filter(r=>r[0]===S.c&&r[1]===S.s&&r[2]===S.g&&r[3]===S.t);
-let h='<div class="cascade">'+
-'<label>البلد<select id="cC">'+opts(cs,S.c)+'</select></label>'+
-'<label>المرحلة<select id="cS">'+opts(stages,S.s)+'</select></label>'+
-'<label>الصف<select id="cG">'+opts(grades,S.g)+'</select></label>'+
-'<label>الفصل<select id="cT">'+opts(terms,S.t)+'</select></label></div>'+
-'<div class="curcnt">'+files.length+' ملف</div><div class="curlist">';
-files.forEach(r=>{ h+=fileRow(r,false); });
+const stages=['ابتدائي','إعدادي','ثانوي','كل الصفوف'];
+const subs=uniq(rows.map(r=>SUBJOF(r[4])));
+const cos=uniq(rows.map(r=>r[0]));
+const grs=uniq(rows.map(r=>r[2])).sort((a,b)=>{
+const sa=stages.indexOf(STAGEMAP(rows.find(r=>r[2]===a)[1])), sb2=stages.indexOf(STAGEMAP(rows.find(r=>r[2]===b)[1]));
+if(sa!==sb2) return sa-sb2;
+const ra=gradeRank(a), rb=gradeRank(b);
+if(ra!==rb) return ra-rb;
+return String(a).localeCompare(String(b),'ar');
+});
+const st=S.st||'', sb=S.subj||'', co=S.co||'', gr=S.gr||'';
+let list=rows.filter(r=>{
+if(st&&STAGEMAP(r[1])!==st) return false;
+if(sb&&SUBJOF(r[4])!==sb) return false;
+if(co&&r[0]!==co) return false;
+if(gr&&r[2]!==gr) return false;
+return true;
+});
+const so=x=>{ const i=stages.indexOf(STAGEMAP(x[1])); return i<0?9:i; };
+list=list.slice().sort((a,b)=>{
+const la=LANGOF(a)==='عربي'?0:1, lb=LANGOF(b)==='عربي'?0:1;
+if(la!==lb) return la-lb;
+const sa=so(a), sbb=so(b);
+if(sa!==sbb) return sa-sbb;
+if(a[2]!==b[2]) return String(a[2]).localeCompare(String(b[2]),'ar');
+return String(a[4]).localeCompare(String(b[4]),'ar');
+});
+const lim=S.lim||60;
+let h='';
+h+=chipRow('st',stages.filter(x=>x!=='كل الصفوف'),st);
+h+=chipRow('gr',grs,gr);
+h+=chipRow('subj',subs,sb);
+h+=chipRow('co',cos,co);
+h+='<div class="curcnt">'+list.length+' ملف'+(list.length>lim?(' — بتشوف أول '+lim):'')+' · العربي الأول</div>';
+h+='<div class="curlist">';
+list.slice(0,lim).forEach(r=>{
+const lang=LANGOF(r);
+h+='<div class="curfile"><div class="curfx"><span class="ct">'+esc(r[4]+' — '+r[2])+
+(lang!=='عربي'?'<span class="clang">'+esc(lang)+'</span>':'')+'</span>'+
+'<span class="cmeta">'+esc(SUBJOF(r[4])+' · '+STAGEMAP(r[1])+' · '+r[2]+' · '+r[3]+' · '+r[0])+'</span></div>'+
+'<div class="curbtns"><a class="copen" href="'+esc(r[5])+'" target="_blank" rel="noopener">افتح</a>'+
+boardBtn(r[5],r[4]+' — '+r[2])+'</div></div>';
+});
 h+='</div>';
+if(list.length>lim) h+='<div class="btnrow"><button class="copen curmore" id="curMore">شوف '+Math.min(60,list.length-lim)+' كمان</button></div>';
 h+='<div class="curregbox"><div class="curregh">بلدان كتبها محتاجة حساب رسمي</div>';
 (D.reg||[]).forEach(r=>{
 h+='<div class="curregrow"><span class="rgc">'+esc(r[0])+'</span><span class="rgt">'+esc(r[1])+' — '+esc(r[2])+'</span>'+
