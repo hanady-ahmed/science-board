@@ -798,6 +798,9 @@ font:800 12.5px system-ui,Tahoma,Arial,sans-serif; cursor:pointer; margin-inline
 #dictChip::before{content:"";width:10px;height:10px;border-radius:50%;background:#ff6b35;flex:0 0 auto;animation:dictPulse 1s infinite}
 @keyframes dictPulse{0%,100%{opacity:1}50%{opacity:.25}}
 #btnDictate.on{background:#ff6b35;color:#fff}
+.pgrip.bottom{width:104px;height:24px;border-radius:12px;background:rgba(255,210,63,.92);border:2px solid #08222a;cursor:ns-resize;box-shadow:0 4px 14px rgba(0,0,0,.35);transform:translate(-50%,-50%)}
+.pgrip.bottom span{height:4px;width:52px;border-radius:2px;background:#08222a;opacity:.55}
+@media (max-width:980px){ .pgrip.edge{width:30px;height:132px;margin-left:-15px} .pgrip.bottom{width:112px;height:30px} .pgrip.corner{width:56px;height:56px} }
 </style>
 </head>
 <body>
@@ -913,7 +916,8 @@ font:800 12.5px system-ui,Tahoma,Arial,sans-serif; cursor:pointer; margin-inline
     <canvas id="bgCanvas"></canvas>
     <canvas id="drawCanvas"></canvas>
     <div id="pageGripR" class="pgrip edge" title="اسحبي من هنا تزيد عرض الصفحة"><span></span></div>
-    <div id="pageGripC" class="pgrip corner" title="اسحبي من الركن تكبّري العرض والطول"><span></span></div>
+        <div id="pageGripB" class="pgrip bottom" title="اسحبي من هنا تزيد طول الصفحة"><span></span></div>
+<div id="pageGripC" class="pgrip corner" title="اسحبي من الركن تكبّري العرض والطول"><span></span></div>
     <div id="pageGrip" title="اسحبي من هنا تحت عشان تكبّري الصفحة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
     <div class="dock" id="dock">
       <div class="swatches" id="swatches"></div>
@@ -10213,7 +10217,7 @@ const g=gripEl(); if(!g) return;
 try{
 if(!pg()){ g.style.display='none'; return; }
 const pr=pageRect(), v=state.view, st=stageEl();
-let x=v.tx+pr.w*v.z/2, y=v.ty+pr.h*v.z-24;
+let x=v.tx+pr.w*v.z/2, y=v.ty+pr.h*v.z-62;
 const dk=document.querySelector('.dock');
 if(dk&&st){
 const dl=dk.offsetLeft, dt=dk.offsetTop, dw=dk.offsetWidth, dh=dk.offsetHeight;
@@ -10864,7 +10868,8 @@ b.onclick=()=>{ if(listening) stop(); else start(); };
 }
 function syncGrips(){
 const pr=pageRect(), v=state.view;
-const r=$('#pageGripR'), c=$('#pageGripC');
+const r=$('#pageGripR'), c=$('#pageGripC'), b=$('#pageGripB');
+if(b){ b.style.left=Math.round(v.tx+pr.w*v.z/2)+'px'; b.style.top=Math.round(v.ty+pr.h*v.z)+'px'; b.style.display='flex'; }
 if(r){ r.style.left=Math.round(Math.min(v.tx+pr.w*v.z, state.W-34))+'px'; r.style.top=Math.round(v.ty+pr.h*v.z/2-48)+'px'; r.style.display='flex'; }
 if(c){ c.style.left=Math.round(v.tx+pr.w*v.z-20)+'px'; c.style.top=Math.round(v.ty+pr.h*v.z-20)+'px'; c.style.display='flex'; }
 }
@@ -10916,7 +10921,7 @@ try{ setView(z, v.tx, v.ty); }catch(e){}
 toast('زوّدت مساحة الصفحة — العرض زي ما هو');
 };
 }
-wireMic(); wireResize($('#pageGripR'),'w'); wireResize($('#pageGripC'),'both');
+wireMic(); wireResize($('#pageGripR'),'w'); wireResize($('#pageGripB'),'h'); wireResize($('#pageGripC'),'both');
 patchRender(); patchGrow();
 setTimeout(syncGrips,120);
 window.SB_DICT={start:start,stop:stop,place:placeText,isOn:()=>listening};
