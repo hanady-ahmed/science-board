@@ -2598,6 +2598,8 @@ ctx.drawImage(img,x,y,w,h);
 ctx.restore();
 }
 $('#bgImgBtn').onclick=()=>$('#fileBg').click();
+const _bgRail=document.getElementById('btnBgPhoto');
+if(_bgRail) _bgRail.onclick=()=>{ const _b=document.getElementById('bgImgBtn'); if(_b) _b.click(); else { const _f=document.getElementById('fileBg'); if(_f) _f.click(); } };
 $('#fileBg').onchange=e=>{
 const f=e.target.files[0]; e.target.value='';
 if(!f) return;
@@ -5997,6 +5999,8 @@ throw new Error(c==='def'?'FAIL':'FAIL');
 }
 }
 function gxCtx(){
+if(!cur){ try{ const ids=recentGet(); const id=(ids&&ids[0])||(A[0]&&A[0].id); if(id) pick(id); }catch(e){} }
+if(!cur) return '';
 const up=cur.steps.slice(0,idx+1).map((s,i)=>(i+1)+') '+s.cap).join('\n');
 return 'الرسمة: '+cur.name+'\nالخطوة الحالية ('+(idx+1)+' من '+cur.steps.length+'): '+cur.steps[idx].cap+'\nكل الخطوات:\n'+up;
 }
@@ -6091,6 +6095,7 @@ toast('اتحطت على السبورة — حرّكيها بأداة التحر
 }catch(e){ console.warn('board',e); toast('مقدرتش أحطها، جرّبي تاني'); }
 }
 function init(){
+window.SB_AI={explain:gxExplain,quiz:gxQuiz};
 if(!$s('#animGrid')) return;
 $s('#animPrev').onclick=()=>{ if(idx>0){idx--; stop(); draw();} };
 $s('#animNext').onclick=()=>{ if(idx<cur.steps.length-1){idx++; stop(); draw();} };

@@ -1,10 +1,20 @@
 /* سبورة العلوم — service worker
    الطريقة: الصفحة (navigation) بتتجاب من الشبكة الأول وبعدين الكاش،
-   فالتحديث بيوصل مع أول reload. باقي الملفات من الكاش وبعدين الشبكة. */
-const VER = 'sb-v49';
-/* الصفحة نفسها مش في القايمة: أول ما تتفتح بتتخزّن من نفس الطلب، فمش محتاجة تنزيل تاني */
+   فالتحديث بيوصل مع أول reload. باقي الملفات من الكاش وبعدين الشبكة.
+   كتب الوزارة (/books/*.pdf) ليها قاعدة لوحدها: كاش ثابت + stale-while-revalidate. */
+const VER = 'sb-v50';
+/* كاش الكتب: اسمه ثابت ما يتغيرش مع رقم النسخة، عشان تحديث السبورة ما يمسحش الكتب اللي اتنزلت */
+const BOOKS = 'sb-books-v1';
+const BOOK_MAX = 5;                 /* أقصى عدد كتب في الكاش — الأقدم بيتشال */
 const SHELL = ['./lazy.js', './manifest.json',
                './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
+
+/* الكتب مش في قايمة التسجيل الأولي (precache) خالص: 164 ميجا هتقتل الفون.
+   بتتخزن أول ما تتفتح، وبعد كده بتتقدم من الكاش. */
+
+function isBook(url){
+  return url.pathname.indexOf('/books/') !== -1 && /\.pdf$/i.test(url.pathname);
+}
 
 self.addEventListener('install', ev => {
   ev.waitUntil((async () => {
@@ -16,7 +26,8 @@ self.addEventListener('install', ev => {
 self.addEventListener('activate', ev => {
   ev.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k !== VER).map(k => caches.delete(k)));
+    /* كل الكاشات القديمة تتمسح — ما عدا كاش النسخة الحالية وكاش الكتب */
+    await Promise.all(keys.filter(k => k !== VER && k !== BOOKS).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
@@ -25,11 +36,120 @@ self.addEventListener('message', ev => {
   if (ev.data === 'SKIP_WAITING') self.skipWaiting();
 });
 
+/* ===== كتب الوزارة ===== */
+async function trimBooks(cache){
+  try{
+    const keys = await cache.keys();
+    if (keys.length <= BOOK_MAX) return;
+    const extra = keys.slice(0, keys.length - BOOK_MAX);   /* الأقدم إدخالًا */
+    for (const k of extra) { await cache.delete(k); }
+  }catch(e){}
+}
+async function putBook(url, resp){
+  try{
+    const c = await caches.open(BOOKS);
+    await c.put(url, resp);
+    await trimBooks(c);
+  }catch(e){}
+}
+/* طلب جزء من الكتاب (Range) من نسخة كاملة مخزّنة: نرجّع 206 مقطوعة من الكاش */
+async function rangeFromCache(req, hit){
+  let m = /^bytes=(\d*)-(\d*)$/.exec((req.headers.get('range') || '').trim());
+  if (!m) return null;
+  const blob = await hit.clone().blob();
+  const size = blob.size;
+  let start, end;
+  if (m[1] === '') {
+    if (m[2] === '') return null;
+    const n = parseInt(m[2], 10);
+    start = Math.max(0, size - n); end = size - 1;
+  } else {
+    start = parseInt(m[1], 10);
+    end = (m[2] === '') ? size - 1 : Math.min(parseInt(m[2], 10), size - 1);
+  }
+  if (!(start >= 0) || start > end || start >= size) {
+    return new Response('', {status:416, headers:{'content-range':'bytes */' + size}});
+  }
+  const part = blob.slice(start, end + 1);
+  return new Response(part, {
+    status: 206, statusText: 'Partial Content',
+    headers: {
+      'content-type': 'application/pdf',
+      'content-length': String(end - start + 1),
+      'content-range': 'bytes ' + start + '-' + end + '/' + size,
+      'accept-ranges': 'bytes'
+    }
+  });
+}
+/* تنزيل كامل في الخلفية لتعبئة الكاش، مرة واحدة لكل ملف */
+const filling = new Set();
+function fillBook(url){
+  if (filling.has(url)) return;
+  filling.add(url);
+  (async () => {
+    try{
+      const r = await fetch(url, {cache:'no-store'});
+      if (r && r.ok && r.status === 200) await putBook(url, r.clone());
+    }catch(e){} finally { filling.delete(url); }
+  })();
+}
+
+function handleBook(ev, req, url){
+  const key = url.href;
+  const rng = req.headers.get('range');
+
+  ev.respondWith((async () => {
+    let cache = null, hit = null;
+    try{ cache = await caches.open(BOOKS); hit = await cache.match(key); }catch(e){}
+
+    if (rng) {
+      if (hit) {
+        try{ const r = await rangeFromCache(req, hit); if (r) return r; }catch(e){}
+      }
+      /* مفيش نسخة كاملة مخزّنة: الطلب يروح للشبكة زي ما هو، والكاش يتملى في الخلفية */
+      if (!hit) fillBook(key);
+      try{ return await fetch(req); }
+      catch(e){ return new Response('', {status:504, statusText:'offline'}); }
+    }
+
+    if (hit) {
+      /* من الكاش فورًا + تحديث في الخلفية (stale-while-revalidate) */
+      (async () => {
+        try{
+          const fresh = await fetch(key, {cache:'no-cache'});
+          if (!fresh || !fresh.ok || fresh.status !== 200) return;
+          const oldTag = hit.headers.get('etag'), newTag = fresh.headers.get('etag');
+          if (oldTag && newTag && oldTag === newTag) return;   /* ما اتغيرش */
+          await putBook(key, fresh.clone());
+        }catch(e){}
+      })();
+      return hit;
+    }
+
+    try{
+      const r = await fetch(req);
+      if (r && r.ok && r.status === 200) {
+        const p = putBook(key, r.clone());
+        try{ ev.waitUntil(p); }catch(e){}
+      }
+      return r;
+    }catch(e){
+      return new Response('', {status:504, statusText:'offline'});
+    }
+  })());
+}
+
 self.addEventListener('fetch', ev => {
   const req = ev.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+
+  if (isBook(url)) { handleBook(ev, req, url); return; }
+
+  /* أي طلب Range تاني: ما نتدخلش فيه. الـCache API ما بيدعمش الأجزاء،
+     ورد نسخة كاملة على طلب جزء بيكسر قارئ الـPDF. */
+  if (req.headers.has('range')) return;
 
   if (req.mode === 'navigate') {
     ev.respondWith((async () => {

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
+<head><meta name="robots" content="noindex, nofollow">
 <script>
-window.SB_VER='sb-v49'; window.SB_VERSION='sb-v49';
+window.SB_VER='sb-v50'; window.SB_VERSION='sb-v50';
 try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
@@ -71,7 +71,6 @@ try{ document.addEventListener('DOMContentLoaded',function(){ document.body.data
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d3540">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-180.png">
@@ -885,6 +884,30 @@ font:800 12.5px system-ui,Tahoma,Arial,sans-serif; cursor:pointer; margin-inline
 #eraseDlg .ebtn{width:100%;height:56px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:#0f3b47;color:#dff6ef;font:inherit;font-weight:800;font-size:17px;padding:0 14px;display:block}
 #eraseDlg .ebtn.danger{background:#d93a2b;border-color:#d93a2b;color:#fff}
 #eraseDlg .ebtn.ghost{height:46px;background:transparent;color:#9fb7bd;font-weight:700;font-size:15px}
+/* sb-v50: نافذة الممحاة ما تغطيش أزرار الأدوات. الخلفية الشفافة ما بتمنعش الدوس،
+   وعلى الفون بتبقى شيت طالع من تحت فوق الشريط. أي دوسة برّه النافذة أو على أداة تانية بتقفلها. */
+#eraseDlg{background:transparent;pointer-events:none}
+#eraseDlg .stkdlgbox{pointer-events:auto;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+@media (max-width:980px){
+#eraseDlg{align-items:flex-end;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 214px)}
+#eraseDlg .stkdlgbox{max-width:min(340px,calc(100vw - 24px))}
+}
+@media (max-width:600px){
+header.top{gap:4px;padding:6px 6px}
+.pagegroup{gap:4px}
+.pagegroup #pGrow{display:none}
+.pagegroup .pgrow{height:28px;padding:0 8px;font-size:11px}
+.pagegroup .padd{height:28px;min-width:28px}
+.pagegroup .ptab{height:28px;padding:0 7px;font-size:11px}
+#dockToggle{width:36px;height:34px}
+.psz-full{display:none}
+.psz-short{display:inline!important}
+header.top .zoom #zLbl,header.top .zoom #zReset{display:none}
+header.top .zoom{gap:2px;padding:2px 3px;height:34px}
+header.top .zoom button{width:32px;height:30px}
+}
+.psz-short{display:none}
+.psz-c{font-size:9px;opacity:.8;margin-inline-start:3px}
 .pgrip{position:absolute;z-index:8;touch-action:none;user-select:none;display:flex;align-items:center;justify-content:center}
 .pgrip.edge{width:12px!important;height:12px!important;margin-left:-6px;border-radius:50%;background:#ffd23f;border:2px solid #08222a;cursor:ew-resize;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .pgrip.edge span{display:none}
@@ -1396,6 +1419,14 @@ background:rgba(255,255,255,.05);color:#eaf7f4;display:flex;align-items:center;j
 background:#0d3540;border:1px solid rgba(155,231,196,.4);box-shadow:0 8px 20px rgba(0,0,0,.45)}
 #qColors.on{display:flex}
 #qColors .qsw{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.45);cursor:pointer;padding:0}
+#qAI{color:#ffd23f!important;font-size:15px;line-height:1}
+#aiMenu{position:fixed;z-index:96;display:none;flex-direction:column;gap:6px;padding:10px;min-width:176px;
+background:#0d3540;border:1px solid rgba(255,210,63,.45);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+#aiMenu.on{display:flex}
+#aiMenu b{font:800 11.5px system-ui,Tahoma;color:#9be7c4}
+#aiMenu button{height:44px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
+color:#eaf7f4;font:800 13px system-ui,Tahoma;cursor:pointer;text-align:right;padding:0 12px}
+#aiMenu button:active{background:#ffd23f;color:#08222a}
 @media (min-width:900px){
 #qbar{left:auto;right:8px;top:70px;bottom:auto;width:44px;height:auto;flex-direction:column;gap:3px;padding:4px;max-width:none}
 #qbar #qVis{flex-direction:column;margin-inline-start:0;gap:3px}
@@ -1404,6 +1435,7 @@ background:#0d3540;border:1px solid rgba(155,231,196,.4);box-shadow:0 8px 20px r
 #qColors{bottom:auto;top:46px}
 }
 @media (max-width:899px){ #stage{margin-bottom:var(--qbar-h,0px)} }
+@media (max-width:980px){ .rail{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 172px)} }
 @media (max-height:560px){
 #rail{display:none!important}
 body:not(.rail-off) #rail{display:flex!important}
@@ -1532,7 +1564,10 @@ header.top .hbtn{width:36px}
     <button class="tbtn active" data-tool="pen" title="قلم حر — ارسمي بإيدك، والسطر بيتنعّم لوحده"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><span>قلم</span></button>
     <button class="tbtn" data-tool="highlighter" title="قلم تحديد شفاف — تظليل فوق الكلام"><svg viewBox="0 0 24 24"><path d="M7 18l2-2 8-8-3-3-8 8-2 2z"/><path d="M4 21h9"/><path d="M14 5l3 3"/></svg><span>تحديد</span></button>
     <button class="tbtn" data-tool="eraser" title="ممحاة — دوسي على الرسمة تتمسح"><svg viewBox="0 0 24 24"><path d="M7 20h11"/><path d="M5 15l7-7 6 6-5 5H9z"/><path d="M9 11l4 4"/></svg><span>ممحاة</span></button>
-    <button class="tbtn" data-tool="text" title="كتابة — دوسي على السبورة واكتبي عربي أو إنجليزي"><svg viewBox="0 0 24 24"><path d="M5 6h14"/><path d="M12 6v13"/><path d="M9 19h6"/></svg><span>نص</span></button><button class="tbtn" id="btnDictate" title="قولي وأنا أكتب — الكتابة بالصوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0"/><path d="M12 18v3"/><path d="M9 21h6"/></svg><span>قولي وأنا أكتب</span></button>
+    <button class="tbtn" data-tool="text" title="كتابة — دوسي على السبورة واكتبي عربي أو إنجليزي"><svg viewBox="0 0 24 24"><path d="M5 6h14"/><path d="M12 6v13"/><path d="M9 19h6"/></svg><span>نص</span></button>
+    <button class="tbtn" id="btnDrawer" title="مكتبة الأشكال والرموز والخلفيات"><svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6l-5 9.5A2 2 0 007 21h10a2 2 0 001.8-2.5L14 9V3"/><path d="M7.5 15h9"/></svg><span>الأشكال والرموز</span></button>
+    <button class="tbtn" id="btnBgPhoto" title="خلفية من صورة — ارفعي صورة تبقى خلفية الصفحة"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-7 7"/></svg><span>صورة خلفية</span></button>
+<button class="tbtn" id="btnDictate" title="قولي وأنا أكتب — الكتابة بالصوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0"/><path d="M12 18v3"/><path d="M9 21h6"/></svg><span>قولي وأنا أكتب</span></button>
     <button class="tbtn" data-tool="move" title="تحريك — اسحبي أي عنصر، وكبّريه من المربع، ولفّيه من الدايرة"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/></svg><span>تحريك</span></button>
     <button class="tbtn" data-tool="pan" title="تحريك الشاشة — اسحبي السبورة كلها"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V11"/><path d="M12 11V4.5a1.5 1.5 0 013 0V11"/><path d="M15 11V6.5a1.5 1.5 0 013 0V13c0 4-2.5 8-6.5 8S5 18 5 14v-3a1.5 1.5 0 013 0v2"/></svg><span>تحريك الشاشة</span></button>
     <div class="rg" data-g="أشكال">أشكال</div>
@@ -1566,7 +1601,6 @@ header.top .hbtn{width:36px}
     <button class="tbtn" id="btnRuler" title="مسطرة تتحرك وتتدوّر"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 8v4M10 8v3M14 8v4M18 8v3"/></svg><span>مسطرة</span></button>
     <button class="tbtn" id="btnProtractor" title="منقلة لقياس الزوايا"><svg viewBox="0 0 24 24"><path d="M3 17h18"/><path d="M4 17a8 8 0 0116 0"/><path d="M12 9v3M8 10l1 3M16 10l-1 3"/></svg><span>منقلة</span></button>
     <button class="tbtn" id="btnSpot" title="تركيز — تغميق كل حاجة إلا دايرة"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><path d="M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2" opacity=".5"/></svg><span>تركيز</span></button>
-    <button class="tbtn" id="btnDrawer" title="مكتبة الأشكال والرموز والخلفيات"><svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6l-5 9.5A2 2 0 007 21h10a2 2 0 001.8-2.5L14 9V3"/><path d="M7.5 15h9"/></svg><span>الأشكال والرموز</span></button>
   </nav>
 
   <section class="stage" id="stage">
@@ -3036,10 +3070,39 @@ const BG_NAMES={grid:'داكن بمربعات',plain:'داكن سادة',cartesi
 function setBg(kind){
 pg().bg=kind;
 $$('[data-bg]').forEach(x=>x.classList.toggle('on',x.dataset.bg===kind));
+try{ ensurePenContrast(kind); }catch(e){}
 paintBg(); pushHistory();
+}
+/* الخلفية فاتحة + القلم قريب من الأبيض = الشغل بيختفي. نغيّر لون القلم لوحده ونقولها. */
+const LIGHT_BGS={lines:1,lightgrid:1,lightplain:1};
+function lumOf(c){
+try{
+let h=String(c||'').trim();
+if(h.charAt(0)==='#') h=h.slice(1);
+if(h.length===3) h=h.charAt(0)+h.charAt(0)+h.charAt(1)+h.charAt(1)+h.charAt(2)+h.charAt(2);
+if(h.length!==6) return null;
+const r=parseInt(h.slice(0,2),16)/255, g=parseInt(h.slice(2,4),16)/255, b=parseInt(h.slice(4,6),16)/255;
+if(isNaN(r)||isNaN(g)||isNaN(b)) return null;
+return 0.2126*r+0.7152*g+0.0722*b;
+}catch(e){ return null; }
+}
+function setPenColor(c){
+state.color=c;
+try{ $$('.sw').forEach(x=>x.classList.toggle('active',x.style.background===c)); }catch(e){}
+try{ const q=document.getElementById('qColor'); if(q) q.style.background=c; }catch(e){}
+try{ if(typeof paintColor==='function') paintColor(); }catch(e){}
+}
+function ensurePenContrast(kind){
+const light=!!LIGHT_BGS[kind];
+const l=lumOf(state.color);
+if(l==null) return;
+if(light && l>0.72){ setPenColor('#12303a'); toast('الخلفية فاتحة — غيّرت لون القلم عشان يبان'); }
+else if(!light && l<0.30){ setPenColor('#F2F6F5'); toast('الخلفية داكنة — رجّعت لون القلم الفاتح عشان يبان'); }
 }
 function setTool(t){
 try{ if(window.SB_SPOT&&window.SB_SPOT.isOn()) window.SB_SPOT.off(); }catch(e){}
+try{ autoCloseDrawer(); }catch(e){}
+try{ const _ed=document.getElementById('eraseDlg'); if(_ed) _ed.classList.add('hidden'); }catch(e){}
 state.tool=t; state.pendingSticker=null; state.symbolObj=null;
 if(t!=='move') state.selected=null;
 $$('.tbtn[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));
@@ -6233,6 +6296,16 @@ if(!b) return;
 e.preventDefault(); e.stopPropagation();
 if(dlg) dlg.classList.remove('hidden');
 }, true);
+/* أي دوسة برّه النافذة أو على أي أداة تانية بتقفلها، عشان ما تقفش قدام أزرار الأدوات */
+document.addEventListener('pointerdown',e=>{
+try{
+if(!dlg||dlg.classList.contains('hidden')) return;
+const box=dlg.querySelector('.stkdlgbox');
+if(box&&box.contains(e.target)) return;
+if(e.target.closest&&e.target.closest('.tbtn[data-tool="eraser"],[data-q="eraser"]')) return;
+dlg.classList.add('hidden');
+}catch(err){}
+}, true);
 const part=$('#erasePart'), all=$('#eraseAll'), cancel=$('#eraseCancel');
 if(part) part.onclick=()=>{ dlg.classList.add('hidden'); setTool('eraser'); toast('امسحي بالإصبع اللي عايزة تشيليه'); };
 if(cancel) cancel.onclick=()=>dlg.classList.add('hidden');
@@ -6907,14 +6980,16 @@ const group=document.getElementById('pagegroup');
 if(!group||!document.getElementById('pSize')){}
 const btn=document.createElement('button');
 btn.id='pSize'; btn.className='pgrow'; btn.type='button'; btn.title='مقاس الصفحة — عرض الشاشة، أعرض، طول، مربع';
-btn.innerHTML='<span>مقاس الصفحة</span>';
+btn.innerHTML='<span class="psz-full">مقاس الصفحة</span><span class="psz-short">مقاس</span><b class="psz-c">▾</b>';
 group.appendChild(btn);
 const menu=document.createElement('div');
 menu.id='pSizeMenu';
 menu.innerHTML='<button type="button" data-sz="w">عرض الشاشة</button>'+
 '<button type="button" data-sz="wide">أعرض من الشاشة</button>'+
 '<button type="button" data-sz="tall">طول</button>'+
-'<button type="button" data-sz="square">مربع</button>';
+'<button type="button" data-sz="square">مربع</button>'+
+'<button type="button" data-sz="grow">زوّد مساحة الصفحة</button>'+
+'<button type="button" data-sz="fit">ملاءمة العرض (زوم 100%)</button>';
 document.body.appendChild(menu);
 function fitView(m){
 const pr=pageRect(); m=m||18;
@@ -6930,6 +7005,8 @@ if(!p.ph) p.ph=Math.round(pr.h);
 return p;
 }
 function apply(kind){
+if(kind==='grow'){ close(); const g=document.getElementById('pGrow'); if(g) g.click(); return; }
+if(kind==='fit'){ close(); const r=document.getElementById('zReset'); if(r) r.click(); return; }
 const p=lock(); if(!p) return;
 const v=state.view;
 const visW=Math.max(240,Math.round(state.W/v.z)), visH=Math.max(240,Math.round(state.H/v.z));
@@ -7092,9 +7169,39 @@ bar.innerHTML=
 '<button data-q="fit" title="مقياس الصفحة">'+SVG.fit+'</button>'+
 '<button data-q="shrink" title="تصغير الكتابة — الخط بيصغر لوحده بعد ما ترفعي إيدك">'+SVG.shrink+'</button>'+
 '<button data-q="tools" title="الأدوات">'+SVG.tools+'</button>'+
+'<button data-q="ai" id="qAI" title="مساعد الشرح — اشرح لي / اعمل أسئلة">✨</button>'+
 '<span id="qSave">بيحفظ</span>'+
 '<div id="qColors"></div>';
 document.body.appendChild(bar);
+(function aiQuick(){
+const menu=document.createElement('div'); menu.id='aiMenu';
+menu.innerHTML='<b>مساعد الشرح</b>'+
+'<button type="button" data-ai="explain">✨ اشرح لي</button>'+
+'<button type="button" data-ai="quiz">📝 اعمل أسئلة</button>';
+document.body.appendChild(menu);
+const b=document.getElementById('qAI');
+if(!b) return;
+b.onclick=function(ev){
+ ev.stopPropagation();
+ const on=menu.classList.contains('on');
+ menu.classList.remove('on');
+ if(on) return;
+ const r=b.getBoundingClientRect();
+ menu.style.left='auto'; menu.style.right='8px';
+ menu.style.bottom=Math.max(8,window.innerHeight-r.top+6)+'px';
+ menu.classList.add('on');
+};
+menu.addEventListener('click',function(ev){
+ const t=ev.target.closest('[data-ai]'); if(!t) return;
+ ev.stopPropagation(); menu.classList.remove('on');
+ const k=t.getAttribute('data-ai');
+ try{
+  if(window.SB_AI&&SB_AI[k]){ SB_AI[k](); return; }
+  toast('المساعد لسه بيتحمّل — جرّبي تاني بعد لحظة');
+ }catch(e){ toast('مش قادر أفتح المساعد'); }
+});
+document.addEventListener('click',function(){ menu.classList.remove('on'); });
+})();
 setTimeout(function(){ try{ fillColors(); }catch(e){} },0);
 function click(sel){ const el=document.querySelector(sel); if(el){ try{ el.click(); }catch(e){} return true; } return false; }
 function paintShrink(){
