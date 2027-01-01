@@ -167,11 +167,25 @@ box-shadow:var(--shadow); display:flex; flex-direction:column; min-height:0; ove
 border:1px solid rgba(255,255,255,.07);
 }
 .drawer.hidden{display:none}
-.tabs{display:flex; border-bottom:1px solid rgba(255,255,255,.10); background:var(--panel2)}
-.tab{flex:1; padding:12px 4px; border:0; background:none; font:inherit; font-size:12px;
-font-weight:700; color:var(--muted); cursor:pointer; border-bottom:3px solid transparent}
+.tabs{display:flex; flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; gap:2px; padding:4px 6px; border-bottom:1px solid rgba(255,255,255,.10); background:var(--panel2); scrollbar-width:none}
+.tabs::-webkit-scrollbar{height:0}
+.tab{flex:0 0 auto; white-space:nowrap; padding:6px 10px; border:0; background:none; font:inherit; font-size:11.5px;
+font-weight:700; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; border-radius:8px 8px 0 0}
 .tab.active{color:var(--accent); border-bottom-color:var(--accent); background:rgba(255,255,255,.03)}
 .panes{flex:1; overflow-y:auto; padding:12px; scrollbar-width:thin}
+#paneFoot{flex:0 0 auto;padding:5px 10px;border-top:1px solid rgba(255,255,255,.10);background:var(--panel2)}
+#paneFoot button{width:100%;height:34px;border-radius:11px;border:1px solid #9be7c4;background:#9be7c4;color:#08222a;font:800 13px system-ui,Tahoma;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+#paneFoot button:active{background:#ffd23f;border-color:#ffd23f}
+#sbPeek{position:fixed;inset:0;z-index:9998;display:none;flex-direction:column;background:#04161c}
+#sbPeek.on{display:flex}
+#sbPeek .pk-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:#0d3540;border-bottom:1px solid rgba(155,231,196,.25)}
+#sbPeek .pk-top b{font:800 12.5px system-ui,Tahoma;color:#9be7c4}
+#sbPeek .pk-lbl{font:700 10.5px system-ui,Tahoma;color:#8fa8a4;margin-inline-start:6px}
+#sbPeek .pk-btns{display:flex;gap:6px;align-items:center}
+#sbPeek .pk-btns button{width:30px;height:30px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#eaf7f4;font:800 13px/1 system-ui,Tahoma;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+#sbPeek .pk-body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#sbPeek .pk-body img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.5);background:#08222a}
+body[data-theme="light"] #paneFoot{background:#f6fafc;border-top-color:#dbe6ee}
 .panes::-webkit-scrollbar{width:8px}
 .panes::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:4px}
 .pane{display:none}
@@ -615,8 +629,8 @@ body[data-theme="light"] .animctl button.ap{background:#0d9488; color:#fff}
 .railsearch{padding:7px 6px; font-size:10.5px; margin-bottom:2px; white-space:nowrap; text-overflow:ellipsis; height:30px}
 .railsearch{grid-column:1 / -1; width:100%; box-sizing:border-box}
 .rg{grid-column:1 / -1}
-.tabs{flex-wrap:wrap; overflow:visible; gap:2px}
-.tab{flex:1 1 auto; min-width:84px; white-space:normal; line-height:1.25; padding:8px 4px}
+.tabs{flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; gap:2px}
+.tab{flex:0 0 auto; min-width:0; white-space:nowrap; line-height:1.25; padding:6px 9px; font-size:11px}
 #paneAnim .animfoot button{background:#ff6b35; color:#fff; border:2px solid #ffb08a; font-weight:900;
 box-shadow:0 2px 0 rgba(0,0,0,.35); font-size:12.5px; padding:10px 14px}
 #paneAnim .animfoot button:active{transform:translateY(1px); box-shadow:none}
@@ -1142,7 +1156,7 @@ min-width:36px;height:34px;font:800 13px system-ui,Tahoma,Arial,sans-serif;curso
 .pdfpg #pdfTot{font:800 12.5px system-ui,Tahoma,Arial,sans-serif;color:#9be7c4}
 .drawer{display:flex;flex-direction:column;overflow:hidden}
 .drawer > .dhead{flex:0 0 auto}
-.drawer > .tabs{flex:0 0 auto;flex-wrap:wrap;overflow:visible;align-content:flex-start}
+.drawer > .tabs{flex:0 0 auto;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;align-content:flex-start;scrollbar-width:none}
 .drawer > .panes{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden}
 .expitem{overflow:hidden}
 .exprow{flex-wrap:wrap;gap:6px}
@@ -1373,6 +1387,24 @@ background:#0d3540;border:1px solid rgba(155,231,196,.4);box-shadow:0 8px 20px r
 #qColors{bottom:auto;top:46px}
 }
 @media (max-width:899px){ #stage{margin-bottom:var(--qbar-h,0px)} }
+@media (max-height:560px){
+#rail,#railToggle,#dock{display:none!important}
+main{padding:5px}
+#drawer{position:absolute!important;inset-inline-start:5px!important;top:5px!important;bottom:5px!important;width:min(320px,86vw)!important;z-index:30!important}
+#qbar{left:6px!important;right:6px!important;top:auto!important;max-width:none!important;width:auto!important}
+#qColors{left:auto!important;right:6px!important}
+header.top{padding:2px 8px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none}
+header.top::-webkit-scrollbar{height:0}
+header.top .hbtn span{display:none}
+header.top .hbtn{width:40px; padding:0; justify-content:center}
+header.top #btnTheme,header.top #btnFull,header.top #btnOpenFile,header.top #btnSaveFile{display:none}
+header.top #btnSync,header.top #btnCanvas,header.top #btnLessons,header.top #btnNewLesson,header.top #btnPrint{display:none}
+header.top .hbtn{width:36px}
+#qbar{justify-content:center}
+#qbar [data-q="color"]{display:none}
+#qColors{position:static!important;display:flex!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:6px!important;max-width:none!important}
+#qColors .qsw{width:24px!important;height:24px!important}
+}
 #qColors{max-width:calc(100vw - 48px)}
 @media (max-width:899px){
 #qbar{gap:2px;padding:0 3px}
@@ -1409,6 +1441,9 @@ background:#0d3540;border:1px solid rgba(155,231,196,.4);box-shadow:0 8px 20px r
   </button>
   <button class="hbtn" id="btnRedo" title="إعادة (Ctrl+Y)">
     <svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 000 10h6"/></svg><span>إعادة</span>
+  </button>
+  <button class="hbtn" id="btnPeek" title="شوفي شاشة الطالب — معاينة للسبورة زي ما الطالبة شايفاها">
+    <svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg><span>شاشة الطالب</span>
   </button>
   <button class="hbtn go" id="btnClass" title="أدوات الحصة">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>أدوات الحصة</span>
@@ -1530,11 +1565,11 @@ background:#0d3540;border:1px solid rgba(155,231,196,.4);box-shadow:0 8px 20px r
       <button class="tab" data-pane="paneReact">ردود سريعة</button>
 
     </div>
+    <div id="paneFoot"><button type="button" id="paneToBoard">حطيها على السبورة</button></div>
     <div class="panes">
       <div class="pane active" id="paneStickers">
         <h4>اضغطي على الشكل، وبعدين اضغطي على السبورة تحطيه</h4>
         <div class="stgrid" id="stgrid"></div>
-        <button class="btn mint" id="stToBoard" style="width:100%;margin-top:8px">حطيها على السبورة</button>
         <div class="hint">بعد ما تحطيه: أداة <b>تحريك</b> تسحبه، والمربع الأصفر في ركنه يكبره ويصغره.</div>
       </div>
       <div class="pane" id="paneEq"></div>
@@ -1642,6 +1677,8 @@ background:#0d3540;border:1px solid rgba(155,231,196,.4);box-shadow:0 8px 20px r
         <h4>خيارات الرسم</h4>
         <label class="sw-row"><input type="checkbox" id="optSmooth" checked> تنعيم الخط (قلم طبيعي)</label>
         <label class="sw-row"><input type="checkbox" id="optShapes" checked> تصحيح الأشكال تلقائيًا (خط/دايرة/مستطيل/مثلث/سهم)</label>
+        <label class="sw-row"><input type="checkbox" id="optShrink" checked> تصغير الكتابة بعد ما أرفع القلم</label>
+        <div class="hint">الخط اللي بترسميه بيدك بيصغر لوحده بعد ثانية، عشان تكتبي كلام أكتر في نفس المساحة. Ctrl+Z يرجّعه لحجمه.</div>
         <div class="hint">لما ترفعي القلم، الشكل اللي قريب من شكل هندسي بيتحول لشكل نظيف. Ctrl+Z يرجّعه خط عادي.</div>
         <h4>شكل الملاحظة</h4>
         <div class="row2" id="noteShapes"></div>
@@ -2755,7 +2792,7 @@ SYM_GROUPS.forEach(g=>{
 const h=document.createElement('div'); h.className='grp-h'; h.textContent=g.h; sg.appendChild(h);
 g.items.forEach(s=>{
 const b=document.createElement('button'); b.className='sym'; b.textContent=s; b.title=s;
-b.onclick=()=>{ insertSymbol(s); autoCloseDrawer(); }; sg.appendChild(b);
+b.onclick=()=>{ state.lastSym=s; insertSymbol(s); autoCloseDrawer(); }; sg.appendChild(b);
 });
 });
 const cs=document.createElement('div'); cs.className='grp-h'; cs.textContent='تحويل المحدد لعلوي / سفلي'; sg.appendChild(cs);
@@ -2782,14 +2819,6 @@ b.style.background=c;
 b.onclick=()=>{ state.noteColor=c; $$('.nc').forEach(x=>x.classList.remove('active')); b.classList.add('active'); };
 nc.appendChild(b);
 });
-const stb=document.getElementById('stToBoard');
-if(stb) stb.onclick=()=>{
-const k=state.pendingSticker;
-if(!k){ toast('اختاري شكل من فوق الأول'); return; }
-const cx=(state.W/2-state.view.tx)/state.view.z, cy=(state.H/2-state.view.ty)/state.view.z;
-state.pendingSticker=null; $$('#stgrid .st').forEach(x=>x.classList.remove('on'));
-try{ BOARD.placeSticker(k,cx,cy); pushHistory(); toast('اتحطت على السبورة'); }catch(e){ console.warn('sticker place', e&&e.message); }
-};
 $$('.tab').forEach(t=>{
 t.onclick=()=>{
 const wasActive=t.classList.contains('active');
@@ -2797,6 +2826,7 @@ $$('.tab').forEach(x=>x.classList.remove('active'));
 $$('.pane').forEach(x=>x.classList.remove('active'));
 if(wasActive){ try{ closeDrawer(); }catch(e){} return; }
 t.classList.add('active'); $('#'+t.dataset.pane).classList.add('active');
+if(t.dataset.pane==='paneNotes'){ const cb=document.getElementById('optShrink'); if(cb){ const p=pg(); cb.checked=!(p&&p.autoshrink===false); } }
 };
 });
 $$('[data-bg]').forEach(b=>b.onclick=()=>setBg(b.dataset.bg));
@@ -2989,6 +3019,7 @@ if(i>=0) arr.splice(i,1);
 state.drawing=null; render();
 }
 function startPinch(){
+window.__pinchOn=true;
 abortStroke();
 state.drag=null; state.resizing=null; state.rotating=null; state.panning=null;
 const ids=Array.from(PTR.keys());
@@ -3145,11 +3176,79 @@ state.drawing=null;
 const fixed=maybeRecognize(o);
 render(); pushHistory();
 if(fixed) toast('الشكل اتصحح — Ctrl+Z يرجّعه خط');
+if(!fixed) try{ shrinkQueue(o); }catch(e){ console.warn('shrink', e&&e.message); }
 }
 }
+/* ===== تصغير الكتابة تلقائيًا بعد رفع القلم ===== */
+const SZ={gapMs:1200, k:0.5, minMax:38, animMs:180, pad:0.35};
+let szQ=[], szT=null;
+function szOn(){ const p=(typeof pg==='function')?pg():null; return !!(p&&p.autoshrink!==false); }
+function szBox(o){
+let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;
+(o.points||[]).forEach(p=>{ if(p.x<x1)x1=p.x; if(p.y<y1)y1=p.y; if(p.x>x2)x2=p.x; if(p.y>y2)y2=p.y; });
+if(x1>x2) return null;
+return {x:x1,y:y1,w:Math.max(2,x2-x1),h:Math.max(2,y2-y1)};
+}
+function szNear(a,b){
+const pad=Math.max(24,(a.h+b.h)*SZ.pad);
+return !(a.x+a.w+pad<b.x || b.x+b.w+pad<a.x || a.y+a.h+pad<b.y || b.y+b.h+pad<a.y);
+}
+function shrinkQueue(o){
+if(!szOn()) return;
+if(!o||o.type!=='stroke'||!o.points||o.points.length<2) return;
+szQ.push(o);
+if(szT) clearTimeout(szT);
+szT=setTimeout(flushShrink,SZ.gapMs);
+}
+function flushShrink(){
+if(szT){ clearTimeout(szT); szT=null; }
+const q=szQ.slice(); szQ=[];
+const p=(typeof pg==='function')?pg():null; if(!p) return;
+const live=q.filter(o=>p.objects.indexOf(o)>=0);
+if(!live.length) return;
+const groups=[];
+live.forEach(o=>{
+const b=szBox(o); if(!b) return;
+const g=groups[groups.length-1];
+if(g&&szNear(g.box,b)){ g.items.push(o); g.box={x:Math.min(g.box.x,b.x),y:Math.min(g.box.y,b.y),
+w:Math.max(g.box.x+g.box.w,b.x+b.w)-Math.min(g.box.x,b.x),h:Math.max(g.box.y+g.box.h,b.y+b.h)-Math.min(g.box.y,b.y)}; }
+else groups.push({items:[o],box:b});
+});
+groups.forEach(g=>szGroup(g.items,g.box));
+}
+function szGroup(items,box){
+if(!items.length||!box) return;
+if(Math.max(box.w,box.h)<SZ.minMax) return;      /* صغير أصلاً — متصغّرهوش */
+const cx=box.x+box.w/2, cy=box.y+box.h/2, k=SZ.k;
+const orig=items.map(o=>({o:o,pts:o.points.map(pt=>({x:pt.x,y:pt.y})),size:(typeof o.size==='number'?o.size:6)}));
+const t0=(window.performance&&performance.now)?performance.now():Date.now();
+function step(t){
+const now=(t&&t.now)?t.now():((window.performance&&performance.now)?performance.now():Date.now());
+let p=Math.min(1,(now-t0)/SZ.animMs); if(!isFinite(p)) p=1;
+const e=1-Math.pow(1-p,3);
+const s=1+(k-1)*e;
+orig.forEach(it=>{
+const pts=it.o.points||[];
+for(let i=0;i<pts.length&&i<it.pts.length;i++){ pts[i].x=cx+(it.pts[i].x-cx)*s; pts[i].y=cy+(it.pts[i].y-cy)*s; }
+it.o.size=Math.max(1,Math.round(it.size*s*10)/10);
+});
+try{ render(); }catch(e2){}
+if(p<1) requestAnimationFrame(step);
+else { try{ pushHistory(); }catch(e3){} }
+}
+requestAnimationFrame(step);
+}
+function szSet(on){
+const p=(typeof pg==='function')?pg():null; if(!p) return;
+p.autoshrink=!!on;
+const cb=$('#optShrink'); if(cb) cb.checked=!!on;
+pushHistory();
+toast(on?'تصغير الكتابة شغال':'تصغير الكتابة مقفول');
+}
+window.SB_SHRINK={set:szSet,get:szOn,flush:flushShrink};
 function upPtr(e){
 PTR.delete(e.pointerId);
-if(PTR.size<2) pinch=null;
+if(PTR.size<2){ pinch=null; window.__pinchOn=false; }
 if(pinch){ tapGuard=null; return; }
 endDraw();
 if(PTR.size===0) tapGuard=null;
@@ -3799,6 +3898,7 @@ ocrMode=true; toast('اسحبي مستطيل حوالين الكتابة');
 $('#btnClean').onclick=cleanMyDrawing;
 $('#optSmooth').onchange=e=>{ state.smooth=e.target.checked; toast(state.smooth?'تنعيم الخط شغال':'تنعيم الخط مقفول'); render(); };
 $('#optShapes').onchange=e=>{ state.autoShapes=e.target.checked; toast(state.autoShapes?'تصحيح الأشكال شغال':'تصحيح الأشكال مقفول'); };
+if($('#optShrink')) $('#optShrink').onchange=e=>{ const p=pg(); if(p) p.autoshrink=!!e.target.checked; pushHistory(); toast(e.target.checked?'تصغير الكتابة شغال':'تصغير الكتابة مقفول'); };
 Object.assign(window.BOARD,{cleanMyDrawing,fmtChem,detectShape,resample,pathStats,maybeRecognize,ocrRequest,runOcr,
 getKey,saveKey,dropKey,keyStatus,openSettings,get ocrMode(){return ocrMode;}});
 (function(){
@@ -6729,6 +6829,7 @@ bar.innerHTML=
 '<span id="qSave">بيحفظ</span>'+
 '<div id="qColors"></div>';
 document.body.appendChild(bar);
+setTimeout(function(){ try{ fillColors(); }catch(e){} },0);
 function click(sel){ const el=document.querySelector(sel); if(el){ try{ el.click(); }catch(e){} return true; } return false; }
 function paintColor(){
 const b=document.getElementById('qColor'); if(!b) return;
@@ -6750,10 +6851,9 @@ else if(q==='tools'){ click('#btnDrawer'); }
 else if(q==='color'){ toggleColors(); }
 paintColor();
 });
-function toggleColors(){
+function fillColors(){
 const p=document.getElementById('qColors');
-if(!p) return;
-if(p.classList.contains('on')){ p.classList.remove('on'); return; }
+if(!p) return null;
 const base=['#08222a','#d93a2b','#ffffff'];
 const hist=[];
 try{ (state.colorHistory||[]).forEach(function(c){ if(base.indexOf(c)<0&&hist.indexOf(c)<0) hist.push(c); }); }catch(e){}
@@ -6765,6 +6865,12 @@ const s=document.createElement('button'); s.className='qsw'; s.style.background=
 s.onclick=function(ev){ ev.stopPropagation(); try{ state.color=c; }catch(e){} paintColor(); p.classList.remove('on'); };
 p.appendChild(s);
 });
+return p;
+}
+function toggleColors(){
+const p=fillColors();
+if(!p) return;
+if(p.classList.contains('on')){ p.classList.remove('on'); return; }
 p.classList.add('on');
 p.style.position='fixed'; p.style.display='flex';
 const br=bar.getBoundingClientRect();
@@ -6783,12 +6889,11 @@ if(a&&q){ const t=(a.textContent||'').trim(); q.textContent=/بيتحفظ|حفظ
 function layout(){
 const dock=document.getElementById('dock');
 const dh=dock?Math.round(dock.getBoundingClientRect().height):104;
-if(window.innerWidth<900){
-const st=document.getElementById('stage');
-const sb=st?Math.round(st.getBoundingClientRect().bottom):(window.innerHeight-100);
-bar.style.bottom='auto';
-bar.style.top=(sb+6)+'px';
-const want=(42+58);   /* الشريط + مساحة مقابض الصفحة */
+const shortH=(window.innerHeight<560);
+if(window.innerWidth<900||shortH){
+bar.style.top='auto';
+bar.style.bottom='calc(env(safe-area-inset-bottom,0px) + 4px)';
+const want=(shortH?54:100);   /* الشريط + مساحة مقابض الصفحة */
 const had=document.documentElement.style.getPropertyValue('--qbar-h');
 document.documentElement.style.setProperty('--qbar-h',want+'px');
 if(had!==want+'px'){
@@ -6947,6 +7052,10 @@ chipPlace();
 function chipPlace(){
 const c=document.getElementById('visChip');
 if(!c||c.style.display==='none') return;
+const busy=((typeof state!=='undefined')&&(state.panning||window.__pinchOn));
+c.style.visibility=busy?'hidden':'visible';
+c.style.pointerEvents=busy?'none':'auto';
+if(busy) return;
 const o=(typeof state!=='undefined')?state.selected:null; if(!o) return;
 const cv=document.getElementById('drawCanvas'); if(!cv) return;
 const v=(typeof state!=='undefined')?state.view:null; if(!v) return;

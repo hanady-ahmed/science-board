@@ -886,6 +886,8 @@ panel.innerHTML=
 '<div class="cm-top"><span>أوامر جاهزة</span><button type="button" id="cmClose" title="إغلاق" aria-label="إغلاق">&#10005;</button></div>'+
 '<div class="cm-minirow"><button type="button" id="cmMore">كل الأوامر</button></div>'+
 '<button data-c="newlesson"><b>درس جديد</b><span>صفحة بيضاء من غير ما يمسح اللي قبله</span></button>'+
+'<button data-c="peek"><b>شوفي شاشة الطالب</b><span>معاينة للسبورة زي ما الطالبة شايفاها</span></button>'+
+'<button data-c="shrink"><b>تصغير الكتابة</b><span>الخط بيكبر وإنتي بترسمي وبعدها بيصغر لوحده</span></button>'+
 '<button data-c="div2"><b>قسمي السبورة لنصين</b><span>خط فاصل + عنوان لكل قسم</span></button>'+
 '<button data-c="div4"><b>قسمي السبورة ٤ أقسام</b><span>أربع خانات بعناوين</span></button>'+
 '<button data-c="arrange"><b>رتبي محتوى السبورة</b><span>يرتب العناصر في شبكة (مع تراجع)</span></button>'+
@@ -987,6 +989,8 @@ const b=ev.target.closest('[data-c]'); if(!b) return;
 const c=b.getAttribute('data-c');
 close();
 if(c==='newlesson'){ if(window.SB_NEWLESSON) window.SB_NEWLESSON(); else toast('لسه بيتحمّل — جرّبي تاني'); }
+else if(c==='peek'){ if(window.SB_PEEK) window.SB_PEEK.open(); else toast('لسه بيتحمّل — جرّبي تاني'); }
+else if(c==='shrink'){ if(window.SB_SHRINK) window.SB_SHRINK.set(!window.SB_SHRINK.get()); else toast('لسه بيتحمّل — جرّبي تاني'); }
 else if(c==='div2') divide(2);
 else if(c==='div4') divide(4);
 else if(c==='arrange') arrange();
@@ -6848,3 +6852,84 @@ na.__expWrapped=1; window.applyDoc=na;
 window.SB_EXP={all:()=>items,add:(n,u)=>{ const it=clean({name:n,url:u}); items.push(it); persist(); draw(); return it; },draw:draw,open:player};
 })();
 window.SB_LAZY_READY=true;
+
+/* ===== footer: one "put it on the board" button in every tab ===== */
+(function(){
+const P=document.getElementById('paneFoot'), B=document.getElementById('paneToBoard');
+if(!P||!B) return;
+let lastReact=null;
+document.addEventListener('click',function(ev){
+const t=ev.target;
+if(!t||!t.closest) return;
+const st=t.closest('#stgrid .st'); if(st&&st.dataset.k) window.__lastSticker=st.dataset.k;
+const rc=t.closest('.reactcard'); if(rc) lastReact=rc;
+},true);
+function pane(){ const t=document.querySelector('.tab.active'); return t?t.dataset.pane:''; }
+function clickIf(id){ const e=document.getElementById(id); if(e){ e.click(); return true; } return false; }
+function placeSticker(k){
+if(!k||!window.BOARD||!BOARD.placeSticker) return false;
+const cx=(state.W/2-state.view.tx)/state.view.z, cy=(state.H/2-state.view.ty)/state.view.z;
+state.pendingSticker=null;
+try{ document.querySelectorAll('#stgrid .st.on').forEach(function(x){ x.classList.remove('on'); }); }catch(e){}
+try{ BOARD.placeSticker(k,cx,cy); pushHistory(); toast('اتحطت على السبورة'); return true; }catch(e){ console.warn('place',e&&e.message); return false; }
+}
+B.addEventListener('click',function(ev){
+ev.preventDefault(); ev.stopPropagation();
+const p=pane();
+if(p==='paneStickers'){
+if(placeSticker(state.pendingSticker||window.__lastSticker)) return;
+toast('اختاري شكل من فوق الأول'); return;
+}
+if(p==='paneSymbols'){
+if(state.lastSym){ insertSymbol(state.lastSym); toast(state.lastSym+' اتحط على السبورة'); return; }
+toast('دوسي على الرمز اللي عايزاه الأول'); return;
+}
+if(p==='paneReact'){
+if(lastReact){ lastReact.click(); return; }
+toast('دوسي على الستيكر اللي عايزاه الأول'); return;
+}
+if(p==='paneEq'){
+const b=document.querySelector('#paneEq [data-eq]');
+if(b){ b.click(); return; }
+toast('دوّري على معادلة الأول'); return;
+}
+if(p==='paneNotes'){ if(clickIf('btnAddNote')) return; toast('جرّبي تاني'); return; }
+if(p==='paneAnim'){ if(clickIf('animToBoard')) return; toast('اختاري رسمة الأول'); return; }
+if(p==='pane3d'){ if(clickIf('m3place')) return; toast('اختاري مجسم الأول'); return; }
+if(p==='panePhet'){ toast('التجربة بتتحط لوحدها لما تفتحيها'); return; }
+toast('افتحي تاب من فوق الأول');
+});
+})();
+
+/* ===== student screen preview ===== */
+(function(){
+function build(){
+let ov=document.getElementById('sbPeek');
+if(ov) return ov;
+ov=document.createElement('div'); ov.id='sbPeek';
+ov.innerHTML='<div class="pk-top"><div><b>شاشة الطالب</b><span class="pk-lbl">كده هتشوفها الطالبة دلوقتي</span></div>'+
+'<div class="pk-btns"><button type="button" id="pkRefresh" title="تحديث المعاينة" aria-label="تحديث">&#8635;</button>'+
+'<button type="button" id="pkClose" title="إغلاق" aria-label="إغلاق">&#10005;</button></div></div>'+
+'<div class="pk-body"><img id="pkImg" alt="شاشة الطالب"></div>';
+document.body.appendChild(ov);
+ov.addEventListener('click',function(ev){
+const id=ev.target&&ev.target.id;
+if(id==='pkClose'||ev.target===ov){ close(); return; }
+if(id==='pkRefresh'){ draw(); }
+});
+return ov;
+}
+function draw(){
+const img=document.getElementById('pkImg'); if(!img) return;
+try{
+const fn=(window.BOARD&&BOARD.studMirrorShot)?BOARD.studMirrorShot:null;
+const s=fn?fn(1500,0.85):'';
+if(s) img.src=s;
+}catch(e){ console.warn('peek',e&&e.message); }
+}
+function open(){ const ov=build(); draw(); ov.classList.add('on'); }
+function close(){ const ov=document.getElementById('sbPeek'); if(ov) ov.classList.remove('on'); }
+document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') close(); });
+const tb=document.getElementById('btnPeek'); if(tb) tb.addEventListener('click',function(ev){ ev.preventDefault(); open(); });
+window.SB_PEEK={open:open,close:close};
+})();
