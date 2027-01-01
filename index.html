@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
+window.SB_VER='sb-v27'; window.SB_VERSION='sb-v27';
+try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
   var pendingUnlock=false, pendingSel=null;
@@ -13,6 +15,7 @@
     loading=true;
     var el=document.getElementById('sbLazy');
     var src=(el&&el.getAttribute('data-external'))||'lazy.js';
+    src=src+'?v='+(window.SB_VER||'0');
     var sc=document.createElement('script');
     sc.onload=function(){ done=true; loading=false;
       if(!window.SB_LAZY_READY) console.error('SB_LAZY did not finish');
@@ -1401,7 +1404,10 @@ background:#0d3540;border:1px solid rgba(155,231,196,.4);box-shadow:0 8px 20px r
 }
 @media (max-width:899px){ #stage{margin-bottom:var(--qbar-h,0px)} }
 @media (max-height:560px){
-#rail,#railToggle,#dock{display:none!important}
+#rail{display:none!important}
+body:not(.rail-off) #rail{display:flex!important}
+#railToggle{display:flex!important}
+#dock{display:none!important}
 main{padding:5px}
 #drawer{position:absolute!important;inset-inline-start:5px!important;top:5px!important;bottom:5px!important;width:min(320px,86vw)!important;z-index:30!important}
 #qbar{left:6px!important;right:6px!important;top:auto!important;max-width:none!important;width:auto!important}
@@ -5213,7 +5219,7 @@ clearTimeout(timer);
 done();
 lastUrl=url;
 if(st) st.textContent='جاهزة';
-badge(url,sz[1],sz[2],(badged,w,h)=>{
+badge(url,(im.naturalWidth||1024),(im.naturalHeight||1024),(badged,w,h)=>{
 const show=badged||url;
 if(prev){
 prev.innerHTML='<img src="'+show+'" style="width:100%;border-radius:12px;border:1.5px solid #1d5b68">'+

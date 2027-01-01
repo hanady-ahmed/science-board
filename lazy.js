@@ -3376,7 +3376,7 @@ function ensureQrLib(){
 if(window.qrcode) return Promise.resolve(true);
 return new Promise((res,rej)=>{
 const el=document.getElementById('qrLib');
-const src=(el&&el.getAttribute('data-external'))||'qrlib.js';
+const src=((el&&el.getAttribute('data-external'))||'qrlib.js')+'?v='+(window.SB_VER||'0');
 const sc=document.createElement('script');
 sc.src=src;
 sc.onload=()=>window.qrcode?res(true):rej(new Error('مكتبة الـQR مش عايزة تحمّل'));
@@ -3427,7 +3427,7 @@ async function studRenderQr(){
 const box=$('#studQr'), note=$('#studQrNote');
 if(!box) return;
 const target=studQrTarget();
-if(!STUD.on||!target){ box.innerHTML=''; if(note) note.textContent=''; return; }
+if(!target){ box.innerHTML=''; if(note) note.textContent=''; return; }
 try{
 await ensureQrLib();
 const qr=window.qrcode(0,'M');
@@ -3514,8 +3514,19 @@ studSay('الاتصال بالسيرفر اتقطع — السبورة شغال�
 });
 });
 }
+function studPrepCode(){
+try{
+if(!STUD.code){ const c=(typeof studSavedCode==='function'&&studSavedCode())||studNewCode(); STUD.code=c; try{ studSaveCode(c); }catch(e){} }
+const el=document.getElementById('studCode'); if(el) el.textContent=STUD.code;
+const lk=document.getElementById('studLink'); if(lk&&!String(lk.value||'').trim()) lk.value=studPageUrl();
+if(typeof studRenderQr==='function') studRenderQr();
+return STUD.code;
+}catch(e){ console.warn('studPrep',e&&e.message); return ''; }
+}
+try{ window.SB_STUD_PREP=studPrepCode; setTimeout(function(){ try{ studPrepCode(); }catch(e){} }, 2200); }catch(e){}
 async function studStart(){
 if(STUD.on||STUD.starting) return;
+studPrepCode();
 STUD.starting=true;
 $('#studToggle').disabled=true;
 studSay('بجرّب أفتح غرفة للطلاب…');

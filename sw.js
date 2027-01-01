@@ -1,7 +1,7 @@
 /* سبورة العلوم — service worker
    الطريقة: الصفحة (navigation) بتتجاب من الشبكة الأول وبعدين الكاش،
    فالتحديث بيوصل مع أول reload. باقي الملفات من الكاش وبعدين الشبكة. */
-const VER = 'sb-v25d';
+const VER = 'sb-v27';
 /* الصفحة نفسها مش في القايمة: أول ما تتفتح بتتخزّن من نفس الطلب، فمش محتاجة تنزيل تاني */
 const SHELL = ['./lazy.js', './manifest.json',
                './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
@@ -48,6 +48,18 @@ self.addEventListener('fetch', ev => {
     return;
   }
 
+  /* lazy.js و index.html: الشبكة الأول (النسخة بتبدل مع ?v=)، والكاش احتياطي */
+  if(/\.js$/.test(url.pathname) && /lazy\.js$/.test(url.pathname)){
+    ev.respondWith((async () => {
+      const cache = await caches.open(VER);
+      try {
+        const fresh = await Promise.race([fetch(req), new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),4000))]);
+        if(fresh && fresh.ok){ cache.put(req, fresh.clone()); return fresh; }
+        throw new Error('bad');
+      } catch(e){ return (await cache.match(req)) || Response.error(); }
+    })());
+    return;
+  }
   ev.respondWith((async () => {
     const cache = await caches.open(VER);
     const hit = await cache.match(req);
