@@ -4503,11 +4503,7 @@ function fallback(){
 draw([{id:'dna',name:'الحمض النووي DNA',scene:'dna',desc:'سلسلتان ملفوفتان'},
 {id:'cell',name:'الخلية',scene:'cell',desc:'مكونات الخلية'}]);
 }
-try{
-fetch('models.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(list=>{
-if(Array.isArray(list)&&list.length) draw(list); else fallback();
-}).catch(()=>fallback());
-}catch(e){ fallback(); }
+fallback();
 })();
 if($s('#d3cell')){
 $s('#d3cell').onclick=()=>pick('cell');

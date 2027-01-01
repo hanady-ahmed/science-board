@@ -1,8 +1,9 @@
 /* سبورة العلوم — service worker
    الطريقة: الصفحة (navigation) بتتجاب من الشبكة الأول وبعدين الكاش،
    فالتحديث بيوصل مع أول reload. باقي الملفات من الكاش وبعدين الشبكة. */
-const VER = 'sb-v6';
-const SHELL = ['./', './science-board.html', './lazy.js', './manifest.json',
+const VER = 'sb-v7';
+/* الصفحة نفسها مش في القايمة: أول ما تتفتح بتتخزّن من نفس الطلب، فمش محتاجة تنزيل تاني */
+const SHELL = ['./lazy.js', './manifest.json',
                './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 
 self.addEventListener('install', ev => {

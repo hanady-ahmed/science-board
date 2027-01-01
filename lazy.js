@@ -1959,8 +1959,15 @@ userZoom=true; dist=Math.max(1.2,Math.min(8, pinch.dist0*(pinch.d/d)));
 },{passive:true});
 el.addEventListener('touchend',e=>{ if(e.touches.length<2) pinch=null; });
 }
+let painted=false;
+function ensure(){
+if(painted) return; painted=true;
 loadList().then(()=>{ paint(); });
-window.SB_M3D={open:open,list:()=>DATA};
+}
+document.addEventListener('click',e=>{
+if(e.target.closest&&e.target.closest('[data-pane="pane3d"]')) setTimeout(ensure,20);
+});
+window.SB_M3D={open:open,list:()=>DATA,ensure:ensure};
 })();
 const GAMES=[
 {id:'sort',level:'ابتدائي',title:'صنّف',desc:'اسحب الكلمة لمكانها الصح: حي / غير حي، أو صلب / سائل / غاز.'},
