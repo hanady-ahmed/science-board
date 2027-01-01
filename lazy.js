@@ -6000,6 +6000,25 @@ function gxCtx(){
 const up=cur.steps.slice(0,idx+1).map((s,i)=>(i+1)+') '+s.cap).join('\n');
 return 'الرسمة: '+cur.name+'\nالخطوة الحالية ('+(idx+1)+' من '+cur.steps.length+'): '+cur.steps[idx].cap+'\nكل الخطوات:\n'+up;
 }
+function gxReveal(){
+try{
+const btn=$s('#gxExplain'); if(!btn) return;
+let el=btn.parentElement, guard=0;
+while(el&&el!==document.body&&guard++<14){
+const cs=getComputedStyle(el);
+if(cs.display==='none'||cs.visibility==='hidden'){
+if(el.classList&&el.classList.contains('modal')){ el.classList.add('open'); el.style.display='flex'; }
+else if(el.classList&&el.classList.contains('pane')){
+el.classList.add('active'); el.style.display='block';
+const pid=el.id; const tab=document.querySelector('.tab[data-pane="'+pid+'"]'); if(tab){ document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); }); tab.classList.add('active'); }
+}
+else { if(el.classList) el.classList.remove('hidden'); if(getComputedStyle(el).display==='none') el.style.display='block'; }
+}
+el=el.parentElement;
+}
+try{ btn.scrollIntoView({block:'center'}); }catch(e){}
+}catch(e){}
+}
 function gxPanel(title){
 const p=$s('#gxPanel'); if(!p) return null;
 p.style.display='block';
@@ -6020,18 +6039,22 @@ const b=$s('#gxBody'); if(b) b.textContent=msg;
 console.warn('gemini',e);
 }
 async function gxExplain(){
+gxReveal();
 const b=gxPanel('شرح الخطوة'); if(!b) return;
 gxBusy('بجهز الشرح...');
-const prompt='أنت مدرّسة علوم مصرية بسيطة وودودة. اشرحي للطالبة الرسمة دي بالمصري العامي في ٤ جمل قصيرة كتير، كل جملة في سطر: الفكرة، الأجزاء المهمة، حاجة غلط يشيع عنها، وسؤال سريع يجعلها تفكر. من غير مقدمات ومن غير ماركداون.\n\n'+gxCtx();
+const prompt='أنت مدرّسة علوم مصرية بتشرحي لطلبة في الفصل. اشرحي الرسمة دي في ٤ نقاط قصيرة، كل نقطة في سطر: الفكرة، الأجزاء المهمة، حاجة غلط يشيع عنها، وسؤال سريع يخلّي الطلبة تفكر.\n'+
+'اكتب بالعربي الفصيح المبسّط فقط. ممنوع أي كلمة بلغة تانية غير المصطلح العلمي الإنجليزي الضروري.\n'+
+'النبرة نبرة مدرّسة: دافئة وبسيطة، من غير مناداة (ممنوع «يا حبيبتي» و«حبيبي» و«يا جماعة»)، ومن غير عامية زيادة، ومن غير مقدمات ومن غير ماركداون.\n\n'+gxCtx();
 try{
 const t=await gxAsk(prompt);
 GX_PLAIN=t; b.textContent=t; const st=$s('#gxState'); if(st) st.textContent='من Gemini';
 }catch(e){ GX_PLAIN=''; gxErr(e); }
 }
 async function gxQuiz(){
+gxReveal();
 const b=gxPanel('أسئلة على الرسمة'); if(!b) return;
 gxBusy('بجهز الأسئلة...');
-const prompt='اعمل ٥ أسئلة على الرسمة دي: ٤ اختيار من متعدد و١ مقالي. رجّع JSON فقط بدون أي كلام قبله أو بعده بهذا الشكل: {"mcq":[{"q":"نص السؤال","o":["أ","ب","ج","د"],"a":0}],"essay":{"q":"نص السؤال","a":"الإجابة النموذجية"}} — a رقم الاختيار الصح من صفر. الأسئلة بالمصري البسيط ومناسبة للمرحلة.\n\n'+gxCtx();
+const prompt='اعمل ٥ أسئلة على الرسمة دي: ٤ اختيار من متعدد و١ مقالي. رجّع JSON فقط بدون أي كلام قبله أو بعده بهذا الشكل: {"mcq":[{"q":"نص السؤال","o":["أ","ب","ج","د"],"a":0}],"essay":{"q":"نص السؤال","a":"الإجابة النموذجية"}} — a رقم الاختيار الصح من صفر. الأسئلة بالعربي الفصيح المبسّط ومناسبة للمرحلة. ممنوع أي كلمة بلغة تانية غير المصطلح العلمي الإنجليزي الضروري، ومن غير مناداة («يا حبيبتي»/«حبيبي»/«يا جماعة»).\n\n'+gxCtx();
 try{
 let t=await gxAsk(prompt);
 t=t.replace(/```json/gi,'').replace(/```/g,'').trim();
@@ -7830,7 +7853,7 @@ dctx.font='700 '+ssize+'px '+FONT;
 const sw2=dctx.measureText(sub).width;
 if(sw2>availW){ ssize=Math.max(10,Math.floor(ssize*availW/sw2)); }
 const ox=Math.round(Math.max(0,(0-vw.tx)/vw.z)+Math.max(12,Math.min(pr.w*0.06,availW*0.05)));
-const oy=Math.round(Math.max(0,(0-vw.ty)/vw.z)+Math.min(pr.h*0.05,64));
+const oy=Math.round(Math.max(0,(0-vw.ty)/vw.z)+Math.min(pr.h*0.05,64)+24);
 const B=(window.BOARD&&window.BOARD.state)||null;
 const P=B?B.pages[B.cur]:null;
 const put=function(txt,px,py,sz,col){ const o={type:'text',text:txt,x:px,y:py,size:sz,color:col}; if(P) P.objects.push(o); return o; };
