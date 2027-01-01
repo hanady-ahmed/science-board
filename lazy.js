@@ -8172,15 +8172,34 @@ const bs=booksFor();
 if(!bs.length){
 const any=booksOf().filter(function(b){ return gKey(b.grade,b.stage)===grade; });
 if(!any.length){ body.appendChild(el('div','hint','مفيش كتب لهذا الصف')); return; }
+const cnt=el('div',null,any.length+' كتاب في الصف ده');
+cnt.style.cssText='font:800 11px system-ui,Tahoma;color:#9be7c4;padding:0 2px 6px';
+body.appendChild(cnt);
 const l2=el('div'); l2.style.cssText='display:flex;flex-direction:column;gap:6px';
 any.forEach(function(b){
-const row=el('div'); row.style.cssText='border:1px solid rgba(155,231,196,.28);background:rgba(255,255,255,.04);border-radius:11px;padding:8px 10px;display:flex;align-items:center;gap:8px';
-const nm=el('div',null,(b.subject||'كتاب')+' — '+(b.grade||''));
-nm.style.cssText='flex:1;font:800 12.5px system-ui,Tahoma;color:#eaf7f4';
-const op=el('button',null,'افتحي الكتاب');
+const extb=isExternalBook(b.url||'');
+const row=el('div'); row.style.cssText='border:1px solid rgba(155,231,196,.28);background:rgba(255,255,255,.04);border-radius:11px;padding:8px 10px';
+const top2=el('div'); top2.style.cssText='display:flex;align-items:center;gap:8px';
+const nm=el('div',null,(b.subject||'كتاب')+' — '+(b.grade||'')+(b.country?' · '+b.country:''));
+nm.style.cssText='flex:1;font:800 12.5px system-ui,Tahoma;color:#eaf7f4;line-height:1.5';
+top2.appendChild(nm); row.appendChild(top2);
+const acts2=el('div'); acts2.style.cssText='display:flex;gap:6px;margin-top:6px;flex-wrap:wrap';
+const op=el('button',null,extb?'افتحي في تاب جديد':'افتحي الكتاب');
 op.style.cssText='border:1px solid rgba(155,231,196,.5);background:#51cd94;color:#08222a;border-radius:8px;padding:6px 10px;font:800 11px system-ui,Tahoma;cursor:pointer';
 op.onclick=function(ev){ ev.stopPropagation(); openBookAt(b,null); };
-row.appendChild(nm); row.appendChild(op); l2.appendChild(row);
+acts2.appendChild(op);
+if(extb){
+const cp=el('button',null,'نسخ اللينك');
+cp.style.cssText='border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#eaf7f4;border-radius:8px;padding:6px 10px;font:800 11px system-ui,Tahoma;cursor:pointer';
+cp.onclick=function(ev){ ev.stopPropagation(); ev.preventDefault(); copyLink(b.url,cp); };
+acts2.appendChild(cp);
+const tr=el('button',null,'جرّبي العارض هنا');
+tr.style.cssText='border:1px dashed rgba(255,255,255,.35);background:transparent;color:#cfe0e2;border-radius:8px;padding:6px 10px;font:800 11px system-ui,Tahoma;cursor:pointer';
+tr.onclick=function(ev){ ev.stopPropagation(); openExternalInViewer(b,null); };
+acts2.appendChild(tr);
+}
+row.appendChild(acts2);
+l2.appendChild(row);
 });
 body.appendChild(l2); return;
 }
