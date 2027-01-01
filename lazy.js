@@ -1503,7 +1503,6 @@ const lines=c.split('\n').length;
 const size=Math.max(15,Math.min(26,Math.round(26-(lines>12?8:0))));
 const o={type:'text',text:c,x:Math.round(pr.w*0.06),y:Math.round(pr.h*0.10+i*(pr.h*0.42)),size:size,color:opts.color||'#eaf7f4'};
 try{ pushFit(o); }catch(e){ p.objects.push(o); }
-o.x=Math.round(pr.w*0.06); o.y=Math.round(pr.h*0.08+i*Math.min(pr.h*0.45,420));
 lastObj=o;
 });
 render(); try{ pushHistory(); }catch(e){}

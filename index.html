@@ -2189,6 +2189,12 @@ if(typeof drawRotHandle==='function' && (state.selected.type==='tool'||state.sel
 try{ if(typeof updateShareChip==='function') updateShareChip(); }catch(e){}
 }
 let __fitCtx=null;
+function viewRect(){
+const v=(state&&state.view)||{z:1,tx:0,ty:0};
+const W=(state&&state.W)||1600, H=(state&&state.H)||1000;
+const z=v.z||1;
+return {x:(-(v.tx||0))/z, y:(-(v.ty||0))/z, w:W/z, h:H/z};
+}
 function fitOnBoard(o){
 try{
 if(!o) return o;
@@ -2196,15 +2202,43 @@ const W=(state&&state.W)||1600, H=(state&&state.H)||1000, M=18, MR=42;
 const maxW=W-M-MR, maxH=H-M*2;
 if(o.type==='text'){
 if(!__fitCtx){ __fitCtx=document.createElement('canvas').getContext('2d'); }
-let size=o.size||32;
-__fitCtx.font='700 '+size+'px '+FONT;
-const lines=String(o.text||'').split('\n');
+const vr=viewRect();
+const availW=Math.max(160,Math.min(maxW,Math.round(vr.w*0.9)));
+const zNow=(state&&state.view&&state.view.z)||1;
+let size=Math.min(o.size||32, Math.max(13,Math.round(40/zNow)));
+const raw=String(o.text||'');
+function wrapAt(sz){
+__fitCtx.font='700 '+sz+'px '+FONT;
+const out=[];
+raw.split('\n').forEach(par=>{
+const words=String(par).split(/\s+/).filter(Boolean);
+if(!words.length){ out.push(''); return; }
+let line='';
+words.forEach(wd=>{
+const test=line?line+' '+wd:wd;
+if(__fitCtx.measureText(test).width>availW&&line){ out.push(line); line=wd; }
+else line=test;
+});
+if(line) out.push(line);
+});
+return out;
+}
+let lines=wrapAt(size);
 let tw=0; lines.forEach(l=>tw=Math.max(tw,__fitCtx.measureText(l).width));
-if(tw>maxW){ size=Math.max(12,Math.floor(size*maxW/tw)); o.size=size; __fitCtx.font='700 '+size+'px '+FONT;
-tw=0; lines.forEach(l=>tw=Math.max(tw,__fitCtx.measureText(l).width)); }
-const th=lines.length*size*1.35;
-o.x=Math.round(Math.min(Math.max((W-tw)/2,M),Math.max(M,W-tw-MR)));
-o.y=Math.round(Math.min(Math.max((H-th)/2,M),Math.max(M,H-th-M)));
+if(tw>availW){
+const k=availW/tw; size=Math.max(13,Math.floor(size*k)); lines=wrapAt(size);
+tw=0; lines.forEach(l=>tw=Math.max(tw,__fitCtx.measureText(l).width));
+}
+let th=lines.length*size*1.35;
+let guard=0;
+while(th>vr.h*0.85 && size>13 && guard<40){
+size-=1; lines=wrapAt(size); tw=0; lines.forEach(l=>tw=Math.max(tw,__fitCtx.measureText(l).width));
+th=lines.length*size*1.35; guard++;
+}
+o.size=size; o.text=lines.join('\n');
+const cx=vr.x+vr.w/2, cy=vr.y+vr.h/2;
+o.x=Math.round(Math.min(Math.max(cx-tw/2,M),Math.max(M,vr.x+vr.w-tw-M)));
+o.y=Math.round(Math.min(Math.max(cy-th/2,M),Math.max(M,vr.y+vr.h-th-M)));
 return o;
 }
 let w=o.w||0, h=o.h||0;
@@ -2840,6 +2874,38 @@ if(p.x>=b.x-8&&p.x<=b.x+b.w+8&&p.y>=b.y-8&&p.y<=b.y+b.h+8) return o;
 }
 return null;
 }
+function eraseAt(pt,r){
+const objs=pg().objects; let changed=false;
+for(let i=objs.length-1;i>=0;i--){
+const o=objs[i];
+if(!o||o.type!=='stroke'||o.tool==='eraser') continue;
+const pts=o.points||[];
+if(!pts.length) continue;
+let hit=false;
+for(let k=0;k<pts.length;k++){
+const dx=pts[k].x-pt.x, dy=pts[k].y-pt.y;
+if(dx*dx+dy*dy<=r*r){ hit=true; break; }
+}
+if(!hit) continue;
+const runs=[]; let cur=[];
+for(let k=0;k<pts.length;k++){
+const dx=pts[k].x-pt.x, dy=pts[k].y-pt.y;
+if(dx*dx+dy*dy<=r*r){ if(cur.length>1) runs.push(cur); cur=[]; }
+else cur.push(pts[k]);
+}
+if(cur.length>1) runs.push(cur);
+const keep=runs.filter(rr=>rr.length>1);
+objs.splice(i,1);
+keep.forEach(rr=>{
+const c={};
+for(const k in o) if(k!=='points') c[k]=o[k];
+c.points=rr;
+objs.splice(i,0,c);
+});
+changed=true;
+}
+if(changed) render();
+}
 function abortStroke(){
 if(state.drawing&&state.drawing.type==='stroke'){
 const arr=pg().objects, i=arr.indexOf(state.drawing);
@@ -2920,7 +2986,13 @@ if(state.tool==='pen'||state.tool==='highlighter'){
 const h=penHit(p);
 if(h){ state.selected=h; state.drag={o:h,last:p}; try{ drawC.setPointerCapture(e.pointerId); }catch(err){} render(); return; }
 }
-if(state.tool==='pen'||state.tool==='highlighter'||state.tool==='eraser'){
+if(state.tool==='eraser'){
+state.erasing={r:Math.max(10,(state.size||4)*2.2)};
+eraseAt(p,state.erasing.r);
+try{ drawC.setPointerCapture(e.pointerId); }catch(err){}
+return;
+}
+if(state.tool==='pen'||state.tool==='highlighter'){
 const pr0=(e.pointerType==='pen'&&e.pressure>0)?e.pressure:0.5;
 const o={type:'stroke',tool:state.tool,color:state.color,size:state.size,points:[{x:p.x,y:p.y,t:Math.round(performance.now()),pr:Math.round(pr0*100)/100}]};
 o.tag=tagFor(p);
@@ -2953,6 +3025,7 @@ const p=toWorld(e);
 moveObj(state.drag.o,p.x-state.drag.last.x,p.y-state.drag.last.y);
 state.drag.last=p; render(); return;
 }
+if(state.erasing){ eraseAt(toWorld(e),state.erasing.r); return; }
 if(!state.drawing) return;
 const p=toWorld(e), o=state.drawing;
 if(o.type==='stroke'){
@@ -2971,6 +3044,7 @@ else { o.x2=p.x; o.y2=p.y; }
 render();
 });
 function endDraw(){
+if(state.erasing){ state.erasing=null; pushHistory(); return; }
 if(state.panning){ state.panning=null; return; }
 if(state.rotating){ state.rotating=null; pushHistory(); return; }
 if(state.resizing){
