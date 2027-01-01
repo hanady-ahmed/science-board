@@ -7256,6 +7256,10 @@ root.position.sub(c);
 const k=2.2/size; root.scale.setScalar(k);
 root.traverse(function(n){ if(n.isMesh&&n.material){ n.material.side=T.DoubleSide; if(n.material.type==='MeshBasicMaterial'){ n.material=new T.MeshStandardMaterial({map:n.material.map||null,color:n.material.color?n.material.color.getHex():0xffffff,roughness:.7,metalness:.05}); } } });
 sc.add(root); it.root=root; it.cam=cam; it.renderer=r; it.scene=sc; it.ready=true;
+try{ const b2=new T.Box3().setFromObject(root); const sz=b2.getSize(new T.Vector3());
+const fv=(it.cam.fov||38)*Math.PI/180; const maxd=Math.max(sz.x,sz.y,0.6);
+it.fitDist=(maxd/2)/Math.tan(fv/2)*1.02; it.rot.dist=it.fitDist; }catch(e){}
+draw3(it);
 draw3(it);
 },undefined,function(){ el.innerHTML='<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#9be7c4;font:800 11px system-ui,Tahoma;background:rgba(8,34,42,.5)">المجسم مش موجود</div>'; });
 it.cam=cam; it.renderer=r; it.scene=sc;
@@ -7280,7 +7284,7 @@ ev.preventDefault();
 const dx=ev.touches[0].clientX-ev.touches[1].clientX, dy=ev.touches[0].clientY-ev.touches[1].clientY;
 const d=Math.hypot(dx,dy);
 if(!it.pin0) it.pin0=d;
-it.rot.dist=Math.max(1.4,Math.min(8,3.2*(it.pin0/d)));
+it.rot.dist=Math.max(0.6,Math.min(12,(it.fitDist||3.2)*(it.pin0/d)));
 draw3(it);
 }
 },{passive:false});
@@ -7351,7 +7355,8 @@ window.SB_M3D={
 place:function(id,name){
 const cv=document.querySelector('#stage canvas'); if(!cv) return null;
 const v=state.view; const vx=(-v.tx)/v.z, vy=(-v.ty)/v.z, vw=state.W/v.z, vh=state.H/v.z;
-const w=Math.min(vw*0.7,420), h=Math.round(w*0.78);
+let w=Math.min(vw*0.7,420), h=Math.round(w*0.78);
+if(h>vh*0.7){ h=Math.round(vh*0.7); w=Math.round(h/0.78); }
 const o={type:'model3d',id:id,name:name||id,x:Math.round(vx+(vw-w)/2),y:Math.round(vy+vh*0.06),w:w,h:h,pin:true};
 pg().objects.push(o); makeItem(o); state.selected=o; active=o;
 render(); try{ pushHistory(); }catch(e){}
