@@ -7709,6 +7709,12 @@ fetch('curriculum-index.json?v='+v).then(function(r){ if(!r.ok) throw new Error(
 .then(function(j){ DATA=j; loading=false; render(); })
 .catch(function(e){ loading=false; failed=true; render(); console.warn('curriculum',e&&e.message); });
 }
+function pgHtml(p,pp){
+if(p!=null&&pp!=null&&String(pp)!==String(p)) return '\u0635 '+p+' <span style="font-size:9px;opacity:.62">\u00b7 PDF '+pp+'</span>';
+if(p==null&&pp==null) return '\u2014';
+const n=(p!=null)?String(p):String(pp);
+return '<span style="font-size:9px;opacity:.72">\u0635 </span>'+n;
+}
 function booksFor(){
 return ((DATA&&DATA.books)||[]).filter(function(b){ return b.grade===grade && b.status==='read_indexed' && (b.lessons||[]).length; });
 }
@@ -7753,9 +7759,8 @@ const row=el('div'); row.style.cssText='border:1px solid rgba(155,231,196,.28);b
 const top=el('div'); top.style.cssText='display:flex;align-items:center;gap:8px';
 const name=el('div',null,it.title||'—');
 name.style.cssText='flex:1;font:800 12.5px system-ui,Tahoma;color:#eaf7f4;line-height:1.5';
-const pnum=(it.page!=null)?String(it.page):(it.page_pdf!=null?String(it.page_pdf):'—');
 const pg=el('div');
-pg.innerHTML=(it.page==null&&it.page_pdf!=null)?('<span style="font-size:9px;opacity:.72">ص </span>'+pnum):pnum;
+pg.innerHTML=pgHtml(it.page,it.page_pdf);
 pg.style.cssText='font:800 11px system-ui,Tahoma;color:#9be7c4;min-width:22px;text-align:center;white-space:nowrap';
 top.appendChild(name); top.appendChild(pg);
 row.appendChild(top);
@@ -7793,8 +7798,7 @@ const box=el('div'); box.style.cssText='display:none;margin-top:6px;border-top:1
 secs.forEach(function(s){
 const sr=el('div'); sr.style.cssText='display:flex;gap:8px;align-items:center;padding:3px 0';
 const sn=el('div',null,s.title||'—'); sn.style.cssText='flex:1;font:700 11.5px system-ui,Tahoma;color:#cfe0e2';
-const spv=(s.page!=null)?String(s.page):(s.page_pdf!=null?String(s.page_pdf):'—');
-const sp=el('div'); sp.innerHTML=(s.page==null&&s.page_pdf!=null)?('<span style="font-size:8.5px;opacity:.72">ص </span>'+spv):spv;
+const sp=el('div'); sp.innerHTML=pgHtml(s.page,s.page_pdf);
 sp.style.cssText='font:800 10.5px system-ui,Tahoma;color:#9be7c4;white-space:nowrap';
 sr.appendChild(sn); sr.appendChild(sp);
 if(s.page_pdf){ const o2=el('button',null,'افتحي'); o2.style.cssText='border:1px solid rgba(155,231,196,.4);background:transparent;color:#9be7c4;border-radius:7px;padding:3px 7px;font:800 10px system-ui,Tahoma;cursor:pointer';
