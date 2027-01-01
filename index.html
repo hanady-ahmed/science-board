@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head><meta name="robots" content="noindex, nofollow">
 <script>
-window.SB_VER='sb-v63'; window.SB_VERSION='sb-v63';
+window.SB_VER='sb-v64'; window.SB_VERSION='sb-v64';
 try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
@@ -1377,12 +1377,16 @@ body[data-theme="light"] .eqcard .eqs{color:#0f172a}
 .m3card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;
 border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:11px;padding:8px 9px;cursor:pointer;color:#eaf7f4;font:inherit}
 .m3card:hover{border-color:#51cd94;background:rgba(155,231,196,.14)}
+.m3card .m3shot{display:block;width:100%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#0a2a33;margin-bottom:4px}
+.m3card .m3shot img{display:block;width:100%;height:100%;object-fit:cover}
+.m3card .m3shot.m3shotfail{background:linear-gradient(135deg,#123a46,#0a2a33)}
 .m3card b{font:800 12px system-ui,Tahoma}
 .m3card span{font:600 9.5px system-ui,Tahoma;color:#8fb3b8}
 .m3card i{position:absolute;top:6px;left:7px;font:700 8.5px system-ui,Tahoma;color:#ffd23f;border:1px solid rgba(255,210,63,.5);border-radius:6px;padding:1px 4px;font-style:normal}
 .m3view{position:relative;margin-top:8px;height:270px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#f2f8f6,#dcebe6);border:1px solid rgba(155,231,196,.4)}
 .m3view:fullscreen{height:100vh;border-radius:0}
 .m3view.m3big{position:fixed;inset:0;width:100vw;height:100vh;margin:0;border-radius:0;z-index:9999}
+.m3view .m3exit{position:absolute;top:10px;left:10px;z-index:10001;border:1.5px solid rgba(255,210,63,.9);background:#ffd23f;color:#08222a;border-radius:999px;padding:9px 16px;font:900 13px system-ui,Tahoma;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 body.m3bigbody{overflow:hidden}
 body.m3bigbody #railToggle,body.m3bigbody #dock,body.m3bigbody #topBar,body.m3bigbody #btnCmds{display:none!important}
 .m3exit{position:absolute;top:10px;left:10px;z-index:6;border:0;border-radius:10px;background:#ffd23f;color:#08222a;font:800 12px system-ui,Tahoma;padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
