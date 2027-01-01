@@ -6409,6 +6409,7 @@ try{ addImage(c.toDataURL('image/png'),480,360); }catch(e){ console.warn('svg ra
 im.onerror=()=>{ console.warn('svg load fail'); toast('مقرتش أحطها على السبورة، جرّبي تاني'); };
 im.src=url;
 };
+try{ const __rb=document.getElementById('btnAnims'); if(__rb&&typeof A!=='undefined'&&A.length) __rb.title='مكتبة الرسومات المتحركة — '+A.length+' رسمة لكل المراحل'; }catch(e){}
 const railBtn=document.getElementById('btnAnims');
 if(railBtn) railBtn.onclick=()=>{
 const dr=document.getElementById('drawer'); if(dr) dr.classList.remove('hidden');

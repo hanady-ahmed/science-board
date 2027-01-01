@@ -1,10 +1,9 @@
 {
  "meta": {
-  "generated_at": "2027-01-01T16:35:00+02:00",
+  "generated_at": "2027-01-01T16:29:00+02:00",
   "root_folder": "https://drive.google.com/drive/folders/1caWxOT5oAldJuMLrPjQS4xZdqZYsz97x",
   "total": 4712,
-  "note": "العدد = عدد الصفوف الفعلية في تاب «كل اللينكات» لكل دولة. off_board_items = عدد صفوف تاب «مش موجود على السبورة» (اتأكدت من الشيتات نفسها).",
-  "total_off_board": 2767
+  "note": "العدد = عدد الصفوف الفعلية في ملف كل دولة (كل اللينكات)."
  },
  "countries": {
   "مصر": {
@@ -126,9 +125,7 @@
      "total": 125
     }
    },
-   "total": 139,
-   "off_board_items": 0,
-   "all_links_rows": 139
+   "total": 139
   },
   "السعودية": {
    "folder_url": "https://drive.google.com/drive/folders/1qKRA7Ca3gSgM28Utrj3034l6W8_7Xkqk",
@@ -458,9 +455,7 @@
      "total": 6
     }
    },
-   "total": 1707,
-   "off_board_items": 55,
-   "all_links_rows": 1707
+   "total": 1707
   },
   "الإمارات": {
    "folder_url": "https://drive.google.com/drive/folders/1gS_yr3VyuuaiRyozqE_fxRGndcTbyRPW",
@@ -721,9 +716,7 @@
      "total": 119
     }
    },
-   "total": 1305,
-   "off_board_items": 1305,
-   "all_links_rows": 1305
+   "total": 1305
   },
   "الكويت": {
    "folder_url": "https://drive.google.com/drive/folders/1_ijYM3KLr82G3RdwzVsApXVr2AxDLvxB",
@@ -828,9 +821,7 @@
      "total": 8
     }
    },
-   "total": 67,
-   "off_board_items": 0,
-   "all_links_rows": 67
+   "total": 67
   },
   "قطر": {
    "folder_url": "https://drive.google.com/drive/folders/1u3I4mUOEjtxfXdPKmZZjljoUPr4PzVwI",
@@ -1033,9 +1024,7 @@
      "total": 67
     }
    },
-   "total": 772,
-   "off_board_items": 772,
-   "all_links_rows": 772
+   "total": 772
   },
   "البحرين": {
    "folder_url": "https://drive.google.com/drive/folders/1sfKI2pL32EpYen-t49nfDlTWCR1JuL9-",
@@ -1259,9 +1248,7 @@
      "total": 5
     }
    },
-   "total": 635,
-   "off_board_items": 635,
-   "all_links_rows": 635
+   "total": 635
   },
   "عمان": {
    "folder_url": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
@@ -1399,9 +1386,7 @@
      "total": 12
     }
    },
-   "total": 87,
-   "off_board_items": 0,
-   "all_links_rows": 87
+   "total": 87
   }
  }
 }
