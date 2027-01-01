@@ -692,6 +692,7 @@ p.innerHTML='<div class="tp-h">جدول مقارنة</div>'+
 '<button class="tp-ai" id="tblAi"><b>اعملي الجدول</b><span>بالذكاء الاصطناعي — من موضوع الدرس</span></button>';
 document.body.appendChild(p);
 try{ const tb=p.querySelector('#tblAi'); if(tb&&!tb.__w){ tb.__w=1; tb.onclick=function(ev){ ev.preventDefault(); ev.stopPropagation();
+var now=Date.now(); if(tb.__last&&now-tb.__last<800) return; tb.__last=now;
 var s2=document.getElementById('toolSearch'); if(s2&&!String(s2.value||'').trim()){ toast('اكتبي موضوع الدرس في خانة البحث الأول'); return; }
 var d=document.getElementById('btnCmds'); if(d) d.click();
 setTimeout(function(){ var b2=document.querySelector('#cmdPanel [data-ai="table"]'); if(b2){ b2.click(); p.classList.remove('open'); } else { toast('جرّبي تاني بعد شوية'); } },500); }; } }catch(e){}
