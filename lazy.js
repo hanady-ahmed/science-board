@@ -7865,15 +7865,15 @@ const body=document.getElementById('currBody'); if(!body) return;
 if(failed){ body.innerHTML='<div class="hint" style="color:#ff9d7a">مش لاقي الفهرس — جرّبي تاني</div>'; return; }
 if(!DATA){ body.innerHTML='<div class="hint">بفتح الفهرس…</div>'; return; }
 body.innerHTML='';
-const gwrap=el('div'); gwrap.style.cssText='display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none';
+const gwrap=el('div'); gwrap.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:2px 0 8px';
 GRADES.forEach(function(g,gi){
 const stage=gi<3?0:(gi<6?1:2);
 const tint=['rgba(155,231,196,.55)','rgba(255,210,63,.55)','rgba(168,203,214,.55)'][stage];
 const b=el('button',null,g[1]);
 b.dataset.grade=g[0];
-b.style.cssText='flex:0 0 auto;border:1.5px solid '+tint+';background:'+(g[0]===grade?'#9be7c4':'rgba(255,255,255,.05)')+';color:'+(g[0]===grade?'#08222a':'#cfe0e2')+';border-radius:999px;padding:7px 12px;font:'+(g[0]===grade?'900':'800')+' 12px system-ui,Tahoma;cursor:pointer'+(g[0]===grade?';box-shadow:0 0 0 2px rgba(155,231,196,.45)':'');
+b.style.cssText='width:100%;text-align:center;border:1.5px solid '+tint+';background:'+(g[0]===grade?'#9be7c4':'rgba(255,255,255,.05)')+';color:'+(g[0]===grade?'#08222a':'#cfe0e2')+';border-radius:999px;padding:7px 12px;font:'+(g[0]===grade?'900':'800')+' 12px system-ui,Tahoma;cursor:pointer'+(g[0]===grade?';box-shadow:0 0 0 2px rgba(155,231,196,.45)':'');
 b.onclick=function(){ grade=g[0]; subject=''; render(); };
-if(gi===3||gi===6){ const sep=el('div'); sep.style.cssText='flex:0 0 auto;width:1px;background:rgba(255,255,255,.18);margin:2px 2px'; gwrap.appendChild(sep); }
+
 gwrap.appendChild(b);
 });
 body.appendChild(gwrap);

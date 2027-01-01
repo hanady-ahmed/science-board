@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head><meta name="robots" content="noindex, nofollow">
 <script>
-window.SB_VER='sb-v52'; window.SB_VERSION='sb-v52';
+window.SB_VER='sb-v53'; window.SB_VERSION='sb-v53';
 try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
@@ -1465,6 +1465,8 @@ header.top .hbtn{width:36px}
 #qbar button{box-sizing:border-box;width:24px;height:26px;border-radius:8px}
 #qbar button svg{width:14px;height:14px}
 #qbar [data-q="zin"],#qbar [data-q="fit"],#qSave{display:none}
+@media (max-width:600px){#qbar{gap:0}}
+@media (max-width:430px){#qbar{padding:0 1px}#qbar button{width:22px}}
 #qColors .qsw{width:28px;height:28px}
 #qVis{gap:1px}
 #qVis button{width:17px;height:19px;font-size:10px}
@@ -1496,6 +1498,10 @@ header.top .hbtn{width:36px}
     <button id="zIn" title="تكبير">+</button>
     <button id="zReset" title="إعادة الضبط" style="font-size:12px">ملاءمة</button>
   </div>
+  <button class="hbtn" id="btnLessons" title="الدروس المحفوظة — افتحي أو غيّري اسم أو امسحي">
+    <svg viewBox="0 0 24 24"><path d="M4 5h7v15H4z"/><path d="M13 5h7v15h-7z"/><path d="M6.5 8.5h2M6.5 12h2M15.5 8.5h2M15.5 12h2"/></svg><span>الدروس</span>
+  </button>
+
   <button class="hbtn" id="btnReload" title="تحديث السبورة — بيحفظ الدرس الأول وبعدين يعيد التحميل">
     <svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 11-2.6-6.1"/><path d="M20.8 3.5v5h-5"/></svg><span>تحديث</span>
   </button>
@@ -1522,9 +1528,6 @@ header.top .hbtn{width:36px}
   </button>
   <button class="hbtn" id="btnNewLesson" title="درس جديد — صفحة بيضاء من غير ما يمسح اللي قبله">
     <svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="M9 14h6M12 11v6"/></svg><span>درس جديد</span>
-  </button>
-  <button class="hbtn" id="btnLessons" title="الدروس المحفوظة — افتحي أو غيّري اسم أو امسحي">
-    <svg viewBox="0 0 24 24"><path d="M4 5h7v15H4z"/><path d="M13 5h7v15h-7z"/><path d="M6.5 8.5h2M6.5 12h2M15.5 8.5h2M15.5 12h2"/></svg><span>الدروس</span>
   </button>
   <button class="hbtn" id="btnOpenFile" title="فتح ملف سبورة">
     <svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/><path d="M3 7V5h6l2 2"/></svg><span>فتح ملف</span>
