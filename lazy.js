@@ -8533,8 +8533,10 @@ pane.parentNode.insertBefore(grip, pane.nextSibling);
 if(!pane.dataset.wired){ wire(); pane.dataset.wired='1'; }
 shellStrip();
 }
+function started(){ const sp=document.getElementById('splash'); return !sp || sp.classList.contains('hide'); }
 function toggle(v){
 const st=stageEl(); if(!st) return;
+if(!on && !started()){ try{ toast('ابدأي الحصة الأول — بعدين وضع الشرح'); }catch(e){} return; }
 on=(v===undefined)?!on:!!v;
 if(on){
 build(); pane.style.display='flex';
@@ -8559,8 +8561,20 @@ const b=document.createElement('button');
 b.className='hbtn'; b.id='btnTeach';
 b.title='وضع الشرح — صفحة الدرس معاك على السبورة';
 b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 5h9v14H4z"/><path d="M15 7l5 3-5 3z"/><path d="M3 21h18"/></svg><span>وضع الشرح</span>';
-b.onclick=function(){ toggle(); };
+b.onclick=function(){ if(!started()){ try{ toast('ابدأي الحصة الأول — بعدين وضع الشرح'); }catch(e){} return; } toggle(); };
 ref.parentNode.insertBefore(b, ref);
+let __g=0;
+const g=setInterval(function(){
+if(!b.isConnected||__g++>300){ clearInterval(g); return; }
+const ok=started();
+if(ok===b.dataset.ok) return;
+b.dataset.ok=ok?'1':'0';
+b.disabled=!ok;
+b.style.opacity=ok?'':'0.45';
+b.style.pointerEvents=ok?'':'none';
+b.title=ok?'وضع الشرح — صفحة الدرس معاك على السبورة':'وضع الشرح — يفتح بعد «ابدأ الحصة»';
+if(ok) clearInterval(g);
+},300);
 }
 let rzT=null;
 window.addEventListener('resize',function(){ if(!on) return; applyLayout(); clearTimeout(rzT); rzT=setTimeout(function(){ if(on&&book&&frameOK) paintFrame(); },350); });
