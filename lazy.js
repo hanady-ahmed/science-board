@@ -1936,7 +1936,7 @@ p.innerHTML=h;
 p.querySelectorAll('[data-id]').forEach(b=>{ b.onclick=()=>{ open(b.getAttribute('data-id')); if(window.innerWidth<=760) big(true); }; });
 p.querySelectorAll('.m3put').forEach(b=>{ b.onclick=(ev)=>{ ev.preventDefault(); ev.stopPropagation();
 const mid=b.getAttribute('data-put'); const mm=(DATA||[]).find(x=>x.id===mid)||{};
-if(window.SB_M3D&&window.SB_M3D.place){ try{ window.SB_M3D.place(mid,(mm.name_ar||mm.name||mid)); if(window.innerWidth<=760) big(false); return; }catch(e){ console.warn('live3d',e&&e.message); } }
+if(window.SB_M3D_LIVE&&window.SB_M3D_LIVE.place){ try{ window.SB_M3D_LIVE.place(mid,(mm.name_ar||mm.name||mid)); if(window.innerWidth<=760) big(false); return; }catch(e){ console.warn('live3d',e&&e.message); } }
 placeModelById(mid,b); }; });
 const pf=document.getElementById('m3placef'); if(pf) pf.onclick=()=>placeOnBoard();
 document.getElementById('m3reset').onclick=()=>{ rot=Object.assign({},rot0); userZoom=false; applyFit(false); spin=true; draw(); };
@@ -7329,6 +7329,8 @@ it.el.style.top=Math.round(v.ty+o.y*v.z)+'px';
 it.el.style.width=Math.round(o.w*v.z)+'px';
 it.el.style.height=Math.round(o.h*v.z)+'px';
 });
+try{ const all=new Set(); ((state&&state.pages)||[pg()]).forEach(function(pp){ (pp&&pp.objects||[]).forEach(function(o){ all.add(o); }); });
+items.forEach(function(it,o){ if(!all.has(o)){ try{ it.el.remove(); }catch(e){} items.delete(o); } }); }catch(e){}
 const f=document.getElementById('m3dFrame');
 if(f){
 const a=active&&p&&p.objects.indexOf(active)>=0?active:null;
@@ -7351,7 +7353,9 @@ const t=ev.target; if(!t||!t.closest) return;
 if(t.closest('#sb3dLayer')||t.closest('#m3dFrame')) return;
 if(active){ active=null; sync(); }
 },true);
-window.SB_M3D={
+function rebuild(){ try{ const pp=pg(); (pp.objects||[]).forEach(function(o){ if(o&&o.type==='model3d'&&!items.has(o)) makeItem(o); }); sync(); }catch(e){} }
+try{ if(typeof window.applyDoc==='function'&&!window.applyDoc.__m3d){ const oa=window.applyDoc; const na=function(d){ const r=oa.apply(this,arguments); try{ rebuild(); }catch(e){} return r; }; na.__m3d=1; window.applyDoc=na; } }catch(e){}
+window.SB_M3D_LIVE={rebuild:rebuild,
 place:function(id,name){
 const cv=document.querySelector('#stage canvas'); if(!cv) return null;
 const v=state.view; const vx=(-v.tx)/v.z, vy=(-v.ty)/v.z, vw=state.W/v.z, vh=state.H/v.z;
