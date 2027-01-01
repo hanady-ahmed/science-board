@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head><meta name="robots" content="noindex, nofollow">
 <script>
-window.SB_VER='sb-v62'; window.SB_VERSION='sb-v62';
+window.SB_VER='sb-v63'; window.SB_VERSION='sb-v63';
 try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
@@ -3212,16 +3212,18 @@ $$('.pane').forEach(x=>x.classList.toggle('active',x.id==='paneNotes'));
 $('#btnAddNote').onclick=addNote;
 $('#pAdd').onclick=addPage;
 const IMG_CACHE={};
-function addImage(src,w,h){
+function addImage(src,w,h,cb){
 const im=new Image();
 IMG_CACHE[src]=im;
 im.onload=()=>{
 const maxW=Math.min(state.W*0.45,520);
 let iw=w||im.naturalWidth, ih=h||im.naturalHeight;
 if(iw>maxW){ ih=ih*(maxW/iw); iw=maxW; }
-pushFit({type:'image',src:src,x:(state.W/2-state.view.tx)/state.view.z-iw/2,
-y:(state.H/2-state.view.ty)/state.view.z-ih/2,w:iw,h:ih});
+const obj={type:'image',src:src,x:(state.W/2-state.view.tx)/state.view.z-iw/2,
+y:(state.H/2-state.view.ty)/state.view.z-ih/2,w:iw,h:ih};
+pushFit(obj);
 render(); pushHistory(); toast('اتحطت الصورة، كبّرها من مربع الركن بأداة التحريك');
+if(typeof cb==='function'){ try{ cb(obj); }catch(e){ console.warn('img cb',e&&e.message); } }
 };
 im.src=src;
 }
@@ -6576,7 +6578,7 @@ return {obj:obj,size:lay.size,lines:lay.lines,width:lay.width,pageW:Math.round(p
 }
 window.SB_FITTEXT=fitTextLines;
 window.SB_SAFEBOX=function(){ try{ return textSafeBox(); }catch(e){ return {x:0,y:0,availW:Math.max(120,(state.W||360)-24),availH:Math.max(80,(state.H||600)-24)}; } };
-window.SB_PLACETEXT=function(t,c){ return placeTextOnPage(t,c,null); };
+window.SB_PLACETEXT=function(t,c,at){ return placeTextOnPage(t,c,at||null); };
 
 async function tidy(){
 if(busy||!autoOn) return;
