@@ -1383,7 +1383,10 @@ background:#0d3540;border:1px solid rgba(155,231,196,.4);box-shadow:0 8px 20px r
 #qColors.on{display:flex}
 #qColors .qsw{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.45);cursor:pointer;padding:0}
 @media (min-width:900px){
-#qbar{left:auto;right:10px;top:64px;bottom:auto;width:auto;max-width:calc(100vw - 380px)}
+#qbar{left:auto;right:8px;top:70px;bottom:auto;width:44px;height:auto;flex-direction:column;gap:3px;padding:4px;max-width:none}
+#qbar #qVis{flex-direction:column;margin-inline-start:0;gap:3px}
+#qbar #qColor{width:26px;height:26px}
+#qbar [data-q="pen"],#qbar [data-q="eraser"],#qbar [data-q="laser"],#qbar [data-q="undo"],#qbar [data-q="redo"],#qbar [data-q="zin"],#qbar [data-q="fit"],#qbar [data-q="tools"],#qbar [data-q="lock"],#qbar [data-q="color"]{display:none}
 #qColors{bottom:auto;top:46px}
 }
 @media (max-width:899px){ #stage{margin-bottom:var(--qbar-h,0px)} }
@@ -1401,21 +1404,22 @@ header.top #btnTheme,header.top #btnFull,header.top #btnOpenFile,header.top #btn
 header.top #btnSync,header.top #btnCanvas,header.top #btnLessons,header.top #btnNewLesson,header.top #btnPrint{display:none}
 header.top .hbtn{width:36px}
 #qbar{justify-content:center}
+#qbar [data-q="zin"],#qbar [data-q="fit"]{display:none}
 #qbar [data-q="color"]{display:none}
 #qColors{position:static!important;display:flex!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:6px!important;max-width:none!important}
 #qColors .qsw{width:24px!important;height:24px!important}
 }
 #qColors{max-width:calc(100vw - 48px)}
 @media (max-width:899px){
-#qbar{gap:2px;padding:0 3px}
+#qbar{gap:1px;padding:0 2px}
 #qbar{overflow:hidden}
-#qbar button{box-sizing:border-box;width:26px;height:26px;border-radius:8px}
-#qbar button svg{width:15px;height:15px}
+#qbar button{box-sizing:border-box;width:24px;height:26px;border-radius:8px}
+#qbar button svg{width:14px;height:14px}
 #qbar [data-q="zin"],#qbar [data-q="fit"],#qSave{display:none}
 #qColors .qsw{width:28px;height:28px}
-#qVis{gap:2px}
-#qVis button{width:19px;height:19px;font-size:11px}
-#qVis #qCount{min-width:18px;font-size:9px}
+#qVis{gap:1px}
+#qVis button{width:17px;height:19px;font-size:10px}
+#qVis #qCount{min-width:16px;font-size:8.5px}
 }
 #qVis button{width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#eaf7f4;cursor:pointer;font:800 14px system-ui,Tahoma}
 #qVis #qCount{font:800 10.5px system-ui,Tahoma;color:#ffd23f;min-width:26px;text-align:center}
@@ -2134,7 +2138,7 @@ return {x:(e.clientX-r.left-state.view.tx)/state.view.z,
 y:(e.clientY-r.top-state.view.ty)/state.view.z};
 }
 function setView(z,tx,ty){
-state.view.z=Math.min(4,Math.max(.3,z));
+state.view.z=Math.min(6,Math.max(.3,z));
 state.view.tx=tx; state.view.ty=ty;
 $('#zLbl').textContent=Math.round(state.view.z*100)+'%';
 applyNoteTransform();
@@ -3034,7 +3038,7 @@ if(!pinch||ids.length<2) return;
 const a=PTR.get(ids[0]), b=PTR.get(ids[1]);
 const r=drawC.getBoundingClientRect(), c=pmid(a,b);
 let z=pinch.z0*(pdist(a,b)/pinch.d0);
-z=Math.min(4,Math.max(.3,z));
+z=Math.min(6,Math.max(.3,z));
 setView(z,(c.x-r.left)-pinch.w0.x*z,(c.y-r.top)-pinch.w0.y*z);
 }
 drawC.addEventListener('pointerdown',e=>{
@@ -6812,7 +6816,8 @@ undo:'<svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a5 5 0 
 redo:'<svg viewBox="0 0 24 24"><path d="M15 7l5 5-5 5"/><path d="M20 12H10a5 5 0 000 10h2"/></svg>',
 zin:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
 fit:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg>',
-tools:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'
+tools:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+shrink:'<svg viewBox="0 0 24 24"><path d="M3 17h7M3 17l3-3M3 17l3 3"/><path d="M21 7h-7M21 7l-3-3M21 7l-3 3"/><path d="M8 9h8M8 15h8"/></svg>'
 };
 const bar=document.createElement('div'); bar.id='qbar';
 bar.innerHTML=
@@ -6825,12 +6830,20 @@ bar.innerHTML=
 '<button data-q="redo" title="إعادة">'+SVG.redo+'</button>'+
 '<button data-q="zin" title="زوّد مساحة">'+SVG.zin+'</button>'+
 '<button data-q="fit" title="مقياس الصفحة">'+SVG.fit+'</button>'+
+'<button data-q="shrink" title="تصغير الكتابة — الخط بيصغر لوحده بعد ما ترفعي إيدك">'+SVG.shrink+'</button>'+
 '<button data-q="tools" title="الأدوات">'+SVG.tools+'</button>'+
 '<span id="qSave">بيحفظ</span>'+
 '<div id="qColors"></div>';
 document.body.appendChild(bar);
 setTimeout(function(){ try{ fillColors(); }catch(e){} },0);
 function click(sel){ const el=document.querySelector(sel); if(el){ try{ el.click(); }catch(e){} return true; } return false; }
+function paintShrink(){
+const b=document.querySelector('#qbar [data-q="shrink"]'); if(!b) return;
+const on=!!(window.SB_SHRINK&&window.SB_SHRINK.get&&window.SB_SHRINK.get());
+b.style.background=on?'rgba(155,231,196,.28)':'rgba(255,255,255,.05)';
+b.style.borderColor=on?'#9be7c4':'rgba(255,255,255,.14)';
+b.style.color=on?'#9be7c4':'#eaf7f4';
+}
 function paintColor(){
 const b=document.getElementById('qColor'); if(!b) return;
 b.style.background=(state&&state.color)||'#eaf7f4';
@@ -6848,8 +6861,9 @@ else if(q==='redo'){ try{ redo(); }catch(e){} }
 else if(q==='zin'){ try{ zoomAt(1.2, state.W/2, state.H/2); }catch(e){ click('#zIn'); } }
 else if(q==='fit'){ try{ resetView(); }catch(e){ click('#zReset'); } }
 else if(q==='tools'){ click('#btnDrawer'); }
+else if(q==='shrink'){ if(window.SB_SHRINK) window.SB_SHRINK.set(!window.SB_SHRINK.get()); }
 else if(q==='color'){ toggleColors(); }
-paintColor();
+paintColor(); paintShrink();
 });
 function fillColors(){
 const p=document.getElementById('qColors');
@@ -6875,10 +6889,16 @@ p.classList.add('on');
 p.style.position='fixed'; p.style.display='flex';
 const br=bar.getBoundingClientRect();
 const pw=p.offsetWidth||170, ph=p.offsetHeight||46;
-let left=Math.min(Math.max(24, br.right-pw), window.innerWidth-pw-24);
-let top=br.top-ph-8;
+let left, top;
+if(br.height>br.width){
+left=Math.round(Math.max(8, br.left-pw-8));
+top=Math.round(Math.min(Math.max(8,br.top), window.innerHeight-ph-8));
+}else{
+left=Math.min(Math.max(24, br.right-pw), window.innerWidth-pw-24);
+top=br.top-ph-8;
 if(top<24) top=br.bottom+8;
 if(top+ph>window.innerHeight-24) top=window.innerHeight-ph-24;
+}
 p.style.left=Math.round(left)+'px'; p.style.top=Math.round(top)+'px';
 p.style.right='auto'; p.style.bottom='auto';
 }
@@ -6914,6 +6934,7 @@ bar.style.display=(overlay&&open)?'none':'flex';
 setInterval(function(){ layout(); syncVis(); },400); layout(); syncVis();
 setInterval(syncSave,1500); syncSave();
 setInterval(paintColor,1200); paintColor();
+setTimeout(function(){ try{ paintShrink(); }catch(e){} },600);
 })();
 (function(){
 })();(function(){
