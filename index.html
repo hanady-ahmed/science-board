@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.SB_VER='sb-v42'; window.SB_VERSION='sb-v42';
+window.SB_VER='sb-v43'; window.SB_VERSION='sb-v43';
 try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
@@ -2934,6 +2934,7 @@ $$('[data-bg]').forEach(x=>x.classList.toggle('on',x.dataset.bg===kind));
 paintBg(); pushHistory();
 }
 function setTool(t){
+try{ if(window.SB_SPOT&&window.SB_SPOT.isOn()) window.SB_SPOT.off(); }catch(e){}
 state.tool=t; state.pendingSticker=null; state.symbolObj=null;
 if(t!=='move') state.selected=null;
 $$('.tbtn[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));

@@ -885,10 +885,10 @@ function focusSel(){
 const o=state.selected;
 if(!o){ toast('اختاري عنصر الأول (وضع التحريك ثم اضغطي عليه)'); return; }
 const b=bbox(o), z=state.view.z||1;
-state.spotlight=true;
 state.spotR=Math.max(90, Math.max(b.w,b.h)*z*0.72+40);
 state.lastPoint={x:b.x+b.w/2, y:b.y+b.h/2};
-render(); toast('وضع التركيز على العنصر — كرري الأمر تقفليه');
+if(window.SB_SPOT) window.SB_SPOT.on(); else { state.spotlight=true; render(); }
+toast('وضع التركيز على العنصر — Escape أو الشيب اللي فوق يقفله');
 }
 function startLesson(min){
 const add=document.getElementById('pAdd'); if(add) add.click();
@@ -2626,12 +2626,58 @@ ctx.beginPath(); ctx.arc(p.x,p.y,R,0,Math.PI*2);
 ctx.strokeStyle='rgba(255,210,63,.55)'; ctx.lineWidth=2/state.view.z; ctx.stroke();
 ctx.restore();
 }
-$('#btnSpot').onclick=()=>{
-state.spotlight=!state.spotlight;
-$('#btnSpot').classList.toggle('active',state.spotlight);
-render();
-toast(state.spotlight?'وضع التركيز شغال: حركي الماوس':'وضع التركيز اتقفل');
-};
+function spotChip(){
+let ch=$('#spotChip'); if(ch) return ch;
+ch=document.createElement('div'); ch.id='spotChip';
+ch.textContent='وضع التركيز شغال — دوسي هنا للإلغاء';
+ch.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:70px;z-index:95;display:none;'+
+'background:#ffd23f;color:#08222a;font:800 13px system-ui,Tahoma;padding:9px 16px;border-radius:999px;'+
+'box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;border:2px solid #08222a;white-space:nowrap';
+ch.onclick=function(ev){ ev.stopPropagation(); if(state.spotlight) spotOff(); else spotOn(); };
+document.body.appendChild(ch); return ch;
+}
+function spotNarrow(){ try{ return !!(window.matchMedia&&window.matchMedia('(max-width:980px)').matches); }catch(e){ return false; } }
+function spotChipPaint(){
+const ch=spotChip(), on=!!state.spotlight, narrow=spotNarrow();
+if(!on&&!narrow){ ch.style.display='none'; return; }
+ch.style.display='block';
+ch.textContent=on?'وضع التركيز شغال — دوسي هنا للإلغاء':'تركيز';
+ch.style.background=on?'#ffd23f':'rgba(8,34,42,.94)';
+ch.style.color=on?'#08222a':'#ffd23f';
+ch.style.borderColor=on?'#08222a':'rgba(255,210,63,.85)';
+}
+function spotOn(){
+state.spotlight=true;
+const b=$('#btnSpot'); if(b) b.classList.add('active');
+spotChipPaint(); render();
+}
+function spotOff(){
+state.spotlight=false;
+const b=$('#btnSpot'); if(b) b.classList.remove('active');
+spotChipPaint(); render(); toast('وضع التركيز اتقفل'); return true;
+}
+window.addEventListener('resize',function(){ try{ spotChipPaint(); }catch(e){} });
+setTimeout(function(){ try{ spotChipPaint(); }catch(e){} },1200);
+window.SB_SPOT={on:spotOn,off:spotOff,isOn:function(){ return !!state.spotlight; }};
+$('#btnSpot').onclick=()=>{ if(state.spotlight) spotOff(); else spotOn(); };
+document.addEventListener('keydown',function(ev){
+if(ev.key==='Escape'&&state.spotlight){ ev.preventDefault(); ev.stopPropagation(); spotOff(); }
+},true);
+document.addEventListener('pointerdown',function(ev){
+if(!state.spotlight) return;
+const t=ev.target;
+if(t&&t.closest&&t.closest('#spotChip')) return;
+let inside=false;
+try{
+const c=dctx.canvas, r=c.getBoundingClientRect();
+if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom) return;
+const v=state.view, p=state.lastPoint||{x:state.W/2,y:state.H/2};
+const sx=r.left+v.tx+v.z*p.x, sy=r.top+v.ty+v.z*p.y;
+inside=Math.hypot(ev.clientX-sx,ev.clientY-sy)<=state.spotR;
+}catch(e){ inside=false; }
+if(inside) return;
+ev.stopPropagation(); ev.preventDefault(); spotOff();
+},true);
 STICKERS.bunsen={label:'لهب بنزن',svg:svgHead
 +'<rect x="70" y="120" width="60" height="60" rx="6" fill="rgba(155,231,196,.10)" stroke="'+MINT+'" stroke-width="4"/>'
 +'<path d="M100 120V96" stroke="'+MINT+'" stroke-width="6"/>'
