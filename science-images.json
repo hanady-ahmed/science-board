@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01",
+ "at": "2027-01-01T16:45:00+02:00",
  "count": 166,
  "images": [
   {
@@ -45,7 +45,92 @@
    "accuracy_status": "note",
    "accuracy_note": "التسميات صحيحة عمومًا، لكن سهم «هيكل خلوي غيطي» يحتاج تحققًا من موضعه.",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Cell wall",
+     "ar": "الجدار الخلوي"
+    },
+    {
+     "en": "Small membrane vesicles",
+     "ar": "حويصلات غشائية صغيرة"
+    },
+    {
+     "en": "Plastid",
+     "ar": "البلاستيدة"
+    },
+    {
+     "en": "Thylakoid membrane",
+     "ar": "غشاء الثايلاكويد"
+    },
+    {
+     "en": "Starch granule",
+     "ar": "حبيبة نشوية"
+    },
+    {
+     "en": "Vacuole",
+     "ar": "الفجوة العصارية"
+    },
+    {
+     "en": "Vacuole membrane",
+     "ar": "غشاء الفجوة"
+    },
+    {
+     "en": "Mitochondrion",
+     "ar": "الميتوكوندريا"
+    },
+    {
+     "en": "Peroxisome",
+     "ar": "البيروكسيسوم"
+    },
+    {
+     "en": "Smooth endoplasmic reticulum",
+     "ar": "الشبكة الإندوبلازمية الملساء"
+    },
+    {
+     "en": "Ribosomes",
+     "ar": "الريبوسومات"
+    },
+    {
+     "en": "Cytoplasm",
+     "ar": "السيتوبلازم"
+    },
+    {
+     "en": "Golgi vesicles",
+     "ar": "حويصلات جولجي"
+    },
+    {
+     "en": "Golgi body",
+     "ar": "جهاز جولجي"
+    },
+    {
+     "en": "Rough endoplasmic reticulum",
+     "ar": "الشبكة الإندوبلازمية الخشنة"
+    },
+    {
+     "en": "Nucleus",
+     "ar": "النواة"
+    },
+    {
+     "en": "Nuclear pore",
+     "ar": "الثقبة النووية"
+    },
+    {
+     "en": "Nuclear membrane",
+     "ar": "الغشاء النووي"
+    },
+    {
+     "en": "Nucleolus",
+     "ar": "النوية"
+    },
+    {
+     "en": "Plasmodesmata",
+     "ar": "الرابطات الهيولية"
+    },
+    {
+     "en": "Plasma membrane",
+     "ar": "الغشاء البلازمي"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -88,7 +173,48 @@
    "accuracy_status": "note",
    "accuracy_note": "أسهم الثقوب النووية خشنة وتشير إلى الغلاف النووي كله. الباقي صحيح.",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Nuclear envelope",
+     "ar": "الغلاف النووي"
+    },
+    {
+     "en": "Outer nuclear membrane",
+     "ar": "الغلاف النووي الخارجي"
+    },
+    {
+     "en": "Inner nuclear membrane",
+     "ar": "الغلاف النووي الداخلي"
+    },
+    {
+     "en": "Nucleolus",
+     "ar": "النوية"
+    },
+    {
+     "en": "Nucleoplasm",
+     "ar": "البلازم النووي"
+    },
+    {
+     "en": "Chromatin",
+     "ar": "الكروماتين"
+    },
+    {
+     "en": "Heterochromatin",
+     "ar": "كروماتين مغاير"
+    },
+    {
+     "en": "Euchromatin",
+     "ar": "كروماتين حقيقي"
+    },
+    {
+     "en": "Ribosomes",
+     "ar": "الريبوسومات"
+    },
+    {
+     "en": "Nuclear pore",
+     "ar": "المسام النووي"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -132,7 +258,65 @@
    "accuracy_status": "note",
    "accuracy_note": "«مخلفة الـATP» صياغة غير دقيقة لإنزيم ATP synthase، والسهم يشير إلى الموضع الصحيح.",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Inner membrane folds",
+     "ar": "صفائح الغشاء الداخلي"
+    },
+    {
+     "en": "Inner boundary membrane",
+     "ar": "غشاء الحدود الداخلي"
+    },
+    {
+     "en": "Cristal membrane",
+     "ar": "غشاء العرف (العراف)",
+     "uncertain": true
+    },
+    {
+     "en": "Matrix",
+     "ar": "المطرس"
+    },
+    {
+     "en": "Cristae",
+     "ar": "النتوءات العرفية"
+    },
+    {
+     "en": "Matrix granule",
+     "ar": "حبيبة مطرسية"
+    },
+    {
+     "en": "Ribosome",
+     "ar": "الريبوسوم"
+    },
+    {
+     "en": "Mitochondrial DNA",
+     "ar": "دنا المتقدرة"
+    },
+    {
+     "en": "ATP synthase",
+     "ar": "إنزيم مخلقة الـATP"
+    },
+    {
+     "en": "Intermembrane space",
+     "ar": "الفضاء بين الغشائي"
+    },
+    {
+     "en": "Cristae space",
+     "ar": "الفضاء داخل البلوري"
+    },
+    {
+     "en": "Peripheral space",
+     "ar": "الفضاء المحيطي"
+    },
+    {
+     "en": "Outer membrane",
+     "ar": "الغشاء الخارجي"
+    },
+    {
+     "en": "Porins",
+     "ar": "البورينات"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -177,7 +361,66 @@
    "accuracy_status": "note",
    "accuracy_note": "«نوواني» و«غمد مخاطاني» صياغتان غير مألوفتين (الأصح: مادة نووية، غمد مخاطي). المقارنة بين الصانعة والبكتيريا الزرقاء صحيحة.",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Chloroplast",
+     "ar": "صانعة اليخضور"
+    },
+    {
+     "en": "Intermembrane space",
+     "ar": "الحيز بين الغشائي"
+    },
+    {
+     "en": "Outer membrane",
+     "ar": "الغشاء الخارجي"
+    },
+    {
+     "en": "Inner membrane",
+     "ar": "الغشاء الداخلي"
+    },
+    {
+     "en": "Nucleoid",
+     "ar": "المادة النووية",
+     "uncertain": true
+    },
+    {
+     "en": "Thylakoids",
+     "ar": "الثايلاكويدات"
+    },
+    {
+     "en": "Lipid droplet",
+     "ar": "قطرة ليبيد"
+    },
+    {
+     "en": "Ribosomes",
+     "ar": "الريبوسومات"
+    },
+    {
+     "en": "Cyanobacterium",
+     "ar": "البكتيريا الزرقاء"
+    },
+    {
+     "en": "Carboxysome",
+     "ar": "الجسم الكربوكسيلي",
+     "uncertain": true
+    },
+    {
+     "en": "Peptidoglycan wall",
+     "ar": "الجدار الببتيدوغليكاني"
+    },
+    {
+     "en": "Mucilaginous sheath",
+     "ar": "الغمد المخاطاني"
+    },
+    {
+     "en": "Capsule",
+     "ar": "الكبسولة"
+    },
+    {
+     "en": "Thin coat",
+     "ar": "الكساء الرقيق"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -221,7 +464,32 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Thymine",
+     "ar": "الثايمين"
+    },
+    {
+     "en": "Adenine",
+     "ar": "الأدنين"
+    },
+    {
+     "en": "Guanine",
+     "ar": "الجوانين"
+    },
+    {
+     "en": "Cytosine",
+     "ar": "السايتوسين"
+    },
+    {
+     "en": "Phosphate",
+     "ar": "الفوسفات"
+    },
+    {
+     "en": "Pentose sugar",
+     "ar": "السكر الخماسي"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -265,7 +533,24 @@
    "accuracy_status": "ok",
    "accuracy_note": "صحيح: التفاعلات الضوئية ← ATP وNADPH ← دورة كالفن ← سكر.",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Light",
+     "ar": "الضوء"
+    },
+    {
+     "en": "Light reactions",
+     "ar": "التفاعلات الضوئية"
+    },
+    {
+     "en": "Calvin cycle",
+     "ar": "دورة كالفن"
+    },
+    {
+     "en": "Sugar",
+     "ar": "السكر"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -392,7 +677,64 @@
    "accuracy_status": "note",
    "accuracy_note": "التسميات صحيحة. الشريان الرئوي مرسوم أرجوانيًا (اصطلاح لوني فقط).",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Aorta",
+     "ar": "الأبهر"
+    },
+    {
+     "en": "Superior vena cava",
+     "ar": "الوريد الأجوف العلوي"
+    },
+    {
+     "en": "Inferior vena cava",
+     "ar": "الوريد الأجوف السفلي"
+    },
+    {
+     "en": "Pulmonary artery",
+     "ar": "الشريان الرئوي"
+    },
+    {
+     "en": "Pulmonary vein",
+     "ar": "الوريد الرئوي"
+    },
+    {
+     "en": "Right atrium",
+     "ar": "الأذين الأيمن"
+    },
+    {
+     "en": "Left atrium",
+     "ar": "الأذين الأيسر"
+    },
+    {
+     "en": "Right ventricle",
+     "ar": "البطين الأيمن"
+    },
+    {
+     "en": "Left ventricle",
+     "ar": "البطين الأيسر"
+    },
+    {
+     "en": "Mitral valve",
+     "ar": "الصمام التاجي"
+    },
+    {
+     "en": "Aortic valve",
+     "ar": "الصمام الأبهري"
+    },
+    {
+     "en": "Pulmonary valve",
+     "ar": "الصمام الرئوي"
+    },
+    {
+     "en": "Tricuspid valve",
+     "ar": "الصمام ثلاثي الشرف"
+    },
+    {
+     "en": "Pericardium",
+     "ar": "التامور"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -437,7 +779,216 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Basilar artery",
+     "ar": "الشريان القاعدي"
+    },
+    {
+     "en": "Internal carotid artery",
+     "ar": "الشريان السباتي الباطن"
+    },
+    {
+     "en": "External carotid artery",
+     "ar": "الشريان السباتي الظاهر"
+    },
+    {
+     "en": "External jugular vein",
+     "ar": "الوريد الوداجي الخارجي"
+    },
+    {
+     "en": "Internal jugular vein",
+     "ar": "الوريد الوداجي الباطن"
+    },
+    {
+     "en": "Vertebral artery",
+     "ar": "الشريان الفقري"
+    },
+    {
+     "en": "Common carotid artery",
+     "ar": "الشريان السباتي الأصلي"
+    },
+    {
+     "en": "Subclavian artery",
+     "ar": "الشريان تحت الترقوة"
+    },
+    {
+     "en": "Subclavian vein",
+     "ar": "الوريد تحت الترقوة"
+    },
+    {
+     "en": "Cephalic vein",
+     "ar": "الوريد الرأسي"
+    },
+    {
+     "en": "Axillary vein",
+     "ar": "الوريد الإبطي"
+    },
+    {
+     "en": "Axillary artery",
+     "ar": "الشريان الإبطي"
+    },
+    {
+     "en": "Aorta",
+     "ar": "الأبهر"
+    },
+    {
+     "en": "Superior vena cava",
+     "ar": "الوريد الأجوف العلوي"
+    },
+    {
+     "en": "Inferior vena cava",
+     "ar": "الوريد الأجوف السفلي"
+    },
+    {
+     "en": "Descending aorta",
+     "ar": "الأبهر النازل"
+    },
+    {
+     "en": "Brachial artery",
+     "ar": "الشريان العضدي"
+    },
+    {
+     "en": "Basilic vein",
+     "ar": "الوريد البازلي"
+    },
+    {
+     "en": "Median cubital vein",
+     "ar": "الوريد المرفقي الناصف"
+    },
+    {
+     "en": "Ulnar artery",
+     "ar": "الشريان الزندي"
+    },
+    {
+     "en": "Radial artery",
+     "ar": "الشريان الكعبري"
+    },
+    {
+     "en": "Pulmonary artery",
+     "ar": "الشريان الرئوي"
+    },
+    {
+     "en": "Pulmonary veins",
+     "ar": "الأوردة الرئوية"
+    },
+    {
+     "en": "Heart",
+     "ar": "القلب"
+    },
+    {
+     "en": "Celiac artery",
+     "ar": "الشريان البطني"
+    },
+    {
+     "en": "Hepatic vein",
+     "ar": "الوريد الكبدي"
+    },
+    {
+     "en": "Renal veins",
+     "ar": "الأوردة الكلوية"
+    },
+    {
+     "en": "Renal artery",
+     "ar": "الشريان الكلوي"
+    },
+    {
+     "en": "Gonadal vein",
+     "ar": "الوريد التناسلي"
+    },
+    {
+     "en": "Gonadal artery",
+     "ar": "الشريان التناسلي"
+    },
+    {
+     "en": "Common iliac vein",
+     "ar": "الوريد الحرقفي الأصلي"
+    },
+    {
+     "en": "Common iliac artery",
+     "ar": "الشريان الحرقفي الأصلي"
+    },
+    {
+     "en": "Internal iliac artery",
+     "ar": "الشريان الحرقفي الغائر"
+    },
+    {
+     "en": "Internal iliac vein",
+     "ar": "الوريد الحرقفي الغائر"
+    },
+    {
+     "en": "External iliac vein",
+     "ar": "الوريد الحرقفي الظاهر"
+    },
+    {
+     "en": "External iliac artery",
+     "ar": "الشريان الحرقفي الظاهر"
+    },
+    {
+     "en": "Great saphenous vein",
+     "ar": "الوريد الصافن الكبير"
+    },
+    {
+     "en": "Femoral artery",
+     "ar": "الشريان الفخذي"
+    },
+    {
+     "en": "Femoral vein",
+     "ar": "الوريد الفخذي"
+    },
+    {
+     "en": "Popliteal artery",
+     "ar": "الشريان المأبضي"
+    },
+    {
+     "en": "Popliteal vein",
+     "ar": "الوريد المأبضي"
+    },
+    {
+     "en": "Small saphenous vein",
+     "ar": "الوريد الصافن الصغير"
+    },
+    {
+     "en": "Anterior tibial artery",
+     "ar": "شريان قصبة الساق الأمامي"
+    },
+    {
+     "en": "Posterior tibial artery",
+     "ar": "شريان قصبة الساق الخلفي"
+    },
+    {
+     "en": "Peroneal artery",
+     "ar": "الشريان الشظوي"
+    },
+    {
+     "en": "Anterior and posterior tibial veins",
+     "ar": "الأوردة الظنبوبية الأمامية والخلفية"
+    },
+    {
+     "en": "Dorsal venous arch",
+     "ar": "الوريد المقوس الظهراني"
+    },
+    {
+     "en": "Dorsal digital veins",
+     "ar": "الأوردة الإصبعية الظهرية"
+    },
+    {
+     "en": "Arcuate artery",
+     "ar": "الشريان المقوس (المنحني)"
+    },
+    {
+     "en": "Dorsal digital artery",
+     "ar": "الشريان الإصبعي الظهري"
+    },
+    {
+     "en": "Palmar digital veins",
+     "ar": "الأوردة الراحية الإصبعية"
+    },
+    {
+     "en": "Digital veins",
+     "ar": "الأوردة الإصبعية"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -482,7 +1033,111 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Dendrites",
+     "ar": "التغصنات (الوائد الشجرية)"
+    },
+    {
+     "en": "Nerve tubule",
+     "ar": "الأنيبوب العصبي",
+     "uncertain": true
+    },
+    {
+     "en": "Nerve fibre",
+     "ar": "الليف العصبي"
+    },
+    {
+     "en": "Neurotransmitter",
+     "ar": "الناقل العصبي"
+    },
+    {
+     "en": "Receptor",
+     "ar": "المستقبل"
+    },
+    {
+     "en": "Synapse (axosomatic)",
+     "ar": "المشبك (المحواري الجسدي)"
+    },
+    {
+     "en": "Synapse (axoaxonic)",
+     "ar": "المشبك (المحواري المحواري)"
+    },
+    {
+     "en": "Synaptic vesicles",
+     "ar": "الحويصلات المشبكية"
+    },
+    {
+     "en": "Synaptic cleft",
+     "ar": "الشق المشبكي"
+    },
+    {
+     "en": "Axon terminals",
+     "ar": "النهايات المحوارية"
+    },
+    {
+     "en": "Node of Ranvier",
+     "ar": "عقدة رانفية"
+    },
+    {
+     "en": "Myelin sheath (Schwann cells)",
+     "ar": "غمد الميالين (خلايا شوان)"
+    },
+    {
+     "en": "Axon hillock",
+     "ar": "بروز المحوار"
+    },
+    {
+     "en": "Axon",
+     "ar": "المحوار"
+    },
+    {
+     "en": "Nucleus",
+     "ar": "النواة"
+    },
+    {
+     "en": "Nucleolus",
+     "ar": "النوية"
+    },
+    {
+     "en": "Membrane",
+     "ar": "الغشاء"
+    },
+    {
+     "en": "Mitochondrion",
+     "ar": "الميتوكوندريون"
+    },
+    {
+     "en": "Smooth endoplasmic reticulum",
+     "ar": "الشبكة الإندوبلازمية الملساء"
+    },
+    {
+     "en": "Synapse (axodendritic)",
+     "ar": "المشبك (المحواري التغصني)",
+     "uncertain": true
+    },
+    {
+     "en": "Rough endoplasmic reticulum (Nissl body)",
+     "ar": "الشبكة الإندوبلازمية الخشنة (جسم نيسل)"
+    },
+    {
+     "en": "Polyribosomes",
+     "ar": "عديد الريبوسومات"
+    },
+    {
+     "en": "Ribosomes",
+     "ar": "الريبوسومات"
+    },
+    {
+     "en": "Golgi apparatus",
+     "ar": "جهاز جولجي"
+    },
+    {
+     "en": "Neurofilament",
+     "ar": "الخيط الأنيبوبي",
+     "uncertain": true
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -527,7 +1182,93 @@
    "accuracy_status": "note",
    "accuracy_note": "عضو أخضر يشبه البلاستيدة مرسوم داخل خلية حيوانية بلا تسمية. السوط والفجوة الصغيرة مقبولان لخلية حيوانية عامة.",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Nucleus",
+     "ar": "النواة"
+    },
+    {
+     "en": "Nuclear pore",
+     "ar": "المسام النووي"
+    },
+    {
+     "en": "Chromatin",
+     "ar": "الكروماتين"
+    },
+    {
+     "en": "Nuclear envelope",
+     "ar": "الغلاف النووي"
+    },
+    {
+     "en": "Nucleolus",
+     "ar": "النوية"
+    },
+    {
+     "en": "Peroxisome",
+     "ar": "الجسم فوق الأكسيد (البيروكسيسوم)"
+    },
+    {
+     "en": "Microtubule",
+     "ar": "الأنيبوب الدقيق",
+     "uncertain": true
+    },
+    {
+     "en": "Lysosome",
+     "ar": "الجسيم الحال"
+    },
+    {
+     "en": "Free ribosomes",
+     "ar": "الريبوسومات الحرة"
+    },
+    {
+     "en": "Mitochondrion",
+     "ar": "الميتوكوندريوم (المتقدرة)"
+    },
+    {
+     "en": "Intermediate filaments",
+     "ar": "الخيوط المتوسطة"
+    },
+    {
+     "en": "Cell membrane (plasma membrane)",
+     "ar": "الغشاء الخلوي (الغشاء البلازمي)"
+    },
+    {
+     "en": "Golgi apparatus",
+     "ar": "جهاز غولجي"
+    },
+    {
+     "en": "Ribosome",
+     "ar": "الريبوسوم"
+    },
+    {
+     "en": "Rough endoplasmic reticulum",
+     "ar": "الشبكة الإندوبلازمية الخشنة"
+    },
+    {
+     "en": "Smooth endoplasmic reticulum",
+     "ar": "الشبكة الإندوبلازمية الملساء"
+    },
+    {
+     "en": "Actin filament",
+     "ar": "خيط الأكتين"
+    },
+    {
+     "en": "Cytoplasm",
+     "ar": "السيتوبلازم"
+    },
+    {
+     "en": "Vacuole",
+     "ar": "الفجوة العصارية"
+    },
+    {
+     "en": "Centrosome",
+     "ar": "الجسم المركزي"
+    },
+    {
+     "en": "Flagellum",
+     "ar": "السوط"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -571,7 +1312,12 @@
    "accuracy_status": "note",
    "accuracy_note": "الاتجاه صحيح: الماء يتحرك نحو المحلول الأعلى تركيزًا.",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Membrane",
+     "ar": "الغشاء"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -616,7 +1362,88 @@
    "accuracy_status": "note",
    "accuracy_note": "شريط طويل جدًا (1600×277) والتسميات صغيرة لا تُقرأ من آخر الفصل.",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Interphase (G2)",
+     "ar": "الطور البيني (G2)"
+    },
+    {
+     "en": "Prophase",
+     "ar": "الطور التمهيدي"
+    },
+    {
+     "en": "Prometaphase",
+     "ar": "الطور التمهيدي المتأخر"
+    },
+    {
+     "en": "Metaphase",
+     "ar": "الطور الاستوائي"
+    },
+    {
+     "en": "Anaphase",
+     "ar": "الطور الانفصالي"
+    },
+    {
+     "en": "Telophase and cytokinesis",
+     "ar": "الطور النهائي وانقسام السيتوبلازم"
+    },
+    {
+     "en": "Centrosomes (with centrioles)",
+     "ar": "الجسم المركزي (بالسنترولات)"
+    },
+    {
+     "en": "Chromosomes (uncondensed)",
+     "ar": "الكروموسومات (غير المتكثفة)"
+    },
+    {
+     "en": "Nucleolus",
+     "ar": "النوية"
+    },
+    {
+     "en": "Plasma membrane",
+     "ar": "الغشاء البلازمي"
+    },
+    {
+     "en": "Nuclear envelope",
+     "ar": "الغلاف النووي"
+    },
+    {
+     "en": "Early mitotic spindle",
+     "ar": "المغزل الانقسامي المبكر"
+    },
+    {
+     "en": "Two sister chromatids",
+     "ar": "الكروماتيدان الشقيقتان"
+    },
+    {
+     "en": "Kinetochore microtubules",
+     "ar": "الأنابيب الدقيقة الحركية"
+    },
+    {
+     "en": "Fragments of nuclear envelope",
+     "ar": "أجزاء من الغلاف النووي"
+    },
+    {
+     "en": "Kinetochore",
+     "ar": "الحركية (الكنيتوكور)"
+    },
+    {
+     "en": "Metaphase plate",
+     "ar": "الصفيحة الاستوائية"
+    },
+    {
+     "en": "Daughter chromosomes",
+     "ar": "الكروموسومات الابنة"
+    },
+    {
+     "en": "Cleavage furrow",
+     "ar": "أخدود الانقسام"
+    },
+    {
+     "en": "Nuclear envelope forming",
+     "ar": "تكوّن الغلاف النووي"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -659,7 +1486,85 @@
    "accuracy_status": "note",
    "accuracy_note": "شريط 1600×456 والتسميات دقيقة جدًا على السبورة.",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Prophase I",
+     "ar": "الطور التمهيدي الأول"
+    },
+    {
+     "en": "Metaphase I",
+     "ar": "الطور الاستوائي الأول"
+    },
+    {
+     "en": "Anaphase I",
+     "ar": "الطور الانفصالي الأول"
+    },
+    {
+     "en": "Telophase I and cytokinesis",
+     "ar": "الطور النهائي الأول وانقسام السيتوبلازم"
+    },
+    {
+     "en": "Prophase II",
+     "ar": "الطور التمهيدي الثاني"
+    },
+    {
+     "en": "Metaphase II",
+     "ar": "الطور الاستوائي الثاني"
+    },
+    {
+     "en": "Anaphase II",
+     "ar": "الطور الانفصالي الثاني"
+    },
+    {
+     "en": "Telophase II and cytokinesis",
+     "ar": "الطور النهائي الثاني وانقسام السيتوبلازم"
+    },
+    {
+     "en": "Centrosome",
+     "ar": "الجسم المركزي"
+    },
+    {
+     "en": "Centrioles",
+     "ar": "السنترولات"
+    },
+    {
+     "en": "Spindle",
+     "ar": "المغزل"
+    },
+    {
+     "en": "Chiasmata",
+     "ar": "التصالب"
+    },
+    {
+     "en": "Homologous chromosomes",
+     "ar": "الكروموسومات المتماثلة"
+    },
+    {
+     "en": "Centromere (with kinetochore)",
+     "ar": "السنترومير (بالحركية)"
+    },
+    {
+     "en": "Metaphase plate",
+     "ar": "الصفيحة الاستوائية"
+    },
+    {
+     "en": "Microtubule",
+     "ar": "الأنيبوب الدقيق",
+     "uncertain": true
+    },
+    {
+     "en": "Sister chromatids",
+     "ar": "الكروماتيدان الشقيقتان"
+    },
+    {
+     "en": "Cleavage furrow",
+     "ar": "أخدود الانقسام"
+    },
+    {
+     "en": "Nuclear envelope (fragment)",
+     "ar": "الغلاف النووي (أجزاء)"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -703,7 +1608,24 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "DNA or RNA genes",
+     "ar": "جينات DNA أو RNA"
+    },
+    {
+     "en": "Capsid",
+     "ar": "المحفظة البروتينية (الكابسيد)"
+    },
+    {
+     "en": "Envelope, a bubble of fat",
+     "ar": "الغلاف (طبقة دهنية)"
+    },
+    {
+     "en": "Molecules of protein",
+     "ar": "جزيئات بروتين"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -748,7 +1670,152 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Frontal sinus",
+     "ar": "الجيب الجبهي"
+    },
+    {
+     "en": "Sphenoid sinus",
+     "ar": "الجيب الوتدي"
+    },
+    {
+     "en": "Nasal cavity",
+     "ar": "جوف الأنف"
+    },
+    {
+     "en": "Nasal vestibule",
+     "ar": "دهليز الأنف"
+    },
+    {
+     "en": "Oral cavity",
+     "ar": "جوف الفم"
+    },
+    {
+     "en": "Pharynx",
+     "ar": "البلعوم"
+    },
+    {
+     "en": "Epiglottis",
+     "ar": "لسان المزمار"
+    },
+    {
+     "en": "Vocal cords",
+     "ar": "الأحبال الصوتية"
+    },
+    {
+     "en": "Thyroid cartilage",
+     "ar": "الغضروف الدرقي"
+    },
+    {
+     "en": "Trachea",
+     "ar": "الرغامى"
+    },
+    {
+     "en": "Lung apex",
+     "ar": "قمة الرئة"
+    },
+    {
+     "en": "Tracheal cartilages",
+     "ar": "غضاريف الرغامى"
+    },
+    {
+     "en": "Carina",
+     "ar": "جؤجؤ الرغامى"
+    },
+    {
+     "en": "Main bronchi (right and left)",
+     "ar": "القصبتان الرئيسيتان (اليمنى واليسرى)"
+    },
+    {
+     "en": "Upper lobe",
+     "ar": "الفص العلوي"
+    },
+    {
+     "en": "Right upper lobar bronchus",
+     "ar": "قصبة الرئة اليمنى العليا"
+    },
+    {
+     "en": "Right middle lobar bronchus",
+     "ar": "قصبة الرئة اليمنى الوسطى"
+    },
+    {
+     "en": "Right lower lobar bronchus",
+     "ar": "قصبة الرئة اليمنى السفلى"
+    },
+    {
+     "en": "Horizontal fissure",
+     "ar": "الشق الأفقي"
+    },
+    {
+     "en": "Oblique fissure",
+     "ar": "الشق المائل"
+    },
+    {
+     "en": "Middle lobe",
+     "ar": "الفص الأوسط"
+    },
+    {
+     "en": "Lower lobe",
+     "ar": "الفص السفلي"
+    },
+    {
+     "en": "Intermediate bronchus",
+     "ar": "القصبة المتوسطة"
+    },
+    {
+     "en": "Left upper lobar bronchus",
+     "ar": "قصبة الرئة اليسرى العليا"
+    },
+    {
+     "en": "Left lower lobar bronchus",
+     "ar": "قصبة الرئة اليسرى السفلى"
+    },
+    {
+     "en": "Cardiac notch",
+     "ar": "الثلمة القلبية"
+    },
+    {
+     "en": "Diaphragm",
+     "ar": "الحجاب الحاجز"
+    },
+    {
+     "en": "Alveolar sacs",
+     "ar": "الأكياس السنخية"
+    },
+    {
+     "en": "Alveolar duct",
+     "ar": "النفق السنخي"
+    },
+    {
+     "en": "Alveoli",
+     "ar": "الأسْناخ"
+    },
+    {
+     "en": "Capillary network",
+     "ar": "شبكة الشعيرات"
+    },
+    {
+     "en": "Connective tissue",
+     "ar": "نسيج ضام"
+    },
+    {
+     "en": "Mucous gland",
+     "ar": "غدة مخاطية"
+    },
+    {
+     "en": "Mucous membrane",
+     "ar": "غشاء مخاطي"
+    },
+    {
+     "en": "Pulmonary artery",
+     "ar": "الشريان الرئوي"
+    },
+    {
+     "en": "Pulmonary vein",
+     "ar": "الوريد الرئوي"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -793,7 +1860,113 @@
    "accuracy_status": "note",
    "accuracy_note": "دقة منخفضة جدًا (310×599) لا تصلح للعرض على السبورة، و«العمود الفقاعي» بدل «الفقري».",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Skull",
+     "ar": "الجمجمة"
+    },
+    {
+     "en": "Vertebral column",
+     "ar": "العمود الفقري"
+    },
+    {
+     "en": "Cervical vertebrae",
+     "ar": "الفقرات العنقية"
+    },
+    {
+     "en": "Thoracic vertebrae",
+     "ar": "الفقرات الصدرية"
+    },
+    {
+     "en": "Lumbar vertebrae",
+     "ar": "الفقرات القطنية"
+    },
+    {
+     "en": "Mandible",
+     "ar": "الفك السفلي"
+    },
+    {
+     "en": "Clavicle",
+     "ar": "الترقوة"
+    },
+    {
+     "en": "Scapula",
+     "ar": "لوح الكتف"
+    },
+    {
+     "en": "Sternum",
+     "ar": "القص"
+    },
+    {
+     "en": "Ribs",
+     "ar": "الضلوع"
+    },
+    {
+     "en": "Humerus",
+     "ar": "العضد"
+    },
+    {
+     "en": "Ulna",
+     "ar": "الزند"
+    },
+    {
+     "en": "Radius",
+     "ar": "الكعبرة"
+    },
+    {
+     "en": "Pelvic girdle",
+     "ar": "الحزام الحوضي"
+    },
+    {
+     "en": "Sacrum",
+     "ar": "العجز"
+    },
+    {
+     "en": "Coccyx",
+     "ar": "العصعص"
+    },
+    {
+     "en": "Carpals",
+     "ar": "رسغ اليد"
+    },
+    {
+     "en": "Metacarpals",
+     "ar": "عظام المشط",
+     "uncertain": true
+    },
+    {
+     "en": "Phalanges of the hand",
+     "ar": "سلاميات اليد"
+    },
+    {
+     "en": "Ligament",
+     "ar": "الرباط"
+    },
+    {
+     "en": "Patella",
+     "ar": "الرضفة"
+    },
+    {
+     "en": "Tibia",
+     "ar": "الظنبوب"
+    },
+    {
+     "en": "Fibula",
+     "ar": "الشظية"
+    },
+    {
+     "en": "Tarsals",
+     "ar": "رسغ القدم"
+    },
+    {
+     "en": "Metatarsals",
+     "ar": "المشط"
+    },
+    {
+     "en": "Phalanges of the foot",
+     "ar": "سلاميات القدم"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -836,7 +2009,129 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Cerebrum",
+     "ar": "المخ"
+    },
+    {
+     "en": "Cerebellum",
+     "ar": "المخيخ"
+    },
+    {
+     "en": "Brain stem",
+     "ar": "جذع الدماغ"
+    },
+    {
+     "en": "Spinal cord",
+     "ar": "النخاع الشوكي"
+    },
+    {
+     "en": "Cranial nerves",
+     "ar": "الأعصاب القحفية"
+    },
+    {
+     "en": "Brachial plexus",
+     "ar": "الضفيرة العضدية"
+    },
+    {
+     "en": "Musculocutaneous nerve",
+     "ar": "العصب العضلي الجلدي"
+    },
+    {
+     "en": "Radial nerve",
+     "ar": "العصب الكعبري"
+    },
+    {
+     "en": "Median nerve",
+     "ar": "العصب المتوسط"
+    },
+    {
+     "en": "Ulnar nerve",
+     "ar": "العصب الزندي"
+    },
+    {
+     "en": "Thoracoabdominal nerves",
+     "ar": "الأعصاب الصدرية البطنية"
+    },
+    {
+     "en": "Intercostal nerves",
+     "ar": "الأعصاب الوربية",
+     "uncertain": true
+    },
+    {
+     "en": "Subcostal nerve",
+     "ar": "العصب تحت الضلعي"
+    },
+    {
+     "en": "Iliohypogastric nerve",
+     "ar": "العصب الحرقفي الخثلي"
+    },
+    {
+     "en": "Ilioinguinal nerve",
+     "ar": "العصب الحرقفي الأربي"
+    },
+    {
+     "en": "Lateral cutaneous nerve of the thigh",
+     "ar": "العصب الجلدي الجانبي للفخذ"
+    },
+    {
+     "en": "Genitofemoral nerve",
+     "ar": "العصب التناسلي الفخذي"
+    },
+    {
+     "en": "Lumbar plexus",
+     "ar": "الضفيرة القطنية"
+    },
+    {
+     "en": "Obturator nerve",
+     "ar": "العصب المسد"
+    },
+    {
+     "en": "Femoral nerve",
+     "ar": "العصب الفخذي"
+    },
+    {
+     "en": "Muscular branches to the thighs",
+     "ar": "فروع عصبية عضلية للفخذين"
+    },
+    {
+     "en": "Saphenous nerve",
+     "ar": "العصب الصافن"
+    },
+    {
+     "en": "Sacral plexus",
+     "ar": "الضفيرة العجزية"
+    },
+    {
+     "en": "Sciatic nerve",
+     "ar": "العصب الوركي"
+    },
+    {
+     "en": "Tibial nerve",
+     "ar": "عصب قصبة الساق"
+    },
+    {
+     "en": "Common peroneal nerve",
+     "ar": "العصب الشظوي المشترك"
+    },
+    {
+     "en": "Deep peroneal nerve",
+     "ar": "العصب الشظوي العميق"
+    },
+    {
+     "en": "Superficial peroneal nerve",
+     "ar": "العصب الشظوي السطحي"
+    },
+    {
+     "en": "Sural nerve",
+     "ar": "العصب الربلي"
+    },
+    {
+     "en": "Pudendal nerve",
+     "ar": "العصب الفرجي"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -881,7 +2176,57 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Trichome",
+     "ar": "الشعيرة"
+    },
+    {
+     "en": "Vascular bundle",
+     "ar": "الحزمة الوعائية"
+    },
+    {
+     "en": "Bundle sheath",
+     "ar": "غلاف الحزمة"
+    },
+    {
+     "en": "Xylem",
+     "ar": "النسيج الخشبي"
+    },
+    {
+     "en": "Phloem",
+     "ar": "النسيج اللحائي"
+    },
+    {
+     "en": "Cuticle",
+     "ar": "الكيوتيكل (طبقة الكيوتين)",
+     "uncertain": true
+    },
+    {
+     "en": "Upper epidermis",
+     "ar": "البشرة العلوية"
+    },
+    {
+     "en": "Palisade mesophyll",
+     "ar": "النسيج المتوسط العمادي"
+    },
+    {
+     "en": "Spongy mesophyll",
+     "ar": "النسيج المتوسط الإسفنجي"
+    },
+    {
+     "en": "Lower epidermis",
+     "ar": "البشرة السفلية"
+    },
+    {
+     "en": "Guard cell",
+     "ar": "الخلية الحارسة"
+    },
+    {
+     "en": "Stomatal pore",
+     "ar": "الفتحة الثغرية"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -927,7 +2272,68 @@
    "accuracy_status": "note",
    "accuracy_note": "«الغدة الرحيقية» و«المفصل» مصطلحان غير مألوفين، لكن البنية المشار إليها صحيحة.",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Mature flower",
+     "ar": "الزهرة الناضجة"
+    },
+    {
+     "en": "Stigma",
+     "ar": "الميسم"
+    },
+    {
+     "en": "Style",
+     "ar": "القلم"
+    },
+    {
+     "en": "Stamen",
+     "ar": "السداة"
+    },
+    {
+     "en": "Perianth",
+     "ar": "غلاف الزهرة"
+    },
+    {
+     "en": "Petal (corolla)",
+     "ar": "البتلة (التويجية)"
+    },
+    {
+     "en": "Sepal (calyx)",
+     "ar": "السبلة (الكأسية)"
+    },
+    {
+     "en": "Receptacle",
+     "ar": "المحور الزهري"
+    },
+    {
+     "en": "Articulation",
+     "ar": "المفصل"
+    },
+    {
+     "en": "Stem",
+     "ar": "الساق"
+    },
+    {
+     "en": "Nectar gland",
+     "ar": "الغدة الرحيقية"
+    },
+    {
+     "en": "Anther",
+     "ar": "المئبر"
+    },
+    {
+     "en": "Microsporangia",
+     "ar": "الأكياس البوغية الدقيقة"
+    },
+    {
+     "en": "Ovule",
+     "ar": "البييضة"
+    },
+    {
+     "en": "Ovary",
+     "ar": "المبيض"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -1017,7 +2423,60 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Cortex",
+     "ar": "القشرة"
+    },
+    {
+     "en": "Renal medulla",
+     "ar": "اللب الكلوي"
+    },
+    {
+     "en": "Renal papilla",
+     "ar": "الحليمة الكلوية"
+    },
+    {
+     "en": "Renal pyramids",
+     "ar": "الأهرامات الكلوية"
+    },
+    {
+     "en": "Renal columns",
+     "ar": "الأعمدة الكلوية"
+    },
+    {
+     "en": "Fibrous capsule",
+     "ar": "المحفظة الليفية"
+    },
+    {
+     "en": "Minor calyx",
+     "ar": "الكأس الصغير"
+    },
+    {
+     "en": "Major calyx",
+     "ar": "الكأس الكبير"
+    },
+    {
+     "en": "Renal pelvis",
+     "ar": "الحويضة"
+    },
+    {
+     "en": "Ureter",
+     "ar": "الحالب"
+    },
+    {
+     "en": "Renal artery",
+     "ar": "الشريان الكلوي"
+    },
+    {
+     "en": "Renal vein",
+     "ar": "الوريد الكلوي"
+    },
+    {
+     "en": "Renal hilum",
+     "ar": "نقير الكلية"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -1062,7 +2521,80 @@
    "accuracy_status": "note",
    "accuracy_note": "«القرحية» خطأ إملائي (الصحيح: القرنية)، وصندوق العنبية/الجسم الهدبي/المشيمية يجمع أربع تسميات على سهمين فقط. باقي التسميات صحيحة.",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Cornea",
+     "ar": "القرنية"
+    },
+    {
+     "en": "Pupil",
+     "ar": "الحدقة"
+    },
+    {
+     "en": "Uvea",
+     "ar": "العنبية"
+    },
+    {
+     "en": "Choroid",
+     "ar": "المشيمية"
+    },
+    {
+     "en": "Ciliary body",
+     "ar": "الجسم الهدبي"
+    },
+    {
+     "en": "Anterior chamber (aqueous humor)",
+     "ar": "الغرفة الأمامية (الخلط المائي)"
+    },
+    {
+     "en": "Posterior chamber",
+     "ar": "الغرفة الخلفية"
+    },
+    {
+     "en": "Suspensory ligament of the lens",
+     "ar": "الرباط المعلق للعدسة"
+    },
+    {
+     "en": "Lens",
+     "ar": "العدسة"
+    },
+    {
+     "en": "Sclera",
+     "ar": "الصلبة"
+    },
+    {
+     "en": "Vitreous body",
+     "ar": "الجسم الزجاجي"
+    },
+    {
+     "en": "Hyaloid canal",
+     "ar": "القناة الزجاجية"
+    },
+    {
+     "en": "Retinal blood vessels",
+     "ar": "الأوعية الدموية الشبكية"
+    },
+    {
+     "en": "Retina",
+     "ar": "الشبكية"
+    },
+    {
+     "en": "Macula",
+     "ar": "بقعة الشبكية"
+    },
+    {
+     "en": "Fovea",
+     "ar": "النقرة"
+    },
+    {
+     "en": "Optic disc",
+     "ar": "القرص البصري"
+    },
+    {
+     "en": "Optic nerve",
+     "ar": "العصب البصري"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -1105,7 +2637,40 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Muscle fibres",
+     "ar": "الليفات العضلية"
+    },
+    {
+     "en": "Sarcolemma",
+     "ar": "غشاء الليف العضلي"
+    },
+    {
+     "en": "Mitochondria",
+     "ar": "الميتوكوندريا"
+    },
+    {
+     "en": "Nucleus",
+     "ar": "النواة"
+    },
+    {
+     "en": "Transverse tubule",
+     "ar": "النبيب المستعرض"
+    },
+    {
+     "en": "Terminal cisterna",
+     "ar": "الصهريج النهائي"
+    },
+    {
+     "en": "Triad",
+     "ar": "الثلاثية"
+    },
+    {
+     "en": "Sarcoplasmic reticulum",
+     "ar": "الشبكة الإندوبلازمية العضلية"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -1256,7 +2821,76 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Extracellular fluid",
+     "ar": "السائل خارج الخلوي"
+    },
+    {
+     "en": "Cytoplasm",
+     "ar": "السيتوبلازم"
+    },
+    {
+     "en": "Protein channel",
+     "ar": "القناة البروتينية"
+    },
+    {
+     "en": "Globular protein",
+     "ar": "البروتين الكروي"
+    },
+    {
+     "en": "Glycoprotein",
+     "ar": "البروتين السكري"
+    },
+    {
+     "en": "Carbohydrates",
+     "ar": "السكريات"
+    },
+    {
+     "en": "Hydrophilic heads",
+     "ar": "الرؤوس المحبة للماء"
+    },
+    {
+     "en": "Hydrophobic tails",
+     "ar": "الذيول الكارهة للماء"
+    },
+    {
+     "en": "Lipid bilayer",
+     "ar": "الليبيد ثنائي الطبقة"
+    },
+    {
+     "en": "Phospholipid",
+     "ar": "الليبيد الفسفوري"
+    },
+    {
+     "en": "Cholesterol",
+     "ar": "الكوليسترول"
+    },
+    {
+     "en": "Glycolipid",
+     "ar": "الليبيد السكري"
+    },
+    {
+     "en": "Peripheral protein",
+     "ar": "البروتين المحيطي"
+    },
+    {
+     "en": "Cytoskeleton filaments",
+     "ar": "خيوط الهيكل الخلوي"
+    },
+    {
+     "en": "Integral protein",
+     "ar": "البروتين المدمج"
+    },
+    {
+     "en": "Surface protein",
+     "ar": "البروتين السطحي"
+    },
+    {
+     "en": "Alpha-helix protein",
+     "ar": "البروتين اللولبي (ألفا)"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -1301,7 +2935,16 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Photosynthesis products (to phloem)",
+     "ar": "نواتج البناء الضوئي (إلى اللحاء)"
+    },
+    {
+     "en": "Water and minerals (to xylem)",
+     "ar": "الماء والأملاح المعدنية (إلى الخشب)"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -1573,7 +3216,12 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Energy from ATP",
+     "ar": "الطاقة من ATP"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -2356,7 +4004,20 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Gas",
+     "ar": "غاز"
+    },
+    {
+     "en": "Liquid",
+     "ar": "سائل"
+    },
+    {
+     "en": "Solid",
+     "ar": "صلب"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -3167,7 +4828,52 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Carbon cycle",
+     "ar": "دورة الكربون"
+    },
+    {
+     "en": "Atmosphere",
+     "ar": "الغلاف الجوي"
+    },
+    {
+     "en": "Vegetation",
+     "ar": "الغطاء النباتي"
+    },
+    {
+     "en": "Soil",
+     "ar": "التربة"
+    },
+    {
+     "en": "Rivers",
+     "ar": "الأنهار"
+    },
+    {
+     "en": "Ocean surface",
+     "ar": "سطح المحيط"
+    },
+    {
+     "en": "Deep ocean",
+     "ar": "المحيط العميق"
+    },
+    {
+     "en": "Dissolved organic carbon",
+     "ar": "الكربون الحيوي المنحلل"
+    },
+    {
+     "en": "Marine organisms",
+     "ar": "الحيوانات البحرية"
+    },
+    {
+     "en": "Fossil fuel and cement production",
+     "ar": "إنتاج الوقود الحفري والإسمنت"
+    },
+    {
+     "en": "Sediments",
+     "ar": "الترسبات"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -3211,7 +4917,32 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "New moon",
+     "ar": "قمر جديد"
+    },
+    {
+     "en": "Crescent phase",
+     "ar": "طور الهلال"
+    },
+    {
+     "en": "First quarter",
+     "ar": "الربع الأول"
+    },
+    {
+     "en": "Gibbous phase",
+     "ar": "طور التحدب"
+    },
+    {
+     "en": "Full moon",
+     "ar": "بدر"
+    },
+    {
+     "en": "Last quarter",
+     "ar": "الربع الأخير"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -3254,7 +4985,36 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Juan de Fuca plate",
+     "ar": "صفيحة خوان دي فوكا"
+    },
+    {
+     "en": "North American plate",
+     "ar": "الصفيحة الأمريكية الشمالية"
+    },
+    {
+     "en": "Pacific plate",
+     "ar": "صفيحة المحيط الهادي"
+    },
+    {
+     "en": "Cocos plate",
+     "ar": "صفيحة كوكوس"
+    },
+    {
+     "en": "Caribbean plate",
+     "ar": "صفيحة البحر الكاريبي"
+    },
+    {
+     "en": "Nazca plate",
+     "ar": "صفيحة نازكا"
+    },
+    {
+     "en": "South American plate",
+     "ar": "الصفيحة الأمريكية الجنوبية"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -3300,7 +5060,68 @@
    "accuracy_status": "note",
    "accuracy_note": "الأحجام والمسافات غير متناسبة مع الواقع (تركيب). سيريس مذكور خارج قائمة الكواكب القزمة. التسميات صحيحة.",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Mercury",
+     "ar": "عطارد"
+    },
+    {
+     "en": "Venus",
+     "ar": "الزهرة"
+    },
+    {
+     "en": "Earth",
+     "ar": "الأرض"
+    },
+    {
+     "en": "Mars",
+     "ar": "المريخ"
+    },
+    {
+     "en": "Jupiter",
+     "ar": "المشتري"
+    },
+    {
+     "en": "Saturn",
+     "ar": "زحل"
+    },
+    {
+     "en": "Uranus",
+     "ar": "أورانوس"
+    },
+    {
+     "en": "Neptune",
+     "ar": "نبتون"
+    },
+    {
+     "en": "Planets",
+     "ar": "كواكب"
+    },
+    {
+     "en": "Dwarf planets",
+     "ar": "كواكب قزمة"
+    },
+    {
+     "en": "Ceres",
+     "ar": "سيريس"
+    },
+    {
+     "en": "Pluto",
+     "ar": "بلوتو"
+    },
+    {
+     "en": "Haumea",
+     "ar": "هوميا"
+    },
+    {
+     "en": "Makemake",
+     "ar": "ماكيماكي"
+    },
+    {
+     "en": "Eris",
+     "ar": "إيريس"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -3389,7 +5210,36 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Volcanic crater",
+     "ar": "فوهة البركان"
+    },
+    {
+     "en": "Parasitic cone",
+     "ar": "مخروط ثانوي"
+    },
+    {
+     "en": "Lava flow",
+     "ar": "سيل اللابة"
+    },
+    {
+     "en": "Laccolith",
+     "ar": "لاكوليث"
+    },
+    {
+     "en": "Dike",
+     "ar": "قاطع عمودي"
+    },
+    {
+     "en": "Sill",
+     "ar": "عرق متوازن (سِل)"
+    },
+    {
+     "en": "Batholith",
+     "ar": "باثوليث"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -3478,7 +5328,28 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Sun",
+     "ar": "الشمس"
+    },
+    {
+     "en": "Moon",
+     "ar": "القمر"
+    },
+    {
+     "en": "Umbra",
+     "ar": "الظل"
+    },
+    {
+     "en": "Penumbra",
+     "ar": "شبه الظل"
+    },
+    {
+     "en": "Earth",
+     "ar": "الأرض"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -3591,7 +5462,28 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Horizons",
+     "ar": "آفاق التربة"
+    },
+    {
+     "en": "O horizon",
+     "ar": "أفق O"
+    },
+    {
+     "en": "A horizon",
+     "ar": "أفق A"
+    },
+    {
+     "en": "B horizon",
+     "ar": "أفق B"
+    },
+    {
+     "en": "C horizon",
+     "ar": "أفق C"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -3636,7 +5528,72 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Low-mass stars",
+     "ar": "نجوم منخفضة الكتلة"
+    },
+    {
+     "en": "High-mass stars",
+     "ar": "نجوم عالية الكتلة"
+    },
+    {
+     "en": "Mid-sized star (the Sun)",
+     "ar": "نجم متوسط (الشمس)"
+    },
+    {
+     "en": "Red giant (Arcturus)",
+     "ar": "عملاق أحمر (السماك الرامح)"
+    },
+    {
+     "en": "Red dwarf (Proxima Centauri)",
+     "ar": "قزم أحمر (القنطور الأقرب)"
+    },
+    {
+     "en": "Blue dwarf",
+     "ar": "قزم أزرق"
+    },
+    {
+     "en": "Planetary nebula (Dumbbell Nebula)",
+     "ar": "سديم كوكبي (سديم الدمبل)"
+    },
+    {
+     "en": "White dwarf (Sirius B)",
+     "ar": "قزم أبيض (الشعرى B)"
+    },
+    {
+     "en": "Black dwarf",
+     "ar": "قزم أسود"
+    },
+    {
+     "en": "Protostar (V1647 Orionis)",
+     "ar": "نجم أولي (V1647 الجبار)"
+    },
+    {
+     "en": "Star-forming nebula (Eagle Nebula)",
+     "ar": "سديم مكوّن للنجوم (سديم النسر)"
+    },
+    {
+     "en": "Massive star (Spica)",
+     "ar": "نجم ضخم (السماك الأعزل)"
+    },
+    {
+     "en": "Red supergiant (Betelgeuse)",
+     "ar": "عملاق عظيم أحمر (يد الجوزاء)"
+    },
+    {
+     "en": "Neutron star (LGM-1 pulsar)",
+     "ar": "نجم نيوتروني (نباض LGM-1)"
+    },
+    {
+     "en": "Black hole (Cygnus X-1)",
+     "ar": "ثقب أسود (الدجاجة X-1)"
+    },
+    {
+     "en": "Supernova (SN 1054)",
+     "ar": "مستعر أعظم (SN 1054)"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -3769,7 +5726,20 @@
    "accuracy_status": "note",
    "accuracy_note": "الاسم أوسع من الصورة: توضح مقارنة أحجام فقط.",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Hubble Ultra Deep Field",
+     "ar": "حقل هابل الفضائي بالغ العمق"
+    },
+    {
+     "en": "Moon (for scale)",
+     "ar": "القمر مقياسًا"
+    },
+    {
+     "en": "Digitized sky survey (ground-based image)",
+     "ar": "مسح رقمي للسماء (صورة من الأرض)"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -4019,7 +5989,52 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "DNA primase",
+     "ar": "إنزيم البادئة DNA"
+    },
+    {
+     "en": "RNA primer",
+     "ar": "بادئ RNA"
+    },
+    {
+     "en": "DNA ligase",
+     "ar": "إنزيم الربط DNA"
+    },
+    {
+     "en": "DNA polymerase (Polα)",
+     "ar": "إنزيم البلمرة DNA (Polα)"
+    },
+    {
+     "en": "Lagging strand",
+     "ar": "الشريط المتأخر"
+    },
+    {
+     "en": "Okazaki fragment",
+     "ar": "قطعة أوكازاكي"
+    },
+    {
+     "en": "Leading strand",
+     "ar": "الشريط القائد"
+    },
+    {
+     "en": "DNA polymerase (Polδ)",
+     "ar": "إنزيم البلمرة DNA (Polδ)"
+    },
+    {
+     "en": "Helicase",
+     "ar": "إنزيم الحلزون"
+    },
+    {
+     "en": "Topoisomerase",
+     "ar": "إنزيم التوبو أيزوميراز"
+    },
+    {
+     "en": "Single strand binding proteins",
+     "ar": "بروتينات ربط الشريط المفرد"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -4306,7 +6321,40 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Energy and human life",
+     "ar": "الطاقة والحياة البشرية"
+    },
+    {
+     "en": "Chemical energy",
+     "ar": "الطاقة الكيميائية"
+    },
+    {
+     "en": "Sugars",
+     "ar": "السكريات"
+    },
+    {
+     "en": "Fats",
+     "ar": "الدهون"
+    },
+    {
+     "en": "Chemical waste (carbon dioxide, water)",
+     "ar": "مخلفات كيميائية (ثاني أكسيد الكربون، مياه)"
+    },
+    {
+     "en": "Heat",
+     "ar": "حرارة"
+    },
+    {
+     "en": "Metabolism",
+     "ar": "التمثيل الغذائي"
+    },
+    {
+     "en": "ATP (the body's energy currency)",
+     "ar": "ث.ف.أ (عملة الطاقة للجسد)"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -4530,7 +6578,32 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Summer",
+     "ar": "الصيف"
+    },
+    {
+     "en": "Winter",
+     "ar": "الشتاء"
+    },
+    {
+     "en": "Spring",
+     "ar": "الربيع"
+    },
+    {
+     "en": "Autumn",
+     "ar": "الخريف"
+    },
+    {
+     "en": "Northern Hemisphere",
+     "ar": "نصف الكرة الشمالي"
+    },
+    {
+     "en": "Southern Hemisphere",
+     "ar": "نصف الكرة الجنوبي"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -4758,7 +6831,20 @@
    "accuracy_status": "note",
    "accuracy_note": "تسميات كورية على الرسم. التمييز بين البؤرة والمركز السطحي صحيح.",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Fault",
+     "ar": "الصدع"
+    },
+    {
+     "en": "Epicenter",
+     "ar": "المركز السطحي"
+    },
+    {
+     "en": "Hypocenter",
+     "ar": "المركز العميق"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -4803,7 +6889,36 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Spring",
+     "ar": "النبع"
+    },
+    {
+     "en": "Aquiclude",
+     "ar": "الطبقة الصماء"
+    },
+    {
+     "en": "Water table",
+     "ar": "السطح المائي الجوفي"
+    },
+    {
+     "en": "Perched water table",
+     "ar": "السطح المائي المعلّق"
+    },
+    {
+     "en": "Unsaturated zone",
+     "ar": "النطاق غير المشبع"
+    },
+    {
+     "en": "River",
+     "ar": "النهر"
+    },
+    {
+     "en": "Aquifer",
+     "ar": "الخزان الجوفي"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -4848,7 +6963,20 @@
    "accuracy_status": "ok",
    "accuracy_note": "",
    "accuracy_checked": "2027-01-01",
-   "labels_bi": [],
+   "labels_bi": [
+    {
+     "en": "Axial plane",
+     "ar": "المستوى المحوري"
+    },
+    {
+     "en": "Axis",
+     "ar": "المحور"
+    },
+    {
+     "en": "Limb",
+     "ar": "الجناح"
+    }
+   ],
    "labels_bi_checked": "2027-01-01"
   },
   {
@@ -8491,12 +10619,17 @@
  },
  "labels_bi": {
   "date": "2027-01-01",
-  "method": "قراءة المصطلحات المطبوعة على كل رسم بالعين، مع ترجمة عربية واحدة لكل مصطلح",
-  "images_with_terms": 30,
-  "images_without_english_text": 136,
-  "total_terms": 320,
-  "uncertain_terms": 7,
-  "note": "الصور ذات التسميات العربية أصلًا لها labels_bi فارغة (لا مصطلحات إنجليزية مطبوعة).",
-  "uncertain_note": "المصطلحات المعلّمة uncertain:true ترجمتها العربية غير مؤكدة 100%، وتُراجع قبل الطبع."
+  "method": "قراءة المصطلحات المطبوعة على كل رسم بالعين، مع مصطلح عربي واحد لكل مصطلح حسب المنهج المصري (لا ترجمة حرفية)",
+  "images_with_terms": 71,
+  "images_without_english_text": 95,
+  "total_terms": 839,
+  "uncertain_terms": 18,
+  "note": "الصور ذات التسميات العربية أصلًا (أو ذات المفاتيح الرقمية بدون مفتاح) لها labels_bi فارغة، لأن القاموس يسجل التسميات الإنجليزية المطبوعة فقط.",
+  "uncertain_note": "المصطلحات المعلّمة uncertain:true ترجمتها العربية غير مؤكدة وتُراجع قبل الطبع.",
+  "counts": {
+   "images_total": 166,
+   "images_with_terms": 71,
+   "images_without_terms": 95
+  }
  }
 }
