@@ -6,7 +6,7 @@
 <title>سبورة الطالب — أ. هنادي أحمد</title>
 <style>
   :root{--bg:#08222a; --board:#0d3540; --ink:#e8f6f2; --muted:#8fb3b8;
-        --accent:#ffd23f; --accent2:#ff6b35; --mint:#9be7c4;}
+        --accent:#ffd23f; --accent2:#ff6b35; --mint:#51cd94;}
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{height:100%; margin:0}
   body{background:var(--bg); color:var(--ink); font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;
@@ -82,14 +82,14 @@
   #balOut{margin-top:12px; font:700 13px system-ui,Tahoma,Arial,sans-serif; line-height:1.8}
   #balOut .elrow{display:flex; justify-content:space-between; padding:7px 10px; border-radius:9px; background:rgba(255,255,255,.05); margin-top:6px}
   #balOut .bad{color:#ff9d7a}
-  #balOut .good{color:#9be7c4}
+  #balOut .good{color:#51cd94}
   #balOut .big{font-size:15px; margin-top:8px}
   #tools{flex-wrap:wrap}
   body.waiting #tools{display:none!important}
   body.waiting #colors{display:none}
   #tools .tb{flex:0 0 auto}
   #waitSpin{margin:0 auto 14px}
-  .spin{width:44px; height:44px; border-radius:50%; border:4px solid rgba(155,231,196,.22); border-top-color:#9be7c4;
+  .spin{width:44px; height:44px; border-radius:50%; border:4px solid rgba(155,231,196,.22); border-top-color:#51cd94;
     animation:sp 1s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
 #nameBar{position:fixed; inset-inline:12px; top:12px; z-index:70; display:none; gap:8px; align-items:center;
@@ -193,10 +193,10 @@
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const PALETTE=['#ffd23f','#9be7c4','#7dd3fc','#f9a8d4','#ff9d7a','#eaf7f4'];
+const PALETTE=['#ffd23f','#51cd94','#7dd3fc','#f9a8d4','#ff9d7a','#eaf7f4'];
 const WIDTH=5;
 const cv=$('#cv'), ctx=cv.getContext('2d');
-let myColors=['#eaf7f4','#ffd23f','#9be7c4'], color='#eaf7f4', eraser=false;
+let myColors=['#eaf7f4','#ffd23f','#51cd94'], color='#eaf7f4', eraser=false;
 let strokes=[], cur=null, lastSend=0, pending=[], aspect=16/9;
 let peer=null, conn=null, connected=false, locked=false, myName='';
 let lastSeen=0, hb=null, silent=false, connecting=false;
@@ -662,7 +662,7 @@ $('#askSend').onclick=()=>{
   if(!q){ $('#askOut').innerHTML='<span style="color:#ff9d7a">اكتب سؤالك الأول</span>'; return; }
   send({t:'ask',q:q});
   $('#askText').value='';
-  $('#askOut').innerHTML='<span style="color:#9be7c4">سؤالك وصل للمدرّسة لوحدها ✓</span>';
+  $('#askOut').innerHTML='<span style="color:#51cd94">سؤالك وصل للمدرّسة لوحدها ✓</span>';
   setTimeout(()=>{ $('#askSheet').classList.remove('on'); },1200);
 };
 function setBalOk(v){

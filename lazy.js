@@ -174,7 +174,7 @@ d.innerHTML='<div class="card pdfcard">'+
 '<button data-a="new" class="pdfnew">افتحي في تاب جديد</button>'+
 '</div>'+
 '<div class="pdfdlrow" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:2px 10px 8px">'+
-'<button type="button" id="pdfDl" style="height:34px;padding:0 12px;border-radius:9px;border:1px solid rgba(155,231,196,.5);background:rgba(155,231,196,.14);color:#9be7c4;font:800 12px system-ui,Tahoma;cursor:pointer">\u2913 \u0646\u0632\u0651\u0644\u064a \u0627\u0644\u0643\u062a\u0627\u0628</button>'+
+'<button type="button" id="pdfDl" style="height:34px;padding:0 12px;border-radius:9px;border:1px solid rgba(155,231,196,.5);background:rgba(155,231,196,.14);color:#51cd94;font:800 12px system-ui,Tahoma;cursor:pointer">\u2913 \u0646\u0632\u0651\u0644\u064a \u0627\u0644\u0643\u062a\u0627\u0628</button>'+
 '<button type="button" id="pdfDlClear" style="display:none;height:34px;padding:0 10px;border-radius:9px;border:1px solid rgba(255,210,63,.5);background:transparent;color:#ffd23f;font:800 11.5px system-ui,Tahoma;cursor:pointer">\u0627\u0645\u0633\u062d\u064a \u0623\u0642\u062f\u0645 \u0643\u062a\u0627\u0628</button>'+
 '<span id="pdfDlState" style="font:700 11px system-ui,Tahoma;color:#cfe0e2"></span>'+
 '</div>'+
@@ -510,7 +510,7 @@ return {total,left,pct:left/total,running:!!T.running};
 function colorFor(p){
 if(p<=0.10) return '#ff6b35';
 if(p<=0.30) return '#ffd23f';
-return '#9be7c4';
+return '#51cd94';
 }
 function draw(){
 if(!cv||!ctx) return;
@@ -623,7 +623,7 @@ let cx=x;
 for(let j=0;j<o.cols.length;j++){ cx+=o.cols[j]; if(j<o.cols.length-1){ ctx.beginPath(); ctx.moveTo(cx,y); ctx.lineTo(cx,y+h); ctx.stroke(); } }
 let cy=y;
 for(let i=0;i<o.rows.length;i++){ cy+=o.rows[i]; if(i<o.rows.length-1){ ctx.beginPath(); ctx.moveTo(x,cy); ctx.lineTo(x+w,cy); ctx.stroke(); } }
-ctx.strokeStyle='#9be7c4'; ctx.lineWidth=Math.max(1.6,2.4/v);
+ctx.strokeStyle='#51cd94'; ctx.lineWidth=Math.max(1.6,2.4/v);
 ctx.strokeRect(x,y,w,h);
 ctx.textAlign='center'; ctx.textBaseline='middle';
 let ry=y;
@@ -638,7 +638,7 @@ const bold=(i===0)||(j===0);
 let fs=Math.max(10,Math.min(o.fs, rh*0.42, cwid*0.34));
 ctx.font=(bold?'800 ':'600 ')+fs+'px '+F;
 const empty=(t==='اكتبي');
-ctx.fillStyle=empty?'rgba(234,247,244,.32)':((i===0)?'#ffd23f':((j===o.cols.length-1)?'#9be7c4':'#eaf7f4'));
+ctx.fillStyle=empty?'rgba(234,247,244,.32)':((i===0)?'#ffd23f':((j===o.cols.length-1)?'#51cd94':'#eaf7f4'));
 ctx.direction=RTLRE.test(t)?'rtl':'ltr';
 const lines=wrap(ctx,t,cwid-28);
 let mw=0; lines.forEach(l=>{ mw=Math.max(mw,ctx.measureText(l).width); });
@@ -844,7 +844,7 @@ const v=(typeof state!=='undefined')?state.view.z||1:1;
 const x=o.x,y=o.y,w=o.w,h=o.h;
 const data=o.data||[]; const n=data.length;
 ctx.save();
-ctx.fillStyle='#08222a'; ctx.strokeStyle='#9be7c4'; ctx.lineWidth=Math.max(1.4,2/v);
+ctx.fillStyle='#08222a'; ctx.strokeStyle='#51cd94'; ctx.lineWidth=Math.max(1.4,2/v);
 ctx.beginPath(); ctx.rect(x,y,w,h); ctx.fill(); ctx.stroke();
 if(!n){ ctx.restore(); return; }
 const titleH=o.title?Math.round(Math.min(34,h*0.14)):0;
@@ -924,7 +924,7 @@ const $=s=>document.querySelector(s);
 function pgOK(){ return (typeof pg==='function')?pg():null; }
 function divide(n){
 const p=pgOK(); if(!p) return;
-const pr=pageRect(); const col='#9be7c4';
+const pr=pageRect(); const col='#51cd94';
 const add=o=>p.objects.push(o);
 if(n===2){
 add({type:'shape',shape:'line',x1:pr.w/2,y1:0,x2:pr.w/2,y2:pr.h,color:col,size:3});
@@ -1069,7 +1069,7 @@ function fMsg(t,kind){
 const m=document.getElementById('cmFreeMsg'); if(!m) return;
 if(!t){ m.textContent=''; m.style.display='none'; return; }
 m.textContent=t; m.style.display='block';
-m.style.color=kind==='err'?'#ff6b35':(kind==='ok'?'#9be7c4':'#ffd23f');
+m.style.color=kind==='err'?'#ff6b35':(kind==='ok'?'#51cd94':'#ffd23f');
 }
 function fRun(cmd){
 const ta=document.getElementById('cmFree'), go=document.getElementById('cmGo');
@@ -1361,7 +1361,7 @@ const W2=W,H2=H;
 [{t:0.00,x:W2*0.30,y:H2*0.30},{t:0.42,x:W2*0.66,y:H2*0.22},{t:0.84,x:W2*0.46,y:H2*0.40},{t:1.26,x:W2*0.78,y:H2*0.34}]
 .forEach(b=>{ parts.push({kind:'rocket',t0:b.t,dur:0.52,tx:b.x,ty:b.y,x0:W2*0.5+(b.x-W2*0.5)*0.35,y0:H2+24}); });
 }
-if(k==='stars'){ for(let i=0;i<26;i++) parts.push({x:Math.random()*W,y:Math.random()*H,s:8+Math.random()*16,c:i%2?'#ffd23f':'#9be7c4',tw:Math.random()*6.28}); }
+if(k==='stars'){ for(let i=0;i<26;i++) parts.push({x:Math.random()*W,y:Math.random()*H,s:8+Math.random()*16,c:i%2?'#ffd23f':'#51cd94',tw:Math.random()*6.28}); }
 if(k==='clap'){ window.__clapBeat=-1; }
 sound(k);
 if(!raf) loop();
@@ -1376,7 +1376,7 @@ const fade=Math.max(0,Math.min(1,(life-t)/0.5));
 ctx2.save(); ctx2.globalAlpha=fade;
 if(k==='hearts'){ parts.forEach(p=>{ p.x+=p.vx*0.016; p.y+=p.vy*0.016; p.vy+=8*0.016; ctx2.fillStyle=p.c; heart(ctx2,p.x,p.y,p.s); }); }
 else if(k==='fire'||k==='clap'){
-const warm=['#fff3b0','#ffd23f','#ffb347','#ff8c42','#ff6b35','#ffe066'];
+const warm=['#cdba51','#ffd23f','#ffb347','#ff8c42','#ff6b35','#ffe066'];
 function burst(bx,by,n,sp0){
 for(let i=0;i<n;i++){
 const a=Math.random()*Math.PI*2, sp=sp0*(0.35+Math.random()*0.65);
@@ -1392,7 +1392,7 @@ if(e>=1){ if(!p.done){ p.done=true; burst(p.tx,p.ty,64,300); } return; }
 const x=p.x0+(p.tx-p.x0)*e, y=p.y0+(p.ty-p.y0)*e;
 ctx2.strokeStyle='rgba(255,210,63,.75)'; ctx2.lineWidth=2.6; ctx2.lineCap='round';
 ctx2.beginPath(); ctx2.moveTo(x,y); ctx2.lineTo(x+(p.tx-p.x0)*0.02,y+22); ctx2.stroke();
-ctx2.fillStyle='#fff3b0'; ctx2.beginPath(); ctx2.arc(x,y,3.4,0,6.283); ctx2.fill();
+ctx2.fillStyle='#cdba51'; ctx2.beginPath(); ctx2.arc(x,y,3.4,0,6.283); ctx2.fill();
 return;
 }
 if(p.kind==='ring') return;
@@ -1411,7 +1411,7 @@ const period=0.72, bi=Math.floor(t/period), ph=(t%period)/period;
 if(bi!==window.__clapBeat){ window.__clapBeat=bi;
 for(let i=0;i<26;i++){ const a=Math.random()*Math.PI*2, sp=120+Math.random()*220;
 parts.push({kind:'spark',x:W/2,y:H/2,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,s:2.2+Math.random()*2.4,
-c:['#ffffff','#9be7c4','#ffd23f'][i%3],trail:[],ttl:0.75}); }
+c:['#ffffff','#51cd94','#ffd23f'][i%3],trail:[],ttl:0.75}); }
 }
 ctx2.globalAlpha=fade;
 const gap=90+ (1-Math.min(1,ph*1.6))*120;
@@ -1503,7 +1503,7 @@ let total=0;
 tk.forEach(t=>{ const px=pxOf(t); ctx.font=font(px); t._w=(t.m==='arrow')?arrowW:ctx.measureText(t.s).width; total+=t._w; });
 const cy=o.y+o.h/2;
 if(o.name){
-ctx.font='700 '+Math.max(10,Math.round(fs*0.3))+'px '+F; ctx.fillStyle='#9be7c4';
+ctx.font='700 '+Math.max(10,Math.round(fs*0.3))+'px '+F; ctx.fillStyle='#51cd94';
 ctx.direction='rtl'; ctx.textAlign='center';
 ctx.fillText(o.name, o.x+total/2, o.y-Math.max(10,fs*0.24));
 ctx.direction='ltr'; ctx.textAlign='left';
@@ -1522,7 +1522,7 @@ ctx.font='700 '+Math.round(fs*0.42)+'px '+F; ctx.fillStyle='#ff6b35'; ctx.textAl
 ctx.fillText(t.cond, (x0+x1)/2, midY-fs*0.42); ctx.textAlign='left';
 }
 } else {
-if(t.m==='st') ctx.fillStyle='#9be7c4';
+if(t.m==='st') ctx.fillStyle='#51cd94';
 else if(t.m==='sub'||t.m==='sup') ctx.fillStyle=o.color||'#eaf7f4';
 else ctx.fillStyle=o.color||'#eaf7f4';
 const dy=t.m==='sub'?fs*0.26:(t.m==='sup'?-fs*0.28:0);
@@ -1883,7 +1883,7 @@ toast('بداية الحصة اتجهزت');
 }
 };
 const FREE_SYS='انت مساعدة سبورة علوم لمدرّسة مصرية. حوّلي أمر المدرّسة لـJSON فقط، من غير أي كلام حواليه. الأشكال المسموحة:\n'+
-'{"act":"text","text":"النص","color":"#9be7c4"} لكتابة نص على السبورة\n'+
+'{"act":"text","text":"النص","color":"#51cd94"} لكتابة نص على السبورة\n'+
 '{"act":"table","title":"...","headers":["..",".."],"rows":[["..",".."]]} لجدول\n'+
 '{"act":"chart","title":"...","kind":"bar","items":[{"label":"..","value":12}]} لرسم بياني\n'+
 '{"act":"divide","parts":2} لتقسيم السبورة (٢ أو ٤)\n'+
@@ -2567,7 +2567,7 @@ function update(){
 const {L,R}=counts(); const els=[...new Set([...Object.keys(L),...Object.keys(R)])];
 host.querySelector('#atomRow').innerHTML=els.map(k=>{
 const a=L[k]||0,b=R[k]||0;
-return '<span style="margin:0 8px">'+k+': <b style="color:'+(a===b?'#9be7c4':'#ff6b35')+'">'+a+'</b> / <b style="color:'+(a===b?'#9be7c4':'#ff6b35')+'">'+b+'</b></span>';
+return '<span style="margin:0 8px">'+k+': <b style="color:'+(a===b?'#51cd94':'#ff6b35')+'">'+a+'</b> / <b style="color:'+(a===b?'#51cd94':'#ff6b35')+'">'+b+'</b></span>';
 }).join('');
 }
 host.querySelector('#eqCheck').onclick=()=>{
@@ -2634,7 +2634,7 @@ const line=st===3?'أداء ممتاز، كمّلي كده!':(st===2?'حلو أ�
 host.innerHTML='<div style="text-align:center;padding:8px 0 4px">'+
 '<div style="font-size:13px;color:#8fb3b8;font-weight:700">'+game+'</div>'+
 '<div style="margin:8px 0 2px">'+[1,2,3].map(i=>starSvg(i<=st)).join('')+'</div>'+
-'<div style="font-size:26px;font-weight:800;color:#9be7c4;margin:6px 0">'+badge+'</div>'+
+'<div style="font-size:26px;font-weight:800;color:#51cd94;margin:6px 0">'+badge+'</div>'+
 '<div style="font-size:13.5px;font-weight:700;color:#cfe0e2">'+line+'</div>'+
 '<div style="font-size:15px;font-weight:800;color:#ffd23f;margin-top:10px">نتيجتك: '+score+' من '+max+'</div>'+
 '<div class="btnrow" style="justify-content:center;margin-top:16px">'+
@@ -2652,7 +2652,7 @@ host.innerHTML='<div class="gq">لوحة نتائج الفصل</div>'+
 ' · مجموع النقاط: <b style="color:#ffd23f">'+total+'</b> · النجوم: <b style="color:#ffd23f">'+stars+'</b></div>'+
 '<div style="max-height:300px;overflow:auto;border:1px solid rgba(255,255,255,.12);border-radius:12px">'+
 (r.length?r.slice().reverse().map(x=>'<div style="display:flex;gap:8px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.07);font-size:12.5px">'+
-'<span style="flex:1">'+x.g+'</span><span style="color:#9be7c4;font-weight:800">'+x.s+'/'+x.m+'</span>'+
+'<span style="flex:1">'+x.g+'</span><span style="color:#51cd94;font-weight:800">'+x.s+'/'+x.m+'</span>'+
 '<span style="color:#ffd23f">'+('★'.repeat(starsFor(x.s,x.m)))+'</span></div>').join('')
 :'<div style="padding:14px;font-size:12.5px;color:#8fb3b8">مفيش نتايج لسه. العبي لعبة وارجعي هنا.</div>')+
 '</div><div class="btnrow"><button class="btn org" id="resClear">مسح النتائج</button>'+
@@ -2991,7 +2991,7 @@ const CAT_AR={'diatomic nonmetal':'لافلز','polyatomic nonmetal':'لافلز
 'post-transition metal':'فلز بعد انتقالي','metalloid':'شبه فلز','lanthanide':'لانثانيد','actinide':'أكتينيد','unknown':'غير معروف'};
 const CAT_COL={'diatomic nonmetal':'#7dd3fc','polyatomic nonmetal':'#7dd3fc','noble gas':'#c4b5fd',
 'alkali metal':'#ff6b35','alkaline earth metal':'#ffb27a','transition metal':'#ffd23f',
-'post-transition metal':'#9be7c4','metalloid':'#f9a8d4','lanthanide':'#a5d8ff','actinide':'#fca5a5','unknown':'#94a3b8'};
+'post-transition metal':'#51cd94','metalloid':'#f9a8d4','lanthanide':'#a5d8ff','actinide':'#fca5a5','unknown':'#94a3b8'};
 function elCard(e){
 const ar=EL_AR[e[0]];
 $('#tblInfo').innerHTML='<div class="elbig"><div class="elsym">'+e[1]+'</div>'+
@@ -3077,7 +3077,7 @@ w.document.write('<html dir="rtl"><head><meta charset="utf-8"><meta name="viewpo
 '<style>@page{size:landscape;margin:8mm}html,body{margin:0;background:#08222a}'+
 '.pbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0d3540;border-bottom:2px solid #1d5b68}'+
 '.pbar .back{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:#ffd23f;color:#08222a;border:0;border-radius:12px;padding:14px 16px;font:800 16px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}'+
-'.pbar .pr{background:#12434d;color:#9be7c4;border:1.5px solid #9be7c4;border-radius:12px;padding:13px 16px;font:800 14px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}'+
+'.pbar .pr{background:#12434d;color:#51cd94;border:1.5px solid #51cd94;border-radius:12px;padding:13px 16px;font:800 14px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}'+
 '.pbar .x{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#12434d;color:#dff6ef;border:1.5px solid #1d5b68;border-radius:12px;cursor:pointer}'+
 'img{width:100%;height:auto;display:block;background:#fff}'+
 '@media print{.pbar{display:none!important}}'+
@@ -4700,9 +4700,9 @@ const AR=(x1,y1,x2,y2,c,w)=>`<path d="M${x1},${y1} L${x2},${y2}" stroke="${c}" s
 const BOX=(x,y,w,h,c,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f||'#12434d'}" stroke="${c}" stroke-width="2.5"/>`;
 A.push({id:'plant',stage:'m',subj:'bio',name:'الخلية النباتية',mode:'add',steps:[
 {cap:'١) الجدار الخلوي: غلاف سميك من السليلوز بيحدد شكل الخلية ويحميها.',
-svg:`<rect x="70" y="46" width="340" height="232" rx="34" fill="none" stroke="#7bd88f" stroke-width="11"/>`},
+svg:`<rect x="70" y="46" width="340" height="232" rx="34" fill="none" stroke="#52cc6c" stroke-width="11"/>`},
 {cap:'٢) الغشاء البلازمي: طبقة رقيقة جوه الجدار بتنظّم اللي بيدخل ويخرج من الخلية.',
-svg:`<rect x="84" y="60" width="312" height="204" rx="26" fill="none" stroke="#9be7c4" stroke-width="3.5"/>`},
+svg:`<rect x="84" y="60" width="312" height="204" rx="26" fill="none" stroke="#51cd94" stroke-width="3.5"/>`},
 {cap:'٣) السيتوبلازم: سائل هلامي بيملا الخلية وبيحصل فيه أغلب التفاعلات.',
 svg:`<rect x="86" y="62" width="308" height="200" rx="25" fill="#12434d"/>`},
 {cap:'٤) النواة: مركز التحكم، جواها الحمض النووي DNA والنينوكليوس.',
@@ -4713,18 +4713,18 @@ svg:`<ellipse cx="268" cy="102" rx="33" ry="15" fill="#4caf50" transform="rotate
 <ellipse cx="118" cy="216" rx="28" ry="13" fill="#4caf50" transform="rotate(-8 118 216)"/>
 <ellipse cx="268" cy="102" rx="8" ry="4" fill="#08222a" opacity=".45" transform="rotate(-16 268 102)"/>`},
 {cap:'٦) الفجوة العصارية الكبيرة: بتخزن المية والأملاح، وهي اللي بتخلي الخلية متشددة.',
-svg:`<ellipse cx="252" cy="212" rx="80" ry="42" fill="#9be7c4" opacity=".32" stroke="#9be7c4" stroke-width="2"/>`},
+svg:`<ellipse cx="252" cy="212" rx="80" ry="42" fill="#51cd94" opacity=".32" stroke="#51cd94" stroke-width="2"/>`},
 {cap:'٧) الميتوكوندريا: بيت التنفس الخلوي، بتطلع الطاقة ATP.',
 svg:`<ellipse cx="340" cy="232" rx="21" ry="10" fill="#ff6b35" transform="rotate(-14 340 232)"/>
 <ellipse cx="104" cy="164" rx="21" ry="10" fill="#ff6b35" transform="rotate(16 104 164)"/>`},
 {cap:'٨) الخلاصة: جدار خلوي + بلاستيدات + فجوة كبيرة — وده اللي بيميّز الخلية النباتية.',
 svg:`<line x1="40" y1="288" x2="440" y2="288" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
-${leg(316,[['النواة','#ffd23f'],['بلاستيدات','#4caf50'],['فجوة','#9be7c4'],['ميتوكوندريا','#ff6b35']])}`}
+${leg(316,[['النواة','#ffd23f'],['بلاستيدات','#4caf50'],['فجوة','#51cd94'],['ميتوكوندريا','#ff6b35']])}`}
 ]});
 const BLOB='M240,52 C318,48 392,96 396,172 C400,248 322,296 238,294 C150,292 82,250 78,168 C74,94 158,56 240,52 Z';
 A.push({id:'animal',stage:'m',subj:'bio',name:'الخلية الحيوانية',mode:'add',steps:[
 {cap:'١) الغشاء البلازمي: الخلية الحيوانية مالهاش جدار، فشكلها غير منتظم.',
-svg:`<path d="${BLOB}" fill="none" stroke="#9be7c4" stroke-width="6"/>`},
+svg:`<path d="${BLOB}" fill="none" stroke="#51cd94" stroke-width="6"/>`},
 {cap:'٢) السيتوبلازم: بيحوي العضيات كلها وبيسمح بحركة المواد جواه.',
 svg:`<path d="${BLOB}" fill="#12434d"/>`},
 {cap:'٣) النواة: جواها الكروموسومات اللي فيها الصفات الوراثية.',
@@ -4733,15 +4733,15 @@ svg:`<circle cx="178" cy="150" r="44" fill="#ffd23f"/><circle cx="178" cy="150" 
 svg:`<ellipse cx="308" cy="112" rx="32" ry="14" fill="#ff6b35" transform="rotate(-16 308 112)"/>
 <ellipse cx="316" cy="212" rx="28" ry="12" fill="#ff6b35" transform="rotate(12 316 212)"/>`},
 {cap:'٥) الشبكة الإندوبلازمية والجسم الجولجي: نقل وتجهيز البروتينات.',
-svg:`<path d="M104,206 q22,-15 44,0 q22,15 44,0" fill="none" stroke="#9be7c4" stroke-width="4"/>
-<path d="M104,226 q22,-15 44,0 q22,15 44,0" fill="none" stroke="#9be7c4" stroke-width="4"/>
+svg:`<path d="M104,206 q22,-15 44,0 q22,15 44,0" fill="none" stroke="#51cd94" stroke-width="4"/>
+<path d="M104,226 q22,-15 44,0 q22,15 44,0" fill="none" stroke="#51cd94" stroke-width="4"/>
 <path d="M286,254 q18,-24 36,0 q-18,11 -36,0" fill="none" stroke="#ffd23f" stroke-width="4"/>
 <path d="M286,270 q18,-24 36,0 q-18,11 -36,0" fill="none" stroke="#ffd23f" stroke-width="4"/>`},
 {cap:'٦) الخلاصة: مفيش جدار خلوي ولا بلاستيدات — الفرق الأساسي عن الخلية النباتية.',
 svg:`<line x1="40" y1="288" x2="440" y2="288" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
-${leg(316,[['النواة','#ffd23f'],['ميتوكوندريا','#ff6b35'],['شبكة إندوبلازمية','#9be7c4'],['جسم جولجي','#ffd23f']])}`}
+${leg(316,[['النواة','#ffd23f'],['ميتوكوندريا','#ff6b35'],['شبكة إندوبلازمية','#51cd94'],['جسم جولجي','#ffd23f']])}`}
 ]});
-const CELL=`<ellipse cx="240" cy="168" rx="132" ry="112" fill="#12434d" stroke="#9be7c4" stroke-width="4"/>`;
+const CELL=`<ellipse cx="240" cy="168" rx="132" ry="112" fill="#12434d" stroke="#51cd94" stroke-width="4"/>`;
 const chr=(x,y,rot,c)=>`<rect x="${x}" y="${y}" width="10" height="52" rx="5" fill="${c}" transform="rotate(${rot} ${x+5} ${y+26})"/>`;
 A.push({id:'mitosis',stage:'m',subj:'bio',name:'الانقسام الميتوزي',mode:'frame',steps:[
 {cap:'١) الطور التمهيدي: الكروموسومات بتظهر خيوط قصيرة، والغلاف النووي بيختفي.',
@@ -4750,12 +4750,12 @@ svg:CELL+`<circle cx="240" cy="168" r="74" fill="none" stroke="#ffd23f" stroke-w
 <path d="M246,186 l30,30 M276,186 l-30,30" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/>
 <path d="M200,196 l24,24 M224,196 l-24,24" stroke="#ff6b35" stroke-width="6" stroke-linecap="round" opacity=".8"/>`},
 {cap:'٢) الطور الاستوائي: الكروموسومات بتصطف على خط استواء الخلية.',
-svg:CELL+`<line x1="112" y1="168" x2="368" y2="168" stroke="#9be7c4" stroke-width="2" stroke-dasharray="7 7"/>
+svg:CELL+`<line x1="112" y1="168" x2="368" y2="168" stroke="#51cd94" stroke-width="2" stroke-dasharray="7 7"/>
 ${chr(168,140,0,'#ff6b35')}${chr(200,140,0,'#ffd23f')}${chr(232,140,0,'#ff6b35')}${chr(264,140,0,'#ffd23f')}
-<circle cx="240" cy="56" r="6" fill="#9be7c4"/><circle cx="240" cy="280" r="6" fill="#9be7c4"/>
+<circle cx="240" cy="56" r="6" fill="#51cd94"/><circle cx="240" cy="280" r="6" fill="#51cd94"/>
 <path d="M240,62 L172,140 M240,62 L300,140 M240,274 L172,196 M240,274 L300,196" stroke="rgba(155,231,196,.5)" stroke-width="2"/>`},
 {cap:'٣) الطور الانفصالي: كل كروماتيد بيتسحب ناحية قطب، فبيبقى عندنا مجموعتين.',
-svg:CELL+`<circle cx="240" cy="56" r="7" fill="#9be7c4"/><circle cx="240" cy="280" r="7" fill="#9be7c4"/>
+svg:CELL+`<circle cx="240" cy="56" r="7" fill="#51cd94"/><circle cx="240" cy="280" r="7" fill="#51cd94"/>
 <path d="M240,62 L186,118 M240,62 L222,118 M240,62 L258,118 M240,62 L294,118" stroke="rgba(155,231,196,.55)" stroke-width="2"/>
 <path d="M240,274 L186,218 M240,274 L222,218 M240,274 L258,218 M240,274 L294,218" stroke="rgba(155,231,196,.55)" stroke-width="2"/>
 <path d="M176,116 l16,16 M192,116 l-16,16" stroke="#ff6b35" stroke-width="6" stroke-linecap="round"/>
@@ -4767,8 +4767,8 @@ svg:CELL+`<circle cx="240" cy="56" r="7" fill="#9be7c4"/><circle cx="240" cy="28
 <path d="M256,204 l16,16 M272,204 l-16,16" stroke="#ff6b35" stroke-width="6" stroke-linecap="round"/>
 <path d="M288,204 l16,16 M304,204 l-16,16" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/>`},
 {cap:'٤) الطور النهائي: غلافان نوويان جداد، والخلية بتتقسم لنصين متساويين.',
-svg:`<ellipse cx="168" cy="168" rx="80" ry="106" fill="#12434d" stroke="#9be7c4" stroke-width="4"/>
-<ellipse cx="312" cy="168" rx="80" ry="106" fill="#12434d" stroke="#9be7c4" stroke-width="4"/>
+svg:`<ellipse cx="168" cy="168" rx="80" ry="106" fill="#12434d" stroke="#51cd94" stroke-width="4"/>
+<ellipse cx="312" cy="168" rx="80" ry="106" fill="#12434d" stroke="#51cd94" stroke-width="4"/>
 <circle cx="168" cy="168" r="38" fill="none" stroke="#ffd23f" stroke-width="3"/>
 <circle cx="312" cy="168" r="38" fill="none" stroke="#ffd23f" stroke-width="3"/>
 <circle cx="168" cy="168" r="12" fill="#ff6b35"/><circle cx="312" cy="168" r="12" fill="#ff6b35"/>
@@ -4777,19 +4777,19 @@ svg:`<ellipse cx="168" cy="168" rx="80" ry="106" fill="#12434d" stroke="#9be7c4"
 A.push({id:'leaf',stage:'m',subj:'bio',name:'الورقة والبناء الضوئي',mode:'add',steps:[
 {cap:'١) الورقة: مصنع الغذاء في النبات، وسطحها العريض بيستقبل أكبر قدر من الضوء.',
 svg:`<path d="M240,64 C330,64 372,120 372,176 C372,236 314,276 240,276 C166,276 108,236 108,176 C108,120 150,64 240,64 Z"
-fill="#1d6b3f" stroke="#7bd88f" stroke-width="5"/>`},
+fill="#1d6b3f" stroke="#52cc6c" stroke-width="5"/>`},
 {cap:'٢) العروق: بتنقل المية والأملاح لكل جزء في الورقة.',
-svg:`<path d="M240,70 L240,270" stroke="#9be7c4" stroke-width="5"/>
+svg:`<path d="M240,70 L240,270" stroke="#51cd94" stroke-width="5"/>
 <path d="M240,120 L172,96 M240,120 L308,96 M240,168 L150,150 M240,168 L330,150 M240,216 L176,232 M240,216 L304,232"
-stroke="#9be7c4" stroke-width="3"/>`},
+stroke="#51cd94" stroke-width="3"/>`},
 {cap:'٣) ضوء الشمس: الطاقة اللي بتشغّل التفاعل، وبيمتصها الكلوروفيل الأخضر.',
 svg:`<circle cx="62" cy="52" r="22" fill="#ffd23f"/>
 <path d="M96,52 h26 M92,74 l20,14 M92,30 l20,-14" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/>
 <text x="62" y="96" fill="#ffd23f" font-size="14" font-weight="800" text-anchor="middle">ضوء</text>`},
 {cap:'٤) المدخلات: ثاني أكسيد الكربون من الهوا، والمية من الجذور عن طريق العروق.',
-svg:`<path d="M30,196 h66" stroke="#9be7c4" stroke-width="4" stroke-linecap="round"/>
-<path d="M96,196 l-13,-8 v16 z" fill="#9be7c4"/>
-<text x="30" y="182" fill="#9be7c4" font-size="15" font-weight="800">CO₂</text>
+svg:`<path d="M30,196 h66" stroke="#51cd94" stroke-width="4" stroke-linecap="round"/>
+<path d="M96,196 l-13,-8 v16 z" fill="#51cd94"/>
+<text x="30" y="182" fill="#51cd94" font-size="15" font-weight="800">CO₂</text>
 <path d="M168,336 v-58" stroke="#4fc3f7" stroke-width="4" stroke-linecap="round"/>
 <path d="M168,278 l-8,13 h16 z" fill="#4fc3f7"/>
 <text x="168" y="356" fill="#4fc3f7" font-size="15" font-weight="800" text-anchor="middle">H₂O</text>`},
@@ -4820,18 +4820,18 @@ svg:`<ellipse cx="240" cy="176" rx="46" ry="30" fill="#ffd23f"/>
 <circle cx="222" cy="176" r="7" fill="#ff6b35"/><circle cx="240" cy="182" r="7" fill="#ff6b35"/>
 <circle cx="258" cy="176" r="7" fill="#ff6b35"/>`},
 {cap:'٤) السداة: الخيط والمتك اللي فوقه حبوب اللقاح الصفراء.',
-svg:`<path d="M240,166 L240,86" stroke="#9be7c4" stroke-width="4"/>
+svg:`<path d="M240,166 L240,86" stroke="#51cd94" stroke-width="4"/>
 <circle cx="240" cy="80" r="11" fill="#ffd23f"/>
-<circle cx="228" cy="72" r="3" fill="#fff6c2"/><circle cx="248" cy="70" r="3" fill="#fff6c2"/>
-<circle cx="240" cy="62" r="3" fill="#fff6c2"/>`},
+<circle cx="228" cy="72" r="3" fill="#cdba51"/><circle cx="248" cy="70" r="3" fill="#cdba51"/>
+<circle cx="240" cy="62" r="3" fill="#cdba51"/>`},
 {cap:'٥) الميسم: سطح لزج في قمة المدقة بيمسك حبوب اللقاح.',
-svg:`<path d="M300,176 L300,74" stroke="#7bd88f" stroke-width="4"/>
-<circle cx="300" cy="68" r="10" fill="#9be7c4"/>
-<text x="330" y="62" fill="#9be7c4" font-size="15" font-weight="700" text-anchor="middle">الميسم</text>`},
+svg:`<path d="M300,176 L300,74" stroke="#52cc6c" stroke-width="4"/>
+<circle cx="300" cy="68" r="10" fill="#51cd94"/>
+<text x="330" y="62" fill="#51cd94" font-size="15" font-weight="700" text-anchor="middle">الميسم</text>`},
 {cap:'٦) التلقيح: حبة لقاح بتنتقل من المتك للميسم، وبعدها بيبدأ تكوين البذرة والثمرة.',
 svg:`<path d="M250,74 q40,-42 46,4" stroke="#ffd23f" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
 <path d="M292,86 l4,-14 l-14,2 z" fill="#ffd23f"/>
-<circle cx="266" cy="58" r="4" fill="#fff6c2"/><circle cx="276" cy="52" r="4" fill="#fff6c2"/>
+<circle cx="266" cy="58" r="4" fill="#cdba51"/><circle cx="276" cy="52" r="4" fill="#cdba51"/>
 <line x1="40" y1="292" x2="440" y2="292" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
 <text x="240" y="330" fill="#ffd23f" font-size="16" font-weight="700" text-anchor="middle" direction="rtl">حبة لقاح ← الميسم ← الإخصاب ← بذرة وثمرة</text>`}
 ]});
@@ -4844,11 +4844,11 @@ svg:`<circle cx="392" cy="62" r="30" fill="#ffd23f"/>
 <path d="M392,20 v-12 M392,104 v12 M350,62 h-12 M434,62 h12 M362,32 l-9,-9 M422,92 l9,9 M422,32 l9,-9 M362,92 l-9,9"
 stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/>`},
 {cap:'٣) التبخّر: حرارة الشمس بتحوّل مية البحر لبخار بيطلع لفوق.',
-svg:`<path d="M120,286 q-14,-46 4,-84" stroke="#9be7c4" stroke-width="4" fill="none" stroke-linecap="round"/>
-<path d="M126,196 l-12,10 l16,8 z" fill="#9be7c4"/>
-<path d="M196,286 q-14,-46 4,-84" stroke="#9be7c4" stroke-width="4" fill="none" stroke-linecap="round"/>
-<path d="M202,196 l-12,10 l16,8 z" fill="#9be7c4"/>
-<text x="150" y="176" fill="#9be7c4" font-size="16" font-weight="700" text-anchor="middle">تبخّر</text>`},
+svg:`<path d="M120,286 q-14,-46 4,-84" stroke="#51cd94" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M126,196 l-12,10 l16,8 z" fill="#51cd94"/>
+<path d="M196,286 q-14,-46 4,-84" stroke="#51cd94" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M202,196 l-12,10 l16,8 z" fill="#51cd94"/>
+<text x="150" y="176" fill="#51cd94" font-size="16" font-weight="700" text-anchor="middle">تبخّر</text>`},
 {cap:'٤) التكاثف: البخار بيبرد فوق وبيتحول لقطرات صغيرة مكوّنة السحاب.',
 svg:`<ellipse cx="150" cy="104" rx="62" ry="34" fill="#cfe8f5"/>
 <ellipse cx="196" cy="88" rx="46" ry="30" fill="#e6f4fb"/>
@@ -4860,12 +4860,12 @@ svg:`<path d="M118,124 v34 M150,130 v40 M182,124 v34 M134,140 v30 M166,140 v30" 
 {cap:'٦) الجريان: المية بترجع للبحر تاني، والدورة بتتكرر من غير توقف.',
 svg:`<path d="M60,236 q120,44 240,20" stroke="#4fc3f7" stroke-width="4" fill="none" stroke-dasharray="8 6"/>
 <path d="M300,256 l-16,-4 l6,-12 z" fill="#4fc3f7"/>
-<text x="240" y="212" fill="#9be7c4" font-size="16" font-weight="700" text-anchor="middle">جريان ← البحر</text>
+<text x="240" y="212" fill="#51cd94" font-size="16" font-weight="700" text-anchor="middle">جريان ← البحر</text>
 <line x1="40" y1="292" x2="440" y2="292" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>`}
 ]});
 A.push({id:'dna',stage:'s',subj:'bio',name:'الحمض النووي DNA',mode:'add',steps:[
 {cap:'١) الشكل الحلزوني: سلسلتان ملفوفتان حوالين بعض زي السلم الملفوف.',
-svg:`<path d="M150,40 C230,90 230,130 150,180 C70,230 70,270 150,320" stroke="#9be7c4" stroke-width="6" fill="none"/>
+svg:`<path d="M150,40 C230,90 230,130 150,180 C70,230 70,270 150,320" stroke="#51cd94" stroke-width="6" fill="none"/>
 <path d="M330,40 C250,90 250,130 330,180 C410,230 410,270 330,320" stroke="#ffd23f" stroke-width="6" fill="none"/>`},
 {cap:'٢) الدرجات: القواعد النيتروجينية بتربط السلسلتين زي درجات السلم.',
 svg:`<path d="M172,62 h136 M196,92 h88 M172,122 h136 M196,152 h88 M172,196 h136 M196,226 h88 M172,256 h136 M196,286 h88"
@@ -4878,9 +4878,9 @@ svg:`<text x="240" y="82" fill="#ff6b35" font-size="15" font-weight="800" text-a
 <text x="240" y="212" fill="#ff6b35" font-size="15" font-weight="800" text-anchor="middle">A — T</text>
 <text x="240" y="242" fill="#4fc3f7" font-size="15" font-weight="800" text-anchor="middle">G — C</text>`},
 {cap:'٤) السلسلتان متعاكستان في الاتجاه، وده اللي بيخلي اللف صح.',
-svg:`<text x="150" y="24" fill="#9be7c4" font-size="14" font-weight="800" text-anchor="middle">5′</text>
+svg:`<text x="150" y="24" fill="#51cd94" font-size="14" font-weight="800" text-anchor="middle">5′</text>
 <text x="330" y="24" fill="#ffd23f" font-size="14" font-weight="800" text-anchor="middle">3′</text>
-<text x="150" y="342" fill="#9be7c4" font-size="14" font-weight="800" text-anchor="middle">3′</text>
+<text x="150" y="342" fill="#51cd94" font-size="14" font-weight="800" text-anchor="middle">3′</text>
 <text x="330" y="342" fill="#ffd23f" font-size="14" font-weight="800" text-anchor="middle">5′</text>`},
 {cap:'٥) الخلاصة: DNA بيحمل التعليمات اللي بتحدد صفات الكائن الحي.',
 svg:`<line x1="40" y1="330" x2="440" y2="330" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
@@ -4915,7 +4915,7 @@ svg:`<line x1="40" y1="312" x2="440" y2="312" stroke="rgba(255,255,255,.12)" str
 ]});
 A.push({id:'osmosis',stage:'m',subj:'bio',name:'الانتشار والأسموزية',mode:'add',steps:[
 {cap:'١) الوعاء: نبدأ بمحلولين على جنبي غشاء شبه منفذ.',
-svg:`<rect x="70" y="70" width="340" height="220" rx="16" fill="#0f3b45" stroke="#9be7c4" stroke-width="4"/>
+svg:`<rect x="70" y="70" width="340" height="220" rx="16" fill="#0f3b45" stroke="#51cd94" stroke-width="4"/>
 <rect x="72" y="72" width="168" height="216" fill="#12434d"/>
 <rect x="240" y="72" width="168" height="216" fill="#123a52"/>`},
 {cap:'٢) الغشاء شبه المنفذ: بيمرّ منه المية والجزيئات الصغيرة بس.',
@@ -4927,11 +4927,11 @@ svg:`<circle cx="110" cy="120" r="9" fill="#ff6b35"/><circle cx="160" cy="150" r
 <circle cx="140" cy="255" r="9" fill="#ff6b35"/><circle cx="196" cy="108" r="9" fill="#ff6b35"/>
 <circle cx="300" cy="150" r="9" fill="#ff6b35"/><circle cx="340" cy="240" r="9" fill="#ff6b35"/>`},
 {cap:'٤) الانتشار: الجزيئات بتتحرك من التركيز العالي للقليل لحد ما تتوازن.',
-svg:`<path d="M214,140 h52" stroke="#9be7c4" stroke-width="4" stroke-linecap="round"/>
-<path d="M266,140 l-12,-8 v16 z" fill="#9be7c4"/>
-<path d="M266,210 h-52" stroke="#9be7c4" stroke-width="4" stroke-linecap="round"/>
-<path d="M214,210 l12,-8 v16 z" fill="#9be7c4"/>
-<text x="240" y="180" fill="#9be7c4" font-size="14" font-weight="700" text-anchor="middle">انتشار</text>`},
+svg:`<path d="M214,140 h52" stroke="#51cd94" stroke-width="4" stroke-linecap="round"/>
+<path d="M266,140 l-12,-8 v16 z" fill="#51cd94"/>
+<path d="M266,210 h-52" stroke="#51cd94" stroke-width="4" stroke-linecap="round"/>
+<path d="M214,210 l12,-8 v16 z" fill="#51cd94"/>
+<text x="240" y="180" fill="#51cd94" font-size="14" font-weight="700" text-anchor="middle">انتشار</text>`},
 {cap:'٥) الأسموزية: مية بتعدّي ناحية التركيز الأعلى، والجزيئات الكبيرة مبتعديش.',
 svg:`<path d="M300,100 q-40,40 -30,80" stroke="#4fc3f7" stroke-width="4" fill="none" stroke-linecap="round"/>
 <path d="M268,178 l-2,-14 l14,6 z" fill="#4fc3f7"/>
@@ -4958,7 +4958,7 @@ svg:`<circle cx="240" cy="56" r="16" fill="#ffd23f"/>
 <ellipse cx="266" cy="46" rx="15" ry="11" fill="#ff8fb3" transform="rotate(40 266 46)"/>`},
 {cap:'٥) الثمرة: ناتجة عن الإخصاب، وجواها البذور اللي منها يطلع نبات جديد.',
 svg:`<circle cx="240" cy="112" r="16" fill="#ff6b35"/>
-<circle cx="234" cy="108" r="3" fill="#fff6c2"/><circle cx="246" cy="112" r="3" fill="#fff6c2"/>`},
+<circle cx="234" cy="108" r="3" fill="#cdba51"/><circle cx="246" cy="112" r="3" fill="#cdba51"/>`},
 {cap:'٦) الخلاصة: جذر ← ساق ← ورقة ← زهرة ← ثمرة، وكل جزء له وظيفة.',
 svg:`<line x1="30" y1="330" x2="450" y2="330" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
 <text x="240" y="356" fill="#ffd23f" font-size="15" font-weight="800" text-anchor="middle" direction="rtl">جذر ← ساق ← ورقة ← زهرة ← ثمرة</text>`}
@@ -4990,8 +4990,8 @@ svg:`<path d="M120,286 h240" stroke="#6b4a2b" stroke-width="10" stroke-linecap="
 svg:`<path d="M120,286 h240" stroke="#6c4a2b" stroke-width="10" stroke-linecap="round"/>
 <path d="M240,282 V150" stroke="#4caf50" stroke-width="8"/>
 <circle cx="240" cy="132" r="26" fill="#ff6b35"/>
-<circle cx="232" cy="126" r="3.5" fill="#fff6c2"/><circle cx="248" cy="130" r="3.5" fill="#fff6c2"/>
-<circle cx="240" cy="140" r="3.5" fill="#fff6c2"/>
+<circle cx="232" cy="126" r="3.5" fill="#cdba51"/><circle cx="248" cy="130" r="3.5" fill="#cdba51"/>
+<circle cx="240" cy="140" r="3.5" fill="#cdba51"/>
 <text x="240" y="326" fill="#ffd23f" font-size="16" font-weight="800" text-anchor="middle" direction="rtl">بذرة ← نبات ← زهرة ← ثمرة ← بذور</text>`}
 ]});
 A.push({id:'foodchain',stage:'p',subj:'bio',name:'السلسلة الغذائية',mode:'add',steps:[
@@ -5003,39 +5003,39 @@ stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/>`},
 svg:`<path d="M150,150 v70" stroke="#4caf50" stroke-width="7"/>
 <path d="M150,170 q-36,-14 -50,8 q30,20 50,-8 Z" fill="#4caf50"/>
 <path d="M150,196 q36,-14 50,8 q-30,20 -50,-8 Z" fill="#4caf50"/>
-<text x="150" y="256" fill="#9be7c4" font-size="14" font-weight="800" text-anchor="middle">منتج</text>`},
+<text x="150" y="256" fill="#51cd94" font-size="14" font-weight="800" text-anchor="middle">منتج</text>`},
 {cap:'٣) المستهلك الأول: حيوان عاشب بياكل النبات.',
 svg:`<ellipse cx="250" cy="176" rx="34" ry="22" fill="#e6b3c8"/>
 <circle cx="284" cy="164" r="14" fill="#e6b3c8"/>
 <path d="M286,152 q6,-12 14,-10" stroke="#e6b3c8" stroke-width="4" fill="none"/>
 <path d="M236,198 v16 M262,198 v16" stroke="#e6b3c8" stroke-width="5" stroke-linecap="round"/>
-<text x="250" y="256" fill="#9be7c4" font-size="14" font-weight="800" text-anchor="middle">مستهلك أول</text>`},
+<text x="250" y="256" fill="#51cd94" font-size="14" font-weight="800" text-anchor="middle">مستهلك أول</text>`},
 {cap:'٤) المستهلك الثاني: حيوان لاحم بياكل الحيوان العاشب.',
 svg:`<path d="M320,160 l46,0 l16,18 l-16,18 l-46,0 z" fill="#ff6b35"/>
 <path d="M336,196 v16 M366,196 v16" stroke="#ff6b35" stroke-width="5" stroke-linecap="round"/>
 <circle cx="372" cy="172" r="4" fill="#08222a"/>
 <text x="356" y="256" fill="#ffb08a" font-size="14" font-weight="800" text-anchor="middle">مستهلك ثاني</text>`},
 {cap:'٥) المحللات: البكتيريا والفطريات بتحلل البقايا وترجّع العناصر للتربة.',
-svg:`<circle cx="240" cy="300" r="7" fill="#9be7c4"/><circle cx="268" cy="308" r="6" fill="#9be7c4"/>
-<circle cx="212" cy="308" r="6" fill="#9be7c4"/><circle cx="254" cy="322" r="5" fill="#9be7c4"/>
-<text x="240" y="348" fill="#9be7c4" font-size="14" font-weight="800" text-anchor="middle">محللات</text>
+svg:`<circle cx="240" cy="300" r="7" fill="#51cd94"/><circle cx="268" cy="308" r="6" fill="#51cd94"/>
+<circle cx="212" cy="308" r="6" fill="#51cd94"/><circle cx="254" cy="322" r="5" fill="#51cd94"/>
+<text x="240" y="348" fill="#51cd94" font-size="14" font-weight="800" text-anchor="middle">محللات</text>
 <path d="M116,150 q40,20 70,6 M196,190 q30,10 44,0 M300,180 q34,4 40,-2 M356,196 q-20,60 -70,84 M240,270 q0,14 0,20"
 stroke="rgba(255,210,63,.6)" stroke-width="3" fill="none" stroke-dasharray="7 6"/>`}
 ]});
 A.push({id:'matter',stage:'p',subj:'chem',name:'حالات المادة وتغيّراتها',mode:'add',steps:[
 {cap:'١) الحالة الصلبة: جزيئات متراصة ومرتبة، وليها شكل وحجم ثابتين.',
-svg:`<rect x="46" y="120" width="112" height="112" rx="10" fill="#12434d" stroke="#9be7c4" stroke-width="3"/>
+svg:`<rect x="46" y="120" width="112" height="112" rx="10" fill="#12434d" stroke="#51cd94" stroke-width="3"/>
 <g fill="#ffd23f">${[0,1,2].map(i=>[0,1,2].map(j=>`<circle cx="${74+i*28}" cy="${148+j*28}" r="8"/>`).join('')).join('')}</g>
-<text x="102" y="258" fill="#9be7c4" font-size="15" font-weight="800" text-anchor="middle">صلبة</text>`},
+<text x="102" y="258" fill="#51cd94" font-size="15" font-weight="800" text-anchor="middle">صلبة</text>`},
 {cap:'٢) الحالة السائلة: الجزيئات متقاربة بس بتتحرك، فبتاخد شكل الإناء.',
 svg:`<path d="M186,140 h96 v92 h-96 z" fill="#123a52" stroke="#4fc3f7" stroke-width="3"/>
 <path d="M186,164 q24,-10 48,0 q24,10 48,0 v68 h-96 z" fill="#1d6fa5" opacity=".7"/>
 <g fill="#ffd23f">${[[210,196],[240,186],[266,200],[224,222],[254,230]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8"/>`).join('')}</g>
-<text x="234" y="258" fill="#9be7c4" font-size="15" font-weight="800" text-anchor="middle">سائلة</text>`},
+<text x="234" y="258" fill="#51cd94" font-size="15" font-weight="800" text-anchor="middle">سائلة</text>`},
 {cap:'٣) الحالة الغازية: الجزيئات بعيدة وسريعة، وبتملا أي مكان.',
-svg:`<rect x="318" y="120" width="118" height="112" rx="10" fill="#0f3b45" stroke="#9be7c4" stroke-width="3" stroke-dasharray="6 5"/>
+svg:`<rect x="318" y="120" width="118" height="112" rx="10" fill="#0f3b45" stroke="#51cd94" stroke-width="3" stroke-dasharray="6 5"/>
 <g fill="#ffd23f">${[[340,146],[398,140],[420,180],[352,196],[386,214],[330,220]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8"/>`).join('')}</g>
-<text x="377" y="258" fill="#9be7c4" font-size="15" font-weight="800" text-anchor="middle">غازية</text>`},
+<text x="377" y="258" fill="#51cd94" font-size="15" font-weight="800" text-anchor="middle">غازية</text>`},
 {cap:'٤) الانصهار: الصلب بيتحول لسائل لما يسخن (تلج ← مية).',
 svg:`<path d="M158,190 h28" stroke="#ff6b35" stroke-width="4"/><path d="M186,190 l-12,-8 v16 z" fill="#ff6b35"/>
 <text x="172" y="104" fill="#ffb08a" font-size="13" font-weight="800" text-anchor="middle">انصهار</text>`},
@@ -5054,9 +5054,9 @@ svg:`<circle cx="70" cy="66" r="24" fill="#ffd23f"/>
 <path d="M100,66 h22 M96,88 l18,12 M96,44 l18,-12" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/>
 <ellipse cx="240" cy="120" rx="46" ry="30" fill="#4caf50" transform="rotate(-18 240 120)"/>
 <ellipse cx="240" cy="120" rx="14" ry="8" fill="#08222a" opacity=".35" transform="rotate(-18 240 120)"/>
-${L(240,176,'بلاستيدة خضراء','#9be7c4',13)}`},
+${L(240,176,'بلاستيدة خضراء','#51cd94',13)}`},
 {cap:'٢) المدخلات: ثاني أكسيد كربون من الهوا + مية من الجذر.',
-svg:`${AR(96,196,158,150,'#9be7c4')}${L(74,208,'CO₂','#9be7c4')}
+svg:`${AR(96,196,158,150,'#51cd94')}${L(74,208,'CO₂','#51cd94')}
 ${AR(240,286,240,196,'#4fc3f7')}${L(240,312,'H₂O','#4fc3f7')}
 <path d="M240,150 q-26,-8 -34,10 q22,14 34,-10 Z" fill="#4caf50"/>`},
 {cap:'٣) المخرجات: جلوكوز (غذاء) + أكسجين بيطلع للهوا.',
@@ -5072,7 +5072,7 @@ ${L(345,318,'ميتوكوندريا','#ffb08a',12)}`},
 {cap:'٥) المدخلات والمخرجات في التنفس: عكس البناء الضوئي تقريبًا.',
 svg:`${AR(150,240,286,250,'#ff6b35')}${L(120,236,'جلوكوز','#ff6b35',12)}
 ${AR(150,262,286,266,'#ffd23f')}${L(120,278,'O₂','#ffd23f',12)}
-${AR(345,222,345,170,'#9be7c4')}${L(345,156,'CO₂','#9be7c4',12)}
+${AR(345,222,345,170,'#51cd94')}${L(345,156,'CO₂','#51cd94',12)}
 ${AR(370,222,392,176,'#4fc3f7')}${L(400,162,'H₂O','#4fc3f7',12)}
 ${L(240,120,'طاقة ATP','#ffd23f',15)}`},
 {cap:'٦) المقارنة: البناء الضوئي بيخزّن الطاقة، والتنفس بيحرّرها — والاتنين بيكمّلوا بعض.',
@@ -5096,10 +5096,10 @@ svg:`<path d="M150,300 q-6,-56 40,-70" stroke="#4fc3f7" stroke-width="8" fill="n
 <path d="M330,300 q6,-56 -40,-70" stroke="#4fc3f7" stroke-width="8" fill="none" stroke-linecap="round"/>
 ${L(378,222,'أوردة','#9adcf9',13)}`},
 {cap:'٥) الشعيرات الدموية: أرفع الأوعية، وهنا بيحصل تبادل الغازات والغذاء مع الخلايا.',
-svg:`<path d="M120,286 q30,10 60,0 q30,-10 60,0 q30,10 60,0" stroke="#9be7c4" stroke-width="3" fill="none"/>
-<circle cx="150" cy="290" r="9" fill="#9be7c4" opacity=".6"/><circle cx="240" cy="286" r="9" fill="#9be7c4" opacity=".6"/>
-<circle cx="330" cy="290" r="9" fill="#9be7c4" opacity=".6"/>
-${L(240,330,'شعيرات دموية','#9be7c4',13)}`},
+svg:`<path d="M120,286 q30,10 60,0 q30,-10 60,0 q30,10 60,0" stroke="#51cd94" stroke-width="3" fill="none"/>
+<circle cx="150" cy="290" r="9" fill="#51cd94" opacity=".6"/><circle cx="240" cy="286" r="9" fill="#51cd94" opacity=".6"/>
+<circle cx="330" cy="290" r="9" fill="#51cd94" opacity=".6"/>
+${L(240,330,'شعيرات دموية','#51cd94',13)}`},
 {cap:'٦) الخلاصة: قلب ← رئتان ← قلب ← جسم ← قلب، والدورة بتتكرر طول العمر.',
 svg:`<line x1="30" y1="300" x2="450" y2="300" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
 ${L(240,332,'الدورة الرئوية + الدورة الجسمية','#ffd23f',15)}`}
@@ -5115,14 +5115,14 @@ svg:`<path d="M240,206 V300" stroke="#ffd23f" stroke-width="14" stroke-linecap="
 ${L(300,258,'النخاع الشوكي','#ffd23f',13)}`},
 {cap:'٣) الأعصاب: فروع بتوصل النخاع بكل أجزاء الجسم.',
 svg:`<path d="M240,230 L150,270 M240,250 L160,300 M240,230 L330,270 M240,250 L320,300 M240,220 L120,220 M240,220 L360,220"
-stroke="#9be7c4" stroke-width="3" stroke-linecap="round"/>`},
+stroke="#51cd94" stroke-width="3" stroke-linecap="round"/>`},
 {cap:'٤) الخلية العصبية (النيورون): بتستقبل الإشارة بالتفرعات وبتنقلها بالمحور.',
 svg:`${BOX(60,120,360,120,'rgba(155,231,196,.35)','rgba(155,231,196,.07)')}
 <circle cx="140" cy="180" r="24" fill="#ffd23f"/>
-<path d="M116,164 L96,148 M116,196 L96,212 M140,156 v-20 M140,204 v20" stroke="#9be7c4" stroke-width="3"/>
+<path d="M116,164 L96,148 M116,196 L96,212 M140,156 v-20 M140,204 v20" stroke="#51cd94" stroke-width="3"/>
 <path d="M164,180 H360" stroke="#ff6b35" stroke-width="6" stroke-linecap="round"/>
 <path d="M360,180 l-14,-10 v20 z" fill="#ff6b35"/>
-${L(140,222,'جسم الخلية','#ffd23f',11)}${L(266,214,'محور','#ffb08a',11)}${L(96,236,'تفرعات','#9be7c4',11)}`},
+${L(140,222,'جسم الخلية','#ffd23f',11)}${L(266,214,'محور','#ffb08a',11)}${L(96,236,'تفرعات','#51cd94',11)}`},
 {cap:'٥) السيال العصبي: إشارة كهربائية بتمشي في اتجاه واحد وبسرعة عالية.',
 svg:`${AR(120,150,300,150,'#ffd23f',4)}${AR(120,120,300,120,'#ffd23f',4)}
 ${L(240,96,'اتجاه السيال','#ffd23f',13)}
@@ -5146,12 +5146,12 @@ ${L(350,222,'مركب: H₂O','#9adcf9',13)}`},
 svg:`${BOX(150,80,180,120,'rgba(155,231,196,.4)','rgba(155,231,196,.07)')}
 <circle cx="196" cy="116" r="13" fill="#ffd23f"/><circle cx="248" cy="150" r="13" fill="#4caf50"/>
 <circle cx="290" cy="112" r="13" fill="#ff6b35"/><circle cx="222" cy="172" r="13" fill="#4fc3f7"/>
-${L(240,222,'مخلوط: مكوّنات مختلفة','#9be7c4',13)}`},
+${L(240,222,'مخلوط: مكوّنات مختلفة','#51cd94',13)}`},
 {cap:'٤) الفرق: المركب ليه خواص جديدة، والمخلوط كل مكوّن فيه بيحتفظ بخواصه.',
 svg:`${BOX(50,110,170,110,'rgba(255,210,63,.4)','rgba(255,210,63,.07)')}
 ${L(135,150,'مركب','#ffd23f',15)}${L(135,180,'خواص جديدة','#dff6ef',12)}${L(135,202,'نسبة ثابتة','#dff6ef',12)}
 ${BOX(260,110,170,110,'rgba(155,231,196,.4)','rgba(155,231,196,.07)')}
-${L(345,150,'مخلوط','#9be7c4',15)}${L(345,180,'خواص محفوظة','#dff6ef',12)}${L(345,202,'نسبة متغيرة','#dff6ef',12)}`},
+${L(345,150,'مخلوط','#51cd94',15)}${L(345,180,'خواص محفوظة','#dff6ef',12)}${L(345,202,'نسبة متغيرة','#dff6ef',12)}`},
 {cap:'٥) طرق الفصل: الترشيح والتبخير والتقطير بيفصلوا المخلوط من غير تفاعل.',
 svg:`<path d="M120,120 h70 v50 l-35,26 l-35,-26 z" fill="none" stroke="#4fc3f7" stroke-width="4"/>
 <path d="M124,146 h62" stroke="#4fc3f7" stroke-width="3"/>
@@ -5181,9 +5181,9 @@ ${L(240,220,'كسر روابط','#ffd23f',14)}`},
 svg:`<circle cx="240" cy="120" r="20" fill="#ff6b35"/>
 <circle cx="196" cy="120" r="13" fill="#4fc3f7"/><circle cx="284" cy="120" r="13" fill="#4fc3f7"/>
 <path d="M213,120 h13 M254,120 h16" stroke="#cfe8f5" stroke-width="4"/>
-${L(240,180,'روابط جديدة','#9be7c4',14)}`},
+${L(240,180,'روابط جديدة','#51cd94',14)}`},
 {cap:'٤) الناتج: ٢H₂O — المية. عدد الذرات قبل وبعد التفاعل ثابت (قانون حفظ المادة).',
-svg:`${L(240,70,'٢H₂O','#9be7c4',17)}
+svg:`${L(240,70,'٢H₂O','#51cd94',17)}
 <circle cx="200" cy="130" r="16" fill="#ff6b35"/><circle cx="170" cy="160" r="11" fill="#4fc3f7"/><circle cx="230" cy="160" r="11" fill="#4fc3f7"/>
 <circle cx="300" cy="130" r="16" fill="#ff6b35"/><circle cx="270" cy="160" r="11" fill="#4fc3f7"/><circle cx="330" cy="160" r="11" fill="#4fc3f7"/>
 ${L(240,220,'عدد الذرات ثابت','#ffd23f',14)}`},
@@ -5198,7 +5198,7 @@ ${L(240,332,'٢H₂ + O₂ ← ٢H₂O','#ffd23f',15)}`}
 ]});
 A.push({id:'forcemotion',stage:'m',subj:'phys',name:'القوة والحركة',mode:'add',steps:[
 {cap:'١) الجسم الساكن: بيفضل ساكن لحد ما تؤثر عليه قوة.',
-svg:`<path d="M60,250 h360" stroke="#9be7c4" stroke-width="4"/>
+svg:`<path d="M60,250 h360" stroke="#51cd94" stroke-width="4"/>
 <rect x="190" y="196" width="100" height="54" rx="8" fill="#ff6b35"/>`},
 {cap:'٢) القوة: مؤثرة في اتجاه، وبتتقاس بالنيوتن (N).',
 svg:`${AR(186,222,86,222,'#ffd23f',5)}${L(136,206,'قوة','#ffd23f',14)}
@@ -5211,7 +5211,7 @@ svg:`${AR(294,222,384,222,'#4fc3f7',4)}${L(340,206,'احتكاك','#9adcf9',13)}
 svg:`${AR(186,222,66,222,'#ffd23f',6)}${AR(300,222,400,222,'#4fc3f7',3)}
 <rect x="190" y="196" width="100" height="54" rx="8" fill="#ff6b35"/>
 ${L(240,180,'القوة المحصلة','#ffd23f',13)}
-${AR(340,120,410,120,'#9be7c4',4)}${L(310,104,'حركة','#9be7c4',13)}`},
+${AR(340,120,410,120,'#51cd94',4)}${L(310,104,'حركة','#51cd94',13)}`},
 {cap:'٥) القانون التاني: القوة = الكتلة × العجلة (F = m × a).',
 svg:`${BOX(90,110,300,90,'rgba(255,210,63,.4)','rgba(255,210,63,.07)')}
 ${L(240,166,'F = m × a','#ffd23f',24)}
@@ -5219,7 +5219,7 @@ ${L(240,236,'قوة أكبر أو كتلة أقل = عجلة أكبر','#dff6ef'
 {cap:'٦) لو القوى متوازنة، الجسم إما ساكن أو بيمشي بسرعة ثابتة.',
 svg:`${AR(186,222,96,222,'#ffd23f',5)}${AR(294,222,384,222,'#4fc3f7',5)}
 <rect x="190" y="196" width="100" height="54" rx="8" fill="#ff6b35"/>
-${L(240,150,'قوى متوازنة','#9be7c4',15)}
+${L(240,150,'قوى متوازنة','#51cd94',15)}
 <line x1="30" y1="300" x2="450" y2="300" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
 ${L(240,332,'قوة ← كتلة × عجلة','#ffd23f',14)}`}
 ]});
@@ -5227,12 +5227,12 @@ A.push({id:'light',stage:'m',subj:'phys',name:'الضوء والانعكاس و�
 {cap:'١) الشعاع الضوئي: بيمشي في خط مستقيم، وبيتوضّح بالسهم.',
 svg:`${AR(60,90,300,180,'#ffd23f',5)}${L(140,72,'شعاع ساقط','#ffd23f',13)}`},
 {cap:'٢) المرآة: سطح لامع، والعمود المقام عليه بيتقسم الزاوية لنصين.',
-svg:`<path d="M100,250 h280" stroke="#9be7c4" stroke-width="7"/>
+svg:`<path d="M100,250 h280" stroke="#51cd94" stroke-width="7"/>
 <path d="M240,250 V120" stroke="#cfe8f5" stroke-width="2" stroke-dasharray="7 6"/>
 ${L(280,140,'العمود المقام','#cfe8f5',12)}
-${L(240,282,'مرآة','#9be7c4',14)}`},
+${L(240,282,'مرآة','#51cd94',14)}`},
 {cap:'٣) الانعكاس: زاوية السقوط = زاوية الانعكاس.',
-svg:`<path d="M100,250 h280" stroke="#9be7c4" stroke-width="7"/>
+svg:`<path d="M100,250 h280" stroke="#51cd94" stroke-width="7"/>
 <path d="M240,250 V120" stroke="#cfe8f5" stroke-width="2" stroke-dasharray="7 6"/>
 ${AR(240,240,140,140,'#ffd23f',4)}${AR(240,240,340,140,'#ffd23f',4)}
 ${L(150,128,'سقوط','#ffd23f',12)}${L(330,128,'انعكاس','#ffd23f',12)}`},
@@ -5244,7 +5244,7 @@ ${AR(240,200,300,286,'#ffd23f',4)}
 <path d="M240,200 L214,286" stroke="#ffd23f" stroke-width="3" stroke-dasharray="6 5" opacity=".6"/>
 ${L(330,182,'انكسار','#9adcf9',13)}`},
 {cap:'٥) العدسة: بتجمّع الضوء في نقطة اسمها البؤرة.',
-svg:`<ellipse cx="240" cy="170" rx="26" ry="72" fill="rgba(155,231,196,.25)" stroke="#9be7c4" stroke-width="3"/>
+svg:`<ellipse cx="240" cy="170" rx="26" ry="72" fill="rgba(155,231,196,.25)" stroke="#51cd94" stroke-width="3"/>
 ${AR(90,120,224,150,'#ffd23f',4)}${AR(90,220,224,190,'#ffd23f',4)}
 ${AR(256,150,360,170,'#ffd23f',4)}${AR(256,190,360,170,'#ffd23f',4)}
 ${L(372,170,'بؤرة','#ffd23f',13)}`},
@@ -5279,11 +5279,11 @@ ${L(240,356,'٨ كواكب بتلف حوالين الشمس','#ffd23f',13)}`}
 ]});
 A.push({id:'circuit',stage:'p',subj:'phys',name:'الدائرة الكهربائية',mode:'add',steps:[
 {cap:'١) البطارية: مصدر الطاقة، وليها قطب موجب (+) وقطب سالب (−).',
-svg:`<rect x="170" y="150" width="140" height="70" rx="8" fill="#12434d" stroke="#9be7c4" stroke-width="3"/>
+svg:`<rect x="170" y="150" width="140" height="70" rx="8" fill="#12434d" stroke="#51cd94" stroke-width="3"/>
 <rect x="170" y="150" width="18" height="70" fill="#4fc3f7"/>
 ${L(160,140,'−','#4fc3f7',20)}${L(320,140,'+','#ff6b35',20)}`},
 {cap:'٢) الأسلاك: بتنقل الكهرباء من البطارية لباقي الأجزاء.',
-svg:`<rect x="170" y="150" width="140" height="70" rx="8" fill="#12434d" stroke="#9be7c4" stroke-width="3"/>
+svg:`<rect x="170" y="150" width="140" height="70" rx="8" fill="#12434d" stroke="#51cd94" stroke-width="3"/>
 <path d="M310,185 H390 V80 H90 V185 H170" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round"/>`},
 {cap:'٣) المصباح: بيتوهج لما التيار يعدّي فيه.',
 svg:`<path d="M310,185 H390 V80 H90 V185 H170" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round"/>
@@ -5292,14 +5292,14 @@ svg:`<path d="M310,185 H390 V80 H90 V185 H170" stroke="#ffd23f" stroke-width="5"
 {cap:'٤) المفتاح: بيوصل أو بيقطع الدائرة. لو مفتوح، المصباح بيطفي.',
 svg:`<path d="M310,185 H390 V80 H90 V185 H170" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round"/>
 <circle cx="240" cy="80" r="26" fill="#ffd23f" opacity=".35"/>
-<circle cx="330" cy="80" r="6" fill="#9be7c4"/><circle cx="370" cy="80" r="6" fill="#9be7c4"/>
-<path d="M330,80 L364,58" stroke="#9be7c4" stroke-width="5" stroke-linecap="round"/>
-${L(350,116,'مفتاح مفتوح','#9be7c4',11)}`},
+<circle cx="330" cy="80" r="6" fill="#51cd94"/><circle cx="370" cy="80" r="6" fill="#51cd94"/>
+<path d="M330,80 L364,58" stroke="#51cd94" stroke-width="5" stroke-linecap="round"/>
+${L(350,116,'مفتاح مفتوح','#51cd94',11)}`},
 {cap:'٥) الدائرة المغلقة: التيار بيلف كامل، والمصباح بينوّر.',
 svg:`<path d="M310,185 H390 V80 H90 V185 H170" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round"/>
 <circle cx="240" cy="80" r="26" fill="#ffd23f"/>
 <circle cx="240" cy="80" r="40" fill="#ffd23f" opacity=".22"/>
-<path d="M330,80 H370" stroke="#9be7c4" stroke-width="5" stroke-linecap="round"/>
+<path d="M330,80 H370" stroke="#51cd94" stroke-width="5" stroke-linecap="round"/>
 ${AR(60,230,140,230,'#ffd23f',4)}${L(240,240,'اتجاه التيار','#ffd23f',13)}`}
 ]});
 A.push({id:'magnet',stage:'p',subj:'phys',name:'المغناطيس وأقطابه',mode:'add',steps:[
@@ -5311,8 +5311,8 @@ ${L(190,170,'N','#fff',22)}${L(290,170,'S','#fff',22)}`},
 svg:`<rect x="140" y="130" width="100" height="60" rx="10" fill="#c62828"/>
 <rect x="240" y="130" width="100" height="60" rx="10" fill="#4f7fd6"/>
 ${L(190,170,'N','#fff',20)}${L(290,170,'S','#fff',20)}
-<path d="M190,128 q-90,-70 20,-96 q120,-24 130,58" fill="none" stroke="#9be7c4" stroke-width="2.6"/>
-<path d="M190,192 q-90,70 20,96 q120,24 130,-58" fill="none" stroke="#9be7c4" stroke-width="2.6"/>`},
+<path d="M190,128 q-90,-70 20,-96 q120,-24 130,58" fill="none" stroke="#51cd94" stroke-width="2.6"/>
+<path d="M190,192 q-90,70 20,96 q120,24 130,-58" fill="none" stroke="#51cd94" stroke-width="2.6"/>`},
 {cap:'٣) الأقطاب المتشابهة بتتنافر (N مع N، أو S مع S).',
 svg:`<rect x="60" y="140" width="90" height="54" rx="8" fill="#c62828"/>
 <rect x="330" y="140" width="90" height="54" rx="8" fill="#c62828"/>
@@ -5323,8 +5323,8 @@ ${L(240,110,'تنافر','#ffb08a',15)}`},
 svg:`<rect x="60" y="140" width="90" height="54" rx="8" fill="#c62828"/>
 <rect x="330" y="140" width="90" height="54" rx="8" fill="#4f7fd6"/>
 ${L(105,176,'N','#fff',20)}${L(375,176,'S','#fff',20)}
-${AR(150,167,210,167,'#9be7c4',4)}${AR(330,167,270,167,'#9be7c4',4)}
-${L(240,110,'تجاذب','#9be7c4',15)}`},
+${AR(150,167,210,167,'#51cd94',4)}${AR(330,167,270,167,'#51cd94',4)}
+${L(240,110,'تجاذب','#51cd94',15)}`},
 {cap:'٥) لو قطعنا المغناطيس نصين، كل نص بيبقى له قطبين جداد — مفيش قطب منفرد.',
 svg:`<rect x="80" y="120" width="100" height="56" rx="8" fill="#c62828"/><rect x="180" y="120" width="100" height="56" rx="8" fill="#4f7fd6"/>
 ${L(130,156,'N','#fff',18)}${L(230,156,'S','#fff',18)}
@@ -5353,8 +5353,8 @@ ${L(404,166,'كبد','#c9b8a8',15)}<path d="M378,162 h-50" stroke="rgba(255,210,
 ${L(404,214,'بنكرياس','#ffd23f',15)}<path d="M374,210 h-78" stroke="rgba(255,210,63,.75)" stroke-width="1.5"/>`},
 {cap:'٥) الأمعاء الدقيقة: أطول جزء (٦-٧ متر)، وهنا بيتم امتصاص الغذاء للدم.',
 svg:`<path d="M212,232 q22,-8 22,10 q0,18 -22,18 q-22,0 -22,18 q0,18 24,18 q26,0 26,18 q0,16 -24,16 q-24,0 -24,-16 q0,-14 24,-16 q26,-2 26,-18 q0,-16 -26,-18 q-24,-2 -24,-18 q0,-14 24,-14"
-stroke="#9be7c4" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-${L(92,272,'أمعاء دقيقة','#9be7c4',15)}<path d="M150,268 h42" stroke="rgba(255,210,63,.75)" stroke-width="1.5"/>`},
+stroke="#51cd94" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+${L(92,272,'أمعاء دقيقة','#51cd94',15)}<path d="M150,268 h42" stroke="rgba(255,210,63,.75)" stroke-width="1.5"/>`},
 {cap:'٦) الأمعاء الغليظة: إطار حوالين الدقيقة، بتمتص المية والأملاح.',
 svg:`<path d="M300,300 V236 q0,-14 -16,-14 H196 q-16,0 -16,14 V300" stroke="#e0b07a" stroke-width="16" fill="none"
 stroke-linecap="round" stroke-linejoin="round"/>
@@ -5405,7 +5405,7 @@ svg:`<path d="M150,140 l60,-30 l70,24 l-8,64 l-66,20 l-58,-30 z" fill="#8d6e63" 
 ${L(220,236,'صخر ناري','#e0d0a0',14)}`},
 {cap:'٣) التعرية: الريح والمية بيفتتوا الصخر لفتات صغير.',
 svg:`<path d="M150,140 l60,-30 l70,24 l-8,64 l-66,20 l-58,-30 z" fill="#8d6e63" stroke="#c9b8a8" stroke-width="3"/>
-${AR(120,120,196,150,'#9be7c4',3)}${AR(340,120,264,150,'#9be7c4',3)}
+${AR(120,120,196,150,'#51cd94',3)}${AR(340,120,264,150,'#51cd94',3)}
 <circle cx="120" cy="280" r="7" fill="#c9b8a8"/><circle cx="160" cy="300" r="6" fill="#c9b8a8"/>
 <circle cx="300" cy="292" r="7" fill="#c9b8a8"/><circle cx="350" cy="276" r="6" fill="#c9b8a8"/>
 ${L(240,330,'فتات ورواسب','#e0d0a0',13)}`},
@@ -5424,12 +5424,12 @@ ${L(240,344,'الدورة بتلف ملايين السنين','#ffd23f',14)}`}
 ]});
 A.push({id:'mitosismeiosis',stage:'s',subj:'bio',name:'الميتوزي والمنصف (مقارنة)',mode:'add',steps:[
 {cap:'١) الميتوزي: خلية واحدة (٢ن) بتقسم لخليتين متطابقتين (٢ن) — للنمو وتجديد الخلايا.',
-svg:`${L(140,34,'ميتوزي','#9be7c4',16)}
-<circle cx="140" cy="90" r="40" fill="#12434d" stroke="#9be7c4" stroke-width="3"/>
+svg:`${L(140,34,'ميتوزي','#51cd94',16)}
+<circle cx="140" cy="90" r="40" fill="#12434d" stroke="#51cd94" stroke-width="3"/>
 <path d="M124,80 l14,14 M138,80 l-14,14" stroke="#ff6b35" stroke-width="4"/>
-${AR(140,136,140,176,'#9be7c4',4)}
-<circle cx="96" cy="228" r="34" fill="#12434d" stroke="#9be7c4" stroke-width="3"/>
-<circle cx="184" cy="228" r="34" fill="#12434d" stroke="#9be7c4" stroke-width="3"/>
+${AR(140,136,140,176,'#51cd94',4)}
+<circle cx="96" cy="228" r="34" fill="#12434d" stroke="#51cd94" stroke-width="3"/>
+<circle cx="184" cy="228" r="34" fill="#12434d" stroke="#51cd94" stroke-width="3"/>
 <path d="M86,222 l12,12 M98,222 l-12,12" stroke="#ff6b35" stroke-width="3.5"/>
 <path d="M174,222 l12,12 M186,222 l-12,12" stroke="#ff6b35" stroke-width="3.5"/>
 ${L(140,292,'٢ن ← ٢ن + ٢ن','#dff6ef',13)}`},
@@ -5456,7 +5456,7 @@ ${L(240,236,'تبادل أجزاء','#ffd23f',15)}
 ${L(240,268,'تنوع في الأمشاج','#dff6ef',13)}`},
 {cap:'٤) الفرق في الدور: الميتوزي دوره واحد، والمنصف دوره اثنان (منصف أول وتاني).',
 svg:`${BOX(40,80,190,150,'rgba(155,231,196,.4)','rgba(155,231,196,.07)')}
-${L(135,116,'ميتوزي','#9be7c4',15)}${L(135,150,'دور واحد','#dff6ef',13)}${L(135,180,'خليتان متطابقتان','#dff6ef',12)}
+${L(135,116,'ميتوزي','#51cd94',15)}${L(135,150,'دور واحد','#dff6ef',13)}${L(135,180,'خليتان متطابقتان','#dff6ef',12)}
 ${BOX(250,80,190,150,'rgba(255,210,63,.4)','rgba(255,210,63,.07)')}
 ${L(345,116,'منصف','#ffd23f',15)}${L(345,150,'دوران','#dff6ef',13)}${L(345,180,'٤ خلايا مختلفة','#dff6ef',12)}`},
 {cap:'٥) الخلاصة: الميتوزي للنمو (٢ن)، والمنصف للتكاثر (ن).',
@@ -5465,25 +5465,25 @@ ${L(240,330,'ميتوزي: نمو • منصف: أمشاج','#ffd23f',15)}`}
 ]});
 A.push({id:'protein',stage:'s',subj:'bio',name:'تخليق البروتين',mode:'add',steps:[
 {cap:'١) في النواة: الـDNA شايل الجين، وهو التعليمات اللي بتتنسخ.',
-svg:`<circle cx="118" cy="124" r="70" fill="rgba(155,231,196,.06)" stroke="#9be7c4" stroke-width="3" stroke-dasharray="9 7"/>
+svg:`<circle cx="118" cy="124" r="70" fill="rgba(155,231,196,.06)" stroke="#51cd94" stroke-width="3" stroke-dasharray="9 7"/>
 <path d="M92,88 q26,24 0,48 q-26,24 0,48" stroke="#ff6b35" stroke-width="5" fill="none" stroke-linecap="round"/>
 <path d="M140,88 q-26,24 0,48 q26,24 0,48" stroke="#4fc3f7" stroke-width="5" fill="none" stroke-linecap="round"/>
 <line x1="100" y1="104" x2="132" y2="104" stroke="#dff6ef" stroke-width="2.5"/>
 <line x1="96" y1="128" x2="136" y2="128" stroke="#dff6ef" stroke-width="2.5"/>
 <line x1="100" y1="152" x2="132" y2="152" stroke="#dff6ef" stroke-width="2.5"/>
 ${L(118,74,'DNA','#ffd23f',15)}
-${L(118,216,'نواة','#9be7c4',17)}`},
+${L(118,216,'نواة','#51cd94',17)}`},
 {cap:'٢) النسخ: الـDNA بيتفتح، وبيتبني عليه شريط mRNA مكمّل له.',
 svg:`<path d="M166,92 q24,26 0,52 q-24,26 0,52" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round"/>
 ${L(256,84,'mRNA','#ffd23f',16)}
 ${AR(220,90,178,98,'#ffd23f',2.5)}`},
 {cap:'٣) الخروج: الـmRNA بيطلع من النواة ناحية الريبوسوم في السيتوبلازم.',
 svg:`${AR(198,182,288,194,'#ffd23f',6)}
-${L(252,224,'خروج من النواة','#9be7c4',13)}`},
+${L(252,224,'خروج من النواة','#51cd94',13)}`},
 {cap:'٤) الترجمة: الريبوسوم بيقرا الكودونات، وكل tRNA بيجيب حمض أميني.',
-svg:`<ellipse cx="358" cy="178" rx="58" ry="26" fill="rgba(155,231,196,.16)" stroke="#9be7c4" stroke-width="3"/>
-<ellipse cx="358" cy="208" rx="44" ry="15" fill="rgba(155,231,196,.10)" stroke="#9be7c4" stroke-width="2.5"/>
-${L(358,128,'ريبوسوم','#9be7c4',17)}
+svg:`<ellipse cx="358" cy="178" rx="58" ry="26" fill="rgba(155,231,196,.16)" stroke="#51cd94" stroke-width="3"/>
+<ellipse cx="358" cy="208" rx="44" ry="15" fill="rgba(155,231,196,.10)" stroke="#51cd94" stroke-width="2.5"/>
+${L(358,128,'ريبوسوم','#51cd94',17)}
 <path d="M280,286 l-16,0 l8,-18 z" fill="#4fc3f7"/>
 <circle cx="280" cy="252" r="13" fill="#ff6b35"/>
 ${L(366,252,'حمض أميني','#ffb08a',13)}${AR(332,248,296,250,'#ffb08a',2)}
@@ -5491,35 +5491,35 @@ ${L(206,296,'tRNA','#4fc3f7',15)}${AR(238,292,262,288,'#4fc3f7',2)}`},
 {cap:'٥) السلسلة: الأحماض الأمينية بتترابط وتكوّن سلسلة البروتين.',
 svg:`<path d="M120,320 h240" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/>
 <circle cx="120" cy="320" r="14" fill="#ff6b35"/><circle cx="168" cy="320" r="14" fill="#4fc3f7"/>
-<circle cx="216" cy="320" r="14" fill="#9be7c4"/><circle cx="264" cy="320" r="14" fill="#ffd23f"/>
+<circle cx="216" cy="320" r="14" fill="#51cd94"/><circle cx="264" cy="320" r="14" fill="#ffd23f"/>
 <circle cx="312" cy="320" r="14" fill="#ff6b35"/><circle cx="360" cy="320" r="14" fill="#4fc3f7"/>
 ${L(240,350,'سلسلة البروتين','#ffd23f',16)}`}
 ]});
 A.push({id:'mendel',stage:'s',subj:'bio',name:'قوانين مندل والوراثة',mode:'add',steps:[
 {cap:'١) الآباء: نبات طويل نقي (TT) × نبات قصير نقي (tt).',
-svg:`${BOX(44,38,152,76,'#9be7c4','rgba(155,231,196,.12)')}
-${L(120,76,'TT','#9be7c4',28)}${L(120,102,'طويل','#dff6ef',14)}
+svg:`${BOX(44,38,152,76,'#51cd94','rgba(155,231,196,.12)')}
+${L(120,76,'TT','#51cd94',28)}${L(120,102,'طويل','#dff6ef',14)}
 ${L(240,86,'×','#ffd23f',30)}
 ${BOX(284,38,152,76,'#ff6b35','rgba(255,107,53,.10)')}
 ${L(360,76,'tt','#ffb08a',28)}${L(360,102,'قصير','#dff6ef',14)}`},
 {cap:'٢) الجيل الأول F1: كله طويل (Tt) — السائد هو اللي بيظهر.',
-svg:`${BOX(140,128,200,48,'#9be7c4','rgba(155,231,196,.14)')}
-${L(240,160,'F1 : Tt طويل','#9be7c4',18)}`},
+svg:`${BOX(140,128,200,48,'#51cd94','rgba(155,231,196,.14)')}
+${L(240,160,'F1 : Tt طويل','#51cd94',18)}`},
 {cap:'٣) مربع بانيت: أمشاج الأب (T و t) فوق، وأمشاج الأم (T و t) على الجنب.',
-svg:`<rect x="120" y="196" width="220" height="150" fill="rgba(155,231,196,.05)" stroke="#9be7c4" stroke-width="3"/>
-<line x1="230" y1="196" x2="230" y2="346" stroke="#9be7c4" stroke-width="3"/>
-<line x1="120" y1="271" x2="340" y2="271" stroke="#9be7c4" stroke-width="3"/>
+svg:`<rect x="120" y="196" width="220" height="150" fill="rgba(155,231,196,.05)" stroke="#51cd94" stroke-width="3"/>
+<line x1="230" y1="196" x2="230" y2="346" stroke="#51cd94" stroke-width="3"/>
+<line x1="120" y1="271" x2="340" y2="271" stroke="#51cd94" stroke-width="3"/>
 ${L(175,190,'T','#ffd23f',22)}${L(285,190,'t','#ffd23f',22)}
 ${L(100,242,'T','#ffd23f',22)}${L(100,317,'t','#ffd23f',22)}
-${L(175,248,'TT','#9be7c4',26)}${L(285,248,'Tt','#ffd23f',26)}
+${L(175,248,'TT','#51cd94',26)}${L(285,248,'Tt','#ffd23f',26)}
 ${L(175,323,'Tt','#ffd23f',26)}${L(285,323,'tt','#ffb08a',26)}`},
 {cap:'٤) النتيجة: ٣ طويل : ١ قصير في الجيل الثاني.',
 svg:`${L(175,270,'طويل','#dff6ef',13)}${L(285,270,'طويل','#dff6ef',13)}${L(175,345,'طويل','#dff6ef',13)}${L(285,345,'قصير','#ffb08a',13)}
-${L(408,222,'٣ طويل','#9be7c4',15)}${L(408,250,'١ قصير','#ffb08a',15)}`},
+${L(408,222,'٣ طويل','#51cd94',15)}${L(408,250,'١ قصير','#ffb08a',15)}`},
 {cap:'٥) النسبة ٣ : ١ — السائد بيظهر في كل اللي معاه T، والمتنحي في tt بس.',
-svg:`<rect x="356" y="300" width="26" height="26" rx="5" fill="#9be7c4"/>
-<rect x="388" y="300" width="26" height="26" rx="5" fill="#9be7c4"/>
-<rect x="420" y="300" width="26" height="26" rx="5" fill="#9be7c4"/>
+svg:`<rect x="356" y="300" width="26" height="26" rx="5" fill="#51cd94"/>
+<rect x="388" y="300" width="26" height="26" rx="5" fill="#51cd94"/>
+<rect x="420" y="300" width="26" height="26" rx="5" fill="#51cd94"/>
 <rect x="452" y="300" width="26" height="26" rx="5" fill="#ff6b35"/>
 ${L(416,346,'٣ : ١','#ffd23f',16)}`}
 ]});
@@ -5530,15 +5530,15 @@ svg:`<circle cx="240" cy="170" r="34" fill="#c62828" stroke="#ff6b35" stroke-wid
 stroke="#ff6b35" stroke-width="3" stroke-linecap="round"/>
 ${L(240,250,'ممرض','#ff8f88',14)}`},
 {cap:'٢) خط الدفاع الأول: الجلد والأغشية المخاطية بتمنع الدخول.',
-svg:`<path d="M80,110 h320 v40 h-320 z" fill="rgba(155,231,196,.18)" stroke="#9be7c4" stroke-width="3"/>
-${L(240,92,'جلد وأغشية','#9be7c4',13)}
+svg:`<path d="M80,110 h320 v40 h-320 z" fill="rgba(155,231,196,.18)" stroke="#51cd94" stroke-width="3"/>
+${L(240,92,'جلد وأغشية','#51cd94',13)}
 <circle cx="240" cy="230" r="30" fill="#c62828" opacity=".5" stroke="#ff6b35" stroke-width="2"/>
 ${L(240,290,'محاولة دخول','#ff8f88',12)}`},
 {cap:'٣) البلعمة: خلية مناعية (بلعم) بتبلع الممرض وبتتكسر جواه.',
-svg:`<circle cx="240" cy="180" r="66" fill="rgba(155,231,196,.18)" stroke="#9be7c4" stroke-width="3"/>
+svg:`<circle cx="240" cy="180" r="66" fill="rgba(155,231,196,.18)" stroke="#51cd94" stroke-width="3"/>
 <circle cx="226" cy="172" r="20" fill="#c62828" opacity=".85"/>
-<path d="M210,150 q40,-14 62,18" stroke="#9be7c4" stroke-width="4" fill="none"/>
-${L(240,282,'خلية بلعمية','#9be7c4',13)}`},
+<path d="M210,150 q40,-14 62,18" stroke="#51cd94" stroke-width="4" fill="none"/>
+${L(240,282,'خلية بلعمية','#51cd94',13)}`},
 {cap:'٤) الأجسام المضادة: بروتينات بتتعرف على الممرض وبتلزق فيه.',
 svg:`<circle cx="180" cy="170" r="30" fill="#c62828" stroke="#ff6b35" stroke-width="2"/>
 <path d="M210,150 l40,-24 M210,190 l40,24" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/>
@@ -5549,7 +5549,7 @@ svg:`<circle cx="140" cy="150" r="26" fill="rgba(255,210,63,.2)" stroke="#ffd23f
 <circle cx="240" cy="150" r="26" fill="rgba(255,210,63,.2)" stroke="#ffd23f" stroke-width="2.5"/>
 <circle cx="340" cy="150" r="26" fill="rgba(255,210,63,.2)" stroke="#ffd23f" stroke-width="2.5"/>
 ${L(240,206,'خلايا ذاكرة','#ffd23f',14)}
-${AR(240,240,240,290,'#9be7c4',4)}${L(240,312,'استجابة أسرع في المرة الجاية','#dff6ef',12)}`},
+${AR(240,240,240,290,'#51cd94',4)}${L(240,312,'استجابة أسرع في المرة الجاية','#dff6ef',12)}`},
 {cap:'٦) التطعيم: بيدرّب الجهاز المناعي من غير ما تمرض.',
 svg:`<line x1="24" y1="300" x2="456" y2="300" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
 ${L(240,330,'دفاع أول ← بلعمة ← أجسام مضادة ← ذاكرة','#ffd23f',13)}`}
@@ -5560,17 +5560,17 @@ svg:`<circle cx="240" cy="60" r="24" fill="#ffd23f"/>
 <path d="M240,84 v26" stroke="#ffd23f" stroke-width="4"/>
 ${L(240,128,'غدة نخامية','#ffd23f',13)}`},
 {cap:'٢) الغدة الدرقية: بتنظّم معدل التمثيل الغذائي بالثيروكسين.',
-svg:`<path d="M216,160 q-26,-6 -22,26 q4,28 34,22 q8,-2 8,-24 q0,-20 -20,-24 Z" fill="#9be7c4"/>
-<path d="M264,160 q26,-6 22,26 q-4,28 -34,22 q-8,-2 -8,-24 q0,-20 20,-24 Z" fill="#9be7c4"/>
-<path d="M240,84 v50" stroke="#9be7c4" stroke-width="3" stroke-dasharray="6 5"/>
-${L(340,182,'غدة درقية','#9be7c4',13)}`},
+svg:`<path d="M216,160 q-26,-6 -22,26 q4,28 34,22 q8,-2 8,-24 q0,-20 -20,-24 Z" fill="#51cd94"/>
+<path d="M264,160 q26,-6 22,26 q-4,28 -34,22 q-8,-2 -8,-24 q0,-20 20,-24 Z" fill="#51cd94"/>
+<path d="M240,84 v50" stroke="#51cd94" stroke-width="3" stroke-dasharray="6 5"/>
+${L(340,182,'غدة درقية','#51cd94',13)}`},
 {cap:'٣) البنكرياس: بينظّم السكر بإنسولين (بيقلله) وجلوكاجون (بيزوده).',
 svg:`<path d="M170,232 q60,-14 120,6 q-8,26 -60,22 q-56,-4 -60,-28 Z" fill="#ffd23f" opacity=".85"/>
 ${L(240,296,'بنكرياس','#ffd23f',13)}`},
 {cap:'٤) الإنسولين: لما السكر يعلى، البنكرياس بيفرزه فتدخل الجلوكوز للخلايا.',
-svg:`${AR(240,236,240,196,'#9be7c4',4)}
+svg:`${AR(240,236,240,196,'#51cd94',4)}
 ${BOX(120,90,240,70,'rgba(155,231,196,.4)','rgba(155,231,196,.07)')}
-${L(240,124,'سكر عالي ← إنسولين','#9be7c4',14)}
+${L(240,124,'سكر عالي ← إنسولين','#51cd94',14)}
 ${L(240,152,'الجلوكوز يدخل الخلايا','#dff6ef',12)}`},
 {cap:'٥) الجلوكاجون: لما السكر يقل، بيفرزه البنكرياس فالكبد بيطلّع جلوكوز.',
 svg:`${AR(240,236,240,196,'#ff6b35',4)}
@@ -5589,15 +5589,15 @@ svg:`<circle cx="90" cy="90" r="26" fill="#ff6b35"/>${L(90,140,'جلوكوز','#
 <path d="M262,170 q22,-16 44,0 q22,16 44,0 q22,-16 44,0" stroke="#ff8f88" stroke-width="3" fill="none"/>
 ${L(330,252,'ميتوكوندريا','#ffb08a',13)}`},
 {cap:'٢) المرحلة الأولى (تحلل الجلوكوز): في السيتوبلازم، بتطلع طاقة قليلة.',
-svg:`<rect x="40" y="70" width="240" height="110" rx="12" fill="rgba(155,231,196,.10)" stroke="#9be7c4" stroke-width="2"/>
-${L(160,110,'تحلل الجلوكوز','#9be7c4',14)}
+svg:`<rect x="40" y="70" width="240" height="110" rx="12" fill="rgba(155,231,196,.10)" stroke="#51cd94" stroke-width="2"/>
+${L(160,110,'تحلل الجلوكوز','#51cd94',14)}
 <circle cx="120" cy="150" r="14" fill="#ff6b35"/><circle cx="160" cy="150" r="14" fill="#ff6b35"/>
 ${AR(200,150,244,150,'#ffd23f',3)}${L(222,132,'٢ ATP','#ffd23f',11)}`},
 {cap:'٣) دورة كريبس: في الميتوكوندريا، وبتطلع NADH وFADH₂ وفيه CO₂.',
 svg:`<ellipse cx="240" cy="170" rx="96" ry="60" fill="rgba(255,107,53,.12)" stroke="#ff6b35" stroke-width="3"/>
 <circle cx="240" cy="170" r="40" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="8 6"/>
 ${L(240,176,'كريبس','#ffd23f',13)}
-${AR(300,140,368,110,'#9be7c4',3)}${L(392,102,'CO₂','#9be7c4',12)}`},
+${AR(300,140,368,110,'#51cd94',3)}${L(392,102,'CO₂','#51cd94',12)}`},
 {cap:'٤) سلسلة نقل الإلكترونات: أكبر كمية ATP بتتطلع هنا، والمية بتتكوّن.',
 svg:`<path d="M100,150 h60 v-40 h60 v40 h60 v-40 h60" stroke="#ffd23f" stroke-width="6" fill="none" stroke-linejoin="round"/>
 ${L(240,206,'سلسلة نقل الإلكترونات','#ffd23f',13)}
@@ -5613,12 +5613,12 @@ ${L(240,330,'جلوكوز + O₂ ← ATP + CO₂ + H₂O','#ffd23f',13)}`}
 A.push({id:'equilibrium',stage:'s',subj:'chem',name:'التفاعلات الكيميائية والاتزان',mode:'add',steps:[
 {cap:'١) التفاعل العكسي: N₂ + ٣H₂ ⇌ ٢NH₃ — بيمشي في الاتجاهين.',
 svg:`${L(240,80,'N₂ + ٣H₂ ⇌ ٢NH₃','#ffd23f',18)}
-${AR(140,130,220,130,'#9be7c4',4)}${L(180,112,'اتجاه أمامي','#9be7c4',11)}
+${AR(140,130,220,130,'#51cd94',4)}${L(180,112,'اتجاه أمامي','#51cd94',11)}
 ${AR(340,130,260,130,'#4fc3f7',4)}${L(300,112,'اتجاه عكسي','#9adcf9',11)}`},
 {cap:'٢) الاتزان: سرعة التفاعل الأمامي = سرعة العكسي، والتركيزات بتثبت.',
 svg:`<path d="M80,200 h320" stroke="rgba(255,255,255,.2)" stroke-width="2"/>
 <path d="M120,196 q40,-26 80,0 q40,26 80,0 q40,-26 80,0" stroke="#ffd23f" stroke-width="4" fill="none"/>
-<path d="M120,214 q40,26 80,0 q40,-26 80,0 q40,26 80,0" stroke="#9be7c4" stroke-width="4" fill="none" opacity=".7"/>
+<path d="M120,214 q40,26 80,0 q40,-26 80,0 q40,26 80,0" stroke="#51cd94" stroke-width="4" fill="none" opacity=".7"/>
 ${L(240,270,'اتزان ديناميكي','#ffd23f',14)}`},
 {cap:'٣) لو زوّدنا المتفاعلات، الاتزان بيتحرك ناحية النواتج (مبدأ لوشاتلييه).',
 svg:`${AR(240,220,240,150,'#ff6b35',4)}${L(240,132,'زيادة متفاعلات','#ffb08a',13)}
@@ -5631,14 +5631,14 @@ ${BOX(250,110,190,110,'rgba(79,195,247,.4)','rgba(79,195,247,.07)')}
 ${L(345,152,'ضغط ↑','#9adcf9',15)}${L(345,186,'ناحية الغاز الأقل','#dff6ef',11)}`},
 {cap:'٥) العامل الحفاز: بيسرّع الوصول للاتزان من غير ما يتغير.',
 svg:`${L(240,100,'بدون حفاز','#dff6ef',12)}
-<path d="M60,220 q60,-120 120,0 q60,120 120,0" stroke="#9be7c4" stroke-width="4" fill="none"/>
+<path d="M60,220 q60,-120 120,0 q60,120 120,0" stroke="#51cd94" stroke-width="4" fill="none"/>
 ${L(240,120,'مع حفاز','#ffd23f',12)}
 <path d="M60,200 q60,-60 120,0 q60,60 120,0" stroke="#ffd23f" stroke-width="4" fill="none"/>
 ${L(240,270,'طاقة تنشيط أقل','#ffd23f',13)}`}
 ]});
 A.push({id:'ph',stage:'s',subj:'chem',name:'الأحماض والقواعد وpH',mode:'add',steps:[
 {cap:'١) مقياس pH: من ٠ (حمض قوي) لـ ١٤ (قاعدة قوية)، و٧ متعادل.',
-svg:`${[[0,'#ff3b30'],[1,'#ff6b35'],[2,'#ffb703'],[3,'#ffd23f'],[4,'#c9f07a'],[5,'#9be7c4'],[6,'#4fc3f7'],[7,'#4f7fd6']].map(([i,c])=>`<rect x="${40+i*50}" y="56" width="50" height="38" fill="${c}"/>`).join('')}
+svg:`${[[0,'#ff3b30'],[1,'#ff6b35'],[2,'#ffb703'],[3,'#ffd23f'],[4,'#a4cd51'],[5,'#51cd94'],[6,'#4fc3f7'],[7,'#4f7fd6']].map(([i,c])=>`<rect x="${40+i*50}" y="56" width="50" height="38" fill="${c}"/>`).join('')}
 ${L(40,118,'٠','#ff8f88',15)}${L(240,118,'٧','#dff6ef',15)}${L(436,118,'١٤','#9adcf9',15)}
 ${L(240,38,'مقياس pH','#ffd23f',16)}`},
 {cap:'٢) الأحماض: بتدي أيون H⁺، وبتلوّن عباد الشمس أحمر (زي HCl).',
@@ -5648,15 +5648,15 @@ ${L(110,146,'HCl','#ff6b35',17)}
 ${L(110,252,'حمض','#ffb08a',16)}${L(110,276,'pH أقل من ٧','#dff6ef',12)}`},
 {cap:'٣) القواعد: بتدي أيون OH⁻، وبتلوّن عباد الشمس أزرق (زي NaOH).',
 svg:`<circle cx="370" cy="186" r="38" fill="rgba(79,195,247,.18)" stroke="#4fc3f7" stroke-width="3"/>
-<circle cx="360" cy="180" r="9" fill="#4fc3f7"/><circle cx="382" cy="192" r="10" fill="#9be7c4"/>
+<circle cx="360" cy="180" r="9" fill="#4fc3f7"/><circle cx="382" cy="192" r="10" fill="#51cd94"/>
 ${L(370,146,'NaOH','#4fc3f7',17)}
 ${L(370,252,'قاعدة','#9adcf9',16)}${L(370,276,'pH أكبر من ٧','#dff6ef',12)}`},
 {cap:'٤) التعادل: حمض + قاعدة ← ملح + مية، وpH بيرجع قريب من ٧.',
 svg:`${L(240,186,'HCl + NaOH','#ffd23f',15)}
-${L(240,214,'← NaCl + H₂O','#9be7c4',15)}
-${AR(152,200,328,200,'#9be7c4',3)}
+${L(240,214,'← NaCl + H₂O','#51cd94',15)}
+${AR(152,200,328,200,'#51cd94',3)}
 ${BOX(170,252,140,38,'rgba(155,231,196,.5)','rgba(155,231,196,.10)')}
-${L(240,278,'pH ≈ ٧','#9be7c4',17)}`},
+${L(240,278,'pH ≈ ٧','#51cd94',17)}`},
 {cap:'٥) الكاشف (عباد الشمس) بيدل على النوع من لونه.',
 svg:`<rect x="96" y="308" width="64" height="34" rx="5" fill="#d64545" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
 <rect x="320" y="308" width="64" height="34" rx="5" fill="#4f7fd6" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
@@ -5665,25 +5665,25 @@ ${L(240,322,'عباد الشمس','#ffd23f',13)}`}
 ]});
 A.push({id:'organic',stage:'s',subj:'chem',name:'الكيمياء العضوية (هيدروكربونات)',mode:'add',steps:[
 {cap:'١) الميثان CH₄: أبسط هيدروكربون — ذرة كربون و٤ هيدروجين.',
-svg:`<circle cx="240" cy="170" r="24" fill="#0d3540" stroke="#9be7c4" stroke-width="4"/>
-${L(240,178,'C','#9be7c4',18)}
+svg:`<circle cx="240" cy="170" r="24" fill="#0d3540" stroke="#51cd94" stroke-width="4"/>
+${L(240,178,'C','#51cd94',18)}
 <circle cx="240" cy="110" r="15" fill="#ffd23f"/>${L(240,116,'H','#08222a',12)}
 <circle cx="240" cy="230" r="15" fill="#ffd23f"/>${L(240,236,'H','#08222a',12)}
 <circle cx="180" cy="170" r="15" fill="#ffd23f"/>${L(180,176,'H','#08222a',12)}
 <circle cx="300" cy="170" r="15" fill="#ffd23f"/>${L(300,176,'H','#08222a',12)}
-<path d="M240,146 v18 M240,194 v18 M204,170 h18 M258,170 h18" stroke="#9be7c4" stroke-width="4"/>`},
+<path d="M240,146 v18 M240,194 v18 M204,170 h18 M258,170 h18" stroke="#51cd94" stroke-width="4"/>`},
 {cap:'٢) الإيثان C₂H₆: سلسلة من ذرتين كربون — أول السلسلة (ألكانات).',
-svg:`<circle cx="190" cy="170" r="22" fill="#0d3540" stroke="#9be7c4" stroke-width="4"/>
-<circle cx="290" cy="170" r="22" fill="#0d3540" stroke="#9be7c4" stroke-width="4"/>
-${L(190,178,'C','#9be7c4',16)}${L(290,178,'C','#9be7c4',16)}
-<path d="M212,170 h56" stroke="#9be7c4" stroke-width="5"/>
+svg:`<circle cx="190" cy="170" r="22" fill="#0d3540" stroke="#51cd94" stroke-width="4"/>
+<circle cx="290" cy="170" r="22" fill="#0d3540" stroke="#51cd94" stroke-width="4"/>
+${L(190,178,'C','#51cd94',16)}${L(290,178,'C','#51cd94',16)}
+<path d="M212,170 h56" stroke="#51cd94" stroke-width="5"/>
 <circle cx="150" cy="170" r="14" fill="#ffd23f"/><circle cx="330" cy="170" r="14" fill="#ffd23f"/>
 <circle cx="190" cy="118" r="14" fill="#ffd23f"/><circle cx="190" cy="222" r="14" fill="#ffd23f"/>
 <circle cx="290" cy="118" r="14" fill="#ffd23f"/><circle cx="290" cy="222" r="14" fill="#ffd23f"/>
 ${L(240,268,'C₂H₆','#ffd23f',15)}`},
 {cap:'٣) الألكانات: CnH₂ₙ₊₂ — ميثان، إيثان، بروبان، بيوتان…',
 svg:`${BOX(60,90,360,70,'rgba(155,231,196,.3)','rgba(155,231,196,.06)')}
-${L(240,132,'C n H 2n+2','#9be7c4',20)}
+${L(240,132,'C n H 2n+2','#51cd94',20)}
 ${L(240,196,'ميثان • إيثان • بروبان • بيوتان','#dff6ef',13)}
 ${L(240,232,'كل ما السلسلة تطول، الغليان يعلى','#ffd23f',12)}`},
 {cap:'٤) الألكينات: فيها رابطة مزدوجة C=C (زي الإيثيلين).',
@@ -5701,48 +5701,48 @@ ${L(240,330,'ألكان (مفردة) • ألكين (مزدوجة)','#ffd23f',14
 ]});
 A.push({id:'motion',stage:'s',subj:'phys',name:'الحركة في خط مستقيم',mode:'add',steps:[
 {cap:'١) الإزاحة والسرعة: السرعة = المسافة ÷ الزمن.',
-svg:`<path d="M60,250 h360" stroke="#9be7c4" stroke-width="3"/>
+svg:`<path d="M60,250 h360" stroke="#51cd94" stroke-width="3"/>
 <circle cx="80" cy="250" r="10" fill="#ffd23f"/><circle cx="400" cy="250" r="10" fill="#ff6b35"/>
 ${AR(80,220,400,220,'#ffd23f',3)}${L(240,204,'المسافة','#ffd23f',13)}
-${L(240,300,'v = d / t','#9be7c4',17)}`},
+${L(240,300,'v = d / t','#51cd94',17)}`},
 {cap:'٢) السرعة المتوسطة واللحظية: العداد بيقيس اللحظية، والمتوسطة على الرحلة.',
 svg:`${BOX(50,100,180,110,'rgba(255,210,63,.4)','rgba(255,210,63,.07)')}
 ${L(140,142,'متوسطة','#ffd23f',15)}${L(140,176,'المسافة الكلية ÷ الزمن','#dff6ef',10)}
 ${BOX(250,100,180,110,'rgba(255,107,53,.4)','rgba(255,107,53,.07)')}
 ${L(340,142,'لحظية','#ffb08a',15)}${L(340,176,'في لحظة معينة','#dff6ef',11)}`},
 {cap:'٣) العجلة: تغيّر السرعة في وحدة الزمن (a = Δv / t).',
-svg:`${AR(70,240,180,240,'#9be7c4',4)}${AR(200,240,360,240,'#ffd23f',6)}
+svg:`${AR(70,240,180,240,'#51cd94',4)}${AR(200,240,360,240,'#ffd23f',6)}
 ${L(240,206,'a = Δv / t','#ffd23f',16)}
-${L(120,282,'سرعة أقل','#9be7c4',12)}${L(300,282,'سرعة أعلى','#ffd23f',12)}`},
+${L(120,282,'سرعة أقل','#51cd94',12)}${L(300,282,'سرعة أعلى','#ffd23f',12)}`},
 {cap:'٤) منحنى السرعة-الزمن: الميل = العجلة، والمساحة = الإزاحة.',
-svg:`<path d="M90,280 V70 M90,280 H410" stroke="#9be7c4" stroke-width="2.5"/>
+svg:`<path d="M90,280 V70 M90,280 H410" stroke="#51cd94" stroke-width="2.5"/>
 <path d="M90,250 L380,100" stroke="#ffd23f" stroke-width="4"/>
 <path d="M90,250 L380,250 L380,100 Z" fill="rgba(255,210,63,.12)"/>
-${L(60,60,'v','#9be7c4',14)}${L(420,296,'t','#9be7c4',14)}
+${L(60,60,'v','#51cd94',14)}${L(420,296,'t','#51cd94',14)}
 ${L(240,200,'الميل = العجلة','#ffd23f',13)}`},
 {cap:'٥) معادلات الحركة: v = v₀ + at و d = v₀t + ½at².',
 svg:`${BOX(60,90,360,80,'rgba(155,231,196,.3)','rgba(155,231,196,.06)')}
-${L(240,126,'v = v₀ + a t','#9be7c4',18)}
+${L(240,126,'v = v₀ + a t','#51cd94',18)}
 ${L(240,156,'d = v₀ t + ½ a t²','#ffd23f',18)}
 ${L(240,222,'بتنطبق على العجلة الثابتة','#dff6ef',12)}`}
 ]});
 A.push({id:'waves',stage:'s',subj:'phys',name:'الموجات والصوت',mode:'add',steps:[
 {cap:'١) الموجة: انتقال طاقة من غير انتقال مادة.',
-svg:`<path d="M40,180 q40,-70 80,0 q40,70 80,0 q40,-70 80,0 q40,70 80,0" stroke="#9be7c4" stroke-width="4" fill="none"/>
+svg:`<path d="M40,180 q40,-70 80,0 q40,70 80,0 q40,-70 80,0 q40,70 80,0" stroke="#51cd94" stroke-width="4" fill="none"/>
 ${AR(60,240,380,240,'#ffd23f',3)}${L(240,272,'اتجاه انتشار الموجة','#ffd23f',13)}`},
 {cap:'٢) الطول الموجي والتردد: λ المسافة بين قمتين، f عدد الموجات في الثانية.',
-svg:`<path d="M60,180 q40,-70 80,0 q40,70 80,0 q40,-70 80,0" stroke="#9be7c4" stroke-width="4" fill="none"/>
+svg:`<path d="M60,180 q40,-70 80,0 q40,70 80,0 q40,-70 80,0" stroke="#51cd94" stroke-width="4" fill="none"/>
 <path d="M140,110 v-16 M220,110 v-16" stroke="#ffd23f" stroke-width="3"/>
 ${AR(140,96,220,96,'#ffd23f',2)}${L(180,74,'λ','#ffd23f',16)}
-${L(240,240,'f = 1 / T','#9be7c4',16)}`},
+${L(240,240,'f = 1 / T','#51cd94',16)}`},
 {cap:'٣) السعة: أقصى إزاحة عن وضع الاتزان — بتحدد شدة الصوت مثلًا.',
 svg:`<path d="M60,180 q40,-70 80,0 q40,70 80,0 q40,-70 80,0" stroke="rgba(155,231,196,.4)" stroke-width="3" fill="none"/>
 <path d="M60,180 q40,-40 80,0 q40,40 80,0 q40,-40 80,0" stroke="#ffd23f" stroke-width="4" fill="none"/>
 <path d="M240,110 v70" stroke="#ff6b35" stroke-width="2" stroke-dasharray="6 5"/>
 ${L(272,140,'السعة','#ffb08a',13)}`},
 {cap:'٤) الصوت موجة طولية: ضغط وتخلخل في الهوا، وسرعته ≈ ٣٤٠ م/ث.',
-svg:`<g stroke="#9be7c4" stroke-width="3">${[0,1,2,3,4,5,6,7,8,9].map(i=>`<line x1="${80+i*36}" y1="130" x2="${80+i*36}" y2="230" opacity="${i%2?0.25:0.9}"/>`).join('')}</g>
-${L(240,268,'ضغط وتخلخل','#9be7c4',13)}
+svg:`<g stroke="#51cd94" stroke-width="3">${[0,1,2,3,4,5,6,7,8,9].map(i=>`<line x1="${80+i*36}" y1="130" x2="${80+i*36}" y2="230" opacity="${i%2?0.25:0.9}"/>`).join('')}</g>
+${L(240,268,'ضغط وتخلخل','#51cd94',13)}
 ${L(240,300,'v ≈ ٣٤٠ م/ث في الهوا','#ffd23f',13)}`},
 {cap:'٥) الخلاصة: الموجات بتنقل الطاقة، والصوت محتاج وسط مادي.',
 svg:`<line x1="24" y1="316" x2="456" y2="316" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
@@ -5760,14 +5760,14 @@ ${L(280,140,'تنافر','#ff8f88',13)}${L(280,240,'تجاذب','#9adcf9',13)}`}
 svg:`<path d="M70,180 h340" stroke="#ffd23f" stroke-width="8" stroke-linecap="round"/>
 <circle cx="140" cy="180" r="7" fill="#0d3540"/><circle cx="200" cy="180" r="7" fill="#0d3540"/>
 <circle cx="260" cy="180" r="7" fill="#0d3540"/><circle cx="320" cy="180" r="7" fill="#0d3540"/>
-${AR(120,140,300,140,'#9be7c4',3)}${L(210,120,'اتجاه التيار','#9be7c4',13)}`},
+${AR(120,140,300,140,'#51cd94',3)}${L(210,120,'اتجاه التيار','#51cd94',13)}`},
 {cap:'٣) قانون أوم: V = I × R.',
 svg:`${BOX(90,110,300,90,'rgba(255,210,63,.4)','rgba(255,210,63,.07)')}
 ${L(240,168,'V = I × R','#ffd23f',24)}
 ${L(240,232,'جهد = تيار × مقاومة','#dff6ef',13)}`},
 {cap:'٤) التوالي والتوازي: التوالي مسار واحد، والتوازي مسارات متعددة.',
-svg:`<path d="M60,150 h120 v60 h-120 z" fill="none" stroke="#9be7c4" stroke-width="3"/>
-${L(120,120,'توالي','#9be7c4',14)}
+svg:`<path d="M60,150 h120 v60 h-120 z" fill="none" stroke="#51cd94" stroke-width="3"/>
+${L(120,120,'توالي','#51cd94',14)}
 <path d="M300,120 v40 h80 v-40 z" fill="none" stroke="#ffd23f" stroke-width="3"/>
 <path d="M300,220 v40 h80 v-40 z" fill="none" stroke="#ffd23f" stroke-width="3"/>
 ${L(340,110,'توازي','#ffd23f',14)}`},
@@ -5779,29 +5779,29 @@ A.push({id:'atom',stage:'s',subj:'phys',name:'الذرة والفيزياء ال
 {cap:'١) النواة: بروتونات موجبة ونيوترونات متعادلة في المركز.',
 svg:`<circle cx="240" cy="170" r="42" fill="rgba(255,107,53,.25)" stroke="#ff6b35" stroke-width="3"/>
 <circle cx="228" cy="160" r="13" fill="#ff6b35"/>${L(228,165,'+','#fff',12)}
-<circle cx="252" cy="160" r="13" fill="#9be7c4"/>
+<circle cx="252" cy="160" r="13" fill="#51cd94"/>
 <circle cx="240" cy="186" r="13" fill="#ff6b35"/>${L(240,191,'+','#fff',12)}
 ${L(240,236,'نواة','#ffb08a',13)}`},
 {cap:'٢) الإلكترونات: بتلف حوالين النواة في مستويات طاقة.',
 svg:`<circle cx="240" cy="170" r="42" fill="rgba(255,107,53,.2)" stroke="#ff6b35" stroke-width="2.5"/>
-<circle cx="240" cy="170" r="82" fill="none" stroke="#9be7c4" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="240" cy="170" r="82" fill="none" stroke="#51cd94" stroke-width="2" stroke-dasharray="7 6"/>
 <circle cx="240" cy="170" r="120" fill="none" stroke="rgba(155,231,196,.45)" stroke-width="2" stroke-dasharray="7 6"/>
 <circle cx="322" cy="170" r="9" fill="#4fc3f7"/>${L(322,175,'−','#fff',11)}
 <circle cx="120" cy="170" r="9" fill="#4fc3f7"/>${L(120,175,'−','#fff',11)}`},
 {cap:'٣) العدد الذري: عدد البروتونات هو اللي بيحدد العنصر.',
 svg:`${BOX(70,100,340,90,'rgba(155,231,196,.3)','rgba(155,231,196,.06)')}
-${L(240,142,'العدد الذري = عدد البروتونات','#9be7c4',15)}
+${L(240,142,'العدد الذري = عدد البروتونات','#51cd94',15)}
 ${L(240,172,'وبيحدد مكان العنصر في الجدول','#dff6ef',12)}
 ${L(240,232,'مثال: الهيدروجين ١ — الكربون ٦','#ffd23f',13)}`},
 {cap:'٤) النظائر: نفس العنصر بعدد نيوترونات مختلف.',
 svg:`<circle cx="140" cy="160" r="34" fill="rgba(255,107,53,.2)" stroke="#ff6b35" stroke-width="2.5"/>
-<circle cx="132" cy="154" r="10" fill="#ff6b35"/><circle cx="150" cy="154" r="10" fill="#9be7c4"/>
+<circle cx="132" cy="154" r="10" fill="#ff6b35"/><circle cx="150" cy="154" r="10" fill="#51cd94"/>
 <circle cx="140" cy="176" r="10" fill="#ff6b35"/>
 ${L(140,222,'C-12','#ffb08a',13)}
 <circle cx="330" cy="160" r="34" fill="rgba(255,107,53,.2)" stroke="#ff6b35" stroke-width="2.5"/>
-<circle cx="322" cy="150" r="10" fill="#ff6b35"/><circle cx="340" cy="150" r="10" fill="#9be7c4"/>
-<circle cx="330" cy="172" r="10" fill="#ff6b35"/><circle cx="318" cy="176" r="10" fill="#9be7c4"/>
-<circle cx="342" cy="176" r="10" fill="#9be7c4"/>
+<circle cx="322" cy="150" r="10" fill="#ff6b35"/><circle cx="340" cy="150" r="10" fill="#51cd94"/>
+<circle cx="330" cy="172" r="10" fill="#ff6b35"/><circle cx="318" cy="176" r="10" fill="#51cd94"/>
+<circle cx="342" cy="176" r="10" fill="#51cd94"/>
 ${L(330,222,'C-14','#ffb08a',13)}`},
 {cap:'٥) الخلاصة: البروتونات تحدد العنصر، والنيوترونات تحدد النظير.',
 svg:`<line x1="24" y1="300" x2="456" y2="300" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
@@ -5814,34 +5814,34 @@ svg:`<ellipse cx="240" cy="176" rx="24" ry="46" fill="rgba(255,107,53,.35)" stro
 <ellipse cx="240" cy="176" rx="24" ry="46" fill="rgba(255,107,53,.35)" stroke="#ff6b35" stroke-width="2.5" transform="rotate(-38 240 176)"/>
 <ellipse cx="240" cy="176" rx="24" ry="46" fill="rgba(255,107,53,.35)" stroke="#ff6b35" stroke-width="2.5" transform="rotate(74 240 176)"/>
 <ellipse cx="240" cy="176" rx="24" ry="46" fill="rgba(255,107,53,.35)" stroke="#ff6b35" stroke-width="2.5" transform="rotate(-74 240 176)"/>
-<ellipse cx="200" cy="228" rx="26" ry="11" fill="rgba(155,231,196,.45)" stroke="#9be7c4" stroke-width="2" transform="rotate(-22 200 228)"/>
-<ellipse cx="280" cy="228" rx="26" ry="11" fill="rgba(155,231,196,.45)" stroke="#9be7c4" stroke-width="2" transform="rotate(22 280 228)"/>
+<ellipse cx="200" cy="228" rx="26" ry="11" fill="rgba(155,231,196,.45)" stroke="#51cd94" stroke-width="2" transform="rotate(-22 200 228)"/>
+<ellipse cx="280" cy="228" rx="26" ry="11" fill="rgba(155,231,196,.45)" stroke="#51cd94" stroke-width="2" transform="rotate(22 280 228)"/>
 ${L(378,146,'تويج','#ffb08a',16)}${AR(342,152,292,166,'#ffb08a',2.5)}
-${L(104,300,'سبلات','#9be7c4',15)}${AR(142,294,190,236,'#9be7c4',2.5)}`},
+${L(104,300,'سبلات','#51cd94',15)}${AR(142,294,190,236,'#51cd94',2.5)}`},
 {cap:'٢) المدقة: الميسم بيستقبل اللقاح، والقلم بيوصله للمبيض اللي جواه البويضات.',
 svg:`<path d="M240,236 v-118" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/>
 <ellipse cx="240" cy="112" rx="15" ry="8" fill="#ff6b35"/>
-<ellipse cx="240" cy="240" rx="30" ry="22" fill="rgba(155,231,196,.3)" stroke="#9be7c4" stroke-width="3"/>
+<ellipse cx="240" cy="240" rx="30" ry="22" fill="rgba(155,231,196,.3)" stroke="#51cd94" stroke-width="3"/>
 <circle cx="230" cy="242" r="5" fill="#ffd23f"/><circle cx="240" cy="246" r="5" fill="#ffd23f"/><circle cx="250" cy="242" r="5" fill="#ffd23f"/>
 ${L(104,108,'ميسم','#ffb08a',16)}${AR(142,112,222,112,'#ffb08a',2.5)}
 ${L(104,172,'قلم','#ffd23f',16)}${AR(136,176,234,164,'#ffd23f',2.5)}
-${L(104,252,'مبيض','#9be7c4',16)}${AR(142,252,208,244,'#9be7c4',2.5)}
+${L(104,252,'مبيض','#51cd94',16)}${AR(142,252,208,244,'#51cd94',2.5)}
 ${L(376,252,'بويضات','#ffd23f',15)}${AR(336,250,256,246,'#ffd23f',2.5)}`},
 {cap:'٣) السداة: الخيط شايل المتك، والمتك هو اللي بيعمل حبوب اللقاح.',
-svg:`<path d="M240,232 q30,-60 62,-104" stroke="#9be7c4" stroke-width="5" fill="none" stroke-linecap="round"/>
+svg:`<path d="M240,232 q30,-60 62,-104" stroke="#51cd94" stroke-width="5" fill="none" stroke-linecap="round"/>
 <ellipse cx="306" cy="122" rx="18" ry="11" fill="#ffd23f" transform="rotate(-28 306 122)"/>
 <circle cx="296" cy="114" r="3.5" fill="#ff6b35"/><circle cx="306" cy="120" r="3.5" fill="#ff6b35"/><circle cx="316" cy="126" r="3.5" fill="#ff6b35"/>
 ${L(390,96,'متك','#ffd23f',16)}${AR(358,102,320,116,'#ffd23f',2.5)}
-${L(398,212,'خيط','#9be7c4',15)}${AR(370,208,306,184,'#9be7c4',2.5)}`},
+${L(398,212,'خيط','#51cd94',15)}${AR(370,208,306,184,'#51cd94',2.5)}`},
 {cap:'٤) التلقيح: حبوب اللقاح بتنتقل من المتك للميسم (بالحشرات أو الهوا).',
 svg:`<path d="M300,110 q-26,-40 -56,-2" stroke="#ff6b35" stroke-width="3" fill="none" stroke-dasharray="7 6"/>
 <circle cx="272" cy="86" r="4" fill="#ffd23f"/><circle cx="256" cy="94" r="4" fill="#ffd23f"/><circle cx="248" cy="104" r="4" fill="#ffd23f"/>
 ${L(340,62,'تلقيح','#ff6b35',17)}`},
 {cap:'٥) الإخصاب: أنبوبة اللقاح بتوصل للمبيض، والبويضة بتتحول بذرة والمبيض ثمرة.',
 svg:`<path d="M240,120 v116" stroke="#ff6b35" stroke-width="3.5" fill="none" stroke-dasharray="8 6"/>
-<circle cx="240" cy="246" r="8" fill="#4caf50" stroke="#9be7c4" stroke-width="2"/>
+<circle cx="240" cy="246" r="8" fill="#4caf50" stroke="#51cd94" stroke-width="2"/>
 ${L(374,164,'أنبوبة اللقاح','#ff6b35',12)}${AR(334,160,250,146,'#ff6b35',2.5)}
-${L(384,300,'بذرة','#9be7c4',16)}${AR(344,296,250,250,'#9be7c4',2.5)}
+${L(384,300,'بذرة','#51cd94',16)}${AR(344,296,250,250,'#51cd94',2.5)}
 <path d="M240,262 v78" stroke="#4caf50" stroke-width="9" stroke-linecap="round"/>
 <ellipse cx="196" cy="306" rx="30" ry="12" fill="rgba(76,175,80,.5)" stroke="#4caf50" stroke-width="2" transform="rotate(-22 196 306)"/>
 ${L(240,352,'زهرة ← تلقيح ← إخصاب ← بذرة','#ffd23f',13)}`}
@@ -5858,9 +5858,9 @@ svg:`<path d="M16,164 C48,164 68,168 88,172" stroke="#ff6b35" stroke-width="7" f
 ${L(52,148,'شريان','#ff6b35',14)}
 ${L(52,230,'وريد','#4fc3f7',14)}`},
 {cap:'٣) الحالبان: أنبوبة من كل كلية بتنقل البول ناحية المثانة.',
-svg:`<path d="M182,208 C196,244 208,262 216,278" stroke="#9be7c4" stroke-width="8" fill="none" stroke-linecap="round"/>
-<path d="M298,208 C284,244 272,262 264,278" stroke="#9be7c4" stroke-width="8" fill="none" stroke-linecap="round"/>
-${L(240,254,'حالبان','#9be7c4',16)}`},
+svg:`<path d="M182,208 C196,244 208,262 216,278" stroke="#51cd94" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M298,208 C284,244 272,262 264,278" stroke="#51cd94" stroke-width="8" fill="none" stroke-linecap="round"/>
+${L(240,254,'حالبان','#51cd94',16)}`},
 {cap:'٤) المثانة بتخزن البول، والإحليل هو المخرج اللي البول بيطلع منه.',
 svg:`<ellipse cx="240" cy="302" rx="52" ry="34" fill="rgba(255,210,63,.22)" stroke="#ffd23f" stroke-width="3"/>
 <path d="M240,336 v20" stroke="#ffd23f" stroke-width="8" stroke-linecap="round"/>
@@ -5886,9 +5886,9 @@ svg:`<rect x="104" y="158" width="266" height="24" rx="4" fill="#c9b8a8" stroke=
 ${L(240,236,'مسمار حديد','#e6d8cb',16)}${AR(240,228,240,186,'#e6d8cb',2.5)}`},
 {cap:'٤) النتيجة مغناطيس كهربائي: قطب شمالي وقطب جنوبي، ومجال حواليه.',
 svg:`${L(74,146,'N','#ff6b35',26)}${L(432,146,'S','#4fc3f7',26)}
-<path d="M96,150 q144,-74 320,0" stroke="#9be7c4" stroke-width="3" fill="none"/>
-<path d="M96,190 q144,74 320,0" stroke="#9be7c4" stroke-width="3" fill="none"/>
-${L(240,96,'مجال مغناطيسي','#9be7c4',15)}`},
+<path d="M96,150 q144,-74 320,0" stroke="#51cd94" stroke-width="3" fill="none"/>
+<path d="M96,190 q144,74 320,0" stroke="#51cd94" stroke-width="3" fill="none"/>
+${L(240,96,'مجال مغناطيسي','#51cd94',15)}`},
 {cap:'٥) لو عكسنا اتجاه التيار، الأقطاب بتتبدل — ولو قطعناه المجال بيختفي.',
 svg:`<rect x="150" y="286" width="96" height="34" rx="6" fill="rgba(255,210,63,.16)" stroke="#ffd23f" stroke-width="2.5"/>
 <line x1="182" y1="286" x2="182" y2="320" stroke="#ffd23f" stroke-width="2.5"/>
@@ -6458,7 +6458,7 @@ x.restore();
 },
 flask(x,cx,cy,s){
 P(x,[[cx-s*0.3,cy-s*1.1],[cx+s*0.3,cy-s*1.1],[cx+s*0.3,cy-s*0.45],[cx+s*1.0,cy+s*0.85],[cx-s*1.0,cy+s*0.85],[cx-s*0.3,cy-s*0.45]]); pen(x,'#e8f7ff');
-x.save(); x.beginPath(); x.moveTo(cx-s*0.72,cy+s*0.4); x.lineTo(cx+s*0.72,cy+s*0.4); x.lineTo(cx+s*1.0,cy+s*0.85); x.lineTo(cx-s*1.0,cy+s*0.85); x.closePath(); x.fillStyle='#7ed6a5'; x.fill(); x.restore();
+x.save(); x.beginPath(); x.moveTo(cx-s*0.72,cy+s*0.4); x.lineTo(cx+s*0.72,cy+s*0.4); x.lineTo(cx+s*1.0,cy+s*0.85); x.lineTo(cx-s*1.0,cy+s*0.85); x.closePath(); x.fillStyle='#55c988'; x.fill(); x.restore();
 x.beginPath(); x.arc(cx-s*0.28,cy+s*0.62,s*0.1,0,7); x.fillStyle='rgba(255,255,255,.85)'; x.fill();
 x.beginPath(); x.arc(cx+s*0.22,cy+s*0.7,s*0.07,0,7); x.fill();
 rr(x,cx-s*0.42,cy-s*1.28,s*0.84,s*0.22,s*0.08); pen(x,'#cfd8dc');
@@ -7364,7 +7364,7 @@ if(bar.dataset.sig!==sig){
 bar.dataset.sig=sig;
 bar.innerHTML=list.map(function(x){
 const on=x[0]==='pin'?(o.pin===false?'':' on'):((x[0]==='hide'&&o.off)?' on':((x[0]==='answer'&&o.answer)?' on':''));
-return '<button data-k="'+x[0]+'" class="eb'+on+'" title="'+x[1]+'" style="height:26px;min-width:30px;border:0;border-radius:8px;background:rgba(155,231,196,.12);color:#9be7c4;font:800 10.5px system-ui,Tahoma;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;padding:0 7px'+(x[0]==='del'?';background:rgba(255,107,53,.18);color:#ff9d7a':'')+'">'+
+return '<button data-k="'+x[0]+'" class="eb'+on+'" title="'+x[1]+'" style="height:26px;min-width:30px;border:0;border-radius:8px;background:rgba(155,231,196,.12);color:#51cd94;font:800 10.5px system-ui,Tahoma;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;padding:0 7px'+(x[0]==='del'?';background:rgba(255,107,53,.18);color:#ff9d7a':'')+'">'+
 (x[2]||'')+'<span>'+x[1]+'</span></button>';
 }).join('');
 }
@@ -7459,7 +7459,7 @@ const fv=(it.cam.fov||38)*Math.PI/180; const maxd=Math.max(sz.x,sz.y,0.6);
 it.fitDist=(maxd/2)/Math.tan(fv/2)*1.02; it.rot.dist=it.fitDist; }catch(e){}
 draw3(it);
 draw3(it);
-},undefined,function(){ el.innerHTML='<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#9be7c4;font:800 11px system-ui,Tahoma;background:rgba(8,34,42,.5)">المجسم مش موجود</div>'; });
+},undefined,function(){ el.innerHTML='<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#51cd94;font:800 11px system-ui,Tahoma;background:rgba(8,34,42,.5)">المجسم مش موجود</div>'; });
 it.cam=cam; it.renderer=r; it.scene=sc;
 }).catch(function(e){ el.innerHTML='<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#ff9d7a;font:800 11px system-ui,Tahoma">مش قادر أحمّل العارض</div>'; console.warn('m3d',e&&e.message); });
 el.addEventListener('pointerdown',function(ev){
@@ -7808,7 +7808,7 @@ if(document.getElementById('wsRow')) return;
 const row=document.createElement('div'); row.id='wsRow';
 row.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px';
 const t=document.createElement('div');
-t.style.cssText='flex:1 0 100%;font:800 12px system-ui,Tahoma;color:#9be7c4';
+t.style.cssText='flex:1 0 100%;font:800 12px system-ui,Tahoma;color:#51cd94';
 t.textContent='ورقة عمل للطلبة — PDF';
 row.appendChild(t);
 [ws1,ws2,sh].forEach(function(b){ if(b){ b.style.flex='1 1 46%'; row.appendChild(b); } });
@@ -7883,7 +7883,7 @@ const stage=gi<3?0:(gi<6?1:2);
 const tint=['rgba(155,231,196,.55)','rgba(255,210,63,.55)','rgba(168,203,214,.55)'][stage];
 const b=el('button',null,g[1]);
 b.dataset.grade=g[0];
-b.style.cssText='width:100%;text-align:center;border:1.5px solid '+tint+';background:'+(g[0]===grade?'#9be7c4':'rgba(255,255,255,.05)')+';color:'+(g[0]===grade?'#08222a':'#cfe0e2')+';border-radius:999px;padding:7px 12px;font:'+(g[0]===grade?'900':'800')+' 12px system-ui,Tahoma;cursor:pointer'+(g[0]===grade?';box-shadow:0 0 0 2px rgba(155,231,196,.45)':'');
+b.style.cssText='width:100%;text-align:center;border:1.5px solid '+tint+';background:'+(g[0]===grade?'#51cd94':'rgba(255,255,255,.05)')+';color:'+(g[0]===grade?'#08222a':'#cfe0e2')+';border-radius:999px;padding:7px 12px;font:'+(g[0]===grade?'900':'800')+' 12px system-ui,Tahoma;cursor:pointer'+(g[0]===grade?';box-shadow:0 0 0 2px rgba(155,231,196,.45)':'');
 b.onclick=function(){ grade=g[0]; subject=''; render(); };
 
 gwrap.appendChild(b);
@@ -7915,18 +7915,18 @@ const name=el('div',null,it.title||'—');
 name.style.cssText='flex:1;font:800 12.5px system-ui,Tahoma;color:#eaf7f4;line-height:1.5';
 const pg=el('div');
 pg.innerHTML=pgHtml(it.page,it.page_pdf);
-pg.style.cssText='font:800 11px system-ui,Tahoma;color:#9be7c4;min-width:22px;text-align:center;white-space:nowrap';
+pg.style.cssText='font:800 11px system-ui,Tahoma;color:#51cd94;min-width:22px;text-align:center;white-space:nowrap';
 top.appendChild(name); top.appendChild(pg);
 row.appendChild(top);
 const acts=el('div'); acts.style.cssText='display:flex;gap:6px;margin-top:6px;flex-wrap:wrap';
 if(it.page_pdf){
 const op=el('button',null,'افتحي الصفحة');
-op.style.cssText='border:1px solid rgba(155,231,196,.5);background:transparent;color:#9be7c4;border-radius:8px;padding:5px 9px;font:800 11px system-ui,Tahoma;cursor:pointer';
+op.style.cssText='border:1px solid rgba(155,231,196,.5);background:transparent;color:#51cd94;border-radius:8px;padding:5px 9px;font:800 11px system-ui,Tahoma;cursor:pointer';
 op.onclick=function(ev){ ev.stopPropagation(); openBookAt(book,it); };
 acts.appendChild(op);
 }
 const put=el('button',null,'حطي عنوان الدرس');
-put.style.cssText='border:0;background:#9be7c4;color:#08222a;border-radius:8px;padding:5px 9px;font:800 11px system-ui,Tahoma;cursor:pointer';
+put.style.cssText='border:0;background:#51cd94;color:#08222a;border-radius:8px;padding:5px 9px;font:800 11px system-ui,Tahoma;cursor:pointer';
 put.onclick=function(ev){
 ev.stopPropagation();
 const line=String(it.title||'').replace(/\s+/g,' ').trim();
@@ -7950,7 +7950,7 @@ const B=(window.BOARD&&window.BOARD.state)||null;
 const P=B?B.pages[B.cur]:null;
 const put=function(txt,px,py,sz,col){ const o={type:'text',text:txt,x:px,y:py,size:sz,color:col}; if(P) P.objects.push(o); return o; };
 put(line,ox,oy,size,'#F2F6F5');
-if(sub) put(sub,ox,Math.round(oy+size*1.55),ssize,'#9be7c4');
+if(sub) put(sub,ox,Math.round(oy+size*1.55),ssize,'#51cd94');
 if(window.BOARD&&window.BOARD.render) window.BOARD.render();
 try{ pushHistory(); }catch(e2){}
 try{ const sp=document.getElementById('splash'); if(sp&&sp.offsetParent!==null){ const sb=document.getElementById('spStart'); if(sb) sb.click(); } }catch(e3){}
@@ -7969,9 +7969,9 @@ secs.forEach(function(s){
 const sr=el('div'); sr.style.cssText='display:flex;gap:8px;align-items:center;padding:3px 0';
 const sn=el('div',null,s.title||'—'); sn.style.cssText='flex:1;font:700 11.5px system-ui,Tahoma;color:#cfe0e2';
 const sp=el('div'); sp.innerHTML=pgHtml(s.page,s.page_pdf);
-sp.style.cssText='font:800 10.5px system-ui,Tahoma;color:#9be7c4;white-space:nowrap';
+sp.style.cssText='font:800 10.5px system-ui,Tahoma;color:#51cd94;white-space:nowrap';
 sr.appendChild(sn); sr.appendChild(sp);
-if(s.page_pdf){ const o2=el('button',null,'افتحي'); o2.style.cssText='border:1px solid rgba(155,231,196,.4);background:transparent;color:#9be7c4;border-radius:7px;padding:3px 7px;font:800 10px system-ui,Tahoma;cursor:pointer';
+if(s.page_pdf){ const o2=el('button',null,'افتحي'); o2.style.cssText='border:1px solid rgba(155,231,196,.4);background:transparent;color:#51cd94;border-radius:7px;padding:3px 7px;font:800 10px system-ui,Tahoma;cursor:pointer';
 o2.onclick=function(ev){ ev.stopPropagation(); openBookAt(book,s); }; sr.appendChild(o2); }
 box.appendChild(sr);
 });
