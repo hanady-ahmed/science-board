@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.SB_VER='sb-v47'; window.SB_VERSION='sb-v47';
+window.SB_VER='sb-v49'; window.SB_VERSION='sb-v49';
 try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
@@ -1867,10 +1867,10 @@ header.top .hbtn{width:36px}
     <div class="chead"><b>إعدادات قراءة الكتابة</b><button class="x" id="setClose">&#10005;</button></div>
     <div class="tbody">
       <div class="lbl">إعدادات متقدمة (مش مطلوبة للاستخدام العادي)</div>
-      <input class="inp" id="keyInput" type="password" dir="ltr" placeholder="اختياري — سيبه فاضي" autocomplete="off">
-      <div class="hint" style="margin:6px 0 9px;color:#9fb7bd;font-weight:800">الصقي المفتاح، وبعدين اضغطي «حفظ المفتاح».</div>
+      <input class="inp" id="keyInput" type="password" dir="ltr" autocomplete="off" style="display:none">
+      <div class="hint" style="margin:6px 0 9px;color:#9be7c4;font-weight:800">مش مطلوب — الذكاء بيمشي على السيرفر. مفيش أي مفتاح بيتخزن على الجهاز.</div>
       <div class="btnrow" style="margin-top:0">
-        <button class="btn go" id="keySave" style="flex:1;font-size:15px;padding:12px 14px">حفظ المفتاح</button>
+        <button class="btn go" id="keySave" style="display:none">حفظ المفتاح</button>
       </div>
       <div class="btnrow" style="margin-top:8px">
         <button class="btn" id="keyTest">جرّب المفتاح</button>
@@ -2229,6 +2229,8 @@ window.__fT=setTimeout(function(){ window.__fExp=false; try{ floatPaint(); }catc
 try{ floatPaint(); }catch(e){}
 }
 function floatPaint(){
+const __bar=floatBar();
+try{ const __dr=document.getElementById('drawer'); if(__bar) __bar.style.display=(__dr&&!__dr.classList.contains('hidden'))?'none':''; }catch(e){}
 const exp=!!window.__fExp;
 let spotOn=false; try{ spotOn=!!(window.SB_SPOT&&window.SB_SPOT.isOn&&window.SB_SPOT.isOn()); }catch(e){}
 const rows=[['lockBtn','قفل',panLocked()],['spotBtn','تركيز',spotOn]];
@@ -2256,7 +2258,9 @@ lockPaint(); render();
 toast(p.panLock?'الحركة اتقفلت — الصفحة ثابتة':'الحركة اتفتحت');
 }
 window.SB_FLOAT={paint:floatPaint,touch:floatTouch};
-try{ floatBtn('spotBtn','spot'); floatBtn('lockBtn','lock'); window.__fExp=true; floatPaint(); }catch(e){}
+try{ floatBtn('spotBtn','spot'); floatBtn('lockBtn','lock'); window.__fExp=true; floatPaint();
+try{ const __d=document.getElementById('drawer'); if(__d&&window.MutationObserver){ new MutationObserver(function(){ try{ floatPaint(); }catch(e){} }).observe(__d,{attributes:true,attributeFilter:['class','style']}); } }catch(e){}
+}catch(e){}
 setTimeout(function(){ try{ window.__fExp=false; floatPaint(); }catch(e){} },3500);
 function setView(z,tx,ty){
 state.view.z=Math.min(6,Math.max(.3,z));
