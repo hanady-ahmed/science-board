@@ -910,11 +910,61 @@ panel.innerHTML=
 '<button data-ai="term" class="cm-ai"><b>فسّري المصطلح اللي مختار على السبورة</b></button>'+
 '<button data-ai="sections" class="cm-ai"><b>قسّمي محتوى السبورة لأقسام</b></button>'+
 '<div class="cm-note">بيكتب ويحوّل بس — مش بيجيب صور ولا فيديو ولا بيدوّر في النت. ده بتطلبه من برّه.</div>'+
+'<div class="cm-h cm-ai-h">اكتبي أمرك بنفسك</div>'+
+'<div class="cm-free"><textarea id="cmFree" rows="2" dir="auto" aria-label="أمرك للسبورة"></textarea><button type="button" id="cmGo">نفّذي</button></div>'+
+'<div id="cmFreeMsg" class="cm-fmsg"></div>'+
+'<div id="cmHist" class="cm-hist"></div>'+
 '<div class="cm-h">كمان</div>'+
 '<button data-ai="hand" class="cm-ai"><b>حوّلي الخط اليدوي لنص</b><span>صورة السبورة ← نص مطبوع</span></button>'+
 '<button data-ai="chart" class="cm-ai"><b>رسم بياني من أرقام السبورة</b><span>يقرا الأرقام ويعمل رسم</span></button>'+
 '<button data-ai="lesson" class="cm-ai"><b>ابدئي الحصة بالكامل</b><span>عنوان + هدف + أسئلة بداية</span></button>';
 document.body.appendChild(panel);
+(function(){
+const HKEY='sb_free_hist';
+function hGet(){ try{ const a=JSON.parse(localStorage.getItem(HKEY)||'[]'); return Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()).slice(0,3):[]; }catch(e){ return []; } }
+function hDraw(){
+const box=document.getElementById('cmHist'); if(!box) return;
+const a=hGet();
+box.innerHTML=a.length?a.map((s,i)=>'<button type="button" data-h="'+i+'">'+String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</button>').join(''):'';
+}
+function hPush(s){ const a=hGet().filter(x=>x!==s); a.unshift(s); try{ localStorage.setItem(HKEY,JSON.stringify(a.slice(0,3))); }catch(e){} hDraw(); }
+function fMsg(t,kind){
+const m=document.getElementById('cmFreeMsg'); if(!m) return;
+if(!t){ m.textContent=''; m.style.display='none'; return; }
+m.textContent=t; m.style.display='block';
+m.style.color=kind==='err'?'#ff6b35':(kind==='ok'?'#9be7c4':'#ffd23f');
+}
+function fRun(cmd){
+const ta=document.getElementById('cmFree'), go=document.getElementById('cmGo');
+const txt=String(cmd!=null?cmd:(ta?ta.value:'')).trim();
+if(!txt){ fMsg('اكتبي الأمر الأول.'); return; }
+if(ta) ta.value='';
+hPush(txt);
+if(!window.SB_AI||!window.SB_AI.free){ fMsg('الذكاء الاصطناعي لسه بيتحمّل — جرّبي تاني.','err'); return; }
+if(go){ go.disabled=true; go.textContent='بفكر…'; }
+fMsg('بفكر…');
+Promise.resolve().then(()=>window.SB_AI.free(txt)).then(function(r){
+fMsg((r&&r.note)||'تم.','ok');
+},function(e){
+const code=e&&e.code;
+if(code==='ask') fMsg(String((e&&e.q)||'تقصدي إيه بالظبط؟'),'warn');
+else if(code==='emptycmd') fMsg('اكتبي الأمر الأول.','warn');
+else fMsg((window.SB_AI&&window.SB_AI.msg)?window.SB_AI.msg(code):'حصلت مشكلة — جرّبي تاني.','err');
+}).then(function(){ if(go){ go.disabled=false; go.textContent='نفّذي'; } });
+}
+const go=document.getElementById('cmGo'), ta=document.getElementById('cmFree'), hb=document.getElementById('cmHist');
+if(go) go.addEventListener('click',function(ev){ ev.preventDefault(); ev.stopPropagation(); fRun(); });
+if(ta){
+ta.addEventListener('keydown',function(ev){ if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ ev.preventDefault(); fRun(); } });
+ta.addEventListener('click',function(ev){ ev.stopPropagation(); });
+}
+if(hb) hb.addEventListener('click',function(ev){
+const b=ev.target.closest('[data-h]'); if(!b) return;
+ev.preventDefault(); ev.stopPropagation();
+const a=hGet(); const s=a[Number(b.getAttribute('data-h'))]; if(s) fRun(s);
+});
+hDraw();
+})();
 panel.addEventListener('click',ev=>{
 const fx=ev.target.closest('[data-fx]');
 if(fx){ ev.preventDefault(); close(); if(window.SB_FX) window.SB_FX.play(fx.getAttribute('data-fx')); else toast('المؤثرات لسه بتتحمّل — جرّبي تاني'); return; }
@@ -1660,6 +1710,60 @@ setTimeout(()=>placeText(String(j.text||'').trim()),400);
 toast('بداية الحصة اتجهزت');
 }
 };
+const FREE_SYS='انت مساعدة سبورة علوم لمدرّسة مصرية. حوّلي أمر المدرّسة لـJSON فقط، من غير أي كلام حواليه. الأشكال المسموحة:\n'+
+'{"act":"text","text":"النص","color":"#9be7c4"} لكتابة نص على السبورة\n'+
+'{"act":"table","title":"...","headers":["..",".."],"rows":[["..",".."]]} لجدول\n'+
+'{"act":"chart","title":"...","kind":"bar","items":[{"label":"..","value":12}]} لرسم بياني\n'+
+'{"act":"divide","parts":2} لتقسيم السبورة (٢ أو ٤)\n'+
+'{"act":"arrange"} لترتيب العناصر\n'+
+'{"act":"lock"} لقفل أو فتح الكتابة\n'+
+'{"act":"lesson","minutes":10} لبدء حصة\n'+
+'{"act":"fx","name":"clap|fire|hearts|angry|stars|alert"} لمؤثر\n'+
+'{"act":"ask","q":"سؤال قصير"} لو الأمر مش واضح\n'+
+'لو الأمر مش واضح أو ناقص معلومة مهمة، ارجّعي {"act":"ask","q":"..."} بسؤال واحد قصير بالعربي. متخمنيش أبدًا.\n'+
+'ممنوع أي كلام بره الـJSON.';
+function freeAct(d){
+const act=String((d&&d.act)||'');
+if(act==='ask') throw {code:'ask', q:String(d.q||'تقصدي إيه بالظبط؟')};
+if(act==='text'){
+const t=String(d.text||'').trim();
+if(!t) throw {code:'ask', q:'اكتبيلي النص اللي عايزاه على السبورة.'};
+let col='#eaf7f4'; if(/^#[0-9a-f]{6}$/i.test(String(d.color||''))) col=String(d.color);
+placeText(t,{color:col}); return 'اتكتب على السبورة';
+}
+if(act==='table'){
+const hd=(d.headers||[]).map(x=>String(x==null?'':x)).filter(x=>x.trim());
+if(hd.length<2) throw {code:'ask', q:'الجدول عن إيه بالظبط؟ اكتبيلي الموضوع أو الأعمدة.'};
+const rows=(d.rows||[]).map(r=>(Array.isArray(r)?r:[]).map(x=>String(x==null?'':x)));
+makeTableFrom(hd.slice(0,5),rows.slice(0,7),String(d.title||'').slice(0,40)); return 'الجدول اتحط على السبورة';
+}
+if(act==='chart'){
+const items=(d.items||[]).filter(x=>x&&typeof x.value!=='undefined'&&String(x.label==null?'':x.label).trim())
+.map(x=>({label:String(x.label).slice(0,24),value:Number(x.value)||0}));
+if(!items.length) throw {code:'ask', q:'الرسم البياني من أنهي أرقام؟'};
+makeChart(items.slice(0,8),String(d.title||'').slice(0,40),d.kind==='pie'?'pie':'bar'); return 'الرسم البياني اتحط على السبورة';
+}
+if(act==='divide'){ const n=Number(d.parts)===4?4:2; if(window.SB_CMDS) window.SB_CMDS.divide(n); return 'السبورة اتقسمت'; }
+if(act==='arrange'){ if(window.SB_CMDS) window.SB_CMDS.arrange(); return 'المحتوى اترتب'; }
+if(act==='lock'){ if(window.SB_CMDS) window.SB_CMDS.lock(); return 'الكتابة اتقفلت أو اتفتحت'; }
+if(act==='lesson'){ const m=Number(d.minutes)||10; if(window.SB_CMDS) window.SB_CMDS.startLesson(m); return 'الحصة بدأت ('+m+' د)'; }
+if(act==='fx'){
+const nm=String(d.name||'').toLowerCase();
+if(['clap','fire','hearts','angry','stars','alert'].indexOf(nm)>=0&&window.SB_FX){ window.SB_FX.play(nm); return 'المؤثر اشتغل'; }
+throw {code:'ask', q:'أنهي مؤثر بالظبط؟'};
+}
+throw {code:'ask', q:'مش عارفة أنفّذ الأمر ده. اكتبيه بطريقة تانية.'};
+}
+async function freeCmd(cmd){
+const q=String(cmd||'').trim();
+if(!q) throw {code:'emptycmd'};
+if(q.length<3) throw {code:'ask', q:'تقصدي إيه بالظبط؟'};
+const bt=boardText();
+const j=await ask('محتوى السبورة:\n'+(bt?bt.slice(0,1800):'(السبورة فاضية)')+'\n\nأمر المدرّسة: '+q,{body:{json:true,system:FREE_SYS,temp:0.2,max:600}});
+const d=parseJSON(j.text);
+if(!d) throw {code:'ask', q:'مش فهمت الأمر ده. اكتبيه بطريقة تانية.'};
+return {note:freeAct(d)||'تم.'};
+}
 function downscale(cv,maxW){
 try{
 const k=Math.min(1,maxW/cv.width);
@@ -1668,7 +1772,7 @@ const g=c.getContext('2d'); g.fillStyle='#08222a'; g.fillRect(0,0,c.width,c.heig
 return c.toDataURL('image/jpeg',0.72).split(',')[1];
 }catch(e){ return null; }
 }
-window.SB_AI={ready:ready,ask:ask,run:run,cmds:CMDS,boardText:boardText,last:()=>last,placeText:placeText};
+window.SB_AI={ready:ready,ask:ask,run:run,cmds:CMDS,boardText:boardText,last:()=>last,placeText:placeText,free:freeCmd,msg:msg};
 })();
 (function(){
 const $=s=>document.querySelector(s);

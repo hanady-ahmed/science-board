@@ -1281,6 +1281,18 @@ body[data-theme="light"] #findRes .fd-row{background:#f4f8fa;color:#0f172a}
 #cmdPanel .cm-fx{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:2px 0 6px}
 #cmdPanel .cm-fx button{align-items:center;text-align:center;padding:9px 3px;font:700 11.5px system-ui,Tahoma;white-space:nowrap;background:rgba(255,210,63,.10);border-color:rgba(255,210,63,.35);color:#ffd23f}
 #cmdPanel .cm-fx button:hover{background:#ffd23f;color:#08222a}
+#cmdPanel .cm-free{display:flex;gap:6px;align-items:stretch;margin:5px 0 2px}
+#cmdPanel .cm-free textarea{flex:1 1 auto;min-width:0;height:48px;resize:none;box-sizing:border-box;border-radius:9px;border:1px solid rgba(155,231,196,.4);background:rgba(0,0,0,.3);color:#eaf7f4;font:600 12.5px/1.5 system-ui,Tahoma;padding:6px 8px}
+#cmdPanel .cm-free textarea:focus{outline:none;border-color:#ffd23f}
+#cmdPanel .cm-free button#cmGo{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0 12px;border-radius:9px;background:#ffd23f;border:1px solid #ffd23f;color:#08222a;font:800 12.5px system-ui,Tahoma;cursor:pointer}
+#cmdPanel .cm-free button#cmGo:active{background:#ff6b35;border-color:#ff6b35;color:#08222a}
+#cmdPanel .cm-free button#cmGo[disabled]{opacity:.6}
+#cmdPanel .cm-fmsg{display:none;font:700 11.5px/1.6 system-ui,Tahoma;color:#ffd23f;background:rgba(0,0,0,.2);border-radius:8px;padding:5px 8px;margin:3px 0 0}
+#cmdPanel .cm-hist{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0}
+#cmdPanel .cm-hist button{display:block;max-width:100%;padding:5px 8px;border-radius:8px;background:rgba(155,231,196,.10);border:1px solid rgba(155,231,196,.32);color:#9be7c4;font:700 10.5px system-ui,Tahoma;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#cmdPanel .cm-hist button:hover{background:#9be7c4;color:#08222a}
+body[data-theme="light"] #cmdPanel .cm-free textarea{background:#fff;color:#0f172a;border-color:#cbd5e1}
+body[data-theme="light"] #cmdPanel .cm-fmsg{background:#eef4f7;color:#0f172a}
 .eqcard{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:12px;padding:10px;margin-bottom:8px}
 .eqcard .eqt{font:800 12.5px system-ui,Tahoma;color:#9be7c4;margin-bottom:4px}
 .eqcard .eqs{font:800 15px system-ui,Tahoma;color:#eaf7f4;direction:ltr;text-align:left;margin:4px 0}
@@ -1346,7 +1358,7 @@ background:#0d3540;border:1px solid rgba(155,231,196,.4);box-shadow:0 8px 20px r
 @media (max-width:899px){
 #qbar{gap:2px;padding:0 3px}
 #qbar{overflow:hidden}
-#qbar button{width:26px;height:26px;border-radius:8px}
+#qbar button{box-sizing:border-box;width:26px;height:26px;border-radius:8px}
 #qbar button svg{width:15px;height:15px}
 #qbar [data-q="zin"],#qbar [data-q="fit"],#qSave{display:none}
 #qColors .qsw{width:28px;height:28px}
@@ -6776,7 +6788,7 @@ function addBar(){
 const bar=document.getElementById('qbar'); if(!bar) return;
 if(document.getElementById('qVis')) return;
 const wrap=document.createElement('span'); wrap.id='qVis';
-wrap.style.cssText='display:flex;align-items:center;gap:4px;margin-inline-start:2px';
+wrap.style.cssText='display:flex;align-items:center;gap:2px;margin-inline-start:0';
 wrap.innerHTML=
 '<button data-v="prev" title="السابق">‹</button>'+
 '<span id="qCount" title="كام عنصر ظاهر من كام">٠/٠</span>'+
