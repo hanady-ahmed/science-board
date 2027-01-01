@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head><meta name="robots" content="noindex, nofollow">
 <script>
-window.SB_VER='sb-v78'; window.SB_VERSION='sb-v78';
+window.SB_VER='sb-v80'; window.SB_VERSION='sb-v80';
 try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
@@ -4925,14 +4925,17 @@ if(stream.getAudioTracks().length) ac.createMediaStreamSource(new MediaStream(st
 ac.createMediaStreamSource(mic).connect(dest);
 dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
 }catch(e){ /* mic optional */ }
-let mime='video/webm';
-try{
-if(window.MediaRecorder&&MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')) mime='video/webm;codecs=vp9,opus';
-else if(MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus')) mime='video/webm;codecs=vp8,opus';
-}catch(e){}
-let rec;
-try{ rec=new MediaRecorder(stream,{mimeType:mime}); }
-catch(e){ rec=new MediaRecorder(stream); }
+if(!window.MediaRecorder){ toast('المتصفح ده مش بيدعم تسجيل الفيديو'); return; }
+const CANDS=['video/mp4;codecs=avc1.42E01E','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+let mime='';
+for(let i=0;i<CANDS.length;i++){ try{ if(MediaRecorder.isTypeSupported(CANDS[i])){ mime=CANDS[i]; break; } }catch(e){} }
+let rec=null;
+try{ rec=new MediaRecorder(stream, mime?{mimeType:mime}:undefined); }
+catch(e){
+try{ rec=new MediaRecorder(stream); }
+catch(e2){ toast('المتصفح ده مش بيدعم تسجيل الفيديو — جرّبي من اللابتوب أو من سفاري محدّث'); return; }
+}
+REC.mime=(rec.mimeType||mime||'video/webm');
 REC.chunks=[]; REC.rec=rec; REC.stream=stream; REC.t0=Date.now();
 rec.ondataavailable=e=>{ if(e.data&&e.data.size) REC.chunks.push(e.data); };
 rec.onstop=finishRecording;
@@ -4954,11 +4957,13 @@ if(REC.ac){ try{ REC.ac.close(); }catch(e){} }
 REC.stream=null; REC.mic=null; REC.ac=null;
 }
 function finishRecording(){
-const blob=new Blob(REC.chunks,{type:'video/webm'});
+const mtype=REC.mime||(REC.chunks[0]&&REC.chunks[0].type)||'video/webm';
+const ext=/mp4/i.test(mtype)?'mp4':(/webm/i.test(mtype)?'webm':'webm');
+const blob=new Blob(REC.chunks,{type:mtype});
 REC.rec=null;
 if(!blob.size){ toast('التسجيل طلع فاضي'); return; }
 const url=URL.createObjectURL(blob);
-REC.lastUrl=url; REC.lastName='lesson-'+stamp()+'.webm';
+REC.lastUrl=url; REC.lastName='lesson-'+stamp()+'.'+ext;
 const w=Math.min(720,state.W-80);
 pg().media={id:uid('m'),kind:'video',x:40,y:30,w:w,h:Math.round(w*0.62),src:url};
 ensureMedia(); pushHistory();
@@ -4969,7 +4974,7 @@ b.innerHTML='<span style="color:#51cd94;font-weight:800">التسجيل جاهز
 '<button id="recNew">تسجيل تاني</button>';
 b.querySelector('#recNew').onclick=()=>{ b.classList.remove('saved','on'); b.remove(); startRecording(); };
 }
-toast('الحصة اتسجلت وبتتفرج جوه السبورة');
+toast('الحصة اتسجّلت ('+String(mtype).split(';')[0]+' · '+ext.toUpperCase()+') وبتتفرج جوه السبورة');
 }
 $('#btnRec').onclick=()=>{ if(REC.rec) stopRecording(); else startRecording(); };
 $('#autoClear').onclick=clearAutosave;
@@ -8071,8 +8076,8 @@ if(sel.term&&r.term!==sel.term) return false;
 return true;
 })||null;
 }
-function chip(label,on,attr,val){
-return '<button class="gchip'+(on?' on':'')+'" '+attr+'="'+esc(val)+'">'+esc(label)+'</button>';
+function chip(label,on,attr,val,extra){
+return '<button class="gchip'+(on?' on':'')+(extra?' '+extra:'')+'" '+attr+'="'+esc(val)+'">'+esc(label)+'</button>';
 }
 function linkRow(label,url,status,extra){
 let h='<div class="grow"><span class="glbl">'+esc(label)+'</span>';
@@ -8165,7 +8170,9 @@ h+='<div class="grow2" style="margin-top:8px">'+subs.map(function(s){ return chi
 }
 if(sel.subj){
 const terms=uniq(R.filter(function(r){ return r.stage===sel.stage&&String(r.grade_num)===String(sel.gnum)&&r.subject===sel.subj; }).map(function(r){ return r.term; }).filter(Boolean));
-h+='<div class="grow2" style="margin-top:8px">'+terms.map(function(t){ return chip(t,sel.term===t,'data-gt',t); }).join('')+'</div>';
+const tOrd=terms.filter(function(t){ return t!=='غير محدد'; });
+if(terms.indexOf('غير محدد')>=0) tOrd.push('غير محدد');
+h+='<div class="grow2" style="margin-top:8px">'+tOrd.map(function(t){ return chip(t,sel.term===t,'data-gt',t,t==='غير محدد'?'dim':''); }).join('')+'</div>';
 }
 if(sel.term){
 const r=pickRec();
@@ -8314,6 +8321,8 @@ host=el;
 const st=document.createElement('style');
 st.textContent='.gchip{background:#12434d;color:#dff6ef;border:1.5px solid #1d5b68;border-radius:9px;padding:7px 11px;font:800 12.5px '+F2+';cursor:pointer}'+
 '.gchip.on{background:#ffd23f;color:#08222a;border-color:#ffd23f}'+
+'.gchip.dim{background:#12333c;color:#9fb7bd;border-color:#33565f;border-style:dashed}'+
+'.gchip.dim.on{background:#8fa3a9;color:#08222a;border-style:solid}'+
 '.grow2{display:flex;flex-wrap:wrap;gap:7px}'+
 '.ghint{color:#9fb7bd;font:700 12.5px '+F2+';margin-top:10px}'+
 '.gload{color:#ffd23f;font:800 12.5px '+F2+';padding:12px}'+
