@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.SB_VER='sb-v28'; window.SB_VERSION='sb-v28';
+window.SB_VER='sb-v30'; window.SB_VERSION='sb-v30';
 try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
@@ -1444,6 +1444,11 @@ header.top .hbtn{width:36px}
 #sact{display:none!important}
 
 @media (min-width:901px){ #qbar{display:none!important} }
+
+/* فيه تابات كمان — تلاشي على الحرف */
+.tabs{ position:relative; -webkit-mask-image:linear-gradient(to left, #000 calc(100% - 22px), transparent 100%); mask-image:linear-gradient(to left, #000 calc(100% - 22px), transparent 100%); }
+/* كارت توليد الصورة: يتمرّر جوّاه والأزرار تحت ثابتة */
+#imgGenCard{ max-height:min(72vh, 560px); overflow-y:auto; -webkit-overflow-scrolling:touch; }
 </style>
 </head>
 <body>
@@ -2428,7 +2433,7 @@ o.y=Math.round(Math.min(Math.max((H-h)/2,M),Math.max(M,H-h-M)));
 }catch(e){}
 return o;
 }
-function pushFit(o){ fitOnBoard(o); pg().objects.push(o); return o; }
+function pushFit(o){ fitOnBoard(o); try{ if(o&&!o._ar&&o.w&&o.h&&(o.type==='image'||o.type==='sticker'||o.type==='model3d')) o._ar=o.w/o.h; }catch(e){} pg().objects.push(o); return o; }
 function updateShareChip(){
 let el=document.getElementById('shareChip');
 const o=state.selected;
@@ -3218,7 +3223,12 @@ r.o.rot=Math.atan2(p.y-r.cy, p.x-r.cx)+Math.PI/2; render(); return;
 }
 if(state.resizing){
 const p=toWorld(e), r=state.resizing;
-r.o.w=Math.max(24,r.w0+(p.x-r.x0)); r.o.h=Math.max(24,r.h0+(p.y-r.y0));
+const nw=Math.max(24,r.w0+(p.x-r.x0));
+const ratioTypes={image:1,sticker:1,model3d:1};
+if(ratioTypes[r.o.type]&&r.o.keepRatio!==false&&r.w0>0&&r.h0>0){
+if(!r.o._ar) r.o._ar=r.w0/r.h0;
+r.o.w=Math.round(nw); r.o.h=Math.max(24,Math.round(nw/(r.o._ar||1)));
+} else { r.o.w=nw; r.o.h=Math.max(24,r.h0+(p.y-r.y0)); }
 render(); return;
 }
 if(state.drag){
@@ -3888,6 +3898,13 @@ const ki=$('#keyInput'); if(ki && !ki.value) ki.placeholder = k ? 'مفتاح م
 }
 function openSettings(){ $('#setModal').classList.add('open'); keyStatus(); }
 $('#btnSettings').onclick=openSettings;
+document.addEventListener('keydown',function(ev){
+if(ev.key!=='Escape') return;
+var m=document.querySelector('.modal.open');
+if(m){ ev.stopPropagation(); m.classList.remove('open'); return; }
+var ids=['imgSearchModal','eqModal','labModal','setModal','vidModal','ttsModal'];
+for(var i=0;i<ids.length;i++){ var e=document.getElementById(ids[i]); if(e&&e.classList.contains('open')){ e.classList.remove('open'); return; } }
+},true);
 $('#setClose').onclick=()=>$('#setModal').classList.remove('open');
 function cleanKey(v){ return String(v||'').replace(/[\s\u200e\u200f\u00a0]+/g,''); }
 function fieldKey(){ const el=$('#keyInput'); return el? cleanKey(el.value) : ''; }
@@ -4002,7 +4019,7 @@ toast('القراءة فشلت: '+String((err&&err.message)||err).slice(0,70));
 }
 }
 $('#btnOcr').onclick=()=>{
-if(!getKey()){ toast('محتاج مفتاح Gemini — هفتحلك الإعدادات'); openSettings(); return; }
+
 if(!navigator.onLine){ toast('محتاج نت. التنعيم وتصحيح الأشكال شغالين عادي'); return; }
 ocrMode=true; toast('اسحبي مستطيل حوالين الكتابة');
 };

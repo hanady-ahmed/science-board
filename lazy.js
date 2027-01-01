@@ -689,8 +689,12 @@ p.innerHTML='<div class="tp-h">جدول مقارنة</div>'+
 '<button data-t="2x3"><b>٢ × ٣</b><span>عمودين و٣ صفوف</span></button>'+
 '<button data-t="2x4"><b>٢ × ٤</b><span>عمودين و٤ صفوف</span></button>'+
 '<button data-t="3x3"><b>٣ × ٣</b><span>٣ عواميد و٣ صفوف</span></button>'+
-'<button class="tp-ai" id="tblAi" disabled><b>اعملي الجدول</b><span>بالذكاء الاصطناعي — لسه مش متوصل</span></button>';
+'<button class="tp-ai" id="tblAi"><b>اعملي الجدول</b><span>بالذكاء الاصطناعي — من موضوع الدرس</span></button>';
 document.body.appendChild(p);
+try{ const tb=p.querySelector('#tblAi'); if(tb&&!tb.__w){ tb.__w=1; tb.onclick=function(ev){ ev.preventDefault(); ev.stopPropagation();
+var s2=document.getElementById('toolSearch'); if(s2&&!String(s2.value||'').trim()){ toast('اكتبي موضوع الدرس في خانة البحث الأول'); return; }
+var d=document.getElementById('btnCmds'); if(d) d.click();
+setTimeout(function(){ var b2=document.querySelector('#cmdPanel [data-ai="table"]'); if(b2){ b2.click(); p.classList.remove('open'); } else { toast('جرّبي تاني بعد شوية'); } },500); }; } }catch(e){}
 p.addEventListener('click',ev=>{
 const b=ev.target.closest('[data-t]'); if(!b) return;
 const [c,r]=b.getAttribute('data-t').split('x').map(Number);
@@ -7154,6 +7158,7 @@ const k=b.getAttribute('data-k');
 if(k==='pin'){ o.pin=(o.pin===false); toast(o.pin?'اتثبت في مكانه':'بقى يتحرك تاني'); }
 else if(k==='hide'){ o.off=!o.off; toast(o.off?'اتخبى — دوسي تاني يظهر':'ظهر تاني'); }
 else if(k==='del'){ const i=pg().objects.indexOf(o); if(i>=0) pg().objects.splice(i,1); state.selected=null; toast('اتشال — اضغطي تراجع يرجّعه'); }
+else if(k==='ratio'){ const ar=o._ar||(o.w&&o.h?o.w/o.h:1); if(o.w&&o.h){ o.h=Math.max(24,Math.round(o.w/ar)); } }
 else if(k==='fwd'||k==='back'){ const arr=pg().objects; const i=arr.indexOf(o); if(i>=0){ const j=k==='fwd'?Math.min(arr.length-1,i+1):Math.max(0,i-1); if(j!==i){ arr.splice(i,1); arr.splice(j,0,o); } } }
 else if(o.type==='table'){
 if(k==='row+'&&o.rows.length<12){ o.rows.push(Math.round(o.rows[o.rows.length-1]||70)); o.cells.push(o.cols.map(function(){return '';})); }
@@ -7171,7 +7176,8 @@ const B=[
 ['hide','إخفاء','<svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>'],
 ['del','شيل','<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>'],
 ['fwd','لقدّام','<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>'],
-['back','لورا','<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>']
+['back','لورا','<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'],
+['ratio','رجّع النسبة','<svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/></svg>']
 ];
 const T=[
 ['row+','+صف',''],['row-','−صف',''],['col+','+عمود',''],['col-','−عمود','']
