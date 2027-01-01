@@ -7671,3 +7671,140 @@ setTimeout(move,1500); setTimeout(move,3500);
 document.addEventListener('click',function(){ setTimeout(move,120); },true);
 }catch(e){ console.warn('wsrow',e&&e.message); }
 })();
+
+/* ===== تاب المناهج — فهرس كتب العلوم المصرية ===== */
+(function(){
+try{
+const GRADES=[
+['الصف الرابع الابتدائي','رابع ابتدائي'],['الصف الخامس الابتدائي','خامس ابتدائي'],['الصف السادس الابتدائي','سادس ابتدائي'],
+['الصف الأول الإعدادي','أول إعدادي'],['الصف الثاني الإعدادي','ثاني إعدادي'],['الصف الثالث الإعدادي','ثالث إعدادي'],
+['الصف الأول الثانوي','أول ثانوي'],['الصف الثاني الثانوي','ثاني ثانوي'],['الصف الثالث الثانوي','ثالث ثانوي']];
+const SHORT={}; GRADES.forEach(function(g){ SHORT[g[0]]=g[1]; });
+let DATA=null, loading=false, failed=false, grade='', subject='';
+function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+function build(){
+const tabs=document.querySelector('.tabs'); const pane0=document.querySelector('.pane');
+if(!tabs||!pane0||document.getElementById('paneCurr')) return;
+const t=document.createElement('button'); t.className='tab'; t.dataset.pane='paneCurr'; t.textContent='المناهج';
+t.onclick=function(){
+const was=t.classList.contains('active');
+document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('active'); });
+document.querySelectorAll('.pane').forEach(function(x){ x.classList.remove('active'); });
+if(was){ try{ closeDrawer(); }catch(e){} return; }
+t.classList.add('active');
+const pn=document.getElementById('paneCurr'); pn.classList.add('active');
+ensure();
+};
+tabs.insertBefore(t, tabs.firstChild);
+const p=document.createElement('div'); p.className='pane'; p.id='paneCurr';
+p.style.cssText='padding:2px 2px 8px';
+p.innerHTML='<h4 style="padding-right:66px;padding-left:8px;line-height:1.6">المناهج — كتب العلوم المصرية</h4><div id="currBody"><div class="hint">بفتح الفهرس…</div></div>';
+pane0.parentNode.appendChild(p);
+}
+function ensure(){
+if(DATA||loading) return;
+loading=true;
+const v=(window.SB_VER||'0');
+fetch('curriculum-index.json?v='+v).then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+.then(function(j){ DATA=j; loading=false; render(); })
+.catch(function(e){ loading=false; failed=true; render(); console.warn('curriculum',e&&e.message); });
+}
+function booksFor(){
+return ((DATA&&DATA.books)||[]).filter(function(b){ return b.grade===grade && b.status==='read_indexed' && (b.lessons||[]).length; });
+}
+function render(){
+const body=document.getElementById('currBody'); if(!body) return;
+if(failed){ body.innerHTML='<div class="hint" style="color:#ff9d7a">مش لاقي الفهرس — جرّبي تاني</div>'; return; }
+if(!DATA){ body.innerHTML='<div class="hint">بفتح الفهرس…</div>'; return; }
+body.innerHTML='';
+const gwrap=el('div'); gwrap.style.cssText='display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none';
+GRADES.forEach(function(g,gi){
+const stage=gi<3?0:(gi<6?1:2);
+const tint=['rgba(155,231,196,.55)','rgba(255,210,63,.55)','rgba(168,203,214,.55)'][stage];
+const b=el('button',null,g[1]);
+b.dataset.grade=g[0];
+b.style.cssText='flex:0 0 auto;border:1.5px solid '+tint+';background:'+(g[0]===grade?'#9be7c4':'rgba(255,255,255,.05)')+';color:'+(g[0]===grade?'#08222a':'#cfe0e2')+';border-radius:999px;padding:7px 12px;font:'+(g[0]===grade?'900':'800')+' 12px system-ui,Tahoma;cursor:pointer'+(g[0]===grade?';box-shadow:0 0 0 2px rgba(155,231,196,.45)':'');
+b.onclick=function(){ grade=g[0]; subject=''; render(); };
+if(gi===3||gi===6){ const sep=el('div'); sep.style.cssText='flex:0 0 auto;width:1px;background:rgba(255,255,255,.18);margin:2px 2px'; gwrap.appendChild(sep); }
+gwrap.appendChild(b);
+});
+body.appendChild(gwrap);
+try{ var selc=gwrap.querySelector('[data-grade="'+grade+'"]'); if(selc){ setTimeout(function(){ try{ selc.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){} },40); } }catch(e){}
+if(!grade){ const h=el('div','hint','اختاري الصف الأول'); body.appendChild(h); return; }
+const bs=booksFor();
+if(!bs.length){ body.appendChild(el('div','hint','مفيش فهرس لهذا الصف')); return; }
+if(bs.length>1){
+const sw=el('div'); sw.style.cssText='display:flex;gap:6px;flex-wrap:wrap;padding:0 0 8px';
+bs.forEach(function(b){
+const on=b.subject===subject;
+const x=el('button',null,b.subject||'علوم');
+x.style.cssText='border:1px solid rgba(255,210,63,.4);background:'+(on?'#ffd23f':'rgba(255,255,255,.05)')+';color:'+(on?'#08222a':'#cfe0e2')+';border-radius:9px;padding:6px 10px;font:800 11.5px system-ui,Tahoma;cursor:pointer';
+x.onclick=function(){ subject=b.subject; render(); };
+sw.appendChild(x);
+});
+body.appendChild(sw);
+if(!subject){ subject=bs[0].subject; }
+}
+const book=bs.filter(function(b){ return !subject||b.subject===subject; })[0];
+if(!book){ body.appendChild(el('div','hint','مفيش كتاب')); return; }
+const list=el('div'); list.style.cssText='display:flex;flex-direction:column;gap:6px';
+(book.lessons||[]).forEach(function(it){
+const row=el('div'); row.style.cssText='border:1px solid rgba(155,231,196,.28);background:rgba(255,255,255,.04);border-radius:11px;padding:8px 10px';
+const top=el('div'); top.style.cssText='display:flex;align-items:center;gap:8px';
+const name=el('div',null,it.title||'—');
+name.style.cssText='flex:1;font:800 12.5px system-ui,Tahoma;color:#eaf7f4;line-height:1.5';
+const pg=el('div',null,(it.page==null?'—':String(it.page)));
+pg.style.cssText='font:800 11px system-ui,Tahoma;color:#9be7c4;min-width:22px;text-align:center';
+top.appendChild(name); top.appendChild(pg);
+row.appendChild(top);
+const acts=el('div'); acts.style.cssText='display:flex;gap:6px;margin-top:6px;flex-wrap:wrap';
+if(it.page_pdf){
+const op=el('button',null,'افتحي الصفحة');
+op.style.cssText='border:1px solid rgba(155,231,196,.5);background:transparent;color:#9be7c4;border-radius:8px;padding:5px 9px;font:800 11px system-ui,Tahoma;cursor:pointer';
+op.onclick=function(ev){ ev.stopPropagation(); try{ window.open(book.url+'#page='+it.page_pdf,'_blank','noopener'); }catch(e){ toast('مش قادر أفتح الكتاب'); } };
+acts.appendChild(op);
+}
+const put=el('button',null,'حطي عنوان الدرس');
+put.style.cssText='border:0;background:#9be7c4;color:#08222a;border-radius:8px;padding:5px 9px;font:800 11px system-ui,Tahoma;cursor:pointer';
+put.onclick=function(ev){
+ev.stopPropagation();
+const line=(it.title||'')+'\n'+(SHORT[grade]||'')+(it.page!=null?' — صفحة '+it.page:'');
+try{
+const pr=pageRect();
+const size=Math.max(20,Math.min(34,Math.round(pr.w*0.045)));
+const vw=(window.BOARD&&window.BOARD.state&&window.BOARD.state.view)||{z:1,tx:0,ty:0};
+const ox=Math.round(Math.max(0,(0-vw.tx)/vw.z)+pr.w*0.06);
+const oy=Math.round(Math.max(0,(0-vw.ty)/vw.z)+Math.min(pr.h*0.05,60));
+if(window.BOARD&&window.BOARD.addText){ window.BOARD.addText(line,ox,oy,size,'#F2F6F5'); }
+else { pushFit({type:'text',text:line,x:ox,y:oy,size:size,color:'#F2F6F5'}); if(window.BOARD&&window.BOARD.render) window.BOARD.render(); }
+try{ pushHistory(); }catch(e2){}
+toast('العنوان اتحط على السبورة');
+}catch(e){ console.warn('curr place',e&&e.message); toast('مش قادر أحطه'); }
+};
+acts.appendChild(put);
+row.appendChild(acts);
+const secs=(it.sections||[]);
+if(secs.length){
+const hd=el('button',null,'الأقسام ('+secs.length+')');
+hd.style.cssText='margin-top:6px;border:0;background:transparent;color:#ffd23f;font:800 11px system-ui,Tahoma;cursor:pointer;padding:0';
+const box=el('div'); box.style.cssText='display:none;margin-top:6px;border-top:1px dashed rgba(255,255,255,.15);padding-top:6px';
+secs.forEach(function(s){
+const sr=el('div'); sr.style.cssText='display:flex;gap:8px;align-items:center;padding:3px 0';
+const sn=el('div',null,s.title||'—'); sn.style.cssText='flex:1;font:700 11.5px system-ui,Tahoma;color:#cfe0e2';
+const sp=el('div',null,(s.page==null?'—':String(s.page))); sp.style.cssText='font:800 10.5px system-ui,Tahoma;color:#9be7c4';
+sr.appendChild(sn); sr.appendChild(sp);
+if(s.page_pdf){ const o2=el('button',null,'افتحي'); o2.style.cssText='border:1px solid rgba(155,231,196,.4);background:transparent;color:#9be7c4;border-radius:7px;padding:3px 7px;font:800 10px system-ui,Tahoma;cursor:pointer';
+o2.onclick=function(){ try{ window.open(book.url+'#page='+s.page_pdf,'_blank','noopener'); }catch(e){} }; sr.appendChild(o2); }
+box.appendChild(sr);
+});
+hd.onclick=function(){ const on=box.style.display==='none'; box.style.display=on?'block':'none'; hd.textContent=(on?'▲ ':'▼ ')+'الأقسام ('+secs.length+')'; };
+row.appendChild(hd); row.appendChild(box);
+}
+list.appendChild(row);
+});
+body.appendChild(list);
+}
+setTimeout(build,1400); setTimeout(build,3200);
+window.SB_CURRICULUM={ensure:ensure,render:render,get data(){return DATA;}};
+}catch(e){ console.warn('curriculum init',e&&e.message); }
+})();
