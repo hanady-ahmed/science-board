@@ -2,7 +2,7 @@
    الطريقة: الصفحة (navigation) بتتجاب من الشبكة الأول وبعدين الكاش،
    فالتحديث بيوصل مع أول reload. باقي الملفات من الكاش وبعدين الشبكة.
    كتب الوزارة (/books/*.pdf) ليها قاعدة لوحدها: كاش ثابت + stale-while-revalidate. */
-const VER = 'sb-v53';
+const VER = 'sb-v54';
 /* كاش الكتب: اسمه ثابت ما يتغيرش مع رقم النسخة، عشان تحديث السبورة ما يمسحش الكتب اللي اتنزلت */
 const BOOKS = 'sb-books-v1';
 const BOOK_MAX = 5;                 /* أقصى عدد كتب في الكاش — الأقدم بيتشال */
@@ -81,6 +81,18 @@ async function rangeFromCache(req, hit){
     }
   });
 }
+/* بعض الردود بترجع من غير Accept-Ranges (نسخة مخزّنة، أو بروكسي)، وساعتها pdf.js
+   بيسيب طلب الملف الكامل شغّال وبيحمّل الكتاب كله. بنضمن الهيدر على طول. */
+function withRanges(resp){
+  try{
+    if (!resp || !resp.ok) return resp;
+    if ((resp.headers.get('accept-ranges') || '').toLowerCase() === 'bytes') return resp;
+    const h = new Headers(resp.headers);
+    h.set('accept-ranges', 'bytes');
+    return new Response(resp.body, {status: resp.status, statusText: resp.statusText, headers: h});
+  }catch(e){ return resp; }
+}
+
 function handleBook(ev, req, url){
   const key = url.href;
   const rng = req.headers.get('range');
@@ -109,14 +121,14 @@ function handleBook(ev, req, url){
           await putBook(key, fresh.clone());
         }catch(e){}
       })();
-      return hit;
+      return withRanges(hit);
     }
 
     /* طلب كامل بدون Range: ده طلب pdf.js اللي بيسأل بيه هل السيرفر بيدعم الأجزاء،
        وهو بيلغيه فورًا بعد الهيدرز. لو كاشناه هنا هنرجع ننزّل الكتاب كله (23 ميجا) قبل ما يفتح.
        فبنمرّره زي ما هو من غير تكاش — الكاش بيتملى بس لما حد يطلب الملف كامل ويستهلكه فعلًا. */
     try{
-      return await fetch(req);
+      return withRanges(await fetch(req));
     }catch(e){
       return new Response('', {status:504, statusText:'offline'});
     }

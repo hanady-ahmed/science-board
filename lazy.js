@@ -205,7 +205,8 @@ if(act==='find'){ find(); return; }
 });
 modal.querySelector('#pdfNo').addEventListener('change',function(e){ go(+e.target.value); });
 modal.querySelector('#pdfQ').addEventListener('keydown',function(e){ if(e.key==='Enter') find(); });
-loadLib().then(function(m){
+const _swReady=(navigator.serviceWorker && navigator.serviceWorker.ready)?navigator.serviceWorker.ready.catch(function(){ return null; }):Promise.resolve(null);
+Promise.race([_swReady, new Promise(function(r){ setTimeout(r,1500); })]).then(function(){ return loadLib(); }).then(function(m){
 return m.getDocument({url:url, cMapPacked:true, disableStream:true, disableRange:false, rangeChunkSize:262144}).promise;
 }).then(function(d){
 doc=d; pageNo=Math.max(1,Math.min(d.numPages,parseInt(startPage,10)||1));
@@ -312,16 +313,27 @@ const r=await fetch(key,{cache:'no-store'});
 if(!r||!r.ok){ busy=false; setBtn('⤓ نزّلي الكتاب',false); say('الملف مش متاح دلوقتي — جرّبي تاني'); return; }
 const total=+(r.headers.get('content-length')||0);
 let got=0; const parts=[];
+const frame=function(){ return new Promise(function(res){ try{ requestAnimationFrame(function(){ res(); }); }catch(e){ setTimeout(res,16); } }); };
+let lastPaint=0, paints=0;
+const show=async function(force){
+const now=(window.performance&&performance.now)?performance.now():Date.now();
+if(!force && now-lastPaint<100) return;
+lastPaint=now; paints++;
+say(total? ('نزّلت '+fmtMB(got)+' من '+fmtMB(total)+' ميجا · '+Math.min(99,Math.round(got/total*100))+'%') : ('نزّلت '+fmtMB(got)+' ميجا'));
+await frame(); await frame();
+};
+await show(true);
 if(r.body && r.body.getReader){
 const rd=r.body.getReader();
 for(;;){
 const s=await rd.read(); if(s.done) break;
 parts.push(s.value); got+=s.value.length;
-say(total? ('نزّلت '+fmtMB(got)+' من '+fmtMB(total)+' ميجا · '+Math.min(99,Math.round(got/total*100))+'%') : ('نزّلت '+fmtMB(got)+' ميجا'));
+await show(false);
 }
-} else { const ab=await r.arrayBuffer(); parts.push(new Uint8Array(ab)); got=ab.byteLength; }
+} else { const ab=await r.arrayBuffer(); parts.push(new Uint8Array(ab)); got=ab.byteLength; await show(true); }
+window.__sbDlPaints=paints;
 const blob=new Blob(parts,{type:'application/pdf'});
-try{ await c.put(key, new Response(blob,{headers:{'content-type':'application/pdf','content-length':String(blob.size)}})); }
+try{ await c.put(key, new Response(blob,{headers:{'content-type':'application/pdf','content-length':String(blob.size),'accept-ranges':'bytes'}})); }
 catch(e){
 busy=false; setBtn('⤓ نزّلي الكتاب',false);
 say(e&&e.name==='QuotaExceededError'? 'مساحة الجهاز خلصت — امسحي كتاب قديم أو فضّي مساحة' : 'مش قادر أخزّن الكتاب على الجهاز');
