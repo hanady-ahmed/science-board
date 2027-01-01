@@ -7614,14 +7614,17 @@ pages.forEach(function(p){ try{ imgs.push(pageShot(p,withAnswers)); }catch(e){} 
 if(!imgs.length) return null;
 const title=('ورقة عمل'+(withAnswers?' — نسخة المدرّسة':' — نسخة الطلبة'));
 const html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+title+'</title>'+
-'<style>@page{size:A4;margin:10mm}body{font-family:Tahoma,Arial,sans-serif;margin:0;background:#fff;color:#111}'+
+'<style>@page{size:A4;margin:12mm}*{box-sizing:border-box}'+
+'html,body{width:100%;max-width:100%;overflow-x:hidden}body{font-family:Tahoma,Arial,sans-serif;margin:0;padding:0;background:#fff;color:#111;direction:rtl}'+
 'h1{font-size:16pt;margin:0 0 4mm}h2{font-size:12pt;font-weight:400;color:#444;margin:0 0 6mm}'+
-'.p{page-break-after:always;text-align:center}.p:last-child{page-break-after:auto}'+
-'img{width:100%;max-height:250mm;object-fit:contain;border:1px solid #ddd;border-radius:2mm}'+
-'.f{margin-top:4mm;font-size:9pt;color:#666}</style></head><body>'+
+'.p{page-break-after:always;text-align:center;width:100%;max-width:100%;overflow:hidden}.p:last-child{page-break-after:auto}'+
+'img{display:block;width:auto;max-width:100%;height:auto;max-height:165mm;object-fit:contain;border:1px solid #ddd;border-radius:2mm;margin:0 auto}'+
+'.f{margin-top:4mm;font-size:9pt;color:#666}'+
+'.ws{margin-top:6mm;text-align:right}.wt{font-size:10pt;color:#555;margin-bottom:2mm}'+
+'.ln{border-bottom:1px solid #bbb;height:9mm}</style></head><body>'+
 '<h1>سبورة العلوم — أ. هنادي أحمد</h1><h2>'+title+'</h2>'+
-imgs.map(function(u){ return '<div class="p"><img src="'+u+'"></div>'; }).join('')+
-'<div class="f">اتطبع من سبورة العلوم</div></body></html>';
+imgs.map(function(u){ return '<div class="p"><img src="'+u+'">'+(withAnswers?'':'<div class="ws"><div class="wt">مساحة للكتابة</div>'+Array(7).join('<div class="ln"></div>')+'</div>')+'</div>'; }).join('')+
+'</body></html>';
 return html;
 }
 function go(withAnswers){
