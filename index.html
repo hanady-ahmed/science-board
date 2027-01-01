@@ -1289,7 +1289,18 @@ body[data-theme="light"] #findRes .fd-row{background:#f4f8fa;color:#0f172a}
 #cmdPanel .cm-free button#cmGo[disabled]{opacity:.6}
 #cmdPanel .cm-fmsg{display:none;font:700 11.5px/1.6 system-ui,Tahoma;color:#ffd23f;background:rgba(0,0,0,.2);border-radius:8px;padding:5px 8px;margin:3px 0 0}
 #cmdPanel .cm-hist{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0}
-#cmdPanel .cm-hist button{display:block;max-width:100%;padding:5px 8px;border-radius:8px;background:rgba(155,231,196,.10);border:1px solid rgba(155,231,196,.32);color:#9be7c4;font:700 10.5px system-ui,Tahoma;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#cmdPanel .cm-hist button{display:block;max-width:calc(50% - 3px);padding:4px 7px;border-radius:8px;background:rgba(155,231,196,.10);border:1px solid rgba(155,231,196,.32);color:#9be7c4;font:700 10px system-ui,Tahoma;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#cmdPanel .cm-top{position:sticky;top:-10px;z-index:7;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-10px -10px 3px;padding:9px 10px;background:#0d3540;border-bottom:1px solid rgba(155,231,196,.22);border-radius:13px 13px 0 0}
+#cmdPanel .cm-top span{font:800 12.5px system-ui,Tahoma;color:#9be7c4}
+#cmdPanel .cm-top button#cmClose{flex:0 0 auto;width:27px;height:27px;min-width:27px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:9px;border:1px solid rgba(255,255,255,.24);background:rgba(0,0,0,.28);color:#ffd23f;font:800 14px/1 system-ui,Tahoma;cursor:pointer}
+#cmdPanel .cm-top button#cmClose:active{background:#ffd23f;color:#08222a;border-color:#ffd23f}
+#cmdPanel .cm-minirow{display:none}
+#cmdPanel.cm-mini > :not(.cm-top):not(.cm-free):not(.cm-fmsg):not(.cm-hist):not(.cm-minirow){display:none!important}
+#cmdPanel.cm-mini{max-height:none}
+#cmdPanel.cm-mini .cm-minirow{display:flex;justify-content:center;margin:6px 0 0}
+#cmdPanel .cm-minirow button{display:flex;align-items:center;justify-content:center;padding:6px 12px;border-radius:9px;font:700 11px system-ui,Tahoma;background:rgba(155,231,196,.12);border:1px solid rgba(155,231,196,.35);color:#9be7c4;cursor:pointer}
+body[data-theme="light"] #cmdPanel .cm-top{background:#fff}
+body[data-theme="light"] #cmdPanel .cm-minirow button{color:#0f172a;border-color:#cbd5e1}
 #cmdPanel .cm-hist button:hover{background:#9be7c4;color:#08222a}
 body[data-theme="light"] #cmdPanel .cm-free textarea{background:#fff;color:#0f172a;border-color:#cbd5e1}
 body[data-theme="light"] #cmdPanel .cm-fmsg{background:#eef4f7;color:#0f172a}
@@ -6558,7 +6569,7 @@ document.addEventListener('click',close);
 document.addEventListener('keydown',ev=>{ if(ev.key==='Escape') close(); });
 window.SB_PGSIZE={apply:apply,fit:fitView};
 })();(function(){
-const IDS=['tblPanel','cmdPanel','pSizeMenu'];
+const IDS=['tblPanel','pSizeMenu'];
 function closePanel(p){ try{ p.classList.remove('open'); }catch(e){} }
 function mk(p){
 if(!p||p.querySelector('.pxclose')) return;

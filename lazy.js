@@ -883,7 +883,8 @@ function build(){
 if(panel) return panel;
 panel=document.createElement('div'); panel.id='cmdPanel';
 panel.innerHTML=
-'<div class="cm-h">أوامر جاهزة</div>'+
+'<div class="cm-top"><span>أوامر جاهزة</span><button type="button" id="cmClose" title="إغلاق" aria-label="إغلاق">&#10005;</button></div>'+
+'<div class="cm-minirow"><button type="button" id="cmMore">كل الأوامر</button></div>'+
 '<button data-c="div2"><b>قسمي السبورة لنصين</b><span>خط فاصل + عنوان لكل قسم</span></button>'+
 '<button data-c="div4"><b>قسمي السبورة ٤ أقسام</b><span>أربع خانات بعناوين</span></button>'+
 '<button data-c="arrange"><b>رتبي محتوى السبورة</b><span>يرتب العناصر في شبكة (مع تراجع)</span></button>'+
@@ -945,6 +946,7 @@ if(go){ go.disabled=true; go.textContent='بفكر…'; }
 fMsg('بفكر…');
 Promise.resolve().then(()=>window.SB_AI.free(txt)).then(function(r){
 fMsg((r&&r.note)||'تم.','ok');
+try{ panel.classList.add('cm-mini'); panel.scrollTop=0; }catch(e){}
 },function(e){
 const code=e&&e.code;
 if(code==='ask') fMsg(String((e&&e.q)||'تقصدي إيه بالظبط؟'),'warn');
@@ -952,6 +954,9 @@ else if(code==='emptycmd') fMsg('اكتبي الأمر الأول.','warn');
 else fMsg((window.SB_AI&&window.SB_AI.msg)?window.SB_AI.msg(code):'حصلت مشكلة — جرّبي تاني.','err');
 }).then(function(){ if(go){ go.disabled=false; go.textContent='نفّذي'; } });
 }
+const xb=document.getElementById('cmClose'), mb=document.getElementById('cmMore');
+if(xb) xb.addEventListener('click',function(ev){ ev.preventDefault(); ev.stopPropagation(); try{ panel.classList.remove('open'); panel.classList.remove('cm-mini'); }catch(e){} });
+if(mb) mb.addEventListener('click',function(ev){ ev.preventDefault(); ev.stopPropagation(); try{ panel.classList.remove('cm-mini'); panel.scrollTop=0; }catch(e){} });
 const go=document.getElementById('cmGo'), ta=document.getElementById('cmFree'), hb=document.getElementById('cmHist');
 if(go) go.addEventListener('click',function(ev){ ev.preventDefault(); ev.stopPropagation(); fRun(); });
 if(ta){
@@ -996,6 +1001,7 @@ function close(){ if(panel) panel.classList.remove('open'); }
 function open(){
 const p=build();
 if(p.classList.contains('open')){ close(); return; }
+try{ p.classList.remove('cm-mini'); }catch(e){}
 const b=document.getElementById('btnCmds'); const r=b?b.getBoundingClientRect():{left:60,top:120,right:200};
 p.classList.add('open');
 const pw=p.offsetWidth||310, ph=p.offsetHeight||420;
