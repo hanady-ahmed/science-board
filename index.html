@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.SB_VER='sb-v33'; window.SB_VERSION='sb-v33';
+window.SB_VER='sb-v34'; window.SB_VERSION='sb-v34';
 try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
@@ -1836,6 +1836,8 @@ header.top .hbtn{width:36px}
             <div class="btnrow" style="margin-top:8px">
               <button class="btn go" id="studSend">ابعتي اللينك</button>
               <button class="btn" id="studShot">صورة السبورة للطلاب</button>
+              <button class="btn" id="wsStudents">ورقة عمل للطلبة</button>
+              <button class="btn" id="wsAnswers">ورقة عمل بالإجابات</button>
               <button class="btn" id="studCopyLink">انسخي اللينك</button>
               <button class="btn" id="studCopy">انسخي التعليمات</button>
               <button class="btn" id="studNew">كود جديد</button>
@@ -7177,7 +7179,7 @@ const n=(typeof o.step==='number'&&o.step>0)?(' · '+o.step):'';
 html+='<div style="position:absolute;left:'+Math.round(x)+'px;top:'+Math.round(y)+'px;width:'+Math.round(w)+'px;height:'+Math.round(h)+'px;'+
 'background:rgba(8,34,42,.55);border:2px dashed rgba(255,210,63,.85);border-radius:8px"></div>'+
 '<div style="position:absolute;left:'+Math.round(x)+'px;top:'+Math.round(Math.max(0,y-18))+'px;'+
-'background:#ffd23f;color:#08222a;font:800 10px system-ui,Tahoma;padding:1px 6px;border-radius:7px;white-space:nowrap">مخفي'+n+'</div>';
+'background:#ffd23f;color:#08222a;font:800 12px system-ui,Tahoma;padding:3px 9px;border-radius:8px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)">مخفي'+n+'</div>';
 });
 if(L.innerHTML!==html) L.innerHTML=html;
 }

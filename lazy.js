@@ -704,8 +704,6 @@ state.selected=o; state.tool='move'; render(); try{ pushHistory(); }catch(e){}
 toast('الجدول اتحط — دوسي مرتين على أي خانة تكتبي فيها');
 p.classList.remove('open');
 });
-const ai=p.querySelector('#tblAi');
-ai.addEventListener('click',ev=>{ ev.preventDefault(); toast('الذكاء الاصطناعي لسه مش متوصل — الجدول بيشتغل عادي من غير'); });
 return p;
 }
 window.SB_CTABLE={
@@ -714,7 +712,10 @@ const p=panel(); p.classList.toggle('open');
 if(p.classList.contains('open')){
 const b=document.getElementById('btnCmpTable'); const r=b?b.getBoundingClientRect():{left:40,top:200,bottom:240};
 p.style.left=Math.round(Math.min(r.right+8,window.innerWidth-250))+'px';
-p.style.top=Math.round(Math.min(r.top,window.innerHeight-260))+'px';
+const ph=Math.min(260,window.innerHeight-24);
+let pt=Math.min(r.top, window.innerHeight-ph-8);
+pt=Math.max(8,pt);
+p.style.top=Math.round(pt)+'px';
 }
 },
 insert:function(c,r){ const o=makeTable(c,r); pushFit(o); state.selected=o; render(); pushHistory(); return o; }
@@ -3798,6 +3799,9 @@ $('#studLock').onclick=()=>studLock();
 $('#studNew').onclick=()=>{ studClearCode(); if(!STUD.on){ studStart(); return; } studStop(); setTimeout(studStart,150); };
 $('#studCopy').onclick=studInstructions;
 { const a=$('#studSend'); if(a) a.onclick=studSendLink; const b=$('#studCopyLink'); if(b) b.onclick=studCopyLink; }
+try{ var ws1=document.getElementById('wsStudents'), ws2=document.getElementById('wsAnswers');
+if(ws1&&!ws1.__w){ ws1.__w=1; ws1.onclick=function(){ window.SB_WORKSHEET.print(false); }; }
+if(ws2&&!ws2.__w){ ws2.__w=1; ws2.onclick=function(){ window.SB_WORKSHEET.print(true); }; } }catch(e){}
 try{ const sh=document.getElementById('studShot'); if(sh&&!sh.__w){ sh.__w=1; sh.onclick=function(){ try{ window.SB_SHOT.send(); }catch(e){ toast('مش قادر آخد صورة'); } }; } }catch(e){}
 try{
 const lc=document.getElementById('studLinkCopy');
@@ -7168,6 +7172,7 @@ const k=b.getAttribute('data-k');
 if(k==='pin'){ o.pin=(o.pin===false); toast(o.pin?'اتثبت في مكانه':'بقى يتحرك تاني'); }
 else if(k==='hide'){ o.off=!o.off; toast(o.off?'اتخبى — دوسي تاني يظهر':'ظهر تاني'); }
 else if(k==='del'){ const i=pg().objects.indexOf(o); if(i>=0) pg().objects.splice(i,1); state.selected=null; toast('اتشال — اضغطي تراجع يرجّعه'); }
+else if(k==='answer'){ o.answer=!o.answer; toast(o.answer?'اتعلّم كإجابة — هيتخبى في ورقة الطلبة':'مش إجابة'); }
 else if(k==='ratio'){ const ar=o._ar||(o.w&&o.h?o.w/o.h:1); if(o.w&&o.h){ o.h=Math.max(24,Math.round(o.w/ar)); } }
 else if(k==='fwd'||k==='back'){ const arr=pg().objects; const i=arr.indexOf(o); if(i>=0){ const j=k==='fwd'?Math.min(arr.length-1,i+1):Math.max(0,i-1); if(j!==i){ arr.splice(i,1); arr.splice(j,0,o); } } }
 else if(o.type==='table'){
@@ -7187,7 +7192,8 @@ const B=[
 ['del','شيل','<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>'],
 ['fwd','لقدّام','<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>'],
 ['back','لورا','<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'],
-['ratio','رجّع النسبة','<svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/></svg>']
+['ratio','رجّع النسبة','<svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/></svg>'],
+['answer','إجابة','<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>']
 ];
 const T=[
 ['row+','+صف',''],['row-','−صف',''],['col+','+عمود',''],['col-','−عمود','']
@@ -7204,11 +7210,11 @@ const st=document.getElementById('stage'); const cv=st&&st.querySelector('canvas
 if(!cv) return;
 const cr=cv.getBoundingClientRect(), v=state.view;
 const list=(o.type==='table'?B.concat(T):B);
-const sig=list.map(function(x){return x[0]+(x[0]==='pin'?(o.pin===false?'0':'1'):'');}).join(',');
+const sig=list.map(function(x){return x[0]+(x[0]==='pin'?(o.pin===false?'0':'1'):(x[0]==='answer'?(o.answer?'1':'0'):''));}).join(',');
 if(bar.dataset.sig!==sig){
 bar.dataset.sig=sig;
 bar.innerHTML=list.map(function(x){
-const on=x[0]==='pin'?(o.pin===false?'':' on'):(x[0]==='hide'&&o.off?' on':'');
+const on=x[0]==='pin'?(o.pin===false?'':' on'):((x[0]==='hide'&&o.off)?' on':((x[0]==='answer'&&o.answer)?' on':''));
 return '<button data-k="'+x[0]+'" class="eb'+on+'" title="'+x[1]+'" style="height:26px;min-width:30px;border:0;border-radius:8px;background:rgba(155,231,196,.12);color:#9be7c4;font:800 10.5px system-ui,Tahoma;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;padding:0 7px'+(x[0]==='del'?';background:rgba(255,107,53,.18);color:#ff9d7a':'')+'">'+
 (x[2]||'')+'<span>'+x[1]+'</span></button>';
 }).join('');
@@ -7578,4 +7584,63 @@ toast('الصورة اتنزّلت — ابعتيها للطلاب في جروب
 }
 window.SB_SHOT={shot:shot,send:send};
 }catch(e){ console.warn('shot',e&&e.message); }
+})();
+
+/* ===== ورقة عمل PDF للطلبة (مع خيار إخفاء الإجابات) ===== */
+(function(){
+try{
+if(typeof window.render!=='function'||typeof window.pg!=='function') return;
+function pageShot(page,withAnswers){
+const pr={w:(page&&page.pw)||state.W,h:(page&&page.ph)||state.H};
+const maxW=1240, k=Math.min(1,maxW/pr.w);
+const c=document.createElement('canvas');
+c.width=Math.round(pr.w*k); c.height=Math.round(pr.h*k);
+const g=c.getContext('2d');
+g.setTransform(k,0,0,k,0,0);
+try{ drawBackground(g,pr.w,pr.h,page.bg); }catch(e){}
+try{ if(typeof drawBgImage==='function') drawBgImage(g,page); }catch(e){}
+(page.objects||[]).forEach(function(o){
+if(o.type==='curtain') return;
+if(!withAnswers&&o.answer) return;
+if(typeof objectVisible==='function'&&!objectVisible(o)) return;
+try{ drawObject(g,o); }catch(e){}
+});
+return c.toDataURL('image/jpeg',0.8);
+}
+function build(withAnswers){
+const pages=(state.pages&&state.pages.length)?state.pages:[pg()];
+let imgs=[];
+pages.forEach(function(p){ try{ imgs.push(pageShot(p,withAnswers)); }catch(e){} });
+if(!imgs.length) return null;
+const title=('ورقة عمل'+(withAnswers?' — نسخة المدرّسة':' — نسخة الطلبة'));
+const html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+title+'</title>'+
+'<style>@page{size:A4;margin:10mm}body{font-family:Tahoma,Arial,sans-serif;margin:0;background:#fff;color:#111}'+
+'h1{font-size:16pt;margin:0 0 4mm}h2{font-size:12pt;font-weight:400;color:#444;margin:0 0 6mm}'+
+'.p{page-break-after:always;text-align:center}.p:last-child{page-break-after:auto}'+
+'img{width:100%;max-height:250mm;object-fit:contain;border:1px solid #ddd;border-radius:2mm}'+
+'.f{margin-top:4mm;font-size:9pt;color:#666}</style></head><body>'+
+'<h1>سبورة العلوم — أ. هنادي أحمد</h1><h2>'+title+'</h2>'+
+imgs.map(function(u){ return '<div class="p"><img src="'+u+'"></div>'; }).join('')+
+'<div class="f">اتطبع من سبورة العلوم</div></body></html>';
+return html;
+}
+function go(withAnswers){
+const html=build(withAnswers);
+if(!html){ toast('مفيش صفحات أطبعها'); return false; }
+const w=window.open('','_blank');
+if(!w){
+try{
+const blob=new Blob([html],{type:'text/html'});
+const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='worksheet-'+(withAnswers?'answers':'students')+'.html'; a.click();
+toast('المتصفح منع نافذة الطباعة — نزّلت الورقة كملف افتحيه واطبعيه');
+return true;
+}catch(e){ toast('مش قادر أفتح الطباعة — اسمحي بالنوافذ'); return false; }
+}
+w.document.open(); w.document.write(html); w.document.close();
+setTimeout(function(){ try{ w.focus(); w.print(); }catch(e){} },600);
+toast('اختاري «حفظ كـPDF» من نافذة الطباعة');
+return true;
+}
+window.SB_WORKSHEET={print:go,pageShot:pageShot,build:build};
+}catch(e){ console.warn('worksheet',e&&e.message); }
 })();
