@@ -38,7 +38,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Plant_cell_structure_ar.svg",
    "width": 1600,
    "height": 1172,
-   "bytes": 162336
+   "bytes": 162336,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Plant_cell_structure_ar.svg"
   },
   {
    "id": "nucleus",
@@ -67,13 +70,16 @@
    "en_name": "Diagram human cell nucleus ar",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Mariana Ruiz LadyofHats / Derivative: علاء",
    "source_url": "https://commons.wikimedia.org/wiki/File:Diagram_human_cell_nucleus_ar.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Diagram_human_cell_nucleus_ar.svg",
    "width": 1600,
    "height": 1309,
-   "bytes": 97644
+   "bytes": 97644,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Diagram_human_cell_nucleus_ar.svg"
   },
   {
    "id": "mitochondrion",
@@ -109,7 +115,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Mitochondrion_structure_ar.svg",
    "width": 1600,
    "height": 1120,
-   "bytes": 92146
+   "bytes": 92146,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Mitochondrion_structure_ar.svg"
   },
   {
    "id": "chloroplast",
@@ -146,7 +155,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Chloroplast-cyanobacterium_comparison_ar.svg",
    "width": 1600,
    "height": 603,
-   "bytes": 71962
+   "bytes": 71962,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Chloroplast-cyanobacterium_comparison_ar.svg"
   },
   {
    "id": "dna",
@@ -182,7 +194,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:DNA_Chemical_Structure_Arabic.jpg",
    "width": 514,
    "height": 600,
-   "bytes": 29110
+   "bytes": 29110,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:DNA_Chemical_Structure_Arabic.jpg"
   },
   {
    "id": "photosynthesis",
@@ -218,7 +233,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Simple_photosynthesis_overview_-_Ar.png",
    "width": 830,
    "height": 1027,
-   "bytes": 44136
+   "bytes": 44136,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Simple_photosynthesis_overview_-_Ar.png"
   },
   {
    "id": "bacteria",
@@ -251,13 +269,16 @@
    "en_name": "Prokaryote cell diagram",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Mariana Ruiz LadyofHats",
    "source_url": "https://commons.wikimedia.org/wiki/File:Prokaryote_cell_diagram.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Prokaryote_cell_diagram.svg",
    "width": 1600,
    "height": 883,
-   "bytes": 102596
+   "bytes": 102596,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Prokaryote_cell_diagram.svg"
   },
   {
    "id": "heart",
@@ -295,7 +316,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Diagram_of_the_human_heart_(cropped)-ar.svg",
    "width": 1600,
    "height": 1563,
-   "bytes": 183062
+   "bytes": 183062,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Diagram_of_the_human_heart_(cropped)-ar.svg"
   },
   {
    "id": "circulatory-system",
@@ -326,13 +350,16 @@
    "en_name": "Circulatory System ar",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Original: LadyofHats , Mariana Ruiz Villarreal Derivative: باسم",
    "source_url": "https://commons.wikimedia.org/wiki/File:Circulatory_System_ar.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Circulatory_System_ar.svg",
    "width": 1600,
    "height": 2263,
-   "bytes": 259318
+   "bytes": 259318,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Circulatory_System_ar.svg"
   },
   {
    "id": "neuron",
@@ -363,13 +390,16 @@
    "en_name": "Complete neuron cell diagram ar",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "LadyofHats (English original); Momas (Arabic translation)",
    "source_url": "https://commons.wikimedia.org/wiki/File:Complete_neuron_cell_diagram_ar.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Complete_neuron_cell_diagram_ar.svg",
    "width": 1600,
    "height": 1165,
-   "bytes": 247718
+   "bytes": 247718,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Complete_neuron_cell_diagram_ar.svg"
   },
   {
    "id": "animal-cell",
@@ -400,13 +430,16 @@
    "en_name": "Animal cell structure ar",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Mohammed Qays Kazem",
    "source_url": "https://commons.wikimedia.org/wiki/File:Animal_cell_structure_ar.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Animal_cell_structure_ar.svg",
    "width": 1600,
    "height": 1070,
-   "bytes": 135462
+   "bytes": 135462,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Animal_cell_structure_ar.svg"
   },
   {
    "id": "osmosis",
@@ -442,7 +475,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Osmosis_diagram.svg",
    "width": 1600,
    "height": 948,
-   "bytes": 36232
+   "bytes": 36232,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Osmosis_diagram.svg"
   },
   {
    "id": "mitosis",
@@ -479,7 +515,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Mitosis_Stages.svg",
    "width": 1600,
    "height": 277,
-   "bytes": 52880
+   "bytes": 52880,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Mitosis_Stages.svg"
   },
   {
    "id": "meiosis",
@@ -514,7 +553,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Meiosis_Stages.svg",
    "width": 1600,
    "height": 456,
-   "bytes": 91200
+   "bytes": 91200,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Meiosis_Stages.svg"
   },
   {
    "id": "virus",
@@ -550,7 +592,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Virus_structure_simple.png",
    "width": 680,
    "height": 445,
-   "bytes": 23078
+   "bytes": 23078,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Virus_structure_simple.png"
   },
   {
    "id": "respiratory-system",
@@ -581,13 +626,16 @@
    "en_name": "Respiratory system complete ar",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "LadyofHats (Author) user:histolo2 (Arabic Translation), Jmarchn",
    "source_url": "https://commons.wikimedia.org/wiki/File:Respiratory_system_complete_ar.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Respiratory_system_complete_ar.svg",
    "width": 1600,
    "height": 1819,
-   "bytes": 259500
+   "bytes": 259500,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Respiratory_system_complete_ar.svg"
   },
   {
    "id": "skeleton",
@@ -618,13 +666,16 @@
    "en_name": "هيكل عظمي أمامي",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Human_skeleton_front_en.svg : LadyofHats Mariana Ruiz Villarreal derivative work: Ayoub bouaziza",
    "source_url": "https://commons.wikimedia.org/wiki/File:%D9%87%D9%8A%D9%83%D9%84_%D8%B9%D8%B8%D9%85%D9%8A_%D8%A3%D9%85%D8%A7%D9%85%D9%8A.jpg",
    "source": "https://commons.wikimedia.org/wiki/File:%D9%87%D9%8A%D9%83%D9%84_%D8%B9%D8%B8%D9%85%D9%8A_%D8%A3%D9%85%D8%A7%D9%85%D9%8A.jpg",
    "width": 310,
    "height": 599,
-   "bytes": 24354
+   "bytes": 24354,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:%D9%87%D9%8A%D9%83%D9%84_%D8%B9%D8%B8%D9%85%D9%8A_%D8%A3%D9%85%D8%A7%D9%85%D9%8A.jpg"
   },
   {
    "id": "nervous-system",
@@ -659,7 +710,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Nervous_system_diagram-ar.svg",
    "width": 1600,
    "height": 1778,
-   "bytes": 283776
+   "bytes": 283776,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Nervous_system_diagram-ar.svg"
   },
   {
    "id": "leaf",
@@ -696,7 +750,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Leaf_Structure_ar.svg",
    "width": 1600,
    "height": 1067,
-   "bytes": 212920
+   "bytes": 212920,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Leaf_Structure_ar.svg"
   },
   {
    "id": "flower",
@@ -728,13 +785,16 @@
    "en_name": "Mature flower diagram-ar",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Mariana Ruiz LadyofHats",
    "source_url": "https://commons.wikimedia.org/wiki/File:Mature_flower_diagram-ar.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Mature_flower_diagram-ar.svg",
    "width": 1600,
    "height": 820,
-   "bytes": 108514
+   "bytes": 108514,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Mature_flower_diagram-ar.svg"
   },
   {
    "id": "digestive-system",
@@ -771,7 +831,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_ar.svg",
    "width": 1600,
    "height": 2028,
-   "bytes": 177918
+   "bytes": 177918,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_ar.svg"
   },
   {
    "id": "kidney",
@@ -808,7 +871,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Blausen_0592_KidneyAnatomy_01_ar.png",
    "width": 1600,
    "height": 1200,
-   "bytes": 164868
+   "bytes": 164868,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Blausen_0592_KidneyAnatomy_01_ar.png"
   },
   {
    "id": "eye",
@@ -845,7 +911,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Schematic_diagram_of_the_human_eye-ar.svg",
    "width": 1600,
    "height": 1628,
-   "bytes": 239356
+   "bytes": 239356,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Schematic_diagram_of_the_human_eye-ar.svg"
   },
   {
    "id": "muscle",
@@ -880,7 +949,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Blausen_0801_SkeletalMuscle-ar.png",
    "width": 1600,
    "height": 1458,
-   "bytes": 252898
+   "bytes": 252898,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Blausen_0801_SkeletalMuscle-ar.png"
   },
   {
    "id": "blood-components",
@@ -917,7 +989,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Illu_blood_components.svg",
    "width": 1600,
    "height": 1316,
-   "bytes": 32658
+   "bytes": 32658,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Illu_blood_components.svg"
   },
   {
    "id": "protein-synthesis",
@@ -955,7 +1030,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Protein_synthesis_ar.svg",
    "width": 1600,
    "height": 1810,
-   "bytes": 204192
+   "bytes": 204192,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Protein_synthesis_ar.svg"
   },
   {
    "id": "cell-membrane",
@@ -990,7 +1068,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Cell_membrane_detailed_diagram_ar.svg",
    "width": 1600,
    "height": 659,
-   "bytes": 187476
+   "bytes": 187476,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Cell_membrane_detailed_diagram_ar.svg"
   },
   {
    "id": "plant-transport",
@@ -1027,7 +1108,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Xylem_and_phloem_diagram.svg",
    "width": 1600,
    "height": 1618,
-   "bytes": 105446
+   "bytes": 105446,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Xylem_and_phloem_diagram.svg"
   },
   {
    "id": "root",
@@ -1062,7 +1146,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Root_(cross_section).svg",
    "width": 1600,
    "height": 605,
-   "bytes": 43310
+   "bytes": 43310,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Root_(cross_section).svg"
   },
   {
    "id": "stomata",
@@ -1098,7 +1185,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Stoma_Opening_Closing.svg",
    "width": 1600,
    "height": 2263,
-   "bytes": 198912
+   "bytes": 198912,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Stoma_Opening_Closing.svg"
   },
   {
    "id": "ear",
@@ -1135,7 +1225,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Human_Ear.svg",
    "width": 1600,
    "height": 1215,
-   "bytes": 162642
+   "bytes": 162642,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Human_Ear.svg"
   },
   {
    "id": "cellular-respiration",
@@ -1171,7 +1264,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Cellular_Respiration_Simple.png",
    "width": 1600,
    "height": 529,
-   "bytes": 24012
+   "bytes": 24012,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Cellular_Respiration_Simple.png"
   },
   {
    "id": "diffusion",
@@ -1206,7 +1302,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Blausen_0315_Diffusion.png",
    "width": 1600,
    "height": 750,
-   "bytes": 52564
+   "bytes": 52564,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Blausen_0315_Diffusion.png"
   },
   {
    "id": "circuit-simple",
@@ -1243,7 +1342,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Circuit_diagram.svg",
    "width": 1600,
    "height": 822,
-   "bytes": 13728
+   "bytes": 13728,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Circuit_diagram.svg"
   },
   {
    "id": "series-parallel",
@@ -1280,7 +1382,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Series_and_parallel_circuits.svg",
    "width": 1600,
    "height": 619,
-   "bytes": 38522
+   "bytes": 38522,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Series_and_parallel_circuits.svg"
   },
   {
    "id": "magnet",
@@ -1317,7 +1422,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Bar_magnet_on_compass_board.png",
    "width": 1000,
    "height": 1028,
-   "bytes": 134208
+   "bytes": 134208,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Bar_magnet_on_compass_board.png"
   },
   {
    "id": "electromagnet",
@@ -1353,7 +1461,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:VFPt_Solenoid_correct2.svg",
    "width": 1600,
    "height": 653,
-   "bytes": 56690
+   "bytes": 56690,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:VFPt_Solenoid_correct2.svg"
   },
   {
    "id": "lens",
@@ -1383,13 +1494,16 @@
    "en_name": "Lens (PSF)",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Pearson Scott Foresman",
    "source_url": "https://commons.wikimedia.org/wiki/File:Lens_(PSF).png",
    "source": "https://commons.wikimedia.org/wiki/File:Lens_(PSF).png",
    "width": 1600,
    "height": 556,
-   "bytes": 42518
+   "bytes": 42518,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Lens_(PSF).png"
   },
   {
    "id": "prism",
@@ -1419,13 +1533,16 @@
    "en_name": "Light dispersion conceptual waves",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Lucas Vieira",
    "source_url": "https://commons.wikimedia.org/wiki/File:Light_dispersion_conceptual_waves.gif",
    "source": "https://commons.wikimedia.org/wiki/File:Light_dispersion_conceptual_waves.gif",
    "width": 640,
    "height": 480,
-   "bytes": 17024
+   "bytes": 17024,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Light_dispersion_conceptual_waves.gif"
   },
   {
    "id": "refraction",
@@ -1460,7 +1577,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Common_plane_law_of_refraction.svg",
    "width": 1600,
    "height": 977,
-   "bytes": 51964
+   "bytes": 51964,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Common_plane_law_of_refraction.svg"
   },
   {
    "id": "mirror",
@@ -1496,7 +1616,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Concave_mirror.svg",
    "width": 1600,
    "height": 1265,
-   "bytes": 51152
+   "bytes": 51152,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Concave_mirror.svg"
   },
   {
    "id": "atom-structure",
@@ -1528,13 +1651,16 @@
    "en_name": "Atom (PSF)",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Pearson Scott Foresman",
    "source_url": "https://commons.wikimedia.org/wiki/File:Atom_(PSF).png",
    "source": "https://commons.wikimedia.org/wiki/File:Atom_(PSF).png",
    "width": 862,
    "height": 616,
-   "bytes": 29656
+   "bytes": 29656,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Atom_(PSF).png"
   },
   {
    "id": "periodic-table",
@@ -1564,13 +1690,16 @@
    "en_name": "Periodic table",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Cepheus",
    "source_url": "https://commons.wikimedia.org/wiki/File:Periodic_table.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Periodic_table.svg",
    "width": 1600,
    "height": 870,
-   "bytes": 127210
+   "bytes": 127210,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Periodic_table.svg"
   },
   {
    "id": "wave-parts",
@@ -1608,7 +1737,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Wavelength.svg",
    "width": 1600,
    "height": 1073,
-   "bytes": 34376
+   "bytes": 34376,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Wavelength.svg"
   },
   {
    "id": "projectile",
@@ -1644,7 +1776,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Projectile_motion.svg",
    "width": 1600,
    "height": 955,
-   "bytes": 25778
+   "bytes": 25778,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Projectile_motion.svg"
   },
   {
    "id": "ohms-law",
@@ -1679,7 +1814,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Ohm%27s_law.svg",
    "width": 1600,
    "height": 1600,
-   "bytes": 23148
+   "bytes": 23148,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Ohm%27s_law.svg"
   },
   {
    "id": "states-of-matter",
@@ -1717,7 +1855,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Solid_liquid_gas.svg",
    "width": 1600,
    "height": 1779,
-   "bytes": 51478
+   "bytes": 51478,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Solid_liquid_gas.svg"
   },
   {
    "id": "ionic-bond",
@@ -1753,7 +1894,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Ionic_bonding.svg",
    "width": 1600,
    "height": 709,
-   "bytes": 34282
+   "bytes": 34282,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Ionic_bonding.svg"
   },
   {
    "id": "covalent-bond",
@@ -1787,7 +1931,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Covalent_bond_hydrogen.svg",
    "width": 1600,
    "height": 686,
-   "bytes": 17468
+   "bytes": 17468,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Covalent_bond_hydrogen.svg"
   },
   {
    "id": "salt-crystal",
@@ -1816,13 +1963,16 @@
    "en_name": "Sodium-chloride-3D-ionic",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Benjah-bmm27 ( talk · contribs )",
    "source_url": "https://commons.wikimedia.org/wiki/File:Sodium-chloride-3D-ionic.png",
    "source": "https://commons.wikimedia.org/wiki/File:Sodium-chloride-3D-ionic.png",
    "width": 1000,
    "height": 948,
-   "bytes": 92688
+   "bytes": 92688,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Sodium-chloride-3D-ionic.png"
   },
   {
    "id": "distillation",
@@ -1853,13 +2003,16 @@
    "en_name": "Distillation (PSF)",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Pearson Scott Foresman",
    "source_url": "https://commons.wikimedia.org/wiki/File:Distillation_(PSF).png",
    "source": "https://commons.wikimedia.org/wiki/File:Distillation_(PSF).png",
    "width": 1600,
    "height": 810,
-   "bytes": 95248
+   "bytes": 95248,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Distillation_(PSF).png"
   },
   {
    "id": "acids-bases",
@@ -1897,7 +2050,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:PH_scale.svg",
    "width": 1600,
    "height": 1528,
-   "bytes": 89718
+   "bytes": 89718,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:PH_scale.svg"
   },
   {
    "id": "water-molecule",
@@ -1927,13 +2083,16 @@
    "en_name": "Water molecule",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Sakurambo",
    "source_url": "https://commons.wikimedia.org/wiki/File:Water_molecule.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Water_molecule.svg",
    "width": 1600,
    "height": 1152,
-   "bytes": 23794
+   "bytes": 23794,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Water_molecule.svg"
   },
   {
    "id": "electrolysis",
@@ -1970,7 +2129,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Electrolysis.svg",
    "width": 1600,
    "height": 1536,
-   "bytes": 54978
+   "bytes": 54978,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Electrolysis.svg"
   },
   {
    "id": "water-cycle",
@@ -2000,13 +2162,16 @@
    "en_name": "Water cycle",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "j4p4n (NASA Precipitation Measurement Missions)",
    "source_url": "https://commons.wikimedia.org/wiki/File:Water_cycle.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Water_cycle.svg",
    "width": 1600,
    "height": 818,
-   "bytes": 104652
+   "bytes": 104652,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Water_cycle.svg"
   },
   {
    "id": "rock-cycle",
@@ -2041,7 +2206,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Rock_cycle.svg",
    "width": 1600,
    "height": 1739,
-   "bytes": 103170
+   "bytes": 103170,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Rock_cycle.svg"
   },
   {
    "id": "cloud-types",
@@ -2076,7 +2244,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Cloud_types_(arabic_version).svg",
    "width": 1600,
    "height": 983,
-   "bytes": 97796
+   "bytes": 97796,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Cloud_types_(arabic_version).svg"
   },
   {
    "id": "nitrogen-cycle",
@@ -2110,7 +2281,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Nitrogen_Cycle.svg",
    "width": 1600,
    "height": 1200,
-   "bytes": 177104
+   "bytes": 177104,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Nitrogen_Cycle.svg"
   },
   {
    "id": "carbon-cycle",
@@ -2138,13 +2312,16 @@
    "en_name": "Carbon cycle-cute diagram ar",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Carbon_cycle-cute_diagram.jpeg : User Kevin Saff on en.wikipedia Derivative work: FischX Arabic Version: باسم",
    "source_url": "https://commons.wikimedia.org/wiki/File:Carbon_cycle-cute_diagram_ar.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Carbon_cycle-cute_diagram_ar.svg",
    "width": 1600,
    "height": 1236,
-   "bytes": 144222
+   "bytes": 144222,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Carbon_cycle-cute_diagram_ar.svg"
   },
   {
    "id": "moon-phases",
@@ -2180,7 +2357,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Moon_phases_-ar.jpg",
    "width": 800,
    "height": 320,
-   "bytes": 37464
+   "bytes": 37464,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Moon_phases_-ar.jpg"
   },
   {
    "id": "plate-tectonics",
@@ -2209,13 +2389,16 @@
    "en_name": "Plate tectonics Americas",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "AlexCovarrubias",
    "source_url": "https://commons.wikimedia.org/wiki/File:Plate_tectonics_Americas.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Plate_tectonics_Americas.svg",
    "width": 1600,
    "height": 2242,
-   "bytes": 201026
+   "bytes": 201026,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Plate_tectonics_Americas.svg"
   },
   {
    "id": "solar-system",
@@ -2247,13 +2430,16 @@
    "en_name": "Planets2008-ar",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Edits by Farry . Source image on English Wikipedia credited by original uploader to \"Martin Kornmesser\", and later an anonymous edit re-cred",
    "source_url": "https://commons.wikimedia.org/wiki/File:Planets2008-ar.jpg",
    "source": "https://commons.wikimedia.org/wiki/File:Planets2008-ar.jpg",
    "width": 1280,
    "height": 720,
-   "bytes": 46128
+   "bytes": 46128,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Planets2008-ar.jpg"
   },
   {
    "id": "earth-layers",
@@ -2289,7 +2475,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Earth-crust-cutaway-arabic.png",
    "width": 800,
    "height": 550,
-   "bytes": 40276
+   "bytes": 40276,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Earth-crust-cutaway-arabic.png"
   },
   {
    "id": "volcano",
@@ -2320,13 +2509,16 @@
    "en_name": "Volcano (PSF)",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Pearson Scott Foresman",
    "source_url": "https://commons.wikimedia.org/wiki/File:Volcano_(PSF).png",
    "source": "https://commons.wikimedia.org/wiki/File:Volcano_(PSF).png",
    "width": 1440,
    "height": 799,
-   "bytes": 292508
+   "bytes": 292508,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Volcano_(PSF).png"
   },
   {
    "id": "sun",
@@ -2356,13 +2548,16 @@
    "en_name": "Sun parts big-ar",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "derivative work: باسم ( talk ) Sun parts big blank.jpg : Hic et nunc",
    "source_url": "https://commons.wikimedia.org/wiki/File:Sun_parts_big-ar.png",
    "source": "https://commons.wikimedia.org/wiki/File:Sun_parts_big-ar.png",
    "width": 468,
    "height": 332,
-   "bytes": 31000
+   "bytes": 31000,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Sun_parts_big-ar.png"
   },
   {
    "id": "eclipse",
@@ -2393,13 +2588,16 @@
    "en_name": "Solar eclipse",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Fastfission",
    "source_url": "https://commons.wikimedia.org/wiki/File:Solar_eclipse.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Solar_eclipse.svg",
    "width": 1600,
    "height": 2947,
-   "bytes": 86834
+   "bytes": 86834,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Solar_eclipse.svg"
   },
   {
    "id": "greenhouse",
@@ -2434,7 +2632,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Greenhouse-effect.svg",
    "width": 1600,
    "height": 1530,
-   "bytes": 244042
+   "bytes": 244042,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Greenhouse-effect.svg"
   },
   {
    "id": "soil-profile",
@@ -2465,13 +2666,16 @@
    "en_name": "Soil profile",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "US Department of Agriculture",
    "source_url": "https://commons.wikimedia.org/wiki/File:Soil_profile.png",
    "source": "https://commons.wikimedia.org/wiki/File:Soil_profile.png",
    "width": 1500,
    "height": 1833,
-   "bytes": 285424
+   "bytes": 285424,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Soil_profile.png"
   },
   {
    "id": "star-life",
@@ -2508,7 +2712,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Star_life_cycles_red_dwarf_en.svg",
    "width": 1600,
    "height": 900,
-   "bytes": 150132
+   "bytes": 150132,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Star_life_cycles_red_dwarf_en.svg"
   },
   {
    "id": "fault",
@@ -2539,13 +2746,16 @@
    "en_name": "Fault-Horst-Graben-ar",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Fault-Horst-Graben.svg : * Horst_graben.jpg : U.S. Geological Survey derivative work: Gregors ( talk ) 11:17, 7 June 2011 (UTC) derivative w",
    "source_url": "https://commons.wikimedia.org/wiki/File:Fault-Horst-Graben-ar.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Fault-Horst-Graben-ar.svg",
    "width": 1600,
    "height": 821,
-   "bytes": 72152
+   "bytes": 72152,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Fault-Horst-Graben-ar.svg"
   },
   {
    "id": "geologic-time",
@@ -2575,13 +2785,16 @@
    "en_name": "Geologic Clock with events and periods ar",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Waso99 at Arabic Wikipedia",
    "source_url": "https://commons.wikimedia.org/wiki/File:Geologic_Clock_with_events_and_periods_ar.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Geologic_Clock_with_events_and_periods_ar.svg",
    "width": 1600,
    "height": 1535,
-   "bytes": 162466
+   "bytes": 162466,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Geologic_Clock_with_events_and_periods_ar.svg"
   },
   {
    "id": "universe-scale",
@@ -2611,13 +2824,16 @@
    "en_name": "XDF-scale-ar",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Original: NASA, ESA, and Z. Levay (STScI) Derivative: باسم",
    "source_url": "https://commons.wikimedia.org/wiki/File:XDF-scale-ar.jpg",
    "source": "https://commons.wikimedia.org/wiki/File:XDF-scale-ar.jpg",
    "width": 1600,
    "height": 1659,
-   "bytes": 217580
+   "bytes": 217580,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:XDF-scale-ar.jpg"
   },
   {
    "id": "fossil",
@@ -2647,13 +2863,16 @@
    "en_name": "Fossil (PSF)",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Pearson Scott Foresman",
    "source_url": "https://commons.wikimedia.org/wiki/File:Fossil_(PSF).png",
    "source": "https://commons.wikimedia.org/wiki/File:Fossil_(PSF).png",
    "width": 1480,
    "height": 1130,
-   "bytes": 232842
+   "bytes": 232842,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Fossil_(PSF).png"
   },
   {
    "id": "fungi",
@@ -2684,13 +2903,16 @@
    "en_name": "Mushroom (PSF)",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Pearson Scott Foresman",
    "source_url": "https://commons.wikimedia.org/wiki/File:Mushroom_(PSF).png",
    "source": "https://commons.wikimedia.org/wiki/File:Mushroom_(PSF).png",
    "width": 1600,
    "height": 1524,
-   "bytes": 274052
+   "bytes": 274052,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Mushroom_(PSF).png"
   },
   {
    "id": "amoeba",
@@ -2721,13 +2943,16 @@
    "en_name": "Amoeba (PSF)",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Pearson Scott Foresman",
    "source_url": "https://commons.wikimedia.org/wiki/File:Amoeba_(PSF).png",
    "source": "https://commons.wikimedia.org/wiki/File:Amoeba_(PSF).png",
    "width": 743,
    "height": 483,
-   "bytes": 60160
+   "bytes": 60160,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Amoeba_(PSF).png"
   },
   {
    "id": "chromosome",
@@ -2763,7 +2988,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Condenced_chromosome.jpg",
    "width": 1600,
    "height": 1335,
-   "bytes": 207626
+   "bytes": 207626,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Condenced_chromosome.jpg"
   },
   {
    "id": "dna-replication",
@@ -2792,13 +3020,16 @@
    "en_name": "DNA replication",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "LadyofHats Mariana Ruiz",
    "source_url": "https://commons.wikimedia.org/wiki/File:DNA_replication_en.svg",
    "source": "https://commons.wikimedia.org/wiki/File:DNA_replication_en.svg",
    "width": 1600,
    "height": 778,
-   "bytes": 93114
+   "bytes": 93114,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:DNA_replication_en.svg"
   },
   {
    "id": "stem",
@@ -2828,13 +3059,16 @@
    "en_name": "Stem (PSF)",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Pearson Scott Foresman",
    "source_url": "https://commons.wikimedia.org/wiki/File:Stem_(PSF).png",
    "source": "https://commons.wikimedia.org/wiki/File:Stem_(PSF).png",
    "width": 612,
    "height": 680,
-   "bytes": 53554
+   "bytes": 53554,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Stem_(PSF).png"
   },
   {
    "id": "chemical-reaction",
@@ -2869,7 +3103,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Chemical_reactions.svg",
    "width": 1600,
    "height": 800,
-   "bytes": 40124
+   "bytes": 40124,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Chemical_reactions.svg"
   },
   {
    "id": "solutions",
@@ -2906,7 +3143,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:SaltInWaterSolutionLiquid.jpg",
    "width": 534,
    "height": 1013,
-   "bytes": 85746
+   "bytes": 85746,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:SaltInWaterSolutionLiquid.jpg"
   },
   {
    "id": "seed-germination",
@@ -2943,7 +3183,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Stages_of_germination_in_pea_plants.svg",
    "width": 1600,
    "height": 861,
-   "bytes": 82150
+   "bytes": 82150,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Stages_of_germination_in_pea_plants.svg"
   },
   {
    "id": "energy-life",
@@ -2973,13 +3216,16 @@
    "en_name": "Energy and life-ar",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Original: Mikael Häggström Derivative: باسم",
    "source_url": "https://commons.wikimedia.org/wiki/File:Energy_and_life-ar.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Energy_and_life-ar.svg",
    "width": 1600,
    "height": 1212,
-   "bytes": 79932
+   "bytes": 79932,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Energy_and_life-ar.svg"
   },
   {
    "id": "sound-wave",
@@ -3010,13 +3256,16 @@
    "en_name": "Sine waves different frequencies",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "No machine-readable author provided. LucasVB assumed (based on copyright claims).",
    "source_url": "https://commons.wikimedia.org/wiki/File:Sine_waves_different_frequencies.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Sine_waves_different_frequencies.svg",
    "width": 1600,
    "height": 600,
-   "bytes": 65344
+   "bytes": 65344,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Sine_waves_different_frequencies.svg"
   },
   {
    "id": "pressure",
@@ -3051,7 +3300,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Pressure_exerted_by_collisions.svg",
    "width": 1600,
    "height": 1423,
-   "bytes": 36408
+   "bytes": 36408,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Pressure_exerted_by_collisions.svg"
   },
   {
    "id": "food-chain",
@@ -3080,13 +3332,16 @@
    "en_name": "Food chain",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Composition by Amada44",
    "source_url": "https://commons.wikimedia.org/wiki/File:Food_chain.png",
    "source": "https://commons.wikimedia.org/wiki/File:Food_chain.png",
    "width": 786,
    "height": 2237,
-   "bytes": 211284
+   "bytes": 211284,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Food_chain.png"
   },
   {
    "id": "pollination",
@@ -3125,7 +3380,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Bee_carpenter_with_pollen.jpg",
    "width": 1600,
    "height": 1200,
-   "bytes": 189890
+   "bytes": 189890,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Bee_carpenter_with_pollen.jpg"
   },
   {
    "id": "seasons",
@@ -3163,7 +3421,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:North_season.jpg",
    "width": 1600,
    "height": 863,
-   "bytes": 106938
+   "bytes": 106938,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:North_season.jpg"
   },
   {
    "id": "igneous-rock",
@@ -3201,7 +3462,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:BasaltColumns_PortoSanto.JPG",
    "width": 1600,
    "height": 1200,
-   "bytes": 294406
+   "bytes": 294406,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:BasaltColumns_PortoSanto.JPG"
   },
   {
    "id": "weathering",
@@ -3212,8 +3476,8 @@
    "subj": "علوم",
    "stage": "إعدادي",
    "grade": "",
-   "desc": "تجوية الصخور وتشققها بفعل عوامل الطقس",
-   "desc_ar": "تجوية الصخور وتشققها بفعل عوامل الطقس",
+   "desc": "تجوية الصخور وتقشرها بفعل عوامل الطقس",
+   "desc_ar": "تجوية الصخور وتقشرها بفعل عوامل الطقس",
    "alt": [
     "تجوية الصخور",
     "تفتت الصخور"
@@ -3228,16 +3492,20 @@
     "ماء",
     "حرارة"
    ],
-   "en_name": "Weathering 9039",
+   "en_name": "Exfoliation",
    "credit": "Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "author": "غير محدد",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Weathering_9039.jpg",
-   "source": "https://commons.wikimedia.org/wiki/File:Weathering_9039.jpg",
-   "width": 1600,
-   "height": 1067,
-   "bytes": 234178
+   "license": "CC BY-SA 2.5",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+   "author": "Eurico Zimbres",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Exfoliation.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Exfoliation.jpg",
+   "width": 1440,
+   "height": 1080,
+   "bytes": 292310,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Weathering_9039.jpg",
+   "replaced_for_attribution": true
   },
   {
    "id": "minerals",
@@ -3274,7 +3542,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Quartz-Uvarovite-LTH15C.JPG",
    "width": 579,
    "height": 600,
-   "bytes": 70028
+   "bytes": 70028,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Quartz-Uvarovite-LTH15C.JPG"
   },
   {
    "id": "volcano-scheme",
@@ -3312,7 +3583,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Volcano_scheme.svg",
    "width": 1600,
    "height": 1673,
-   "bytes": 91476
+   "bytes": 91476,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Volcano_scheme.svg"
   },
   {
    "id": "earthquake-epicenter",
@@ -3350,7 +3624,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Epicenter.svg",
    "width": 1600,
    "height": 1242,
-   "bytes": 39726
+   "bytes": 39726,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Epicenter.svg"
   },
   {
    "id": "groundwater-table",
@@ -3387,7 +3664,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Water_table.svg",
    "width": 1600,
    "height": 823,
-   "bytes": 38356
+   "bytes": 38356,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Water_table.svg"
   },
   {
    "id": "fold",
@@ -3424,7 +3704,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:%D8%B7%D9%8A%D8%A9_%D9%85%D8%AD%D8%AF%D8%A8%D8%A9.png",
    "width": 1600,
    "height": 1245,
-   "bytes": 138848
+   "bytes": 138848,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:%D8%B7%D9%8A%D8%A9_%D9%85%D8%AD%D8%AF%D8%A8%D8%A9.png"
   },
   {
    "id": "sedimentary-rock",
@@ -3461,7 +3744,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:050201-7_slab_of_skeletal_grainstone.jpg",
    "width": 1600,
    "height": 1080,
-   "bytes": 275796
+   "bytes": 275796,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:050201-7_slab_of_skeletal_grainstone.jpg"
   },
   {
    "id": "metamorphic-rock",
@@ -3500,7 +3786,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Schist.jpg",
    "width": 1440,
    "height": 1561,
-   "bytes": 238630
+   "bytes": 238630,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Schist.jpg"
   },
   {
    "id": "erosion",
@@ -3538,7 +3827,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Athari_za_Ukataji_miti_ovyo.jpg",
    "width": 1600,
    "height": 1067,
-   "bytes": 204994
+   "bytes": 204994,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Athari_za_Ukataji_miti_ovyo.jpg"
   },
   {
    "id": "lion",
@@ -3571,7 +3863,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
    "width": 1600,
    "height": 1068,
-   "bytes": 247610
+   "bytes": 247610,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg"
   },
   {
    "id": "elephant",
@@ -3604,7 +3899,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
    "width": 1600,
    "height": 1067,
-   "bytes": 251418
+   "bytes": 251418,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg"
   },
   {
    "id": "camel",
@@ -3637,7 +3935,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Camelus_dromedarius_in_Nuweiba.jpg",
    "width": 1600,
    "height": 1071,
-   "bytes": 206560
+   "bytes": 206560,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Camelus_dromedarius_in_Nuweiba.jpg"
   },
   {
    "id": "fennec",
@@ -3670,7 +3971,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Fennec_Fox_Vulpes_zerda.jpg",
    "width": 1600,
    "height": 1240,
-   "bytes": 298970
+   "bytes": 298970,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Fennec_Fox_Vulpes_zerda.jpg"
   },
   {
    "id": "dolphin",
@@ -3697,13 +4001,16 @@
    "en_name": "Tursiops truncatus 01-cropped",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "NASA",
    "source_url": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg",
    "source": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg",
    "width": 1387,
    "height": 1025,
-   "bytes": 210738
+   "bytes": 210738,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg"
   },
   {
    "id": "bat",
@@ -3736,7 +4043,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Skraidantis_egipto_%C5%A1uo_(cropped).jpg",
    "width": 590,
    "height": 945,
-   "bytes": 82412
+   "bytes": 82412,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Skraidantis_egipto_%C5%A1uo_(cropped).jpg"
   },
   {
    "id": "cow",
@@ -3769,7 +4079,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg",
    "width": 1600,
    "height": 1071,
-   "bytes": 303850
+   "bytes": 303850,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg"
   },
   {
    "id": "horse",
@@ -3802,7 +4115,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Halterstandingshotarabianone.jpg",
    "width": 1000,
    "height": 800,
-   "bytes": 251516
+   "bytes": 251516,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Halterstandingshotarabianone.jpg"
   },
   {
    "id": "falcon",
@@ -3835,7 +4151,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg",
    "width": 1446,
    "height": 1759,
-   "bytes": 265190
+   "bytes": 265190,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg"
   },
   {
    "id": "eagle",
@@ -3868,7 +4187,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg",
    "width": 1600,
    "height": 2000,
-   "bytes": 191692
+   "bytes": 191692,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg"
   },
   {
    "id": "pigeon",
@@ -3901,7 +4223,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Columba_livia_(Rock_Dove,_wild),_Duncansby_Head,_Caithness,_Scotland_1.jpg",
    "width": 1600,
    "height": 1200,
-   "bytes": 250074
+   "bytes": 250074,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Columba_livia_(Rock_Dove,_wild),_Duncansby_Head,_Caithness,_Scotland_1.jpg"
   },
   {
    "id": "duck",
@@ -3934,7 +4259,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg",
    "width": 1600,
    "height": 1600,
-   "bytes": 295770
+   "bytes": 295770,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg"
   },
   {
    "id": "ostrich",
@@ -3967,7 +4295,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Struthio_camelus_-_Etosha_2014_(3).jpg",
    "width": 1600,
    "height": 1067,
-   "bytes": 302192
+   "bytes": 302192,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Struthio_camelus_-_Etosha_2014_(3).jpg"
   },
   {
    "id": "hoopoe",
@@ -4000,7 +4331,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Upupa_epops_Madrid_01.jpg",
    "width": 1600,
    "height": 1116,
-   "bytes": 225280
+   "bytes": 225280,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Upupa_epops_Madrid_01.jpg"
   },
   {
    "id": "tilapia",
@@ -4033,7 +4367,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Til%C3%A1pia_ou_Sarotherodon_niloticus_2.jpg",
    "width": 1360,
    "height": 971,
-   "bytes": 284546
+   "bytes": 284546,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Til%C3%A1pia_ou_Sarotherodon_niloticus_2.jpg"
   },
   {
    "id": "clownfish",
@@ -4066,7 +4403,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Clown_fish_in_the_Andaman_Coral_Reef.jpg",
    "width": 1600,
    "height": 1071,
-   "bytes": 179668
+   "bytes": 179668,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Clown_fish_in_the_Andaman_Coral_Reef.jpg"
   },
   {
    "id": "shark",
@@ -4099,7 +4439,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:White_shark.jpg",
    "width": 1200,
    "height": 835,
-   "bytes": 108254
+   "bytes": 108254,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:White_shark.jpg"
   },
   {
    "id": "frog",
@@ -4132,7 +4475,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:European_Common_Frog_Rana_temporaria.jpg",
    "width": 1600,
    "height": 1000,
-   "bytes": 248778
+   "bytes": 248778,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:European_Common_Frog_Rana_temporaria.jpg"
   },
   {
    "id": "crocodile",
@@ -4165,7 +4511,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:NileCrocodile.jpg",
    "width": 1506,
    "height": 1182,
-   "bytes": 244990
+   "bytes": 244990,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:NileCrocodile.jpg"
   },
   {
    "id": "chameleon",
@@ -4198,7 +4547,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Panther_Chameleon_738367_(cropped).jpg",
    "width": 1600,
    "height": 998,
-   "bytes": 253222
+   "bytes": 253222,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Panther_Chameleon_738367_(cropped).jpg"
   },
   {
    "id": "turtle",
@@ -4231,7 +4583,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Chelonia_mydas_is_going_for_the_air_edit.jpg",
    "width": 1600,
    "height": 1200,
-   "bytes": 305530
+   "bytes": 305530,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Chelonia_mydas_is_going_for_the_air_edit.jpg"
   },
   {
    "id": "snake",
@@ -4264,7 +4619,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Trimeresurus_sabahi_fucatus,_Banded_pit_viper_-_Takua_Pa_District,_Phang-nga_Province_(46710893582).jpg",
    "width": 1600,
    "height": 1067,
-   "bytes": 199018
+   "bytes": 199018,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Trimeresurus_sabahi_fucatus,_Banded_pit_viper_-_Takua_Pa_District,_Phang-nga_Province_(46710893582).jpg"
   },
   {
    "id": "bee",
@@ -4297,7 +4655,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg",
    "width": 1600,
    "height": 1330,
-   "bytes": 250046
+   "bytes": 250046,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg"
   },
   {
    "id": "butterfly",
@@ -4330,7 +4691,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Fesoj_-_Papilio_machaon_(by).jpg",
    "width": 931,
    "height": 931,
-   "bytes": 187980
+   "bytes": 187980,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Fesoj_-_Papilio_machaon_(by).jpg"
   },
   {
    "id": "ant",
@@ -4363,7 +4727,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Red_Ant_-_March_2025.jpg",
    "width": 1600,
    "height": 1130,
-   "bytes": 82362
+   "bytes": 82362,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Red_Ant_-_March_2025.jpg"
   },
   {
    "id": "ladybug",
@@ -4396,7 +4763,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Coccinella-septempunctata-15-fws.jpg",
    "width": 1600,
    "height": 1184,
-   "bytes": 118394
+   "bytes": 118394,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Coccinella-septempunctata-15-fws.jpg"
   },
   {
    "id": "dragonfly",
@@ -4429,7 +4799,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Red_grasshawk_(Neurothemis_fluctuans)_male_Phuket_2.jpg",
    "width": 1600,
    "height": 1067,
-   "bytes": 130224
+   "bytes": 130224,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Red_grasshawk_(Neurothemis_fluctuans)_male_Phuket_2.jpg"
   },
   {
    "id": "scorpion",
@@ -4456,13 +4829,17 @@
    "en_name": "Deathstalker ST 07",
    "credit": "Wikimedia Commons",
    "license": "Attribution (free license)",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Template:Attribution",
    "author": "This file is a work by Ester Inbar ( user:ST or he:user:ST ). More of my work can be found in Category:Files by User:ST . If you use my work",
    "source_url": "https://commons.wikimedia.org/wiki/File:Deathstalker_ST_07.JPG",
    "source": "https://commons.wikimedia.org/wiki/File:Deathstalker_ST_07.JPG",
    "width": 1216,
    "height": 912,
-   "bytes": 205526
+   "bytes": 205526,
+   "license_recorded": "Attribution (free license)",
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Deathstalker_ST_07.JPG"
   },
   {
    "id": "pr-seed",
@@ -4495,7 +4872,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D0%B7%D0%BD%D0%BE%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%B8%D0%B5_%D1%81%D0%B5%D0%BC%D1%8F%D0%BD.jpg",
    "width": 1600,
    "height": 1371,
-   "bytes": 246292
+   "bytes": 246292,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D0%B7%D0%BD%D0%BE%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%B8%D0%B5_%D1%81%D0%B5%D0%BC%D1%8F%D0%BD.jpg"
   },
   {
    "id": "pr-bean",
@@ -4528,7 +4908,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:French_beans_J1.JPG",
    "width": 1600,
    "height": 2182,
-   "bytes": 264900
+   "bytes": 264900,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:French_beans_J1.JPG"
   },
   {
    "id": "pr-root",
@@ -4555,13 +4938,16 @@
    "en_name": "Primary and secondary cotton roots",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
-   "author": "غير محدد",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+   "author": "غير معروف — الرخصة لا تشترط ذكر المؤلف",
    "source_url": "https://commons.wikimedia.org/wiki/File:Primary_and_secondary_cotton_roots.jpg",
    "source": "https://commons.wikimedia.org/wiki/File:Primary_and_secondary_cotton_roots.jpg",
    "width": 360,
    "height": 270,
-   "bytes": 46404
+   "bytes": 46404,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Primary_and_secondary_cotton_roots.jpg"
   },
   {
    "id": "pr-leaf",
@@ -4594,7 +4980,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Lisc_lipy.jpg",
    "width": 1014,
    "height": 1200,
-   "bytes": 154042
+   "bytes": 154042,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Lisc_lipy.jpg"
   },
   {
    "id": "pr-flower",
@@ -4627,7 +5016,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Magnolia_grandiflora_-_flower_1.jpg",
    "width": 1600,
    "height": 1281,
-   "bytes": 143184
+   "bytes": 143184,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Magnolia_grandiflora_-_flower_1.jpg"
   },
   {
    "id": "pr-photosynthesis",
@@ -4660,7 +5052,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Photosynthesis_en.svg",
    "width": 1600,
    "height": 1600,
-   "bytes": 79518
+   "bytes": 79518,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Photosynthesis_en.svg"
   },
   {
    "id": "pr-plant",
@@ -4693,7 +5088,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Fr%C3%BChling_bl%C3%BChender_Kirschenbaum.jpg",
    "width": 1360,
    "height": 1025,
-   "bytes": 290446
+   "bytes": 290446,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Fr%C3%BChling_bl%C3%BChender_Kirschenbaum.jpg"
   },
   {
    "id": "pr-evaporation",
@@ -4717,16 +5115,20 @@
     "دورة الماء",
     "التبخر"
    ],
-   "en_name": "Watervapor cup",
+   "en_name": "Boiling water",
    "credit": "Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "author": "غير محدد",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Watervapor_cup.jpg",
-   "source": "https://commons.wikimedia.org/wiki/File:Watervapor_cup.jpg",
-   "width": 300,
-   "height": 300,
-   "bytes": 12890
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "GRAN",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Boiling_water.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Boiling_water.jpg",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 229974,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Watervapor_cup.jpg",
+   "replaced_for_attribution": true
   },
   {
    "id": "pr-condensation",
@@ -4759,7 +5161,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Cloud_over_A340_wing.JPG",
    "width": 1600,
    "height": 1200,
-   "bytes": 107866
+   "bytes": 107866,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Cloud_over_A340_wing.JPG"
   },
   {
    "id": "pr-rain",
@@ -4792,7 +5197,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Hard_rain_on_a_roof.jpg",
    "width": 1440,
    "height": 936,
-   "bytes": 263344
+   "bytes": 263344,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Hard_rain_on_a_roof.jpg"
   },
   {
    "id": "pr-solid",
@@ -4819,13 +5227,16 @@
    "en_name": "Insulincrystals",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "NASA/Marshall",
    "source_url": "https://commons.wikimedia.org/wiki/File:Insulincrystals.jpg",
    "source": "https://commons.wikimedia.org/wiki/File:Insulincrystals.jpg",
    "width": 1024,
    "height": 717,
-   "bytes": 66660
+   "bytes": 66660,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Insulincrystals.jpg"
   },
   {
    "id": "pr-liquid",
@@ -4858,7 +5269,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Water_drop_001.jpg",
    "width": 1600,
    "height": 1066,
-   "bytes": 101718
+   "bytes": 101718,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Water_drop_001.jpg"
   },
   {
    "id": "pr-gas",
@@ -4885,13 +5299,16 @@
    "en_name": "Purplesmoke",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Macluskie",
    "source_url": "https://commons.wikimedia.org/wiki/File:Purplesmoke.jpg",
    "source": "https://commons.wikimedia.org/wiki/File:Purplesmoke.jpg",
    "width": 1024,
    "height": 768,
-   "bytes": 30658
+   "bytes": 30658,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Purplesmoke.jpg"
   },
   {
    "id": "pr-eye",
@@ -4924,7 +5341,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Human_eye_with_blood_vessels.jpg",
    "width": 1600,
    "height": 1067,
-   "bytes": 264372
+   "bytes": 264372,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Human_eye_with_blood_vessels.jpg"
   },
   {
    "id": "pr-ear",
@@ -4957,7 +5377,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Human_right_ear_(cropped).jpg",
    "width": 1600,
    "height": 2380,
-   "bytes": 263062
+   "bytes": 263062,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Human_right_ear_(cropped).jpg"
   },
   {
    "id": "pr-skeleton",
@@ -4990,7 +5413,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Human-Skeleton.jpg",
    "width": 900,
    "height": 1510,
-   "bytes": 106186
+   "bytes": 106186,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Human-Skeleton.jpg"
   },
   {
    "id": "pr-digestive",
@@ -5017,13 +5443,16 @@
    "en_name": "Digestive system diagram en",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "Mariana Ruiz , Jmarchn",
    "source_url": "https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_en.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_en.svg",
    "width": 1600,
    "height": 2261,
-   "bytes": 151532
+   "bytes": 151532,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_en.svg"
   },
   {
    "id": "pr-respiratory",
@@ -5050,13 +5479,16 @@
    "en_name": "Respiratory system complete en",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "LadyofHats , Jmarchn",
    "source_url": "https://commons.wikimedia.org/wiki/File:Respiratory_system_complete_en.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Respiratory_system_complete_en.svg",
    "width": 1600,
    "height": 1705,
-   "bytes": 212676
+   "bytes": 212676,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Respiratory_system_complete_en.svg"
   },
   {
    "id": "pr-circulatory",
@@ -5083,13 +5515,16 @@
    "en_name": "Circulatory System en",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "LadyofHats , Mariana Ruiz Villarreal",
    "source_url": "https://commons.wikimedia.org/wiki/File:Circulatory_System_en.svg",
    "source": "https://commons.wikimedia.org/wiki/File:Circulatory_System_en.svg",
    "width": 1600,
    "height": 2415,
-   "bytes": 304232
+   "bytes": 304232,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Circulatory_System_en.svg"
   },
   {
    "id": "pr-solar-panel",
@@ -5122,7 +5557,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Dji_fly_20230602_13826_PM_27_1719032149374_photo_optimized.jpg",
    "width": 1600,
    "height": 900,
-   "bytes": 263208
+   "bytes": 263208,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Dji_fly_20230602_13826_PM_27_1719032149374_photo_optimized.jpg"
   },
   {
    "id": "pr-wind-turbine",
@@ -5155,7 +5593,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Windmills_D1-D4_(Thornton_Bank).jpg",
    "width": 1600,
    "height": 2474,
-   "bytes": 188564
+   "bytes": 188564,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Windmills_D1-D4_(Thornton_Bank).jpg"
   },
   {
    "id": "pr-magnet",
@@ -5188,7 +5629,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Magnetite_sample_with_neodymium_magnet.jpg",
    "width": 1600,
    "height": 1200,
-   "bytes": 169112
+   "bytes": 169112,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Magnetite_sample_with_neodymium_magnet.jpg"
   },
   {
    "id": "pr-bulb",
@@ -5221,7 +5665,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Gluehlampe_01_KMJ.png",
    "width": 767,
    "height": 1273,
-   "bytes": 57620
+   "bytes": 57620,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Gluehlampe_01_KMJ.png"
   },
   {
    "id": "pr-solar-system",
@@ -5254,7 +5701,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Solar_System_True_Color_EN.png",
    "width": 1600,
    "height": 900,
-   "bytes": 80336
+   "bytes": 80336,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Solar_System_True_Color_EN.png"
   },
   {
    "id": "pr-moon",
@@ -5278,16 +5728,20 @@
     "الفضاء",
     "القمر"
    ],
-   "en_name": "Moon merged small",
+   "en_name": "FullMoon2010",
    "credit": "Wikimedia Commons",
    "license": "CC BY-SA 3.0",
-   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "author": "غير محدد",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Moon_merged_small.jpg",
-   "source": "https://commons.wikimedia.org/wiki/File:Moon_merged_small.jpg",
-   "width": 950,
-   "height": 950,
-   "bytes": 92120
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "author": "Gregory H. Revera",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg",
+   "width": 1600,
+   "height": 1521,
+   "bytes": 245812,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Moon_merged_small.jpg",
+   "replaced_for_attribution": true
   },
   {
    "id": "pr-earth-rotation",
@@ -5314,13 +5768,16 @@
    "en_name": "EpicEarth-Globespin-tilt-23.4",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "NASA/EPIC, edit by Tdadamemd",
    "source_url": "https://commons.wikimedia.org/wiki/File:EpicEarth-Globespin-tilt-23.4.gif",
    "source": "https://commons.wikimedia.org/wiki/File:EpicEarth-Globespin-tilt-23.4.gif",
    "width": 1500,
    "height": 1500,
-   "bytes": 283420
+   "bytes": 283420,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:EpicEarth-Globespin-tilt-23.4.gif"
   },
   {
    "id": "pr-sun",
@@ -5353,7 +5810,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:The_Sun_in_white_light.jpg",
    "width": 1600,
    "height": 1600,
-   "bytes": 198866
+   "bytes": 198866,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:The_Sun_in_white_light.jpg"
   },
   {
    "id": "pr-polar-bear",
@@ -5386,7 +5846,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Polar_Bear_-_Alaska_(cropped).jpg",
    "width": 563,
    "height": 565,
-   "bytes": 79692
+   "bytes": 79692,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Polar_Bear_-_Alaska_(cropped).jpg"
   },
   {
    "id": "pr-cactus",
@@ -5413,13 +5876,16 @@
    "en_name": "Various Cactaceae",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "G. Mütrel, Leipzig ; Berlin ; Wien : F.A. Brockhaus",
    "source_url": "https://commons.wikimedia.org/wiki/File:Various_Cactaceae.jpg",
    "source": "https://commons.wikimedia.org/wiki/File:Various_Cactaceae.jpg",
    "width": 1600,
    "height": 2285,
-   "bytes": 271804
+   "bytes": 271804,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Various_Cactaceae.jpg"
   },
   {
    "id": "pr-camel-adapt",
@@ -5452,7 +5918,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:07._Camel_Profile,_near_Silverton,_NSW,_07.07.2007.jpg",
    "width": 1105,
    "height": 1360,
-   "bytes": 266326
+   "bytes": 266326,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:07._Camel_Profile,_near_Silverton,_NSW,_07.07.2007.jpg"
   },
   {
    "id": "pr-pollution",
@@ -5485,7 +5954,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Power_plant_Burshtyn_TES,_Ukraine-6057a.jpg",
    "width": 1600,
    "height": 907,
-   "bytes": 157138
+   "bytes": 157138,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Power_plant_Burshtyn_TES,_Ukraine-6057a.jpg"
   },
   {
    "id": "pr-recycling",
@@ -5512,13 +5984,16 @@
    "en_name": "RecyclingSymbolGreen",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
-   "author": "غير محدد",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+   "author": "غير معروف — الرخصة لا تشترط ذكر المؤلف",
    "source_url": "https://commons.wikimedia.org/wiki/File:RecyclingSymbolGreen.png",
    "source": "https://commons.wikimedia.org/wiki/File:RecyclingSymbolGreen.png",
    "width": 800,
    "height": 800,
-   "bytes": 20376
+   "bytes": 20376,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:RecyclingSymbolGreen.png"
   },
   {
    "id": "pr-forest",
@@ -5551,7 +6026,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Amazon_Rainforest.jpg",
    "width": 1600,
    "height": 982,
-   "bytes": 233982
+   "bytes": 233982,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Amazon_Rainforest.jpg"
   },
   {
    "id": "pr-desert",
@@ -5584,7 +6062,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Rub_al_Khali_002.JPG",
    "width": 1600,
    "height": 895,
-   "bytes": 65768
+   "bytes": 65768,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Rub_al_Khali_002.JPG"
   },
   {
    "id": "pr-water-cycle",
@@ -5611,13 +6092,16 @@
    "en_name": "Water cycle-ar",
    "credit": "Wikimedia Commons",
    "license": "Public domain",
-   "license_url": "",
+   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
    "author": "USGS-USA Gov",
    "source_url": "https://commons.wikimedia.org/wiki/File:Water_cycle-ar.jpg",
    "source": "https://commons.wikimedia.org/wiki/File:Water_cycle-ar.jpg",
    "width": 907,
    "height": 631,
-   "bytes": 133920
+   "bytes": 133920,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Water_cycle-ar.jpg"
   },
   {
    "id": "pr-skin",
@@ -5650,7 +6134,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Skin_layers.svg",
    "width": 1600,
    "height": 1100,
-   "bytes": 178174
+   "bytes": 178174,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Skin_layers.svg"
   },
   {
    "id": "pr-melting",
@@ -5683,7 +6170,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Ice_melting.jpg",
    "width": 1600,
    "height": 3465,
-   "bytes": 135168
+   "bytes": 135168,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Ice_melting.jpg"
   },
   {
    "id": "pr-water",
@@ -5716,7 +6206,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Water_drop_from_leaf.jpg",
    "width": 1600,
    "height": 1200,
-   "bytes": 91696
+   "bytes": 91696,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Water_drop_from_leaf.jpg"
   },
   {
    "id": "pr-teeth",
@@ -5749,7 +6242,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Human_tooth_diagram-en.svg",
    "width": 1600,
    "height": 1277,
-   "bytes": 200414
+   "bytes": 200414,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Human_tooth_diagram-en.svg"
   },
   {
    "id": "pr-tongue",
@@ -5782,7 +6278,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Taste_buds.svg",
    "width": 1600,
    "height": 2727,
-   "bytes": 99098
+   "bytes": 99098,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Taste_buds.svg"
   },
   {
    "id": "pr-nose",
@@ -5815,7 +6314,22 @@
    "source": "https://commons.wikimedia.org/wiki/File:Olfactory_system.svg",
    "width": 1600,
    "height": 862,
-   "bytes": 155528
+   "bytes": 155528,
+   "commercial_ok": true,
+   "license_verified": "2027-01-01",
+   "license_page": "https://commons.wikimedia.org/wiki/File:Olfactory_system.svg"
   }
- ]
+ ],
+ "license_audit": {
+  "date": "2027-01-01",
+  "method": "تحقق مباشر من صفحة كل ملف على ويكيميديا كومنز (extmetadata) — 166/166",
+  "total": 166,
+  "commercial_ok": 166,
+  "blocked": 0,
+  "replaced_for_attribution": [
+   "pr-moon",
+   "pr-evaporation",
+   "weathering"
+  ]
+ }
 }
