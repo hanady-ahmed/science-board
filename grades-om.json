@@ -1,0 +1,1528 @@
+{
+ "version": 1,
+ "at": "2027-01-01T17:01:53+02:00",
+ "country": "عمان",
+ "code": "om",
+ "grades": [
+  {
+   "id": "om-prim-1-t1-science",
+   "country": "عمان",
+   "stage": "ابتدائي",
+   "grade": "الصف الأول",
+   "grade_num": 1,
+   "term": "الترم الأول",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g01-sciencetahia-class1-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "سلاسل العلوم - كتاب النشاط - الصف الأول - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g01-science-nashat-class1-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prim-1-t2-science",
+   "country": "عمان",
+   "stage": "ابتدائي",
+   "grade": "الصف الأول",
+   "grade_num": 1,
+   "term": "الترم الثاني",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g01-cls1-scistudent-p2.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "سلاسل العلوم - كتاب النشاط - الصف الأول - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g01-cls1-sciactiv-p2.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prim-2-t1-science",
+   "country": "عمان",
+   "stage": "ابتدائي",
+   "grade": "الصف الثاني",
+   "grade_num": 2,
+   "term": "الترم الأول",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g02-science-talmith-class2-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "سلاسل العلوم - كتاب النشاط - الصف الثاني - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g02-science-nashat-class2-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prim-2-t2-science",
+   "country": "عمان",
+   "stage": "ابتدائي",
+   "grade": "الصف الثاني",
+   "grade_num": 2,
+   "term": "الترم الثاني",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g02-cls2-scistudent-p2.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "سلاسل العلوم - كتاب النشاط - الصف الثاني - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g02-cls2-sciactiv-p2.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prim-3-t1-science",
+   "country": "عمان",
+   "stage": "ابتدائي",
+   "grade": "الصف الثالث",
+   "grade_num": 3,
+   "term": "الترم الأول",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g03-science-talmith-class3-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "سلاسل العلوم - كتاب النشاط - الصف الثالث - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g03-science-nashat-class3-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prim-3-t2-science",
+   "country": "عمان",
+   "stage": "ابتدائي",
+   "grade": "الصف الثالث",
+   "grade_num": 3,
+   "term": "الترم الثاني",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g03-cls3-scistudent-p2.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "سلاسل العلوم - كتاب النشاط - الصف الثالث - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g03-cls3-sciactiv-p2.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prim-4-t1-science",
+   "country": "عمان",
+   "stage": "ابتدائي",
+   "grade": "الصف الرابع",
+   "grade_num": 4,
+   "term": "الترم الأول",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g04-science-talmith-class-4-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "سلاسل العلوم - كتاب النشاط - الصف الرابع - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g04-science-nashat-class-4-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prim-4-t2-science",
+   "country": "عمان",
+   "stage": "ابتدائي",
+   "grade": "الصف الرابع",
+   "grade_num": 4,
+   "term": "الترم الثاني",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g04-cls4-scistudent-p2.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "سلاسل العلوم - كتاب النشاط - الصف الرابع - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g04-cls4-sciactiv-p2.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-5-t1-science",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف الخامس",
+   "grade_num": 5,
+   "term": "الترم الأول",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g05-cls5-scistudent-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "العلوم - كتاب النشاط - الصف الخامس - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g05-cls5-sciactivity-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-5-t2-science",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف الخامس",
+   "grade_num": 5,
+   "term": "الترم الثاني",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g05-cls5-f2-science-studentbook.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "العلوم - كتاب النشاط - الصف الخامس - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g05-cls5-sci-ab-p2.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-6-t1-science",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف السادس",
+   "grade_num": 6,
+   "term": "الترم الأول",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g06-cls6-scistudent-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "العلوم - كتاب النشاط - الصف السادس - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g06-science-nashat-cls6-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-6-t2-science",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف السادس",
+   "grade_num": 6,
+   "term": "الترم الثاني",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g06-cls6-f2-science-studentbook.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "العلوم - كتاب النشاط - الصف السادس - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g06-cls6-f2-science-exbook.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-7-t1-science",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف السابع",
+   "grade_num": 7,
+   "term": "الترم الأول",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g07-cls7-science-talib-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "العلوم - كتاب النشاط - الصف السابع - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g07-cls7-science-nashat-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-7-t2-science",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف السابع",
+   "grade_num": 7,
+   "term": "الترم الثاني",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g07-cls7-p2-sciencestudent.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "العلوم - كتاب النشاط - الصف السابع - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g07-cls7-p2-scienceskills.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-8-t1-science",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف الثامن",
+   "grade_num": 8,
+   "term": "الترم الأول",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g08-cls8-sci-sb-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "العلوم - كتاب النشاط - الصف الثامن - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g08-cls8-science-nashat-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-8-t2-science",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف الثامن",
+   "grade_num": 8,
+   "term": "الترم الثاني",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g08-cls8-sci-sb-p2.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "العلوم - كتاب النشاط - الصف الثامن - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g08-cls8-sciskills-p2.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-9-t1-biology",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف التاسع",
+   "grade_num": 9,
+   "term": "الترم الأول",
+   "subject": "أحياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-student-p1-bio.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "العلوم - الأحياء - كتاب النشاط - الصف التاسع - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-activity-p1-bio.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-9-t2-biology",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف التاسع",
+   "grade_num": 9,
+   "term": "الترم الثاني",
+   "subject": "أحياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-bio-p2-student.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "العلوم - الأحياء - كتاب النشاط - الصف التاسع - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-bio-p2-act.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-9-t1-physics",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف التاسع",
+   "grade_num": 9,
+   "term": "الترم الأول",
+   "subject": "فيزياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-student-p1-physics.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "العلوم - الفيزياء - كتاب النشاط - الصف التاسع - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-activity-p1-physics.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-9-t2-physics",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف التاسع",
+   "grade_num": 9,
+   "term": "الترم الثاني",
+   "subject": "فيزياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-phys-p2-student.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "العلوم - الفيزياء - كتاب النشاط - الصف التاسع - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-phys-p2-act.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-9-t1-chemistry",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف التاسع",
+   "grade_num": 9,
+   "term": "الترم الأول",
+   "subject": "كيمياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-student-p1-chemistry.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "العلوم - الكيمياء - كتاب النشاط - الصف التاسع - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-activity-p1-chemistry.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-9-t2-chemistry",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف التاسع",
+   "grade_num": 9,
+   "term": "الترم الثاني",
+   "subject": "كيمياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-chem-p2-student.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "العلوم - الكيمياء - كتاب النشاط - الصف التاسع - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g09-cls9-chem-p2-act.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-10-t1-biology",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف العاشر",
+   "grade_num": 10,
+   "term": "الترم الأول",
+   "subject": "أحياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-bio-sb-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "العلوم - الأحياء - كتاب النشاط - الصف العاشر - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-bio-ab-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-10-t2-biology",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف العاشر",
+   "grade_num": 10,
+   "term": "الترم الثاني",
+   "subject": "أحياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-bio-talib-p2.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "العلوم - الأحياء - كتاب النشاط - الصف العاشر - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-bio-ab-p2.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-10-t1-physics",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف العاشر",
+   "grade_num": 10,
+   "term": "الترم الأول",
+   "subject": "فيزياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-phys-sb-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "العلوم - الفيزياء - كتاب النشاط - الصف العاشر - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-phys-ab-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-10-t2-physics",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف العاشر",
+   "grade_num": 10,
+   "term": "الترم الثاني",
+   "subject": "فيزياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-physics-talib-p2.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "العلوم - الفيزياء - كتاب النشاط - الصف العاشر - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-physics-nshat-p2.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-10-t1-chemistry",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف العاشر",
+   "grade_num": 10,
+   "term": "الترم الأول",
+   "subject": "كيمياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-chem-sb-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "العلوم - الكيمياء - كتاب النشاط - الصف العاشر - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-chem-ab-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-prep-10-t2-chemistry",
+   "country": "عمان",
+   "stage": "إعدادي",
+   "grade": "الصف العاشر",
+   "grade_num": 10,
+   "term": "الترم الثاني",
+   "subject": "كيمياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-chem-sb-p2.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "العلوم - الكيمياء - كتاب النشاط - الصف العاشر - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g10-cls10-chem-ab-p2.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-11-t1-biology",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الحادي عشر",
+   "grade_num": 11,
+   "term": "الترم الأول",
+   "subject": "أحياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-bio-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "الأحياء - كتاب النشاط - الصف الحادي عشر - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-biowb-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-11-t2-biology",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الحادي عشر",
+   "grade_num": 11,
+   "term": "الترم الثاني",
+   "subject": "أحياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-bio-p2.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "الأحياء - كتاب النشاط - الصف الحادي عشر - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-biowb-p2.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-11-t1-science",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الحادي عشر",
+   "grade_num": 11,
+   "term": "الترم الأول",
+   "subject": "علوم",
+   "curriculum": {
+    "book": null,
+    "dist": null,
+    "status": "ناقص"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "العلوم والبيئة - كتاب النشاط - الصف الحادي عشر - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-environmentsciences-practical-experiments-activities-s1-book.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-11-t2-science",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الحادي عشر",
+   "grade_num": 11,
+   "term": "الترم الثاني",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-student-science-environment-p2.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "العلوم والبيئة - كتاب النشاط - الصف الحادي عشر - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-environmentsciences-practical-experiments-activities-s2-book.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-11-na-science",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الحادي عشر",
+   "grade_num": 11,
+   "term": "غير محدد",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-student-science-environment.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-11-t1-physics",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الحادي عشر",
+   "grade_num": 11,
+   "term": "الترم الأول",
+   "subject": "فيزياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-phys-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "الفيزياء - كتاب النشاط - الصف الحادي عشر - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-physwb-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-11-t2-physics",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الحادي عشر",
+   "grade_num": 11,
+   "term": "الترم الثاني",
+   "subject": "فيزياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-phys-p2.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "الفيزياء - كتاب النشاط - الصف الحادي عشر - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-physwb-p2.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-11-t1-chemistry",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الحادي عشر",
+   "grade_num": 11,
+   "term": "الترم الأول",
+   "subject": "كيمياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-chemcb-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "الكيمياء - كتاب النشاط - الصف الحادي عشر - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-chemwb-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-11-t2-chemistry",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الحادي عشر",
+   "grade_num": 11,
+   "term": "الترم الثاني",
+   "subject": "كيمياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-chemcb-p2.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "الكيمياء - كتاب النشاط - الصف الحادي عشر - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g11-cls11-chemwb-p2.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-12-t1-biology",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الثاني عشر",
+   "grade_num": 12,
+   "term": "الترم الأول",
+   "subject": "أحياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-bio-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "الأحياء - كتاب النشاط - الصف الثاني عشر - الفصل الأول (1)",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-biowb-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-12-t2-biology",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الثاني عشر",
+   "grade_num": 12,
+   "term": "الترم الثاني",
+   "subject": "أحياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-bio-p2.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "الأحياء - كتاب النشاط - الصف الثاني عشر - الفصل الثاني (1)",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-biowb-p2.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-12-t1-science",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الثاني عشر",
+   "grade_num": 12,
+   "term": "الترم الأول",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-scistd-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "الأحياء - كتاب النشاط - الصف الثاني عشر - الفصل الأول (2)",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-sciact-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-12-t2-science",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الثاني عشر",
+   "grade_num": 12,
+   "term": "الترم الثاني",
+   "subject": "علوم",
+   "curriculum": {
+    "book": null,
+    "dist": null,
+    "status": "ناقص"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "الأحياء - كتاب النشاط - الصف الثاني عشر - الفصل الثاني (2)",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-sciact-p2.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-12-t1-physics",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الثاني عشر",
+   "grade_num": 12,
+   "term": "الترم الأول",
+   "subject": "فيزياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-phys-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "الفيزياء - كتاب النشاط - الصف الثاني عشر - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-physwb-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-12-t2-physics",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الثاني عشر",
+   "grade_num": 12,
+   "term": "الترم الثاني",
+   "subject": "فيزياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-phys-p2.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "الفيزياء - كتاب النشاط - الصف الثاني عشر - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-physwb-p2.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-12-t1-chemistry",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الثاني عشر",
+   "grade_num": 12,
+   "term": "الترم الأول",
+   "subject": "كيمياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-chem-p1.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — عمان (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/10B087CHjyfuLAOSlRr7gfps_BwgSvEBP",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح"
+    }
+   ],
+   "more_books": [
+    {
+     "title": "الكيمياء - كتاب النشاط - الصف الثاني عشر - الفصل الأول",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-chemwb-p1.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "om-sec-12-t2-chemistry",
+   "country": "عمان",
+   "stage": "ثانوي",
+   "grade": "الصف الثاني عشر",
+   "grade_num": 12,
+   "term": "الترم الثاني",
+   "subject": "كيمياء",
+   "curriculum": {
+    "book": "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-chem-p2.pdf",
+    "dist": null,
+    "status": "متاح"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [
+    {
+     "title": "الكيمياء - كتاب النشاط - الصف الثاني عشر - الفصل الثاني",
+     "url": "https://home.moe.gov.om/files/manaheg/ict-g12-cls12-chemwb-p2.pdf",
+     "status": "متاح"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  }
+ ]
+}
