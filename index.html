@@ -254,9 +254,10 @@ header.top{gap:6px; padding:8px 10px}
 .zoom span{min-width:32px; font-size:10px}
 }
 @media (max-height:820px){
-header.top{padding:6px 12px}
-.hbtn{height:38px}
-.brand .logo{width:34px; height:34px}
+header.top{padding:3px 10px}
+.hbtn{height:32px}
+.brand .logo{width:30px; height:30px; border-radius:10px}
+.brand b{font-size:13.5px}
 .pagebar{padding-top:6px; padding-bottom:6px}
 }
 @media (max-width:980px){
@@ -984,6 +985,13 @@ background:#12434d;color:#ffd23f;font:800 13.5px system-ui,Tahoma,Arial,sans-ser
 #labModal .card{max-height:calc(100dvh - 16px)}
 #labModal .chead b{font-size:13.5px}
 }
+#labModal{justify-content:flex-end!important;align-items:flex-start!important;padding:10px}
+#labModal .card{width:min(380px,96vw);max-height:calc(100dvh - 20px)}
+#labModal .chead b{font-size:12.5px}
+#labModal .ttab{font-size:11px;padding:6px 8px}
+#labModal .lbl{font-size:11px;margin:10px 0 6px}
+#labModal .btn{font-size:11.5px;padding:7px 10px}
+#labModal .clock{font-size:40px}
 .ltab{height:38px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);
 background:rgba(255,255,255,.06);color:#b9d6d9;font:800 12.5px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}
 .ltab.active{background:#ffd23f;border-color:#ffd23f;color:#08222a}
@@ -6881,12 +6889,13 @@ html+='<div style="position:absolute;left:'+Math.round(x)+'px;top:'+Math.round(y
 });
 if(L.innerHTML!==html) L.innerHTML=html;
 }
-function tick(){ marks(); sync(); requestAnimationFrame(tick); }
+let __viF=0;
+function tick(){ marks(); sync(); if((__viF++&3)===0){ try{ chipPlace(); }catch(e){} } requestAnimationFrame(tick); }
 function chip(){
 let c=document.getElementById('visChip');
 if(!c){
 c=document.createElement('div'); c.id='visChip';
-c.style.cssText='position:fixed;z-index:57;display:none;align-items:center;gap:6px;padding:6px 8px;border-radius:12px;'+
+c.style.cssText='position:fixed;z-index:57;display:none;flex-direction:column;align-items:center;gap:3px;padding:4px;width:44px;box-sizing:border-box;border-radius:12px;'+
 'background:rgba(13,53,64,.96);border:1px solid rgba(155,231,196,.4);box-shadow:0 8px 20px rgba(0,0,0,.45);font:800 11px system-ui,Tahoma;color:#eaf7f4';
 document.body.appendChild(c);
 c.addEventListener('click',function(ev){
@@ -6902,23 +6911,52 @@ chipSync();
 }
 return c;
 }
+const VI_B='width:36px;height:30px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#eaf7f4;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0';
+const VI_EYE='<svg viewBox="0 0 24 24" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>';
+const VI_OFF='<svg viewBox="0 0 24 24" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 4l16 16"/></svg>';
+const VI_UP='<svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+const VI_DN='<svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+let viPos={l:-1,t:-1};
 function chipSync(){
 const c=chip();
 const o=(typeof state!=='undefined')?state.selected:null;
-if(!o||!objs().includes(o)){ c.style.display='none'; return; }
+if(!o||!objs().includes(o)){ c.style.display='none'; viPos={l:-1,t:-1}; return; }
 const hidden=!!o.hide;
 const step=(typeof o.step==='number')?o.step:'—';
-c.innerHTML='<button data-c="toggle" style="border:1px solid rgba(255,255,255,.2);background:'+(hidden?'#ffd23f':'rgba(255,255,255,.06)')+';color:'+(hidden?'#08222a':'#eaf7f4')+';border-radius:9px;padding:4px 8px;font:inherit;cursor:pointer">'+
-(hidden?'مخفي — اضغطي تظهري':'ظاهر للطالب')+'</button>'+
-'<span>الظهور: '+step+'</span>'+
-'<button data-c="minus" style="width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#eaf7f4;cursor:pointer">−</button>'+
-'<button data-c="plus" style="width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#eaf7f4;cursor:pointer">+</button>';
-const bar=document.getElementById('qbar');
-const br=bar?bar.getBoundingClientRect():{top:600,left:6};
+c.innerHTML=
+'<button type="button" data-c="toggle" title="'+(hidden?'مخفي — اضغطي لإظهاره':'ظاهر للطالب — اضغطي لإخفائه')+'" aria-label="ظاهر أو مخفي" style="'+VI_B+(hidden?';background:#ffd23f;color:#08222a;border-color:#ffd23f':'')+'">'+(hidden?VI_OFF:VI_EYE)+'</button>'+
+'<button type="button" data-c="plus" title="قدّمي خطوة في ترتيب الظهور" aria-label="خطوة لقدام" style="'+VI_B+'">'+VI_UP+'</button>'+
+'<span title="رقم الظهور في ترتيب العرض" style="min-width:32px;height:18px;line-height:18px;text-align:center;border-radius:7px;background:rgba(255,255,255,.08);font:800 11px system-ui,Tahoma;color:#ffd23f">'+step+'</span>'+
+'<button type="button" data-c="minus" title="أخّري خطوة في ترتيب الظهور" aria-label="خطوة لورا" style="'+VI_B+'">'+VI_DN+'</button>';
 c.style.display='flex';
-const cw=c.offsetWidth||260;
-c.style.left=Math.round(Math.min(Math.max(8,br.left), window.innerWidth-cw-8))+'px';
-c.style.top=Math.round(br.top-44)+'px';
+chipPlace();
+}
+function chipPlace(){
+const c=document.getElementById('visChip');
+if(!c||c.style.display==='none') return;
+const o=(typeof state!=='undefined')?state.selected:null; if(!o) return;
+const cv=document.getElementById('drawCanvas'); if(!cv) return;
+const v=(typeof state!=='undefined')?state.view:null; if(!v) return;
+const b=box(o); if(!b) return;
+const r=cv.getBoundingClientRect();
+const GAP=8, M=6;
+const x1=r.left+b.x*v.z+v.tx, y1=r.top+b.y*v.z+v.ty, w=b.w*v.z, h=b.h*v.z;
+const cw=c.offsetWidth||44, ch=c.offsetHeight||120;
+const bar=document.getElementById('qbar');
+const barR=(bar&&getComputedStyle(bar).display!=='none')?bar.getBoundingClientRect():null;
+const barTop=barR?(barR.top<window.innerHeight*0.5):false;
+const minT=barTop?Math.round(barR.bottom+8):60;
+const maxB=(barR&&!barTop)?Math.min(window.innerHeight-8,barR.top-8):window.innerHeight-8;
+const clT=t=>Math.round(Math.max(minT,Math.min(maxB-ch,t)));
+const clL=l=>Math.round(Math.max(M,Math.min(window.innerWidth-cw-M,l)));
+let left,top;
+if(x1+w+GAP+cw<=window.innerWidth-M){ left=x1+w+GAP; top=clT(y1+h/2-ch/2); }
+else if(x1-GAP-cw>=M){ left=x1-GAP-cw; top=clT(y1+h/2-ch/2); }
+else if(y1+h+GAP+ch<=maxB){ left=clL(x1+w/2-cw/2); top=Math.round(y1+h+GAP); }
+else { left=clL(x1+w/2-cw/2); top=clT(y1-ch-GAP); }
+if(Math.abs(left-viPos.l)<2&&Math.abs(top-viPos.t)<2) return;
+viPos={l:left,t:top};
+c.style.left=left+'px'; c.style.top=top+'px';
 }
 addBar();
 requestAnimationFrame(tick);
