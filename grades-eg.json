@@ -1,0 +1,2133 @@
+{
+ "version": 1,
+ "at": "2027-01-01T17:01:53+02:00",
+ "country": "مصر",
+ "code": "eg",
+ "grades": [
+  {
+   "id": "eg-prim-4-t1-science",
+   "country": "مصر",
+   "stage": "ابتدائي",
+   "grade": "الصف الرابع الابتدائي",
+   "grade_num": 4,
+   "term": "الترم الأول",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://hanady-ahmed.github.io/science-board/books/prim4.pdf",
+    "dist": null,
+    "status": "متاح",
+    "edition": "2026/2027"
+   },
+   "exams": [
+    {
+     "title": "مواصفات الامتحان — تعليم عام",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prim_4_5_6.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — دمج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prim_4_5_6.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — طلبة الخارج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prim_4_5_6.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — مكفوفين",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_blind.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — صم",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_deaf.pdf",
+     "kind": "spec",
+     "year": null
+    }
+   ],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "كتاب الأداءات والتقييمات",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/Book_of_Performance_and_Evaluations/Science_AR_prim4_t1_Assmt.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "كتاب الأداءات والتقييمات (إنجليزي)",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/Book_of_Performance_and_Evaluations/Science_en_prim4_t1_Assmt.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "كتاب الأداءات والتقييمات (فرنسي)",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/Book_of_Performance_and_Evaluations/Science_fr_prim4_t1_Assmt.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "كتاب الأداءات والتقييمات (إنجليزي) — فصول الدمج",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/Book_of_Performance_and_Evaluations/Science_EN_Primary4_TR1_Performance_Assessment_InclusionCategories.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "مجلد كتب التقييمات — مصر (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/1Cfzun9R7PzcpDIeGb2irQSPJ0GWlJDTE",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح",
+     "edition": null
+    }
+   ],
+   "more_books": [
+    {
+     "title": "كتاب الطالب",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة إنجليزي",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_EN_PRIM4_Tr1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة فرنسي",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_FR_prim4_TR1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-prim-4-t2-science",
+   "country": "مصر",
+   "stage": "ابتدائي",
+   "grade": "الصف الرابع الابتدائي",
+   "grade_num": 4,
+   "term": "الترم الثاني",
+   "subject": "علوم",
+   "curriculum": {
+    "book": null,
+    "dist": null,
+    "status": "لسه هتنزل في ميعادها",
+    "edition": "2026/2027"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-prim-5-t1-science",
+   "country": "مصر",
+   "stage": "ابتدائي",
+   "grade": "الصف الخامس الابتدائي",
+   "grade_num": 5,
+   "term": "الترم الأول",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://hanady-ahmed.github.io/science-board/books/prim5.pdf",
+    "dist": null,
+    "status": "متاح",
+    "edition": "2026/2027"
+   },
+   "exams": [
+    {
+     "title": "مواصفات الامتحان — تعليم عام",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prim_4_5_6.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — دمج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prim_4_5_6.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — طلبة الخارج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prim_4_5_6.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — مكفوفين",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_blind.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — صم",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_deaf.pdf",
+     "kind": "spec",
+     "year": null
+    }
+   ],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "كتاب الأداءات والتقييمات (إنجليزي)",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/Book_of_Performance_and_Evaluations/Science_en_prim5_t1_Assmt.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "كتاب الأداءات والتقييمات (فرنسي)",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/Book_of_Performance_and_Evaluations/Science_fr_prim5_t1_Assmt.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "كتاب الأداءات والتقييمات (إنجليزي) — فصول الدمج",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/Book_of_Performance_and_Evaluations/Science_EN_Primary5_TR1_Performance_Assessment_InclusionCategories.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "مجلد كتب التقييمات — مصر (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/1Cfzun9R7PzcpDIeGb2irQSPJ0GWlJDTE",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح",
+     "edition": null
+    }
+   ],
+   "more_books": [
+    {
+     "title": "كتاب الطالب",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Science_Ar_prim5_t1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة إنجليزي",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Science_EN_Prim5_TR1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة فرنسي",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Science_FR_prim5_TR1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-prim-5-t2-science",
+   "country": "مصر",
+   "stage": "ابتدائي",
+   "grade": "الصف الخامس الابتدائي",
+   "grade_num": 5,
+   "term": "الترم الثاني",
+   "subject": "علوم",
+   "curriculum": {
+    "book": null,
+    "dist": null,
+    "status": "لسه هتنزل في ميعادها",
+    "edition": "2026/2027"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-prim-6-t1-science",
+   "country": "مصر",
+   "stage": "ابتدائي",
+   "grade": "الصف السادس الابتدائي",
+   "grade_num": 6,
+   "term": "الترم الأول",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://hanady-ahmed.github.io/science-board/books/prim6.pdf",
+    "dist": null,
+    "status": "متاح",
+    "edition": "2026/2027"
+   },
+   "exams": [
+    {
+     "title": "مواصفات الامتحان — تعليم عام",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prim_4_5_6.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — دمج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prim_4_5_6.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — طلبة الخارج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prim_4_5_6.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — مكفوفين",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_blind.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — صم",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prim_4_5_6_deaf.pdf",
+     "kind": "spec",
+     "year": null
+    }
+   ],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "كتاب الأداءات والتقييمات (إنجليزي)",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/Book_of_Performance_and_Evaluations/Science_en_prim6_t1_Assmt.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "كتاب الأداءات والتقييمات (فرنسي)",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/Book_of_Performance_and_Evaluations/Science_fr_prim6_t1_Assmt.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "كتاب الأداءات والتقييمات (إنجليزي) — فصول الدمج",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/Book_of_Performance_and_Evaluations/Science_EN_Primary6_TR1_Performance_Assessment_InclusionCategories.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "مجلد كتب التقييمات — مصر (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/1Cfzun9R7PzcpDIeGb2irQSPJ0GWlJDTE",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح",
+     "edition": null
+    }
+   ],
+   "more_books": [
+    {
+     "title": "كتاب الطالب",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة إنجليزي",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_EN_prim6_TR1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة فرنسي",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_FR_prim6_TR1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-prim-6-t2-science",
+   "country": "مصر",
+   "stage": "ابتدائي",
+   "grade": "الصف السادس الابتدائي",
+   "grade_num": 6,
+   "term": "الترم الثاني",
+   "subject": "علوم",
+   "curriculum": {
+    "book": null,
+    "dist": null,
+    "status": "لسه هتنزل في ميعادها",
+    "edition": "2026/2027"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-prep-7-t1-science",
+   "country": "مصر",
+   "stage": "إعدادي",
+   "grade": "الصف الأول الإعدادي",
+   "grade_num": 7,
+   "term": "الترم الأول",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://hanady-ahmed.github.io/science-board/books/prep1.pdf",
+    "dist": null,
+    "status": "متاح",
+    "edition": "2026/2027"
+   },
+   "exams": [
+    {
+     "title": "مواصفات الامتحان — تعليم عام",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prep_all.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — دمج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prep_all.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — طلبة الخارج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prep_all.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — مكفوفين",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_blind.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — صم",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_deaf.pdf",
+     "kind": "spec",
+     "year": null
+    }
+   ],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "كتاب الأداءات والتقييمات",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/Book_of_Performance_and_Evaluations/Science_ar_prep1_t1_Assmt.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "كتاب الأداءات والتقييمات (إنجليزي)",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/Book_of_Performance_and_Evaluations/Science_en_prep1_t1_Assmt.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "كتاب الأداءات والتقييمات (فرنسي)",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/Book_of_Performance_and_Evaluations/Science_fr_prep1_t1_Assmt.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "مجلد كتب التقييمات — مصر (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/1Cfzun9R7PzcpDIeGb2irQSPJ0GWlJDTE",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح",
+     "edition": null
+    }
+   ],
+   "more_books": [
+    {
+     "title": "كتاب الطالب",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_Prep1_T1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة إنجليزي",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_EN_Prp1_TR1..pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة فرنسي",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_FR_Prp1_TR1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-prep-7-t2-science",
+   "country": "مصر",
+   "stage": "إعدادي",
+   "grade": "الصف الأول الإعدادي",
+   "grade_num": 7,
+   "term": "الترم الثاني",
+   "subject": "علوم",
+   "curriculum": {
+    "book": null,
+    "dist": null,
+    "status": "لسه هتنزل في ميعادها",
+    "edition": "2026/2027"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-prep-8-t1-science",
+   "country": "مصر",
+   "stage": "إعدادي",
+   "grade": "الصف الثاني الإعدادي",
+   "grade_num": 8,
+   "term": "الترم الأول",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://hanady-ahmed.github.io/science-board/books/sci-g8.pdf",
+    "dist": null,
+    "status": "متاح",
+    "edition": null
+   },
+   "exams": [
+    {
+     "title": "مواصفات الامتحان — تعليم عام",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prep_all.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — دمج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prep_all.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — طلبة الخارج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prep_all.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — مكفوفين",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_blind.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — صم",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_deaf.pdf",
+     "kind": "spec",
+     "year": null
+    }
+   ],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "كتاب الأداءات والتقييمات (إنجليزي)",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/Book_of_Performance_and_Evaluations/Science_en_prep2_t1_Assmt.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "كتاب الأداءات والتقييمات (فرنسي)",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/Book_of_Performance_and_Evaluations/Science_fr_prep2_t1_Assmt.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "مجلد كتب التقييمات — مصر (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/1Cfzun9R7PzcpDIeGb2irQSPJ0GWlJDTE",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح",
+     "edition": null
+    }
+   ],
+   "more_books": [
+    {
+     "title": "كتاب الطالب",
+     "url": "https://hanady-ahmed.github.io/science-board/books/prep2.pdf",
+     "status": "متاح",
+     "edition": null
+    },
+    {
+     "title": "نسخة إنجليزي",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_EN_Pep2_T1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة فرنسي",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_FR_Pep2_T1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-prep-8-t2-science",
+   "country": "مصر",
+   "stage": "إعدادي",
+   "grade": "الصف الثاني الإعدادي",
+   "grade_num": 8,
+   "term": "الترم الثاني",
+   "subject": "علوم",
+   "curriculum": {
+    "book": null,
+    "dist": null,
+    "status": "لسه هتنزل في ميعادها",
+    "edition": null
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-prep-9-t1-science",
+   "country": "مصر",
+   "stage": "إعدادي",
+   "grade": "الصف الثالث الإعدادي",
+   "grade_num": 9,
+   "term": "الترم الأول",
+   "subject": "علوم",
+   "curriculum": {
+    "book": "https://hanady-ahmed.github.io/science-board/books/prep3.pdf",
+    "dist": null,
+    "status": "متاح",
+    "edition": "2026/2027"
+   },
+   "exams": [
+    {
+     "title": "مواصفات الامتحان — تعليم عام",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Science_prep_all.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — دمج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Science_prep_all.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — طلبة الخارج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Science_prep_all.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — مسار مصري",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Egyptian_path/Science_prep_3.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — مكفوفين",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_blind.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — صم",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_prep_all_deaf.pdf",
+     "kind": "spec",
+     "year": null
+    }
+   ],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "كتاب الأداءات والتقييمات (إنجليزي)",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/Book_of_Performance_and_Evaluations/Science_en_prep3_t1_Assmt.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "كتاب الأداءات والتقييمات (فرنسي)",
+     "drive": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/Book_of_Performance_and_Evaluations/Science_fr_prep3_t1_Assmt.pdf",
+     "on_drive": false,
+     "private": false,
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "مجلد كتب التقييمات — مصر (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/1Cfzun9R7PzcpDIeGb2irQSPJ0GWlJDTE",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح",
+     "edition": null
+    }
+   ],
+   "more_books": [
+    {
+     "title": "كتاب الطالب",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_AR_Prp3_Tr1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة إنجليزي",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_EN_Prp3_TR1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة فرنسي",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_FR_Prp3_TR1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-prep-9-t2-science",
+   "country": "مصر",
+   "stage": "إعدادي",
+   "grade": "الصف الثالث الإعدادي",
+   "grade_num": 9,
+   "term": "الترم الثاني",
+   "subject": "علوم",
+   "curriculum": {
+    "book": null,
+    "dist": null,
+    "status": "لسه هتنزل في ميعادها",
+    "edition": "2026/2027"
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-sec-10-t1-integrated-science",
+   "country": "مصر",
+   "stage": "ثانوي",
+   "grade": "الصف الأول الثانوي",
+   "grade_num": 10,
+   "term": "الترم الأول",
+   "subject": "علوم متكاملة",
+   "curriculum": {
+    "book": "https://hanady-ahmed.github.io/science-board/books/sci-g10.pdf",
+    "dist": null,
+    "status": "متاح",
+    "edition": null
+   },
+   "exams": [
+    {
+     "title": "مواصفات الامتحان — العلوم المتكاملة — دمج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Integrated_science_sec_1.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — العلوم المتكاملة — طلبة الخارج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Integrated_science_sec_1.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — العلوم المتكاملة — مكفوفين",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Integrated_science_sec_1_blind.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 1 — العلوم المتكاملة",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W1.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 1 — العلوم المتكاملة (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_English_Sec1_TR1_W1.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 2 — العلوم المتكاملة",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W2.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 2 — العلوم المتكاملة (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W2.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 3 — العلوم المتكاملة",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W3.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 3 — العلوم المتكاملة (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W3.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 4 — العلوم المتكاملة",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W4.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 4 — العلوم المتكاملة (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W4.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 5 — العلوم المتكاملة",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W5.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 5 — العلوم المتكاملة (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W5.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 6 — العلوم المتكاملة",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_6W.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 6 — العلوم المتكاملة (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W6.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 7 — العلوم المتكاملة",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_7.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 7 — العلوم المتكاملة (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W7.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 8 — العلوم المتكاملة",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W8.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 8 — العلوم المتكاملة (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_English_Sec1_TR1_W8.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 9 — العلوم المتكاملة",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W9.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 9 — العلوم المتكاملة (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_English_Sec1_TR1_W9.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 10 — العلوم المتكاملة",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W10.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 10 — العلوم المتكاملة (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W10.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 11 — العلوم المتكاملة",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W11.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 11 — العلوم المتكاملة (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W11.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 12 — العلوم المتكاملة",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W12.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 12 — العلوم المتكاملة (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_English_Sec1_TR1_W12.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 13 — العلوم المتكاملة",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W13.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 13 — العلوم المتكاملة (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W13.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 14 — العلوم المتكاملة",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W14.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 14 — العلوم المتكاملة (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W14.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 15 — العلوم المتكاملة",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ARABIC_Sec1_TR1_W15.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 15 — العلوم المتكاملة (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/ClassrHomeAssessmentsTest/Integrated_science_ENGLISH_Sec1_TR1_W15.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — كل مواد العلوم",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_sec_1_2_tech_deaf.pdf",
+     "kind": "spec",
+     "year": null
+    }
+   ],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — مصر (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/1Cfzun9R7PzcpDIeGb2irQSPJ0GWlJDTE",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح",
+     "edition": null
+    }
+   ],
+   "more_books": [
+    {
+     "title": "كتاب الطالب — العلوم المتكاملة",
+     "url": "https://hanady-ahmed.github.io/science-board/books/sec1_integrated.pdf",
+     "status": "متاح",
+     "edition": null
+    },
+    {
+     "title": "نسخة إنجليزي — العلوم المتكاملة",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_EN_1_Secondary_TR1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة فرنسي — العلوم المتكاملة",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_FR_1_Secondary_TR1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-sec-10-t2-integrated-science",
+   "country": "مصر",
+   "stage": "ثانوي",
+   "grade": "الصف الأول الثانوي",
+   "grade_num": 10,
+   "term": "الترم الثاني",
+   "subject": "علوم متكاملة",
+   "curriculum": {
+    "book": null,
+    "dist": null,
+    "status": "لسه هتنزل في ميعادها",
+    "edition": null
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-sec-11-t1-physics",
+   "country": "مصر",
+   "stage": "ثانوي",
+   "grade": "الصف الثاني الثانوي",
+   "grade_num": 11,
+   "term": "الترم الأول",
+   "subject": "فيزياء",
+   "curriculum": {
+    "book": "https://hanady-ahmed.github.io/science-board/books/phys-g11.pdf",
+    "dist": null,
+    "status": "متاح",
+    "edition": null
+   },
+   "exams": [
+    {
+     "title": "مواصفات الامتحان — الفيزياء — تعليم عام",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/General_education/General_education/Physics_sec_2.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — الفيزياء — دمج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/Physics_sec_2.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — الفيزياء — طلبة الخارج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/Physics_sec_2.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 1 — الفيزياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ARABIC_Sec2_TR1_W1.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 1 — الفيزياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W1.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 2 — الفيزياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ARABIC_Sec2_TR1_W2.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 2 — الفيزياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W2.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 5 — الفيزياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ARABIC_Sec2_TR1_W5.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 5 — الفيزياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W5.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 6 — الفيزياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_ARABIC_Sec2_TR1_W6.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 6 — الفيزياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W6.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 7 — الفيزياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W7.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 7 — الفيزياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W7.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 8 — الفيزياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W8.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 8 — الفيزياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W8.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 9 — الفيزياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W9.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 9 — الفيزياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W9.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 10 — الفيزياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W10.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 10 — الفيزياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W10.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 11 — الفيزياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W11.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 11 — الفيزياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W11.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 12 — الفيزياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_T_W12.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 12 — الفيزياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W12.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 13 — الفيزياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W13.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 13 — الفيزياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W13.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 14 — الفيزياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W14.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 14 — الفيزياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W14.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 15 — الفيزياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_Arabic_Sec2_TR1_W15.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 15 — الفيزياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/PHYSICS_English_Sec2_TR1_W15.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — كل مواد العلوم",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_sec_1_2_tech_deaf.pdf",
+     "kind": "spec",
+     "year": null
+    }
+   ],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — مصر (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/1Cfzun9R7PzcpDIeGb2irQSPJ0GWlJDTE",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح",
+     "edition": null
+    }
+   ],
+   "more_books": [
+    {
+     "title": "كتاب الطالب — الفيزياء",
+     "url": "https://hanady-ahmed.github.io/science-board/books/sec2_physics.pdf",
+     "status": "متاح",
+     "edition": null
+    },
+    {
+     "title": "نسخة إنجليزي — الفيزياء",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Physics_EN_Secondary2_TR1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة فرنسي — الفيزياء",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Physics_F_Secondary2_TR1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-sec-11-t2-physics",
+   "country": "مصر",
+   "stage": "ثانوي",
+   "grade": "الصف الثاني الثانوي",
+   "grade_num": 11,
+   "term": "الترم الثاني",
+   "subject": "فيزياء",
+   "curriculum": {
+    "book": null,
+    "dist": null,
+    "status": "لسه هتنزل في ميعادها",
+    "edition": null
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-sec-11-t1-chemistry",
+   "country": "مصر",
+   "stage": "ثانوي",
+   "grade": "الصف الثاني الثانوي",
+   "grade_num": 11,
+   "term": "الترم الأول",
+   "subject": "كيمياء",
+   "curriculum": {
+    "book": "https://hanady-ahmed.github.io/science-board/books/chem-g11.pdf",
+    "dist": null,
+    "status": "متاح",
+    "edition": null
+   },
+   "exams": [
+    {
+     "title": "مواصفات الامتحان — الكيمياء — دمج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Inclusive_Education_TR1/chemistry_sec_2.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — الكيمياء — طلبة الخارج",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Our_stud_abroad/chemistry_sec_2.pdf",
+     "kind": "spec",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 1 — الكيمياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/CHEMISTRY_ARABIC_Sec2_TR1_W1.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 1 — الكيمياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/CHEMISTRY_ENGLISH_Sec2_TR1_W1.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 2 — الكيمياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_ARABIC_Sec2_TR1_W2.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 2 — الكيمياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W2.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 5 — الكيمياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_ARABIC_Sec2_TR1_W5.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 5 — الكيمياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W5.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 7 — الكيمياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_ARABIC_Sec2_TR1_W7.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 7 — الكيمياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W7.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 8 — الكيمياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_ARABIC_Sec2_TR1_W8.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 8 — الكيمياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W8.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 9 — الكيمياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_ARABIC_Sec2_TR1_W9.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 9 — الكيمياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W9.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 10 — الكيمياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry__ARABIC_Sec2_TR1_W10.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 10 — الكيمياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W10.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 11 — الكيمياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry__ARABIC_Sec2_TR1_W11.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 11 — الكيمياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W11.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 12 — الكيمياء",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry__ARABIC_Sec2_TR1_W12.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "تقييم أسبوعي — أسبوع 12 — الكيمياء (إنجليزي)",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/ClassrHomeAssessmentsTest/chemistry_English_Sec2_TR1_W12.pdf",
+     "kind": "exam",
+     "year": null
+    },
+    {
+     "title": "مواصفات الامتحان — كل مواد العلوم",
+     "date": null,
+     "source": "وزارة التربية والتعليم المصرية — محتوى إلكتروني 2026/2027",
+     "status": "متاح",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/paper_test_specs/Special_needs/Science_sec_1_2_tech_deaf.pdf",
+     "kind": "spec",
+     "year": null
+    }
+   ],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — مصر (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/1Cfzun9R7PzcpDIeGb2irQSPJ0GWlJDTE",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح",
+     "edition": null
+    }
+   ],
+   "more_books": [
+    {
+     "title": "كتاب الطالب — الكيمياء",
+     "url": "https://hanady-ahmed.github.io/science-board/books/sec2_chemistry.pdf",
+     "status": "متاح",
+     "edition": null
+    },
+    {
+     "title": "نسخة إنجليزي — الكيمياء",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/chemistry_English_Sec2_TR1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة فرنسي — الكيمياء",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/chemistry_FR_Sec2_TR1.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-sec-11-t2-chemistry",
+   "country": "مصر",
+   "stage": "ثانوي",
+   "grade": "الصف الثاني الثانوي",
+   "grade_num": 11,
+   "term": "الترم الثاني",
+   "subject": "كيمياء",
+   "curriculum": {
+    "book": null,
+    "dist": null,
+    "status": "لسه هتنزل في ميعادها",
+    "edition": null
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-sec-12-t1-biology",
+   "country": "مصر",
+   "stage": "ثانوي",
+   "grade": "الصف الثالث الثانوي",
+   "grade_num": 12,
+   "term": "الترم الأول",
+   "subject": "أحياء",
+   "curriculum": {
+    "book": "https://hanady-ahmed.github.io/science-board/books/sec3_biology.pdf",
+    "dist": null,
+    "status": "متاح",
+    "edition": null
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — مصر (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/1Cfzun9R7PzcpDIeGb2irQSPJ0GWlJDTE",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح",
+     "edition": null
+    }
+   ],
+   "more_books": [
+    {
+     "title": "كتاب الطالب — الأحياء",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_ARABIC_Sec3.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة إنجليزي — الأحياء",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_English_Sec3.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة فرنسي — الأحياء",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_FR_Sec3.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-sec-12-t2-biology",
+   "country": "مصر",
+   "stage": "ثانوي",
+   "grade": "الصف الثالث الثانوي",
+   "grade_num": 12,
+   "term": "الترم الثاني",
+   "subject": "أحياء",
+   "curriculum": {
+    "book": null,
+    "dist": null,
+    "status": "لسه هتنزل في ميعادها",
+    "edition": null
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-sec-12-t1-physics",
+   "country": "مصر",
+   "stage": "ثانوي",
+   "grade": "الصف الثالث الثانوي",
+   "grade_num": 12,
+   "term": "الترم الأول",
+   "subject": "فيزياء",
+   "curriculum": {
+    "book": "https://hanady-ahmed.github.io/science-board/books/sec3_physics.pdf",
+    "dist": null,
+    "status": "متاح",
+    "edition": null
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — مصر (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/1Cfzun9R7PzcpDIeGb2irQSPJ0GWlJDTE",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح",
+     "edition": null
+    }
+   ],
+   "more_books": [
+    {
+     "title": "كتاب الطالب — الفيزياء",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_Arabic_Sec3.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة إنجليزي — الفيزياء",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_English_Sec3.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة فرنسي — الفيزياء",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_French_Sec3.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-sec-12-t2-physics",
+   "country": "مصر",
+   "stage": "ثانوي",
+   "grade": "الصف الثالث الثانوي",
+   "grade_num": 12,
+   "term": "الترم الثاني",
+   "subject": "فيزياء",
+   "curriculum": {
+    "book": null,
+    "dist": null,
+    "status": "لسه هتنزل في ميعادها",
+    "edition": null
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-sec-12-t1-chemistry",
+   "country": "مصر",
+   "stage": "ثانوي",
+   "grade": "الصف الثالث الثانوي",
+   "grade_num": 12,
+   "term": "الترم الأول",
+   "subject": "كيمياء",
+   "curriculum": {
+    "book": "https://hanady-ahmed.github.io/science-board/books/chem-g12.pdf",
+    "dist": null,
+    "status": "متاح",
+    "edition": null
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [
+    {
+     "title": "مجلد كتب التقييمات — مصر (Google Drive)",
+     "drive": "https://drive.google.com/drive/folders/1Cfzun9R7PzcpDIeGb2irQSPJ0GWlJDTE",
+     "on_drive": true,
+     "private": true,
+     "status": "متاح",
+     "edition": null
+    }
+   ],
+   "more_books": [
+    {
+     "title": "كتاب الطالب — الكيمياء",
+     "url": "https://hanady-ahmed.github.io/science-board/books/sec3_chemistry.pdf",
+     "status": "متاح",
+     "edition": null
+    },
+    {
+     "title": "نسخة إنجليزي — الكيمياء",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_English_Sec3.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    },
+    {
+     "title": "نسخة فرنسي — الكيمياء",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_FR_Sec3.pdf",
+     "status": "متاح",
+     "edition": "2026/2027"
+    }
+   ],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  },
+  {
+   "id": "eg-sec-12-t2-chemistry",
+   "country": "مصر",
+   "stage": "ثانوي",
+   "grade": "الصف الثالث الثانوي",
+   "grade_num": 12,
+   "term": "الترم الثاني",
+   "subject": "كيمياء",
+   "curriculum": {
+    "book": null,
+    "dist": null,
+    "status": "لسه هتنزل في ميعادها",
+    "edition": null
+   },
+   "exams": [],
+   "revisions": [],
+   "qbank": [],
+   "ministry_models": [],
+   "assessment_books": [],
+   "more_books": [],
+   "notes": {
+    "ministry_models": "المصدر مفيهوش نماذج وزارة للصف ده",
+    "qbank": "المصدر مفيهوش بنك أسئلة"
+   }
+  }
+ ]
+}
