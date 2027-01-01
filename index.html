@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.SB_VER='sb-v36'; window.SB_VERSION='sb-v36';
+window.SB_VER='sb-v37'; window.SB_VERSION='sb-v37';
 try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
@@ -3115,7 +3115,7 @@ state.drawing=null; render();
 function startPinch(){
 window.__pinchOn=true;
 abortStroke();
-state.drag=null; state.resizing=null; state.rotating=null; state.panning=null;
+state.drag=null; state.resizing=null; state.rotating=null; state.panning=null; state.holdDrag=null;
 const ids=Array.from(PTR.keys());
 if(ids.length<2) return;
 const a=PTR.get(ids[0]), b=PTR.get(ids[1]);
@@ -3171,7 +3171,7 @@ drawC.setPointerCapture(e.pointerId); return;
 const o=hitTest(p);
 state.selected=o||null;
 if(o){ clearTimeout(window.__lpT); window.__lpT=setTimeout(function(){ try{ const pp=pg(); const i=pp.objects.indexOf(o); if(i>=0){ pp.objects.splice(i,1); state.selected=null; render(); pushHistory(); toast('اتشال — اضغطي تراجع يرجّعه'); } }catch(err){} },600); }
-if(o&&o.pin!==false){ render(); return; }
+if(o&&o.pin!==false){ state.holdDrag={o:o,x0:p.x,y0:p.y,t0:Date.now()}; try{ drawC.setPointerCapture(e.pointerId); }catch(err){} render(); return; }
 if(o){ state.drag={o,last:p}; drawC.setPointerCapture(e.pointerId); }
 render(); return;
 }
@@ -3223,6 +3223,16 @@ setView(state.view.z, d.tx+(e.clientX-d.sx), d.ty+(e.clientY-d.sy)); return;
 if(state.rotating){
 const p=toWorld(e), r=state.rotating;
 r.o.rot=Math.atan2(p.y-r.cy, p.x-r.cx)+Math.PI/2; render(); return;
+}
+if(state.holdDrag){
+const hd=state.holdDrag, pp=toWorld(e);
+if(Date.now()-hd.t0>300 && Math.hypot(pp.x-hd.x0,pp.y-hd.y0)>4){
+state.holdDrag=null;
+moveObj(hd.o,pp.x-hd.x0,pp.y-hd.y0);
+state.drag={o:hd.o,last:pp};
+render();
+}
+return;
 }
 if(state.resizing){
 const p=toWorld(e), r=state.resizing;

@@ -7205,6 +7205,7 @@ const sa=document.getElementById('sact'); if(sa) sa.style.display='none';
 const vc=document.getElementById('visChip'); if(vc) vc.style.display='none';
 const o=state&&state.selected;
 const p=(typeof pg==='function')?pg():null;
+if(document.querySelector('.modal.open')){ if(bar) bar.style.display='none'; return; }
 if(!o||!p||p.objects.indexOf(o)<0||(typeof objectVisible==='function'&&!objectVisible(o))){ if(bar) bar.style.display='none'; return; }
 const b=build();
 const st=document.getElementById('stage'); const cv=st&&st.querySelector('canvas');
@@ -7647,4 +7648,26 @@ return true;
 }
 window.SB_WORKSHEET={print:go,pageShot:pageShot,build:build};
 }catch(e){ console.warn('worksheet',e&&e.message); }
+})();
+
+/* ===== أزرار ورقة العمل برّه صندوق استقبال الطلاب ===== */
+(function(){
+try{
+function move(){
+const box=document.getElementById('studBox');
+const ws1=document.getElementById('wsStudents'), ws2=document.getElementById('wsAnswers'), sh=document.getElementById('studShot');
+if(!box||!ws1||!ws2) return;
+if(document.getElementById('wsRow')) return;
+const row=document.createElement('div'); row.id='wsRow';
+row.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px';
+const t=document.createElement('div');
+t.style.cssText='flex:1 0 100%;font:800 12px system-ui,Tahoma;color:#9be7c4';
+t.textContent='ورقة عمل للطلبة — PDF';
+row.appendChild(t);
+[ws1,ws2,sh].forEach(function(b){ if(b){ b.style.flex='1 1 46%'; row.appendChild(b); } });
+box.parentNode.insertBefore(row,box);
+}
+setTimeout(move,1500); setTimeout(move,3500);
+document.addEventListener('click',function(){ setTimeout(move,120); },true);
+}catch(e){ console.warn('wsrow',e&&e.message); }
 })();
