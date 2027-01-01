@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head><meta name="robots" content="noindex, nofollow">
 <script>
-window.SB_VER='sb-v56'; window.SB_VERSION='sb-v56';
+window.SB_VER='sb-v59'; window.SB_VERSION='sb-v59';
 try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
@@ -1592,6 +1592,7 @@ header.top .hbtn{width:36px}
     <button class="tbtn" id="btnLaser" title="ليزر — مؤشر للشرح"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>ليزر</span></button>
     <button class="tbtn" id="btnClean" title="تنعيم الرسم بالكامل"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg><span>نظّف رسمتي</span></button>
     <button class="tbtn" id="btnOcr" title="اقرأ كتابتي — تحويل الكتابة اليدوية لنص"><svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><path d="M9 10h6M9 14h4"/></svg><span>اقرأ كتابتي</span></button>
+    <button class="tbtn" id="btnAutoTidy" title="التحويل التلقائي للكتابة لنص — شغّليه/اقفليه من هنا"><svg viewBox="0 0 24 24"><path d="M4 7h9M4 12h7M4 17h5"/><path d="M14 12.5l4.5 2.6-4.5 2.6z" fill="currentColor" stroke="none"/></svg><span>تحويل تلقائي</span></button>
     <button class="tbtn" id="btnSettings" title="إعدادات الصوت والقراءة"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.6V21a2 2 0 11-4 0v-.1A1.7 1.7 0 007.9 19a1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.6-1H2a2 2 0 110-4h.1A1.7 1.7 0 003.7 8a1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.6V2a2 2 0 114 0v.1a1.7 1.7 0 001 1.6 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.6 1H22a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span>الإعدادات</span></button>
     <button class="tbtn" id="btnEq" title="محرر الكسور والجذور + فاحص موازنة المعادلات"><svg viewBox="0 0 24 24"><path d="M5 6h6M8 6v13"/><path d="M14 8h5M14 16h5"/><path d="M14 12h6"/></svg><span>المعادلات</span></button>
     <button class="tbtn" id="btnTable" title="الجدول الدوري التفاعلي"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></svg><span>الجدول الدوري</span></button>
@@ -6289,8 +6290,8 @@ window.SB_REACT={place:place,keys:KEYS,pics:PICS};
 })();(function(){
 const $=s=>document.querySelector(s);
 const LS_ON='sb_autotidy_v1';
-let autoOn=true;
-try{ autoOn=localStorage.getItem(LS_ON)!=='0'; }catch(e){}
+let autoOn=false;
+try{ autoOn=localStorage.getItem(LS_ON)==='1'; }catch(e){ autoOn=false; }
 let timer=null, burst=[], busy=false, lastSnap=null, chipTimer=null;
 function wireEraser(){
 const dlg=$('#eraseDlg');
@@ -6344,23 +6345,33 @@ keyWarned=true;
 try{ keyChip(); }catch(e){ try{ toast('التحويل لنص محتاج مفتاح — من الإعدادات'); }catch(e2){} }
 }
 function label(){
-const b=$('#autoTidyBtn'); if(!b) return;
-const hasKey=hasAiKey();
-if(!hasKey){ b.textContent='محتاج تشغيل الذكاء — التحويل التلقائي واقف'; b.classList.remove('go'); return; }
-b.textContent = autoOn ? 'مشغّل — بتحوّل كتابتي لنص بعد ثانيتين' : 'مقفول — الكتابة بتفضل زي ما هي';
-b.classList.toggle('go',autoOn);
+const b=$('#autoTidyBtn');
+const rb=document.getElementById('btnAutoTidy');
+const ok=hasAiKey();
+if(b){
+ if(!ok){ b.textContent='محتاج تشغيل الذكاء — التحويل التلقائي واقف'; b.classList.remove('go'); }
+ else { b.textContent = autoOn ? 'مشغّل — بتحوّل كتابتي لنص بعد ثانيتين' : 'مقفول — الكتابة بتفضل زي ما هي'; b.classList.toggle('go',autoOn); }
+}
+if(rb){
+ const sp=rb.querySelector('span');
+ if(sp) sp.textContent = autoOn ? 'تحويل: شغّال' : 'تحويل: مقفول';
+ rb.style.borderColor = autoOn ? '#9be7c4' : '';
+ rb.style.color = autoOn ? '#9be7c4' : '';
+ rb.title = autoOn ? 'التحويل التلقائي شغّال — دوسي تقفليه' : 'التحويل التلقائي مقفول — دوسي تشغّليه';
+}
 }
 window.SB_TIDYLABEL=label;
 setTimeout(label,800); setTimeout(label,2200);
-function wireToggle(){
-const b=$('#autoTidyBtn'); if(!b) return;
-b.onclick=()=>{
+function toggleAuto(){
 if(!hasAiKey()){ warnNoKey(); label(); return; }
 autoOn=!autoOn;
 try{ localStorage.setItem(LS_ON, autoOn?'1':'0'); }catch(e){}
 label();
-toast(autoOn?'التحويل التلقائي اتشغّل':'التحويل التلقائي اتقفل — كتابتك هتفضل زي ما هي');
-};
+toast(autoOn?'التحويل التلقائي اتشغّل — كتابتك هتتحول لنص لوحدها':'التحويل التلقائي اتقفل — الكتابة بتفضل زي ما هي');
+}
+function wireToggle(){
+const b=$('#autoTidyBtn'); if(b) b.onclick=toggleAuto;
+const rb=document.getElementById('btnAutoTidy'); if(rb) rb.onclick=toggleAuto;
 label();
 }
 function bbOf(objs){
@@ -6410,21 +6421,97 @@ const c=$('#tidyChip'); if(!c) return;
 if(show){ c.classList.remove('hidden'); lastSnap=snap; clearTimeout(chipTimer); chipTimer=setTimeout(()=>c.classList.add('hidden'),9000); }
 else c.classList.add('hidden');
 }
-function layoutText(s,bb){
+function fitTextLines(text,availW,availH){
 const F=(typeof FONT!=='undefined')?FONT:'Tahoma, Arial, sans-serif';
-const maxW=Math.max(90,Math.min(Math.max(bb.w*1.45,170), state.W-bb.x-10));
-let size=Math.max(18,Math.min(110,Math.round(bb.h*0.82)));
 const c=document.createElement('canvas').getContext('2d');
-const meas=(t,sz)=>{ c.font='700 '+sz+'px '+F; return c.measureText(t).width; };
-if(meas(s,size)<=maxW) return {text:s,size:size};
-const k=maxW/meas(s,size);
-if(size*k>=18) return {text:s,size:Math.max(18,Math.round(size*k))};
-size=18;
-const words=s.split(' '); const lines=[]; let cur='';
-words.forEach(w=>{ const t=cur?cur+' '+w:w; if(meas(t,size)>maxW&&cur){ lines.push(cur); cur=w; } else cur=t; });
+const meas=function(t,sz){ c.font='700 '+sz+'px '+F; return c.measureText(t).width; };
+const words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
+const wrap=function(sz){
+const lines=[]; let cur='';
+words.forEach(function(w){ const t=cur?cur+' '+w:w; if(meas(t,sz)>availW && cur){ lines.push(cur); cur=w; } else cur=t; });
 if(cur) lines.push(cur);
-return {text:lines.join('\n'),size:size};
+return lines;
+};
+for(let sz=26; sz>=15; sz--){
+const lines=wrap(sz);
+const widest=lines.reduce(function(m,l){ return Math.max(m,meas(l,sz)); },0);
+const tall=lines.length*sz*1.35;
+if(widest<=availW && (!availH || tall<=availH)) return {text:lines.join('\n'), size:sz, lines:lines.length, width:Math.round(widest)};
 }
+/* لسه أوسع من المساحة على أصغر حجم: نقص الحروف الطويلة */
+const chars=Array.from(String(text||'').replace(/\s+/g,' ').trim());
+const lines=[]; let cur='';
+chars.forEach(function(ch){ const t=cur+ch; if(meas(t,15)>availW && cur){ lines.push(cur); cur=ch; } else cur=t; });
+if(cur) lines.push(cur);
+const widest=lines.reduce(function(m,l){ return Math.max(m,meas(l,15)); },0);
+return {text:lines.join('\n'), size:15, lines:lines.length, width:Math.round(widest)};
+}
+/* المنطقة الآمنة: تحت الشرايط العايمة (قفل/تركيز) وفوق الشريط السفلي — بتتقاس من الشاشة نفسها */
+function textSafeBox(){
+let pr={x:0,y:0,w:state.W||360,h:state.H||600};
+try{ const r=pageRect(); if(r&&r.w) pr=r; }catch(e){}
+const cv=document.getElementById('drawCanvas');
+const v=state.view||{z:1,tx:0,ty:0};
+const cr=cv?cv.getBoundingClientRect():{left:0,top:0,width:state.W||360,height:state.H||600};
+const toB=function(sx,sy){ return {x:(sx-cr.left-v.tx)/v.z, y:(sy-cr.top-v.ty)/v.z}; };
+const _px=(typeof pr.x==='number')?pr.x:0, _py=(typeof pr.y==='number')?pr.y:0;
+let x=_px+8, y=_py+8, availW=Math.max(120,Math.round((pr.w||state.W||360)-16)), availH=Math.max(80,Math.round((pr.h||state.H||600)-16));
+try{
+const fb=document.getElementById('floatBar');
+if(fb){
+const rs=[].slice.call(fb.children).filter(function(el){ const r=el.getBoundingClientRect(); return r.width>2&&r.height>2&&getComputedStyle(el).display!=='none'; })
+.map(function(el){ return el.getBoundingClientRect(); });
+if(rs.length){
+const bottom=Math.max.apply(null,rs.map(function(r){ return r.bottom; }));
+const bb=toB(cr.left,bottom);
+if(bb.y>y) y=bb.y+8;
+}
+}
+const qb=document.getElementById('qbar');
+if(qb && getComputedStyle(qb).display!=='none'){
+const r=qb.getBoundingClientRect();
+if(r.height>2 && r.top>cr.top+40){ const bb=toB(cr.left,r.top); availH=Math.max(80,Math.round(bb.y-y-8)); }
+}
+}catch(e){}
+availW=Math.round(Math.min(availW, _px+(pr.w||state.W||360)-8-x));
+if(!isFinite(availW)||availW<120) availW=Math.max(120,Math.round((state.W||360)-16));
+if(!isFinite(availH)||availH<80) availH=Math.max(80,Math.round((state.H||600)-16));
+return {x:Math.round(x), y:Math.round(y), availW:availW, availH:availH};
+}
+function layoutText(s,bb){
+const box=textSafeBox();
+return fitTextLines(s, box.availW, box.availH);
+}
+/* حط نص على الصفحة بمقاس مضمون إنه يدخل — نفس المسار اللي التحويل بيستخدمه */
+function contrastTextColor(wanted){
+try{
+const c=String(wanted||'').replace('#','');
+let l=.5;
+if(c.length===6){ const r=parseInt(c.slice(0,2),16)/255,g=parseInt(c.slice(2,4),16)/255,b2=parseInt(c.slice(4,6),16)/255; l=0.2126*r+0.7152*g+0.0722*b2; }
+const pgc=(typeof pg==='function')?pg():null;
+const lightBg=!!({'lines':1,'lightgrid':1,'lightplain':1}[(pgc||{}).bg]) || !!(pgc&&pgc.bgImage);
+if(lightBg && l>0.55) return '#12303a';
+if(!lightBg && l<0.28) return '#F2F6F5';
+return wanted;
+}catch(e){ return wanted; }
+}
+function placeTextOnPage(text,color,at){
+color=contrastTextColor(color||state.color||'#F2F6F5');
+const box=textSafeBox();
+const lay=fitTextLines(text, box.availW, box.availH);
+const pr=(function(){ try{ return pageRect(); }catch(e){ return {x:0,w:state.W||360,h:state.H||600}; } })();
+let x=Math.round((at&&typeof at.x==='number')?at.x:box.x);
+let y=Math.round((at&&typeof at.y==='number')?at.y:box.y);
+if(y<box.y) y=box.y;
+if(x<box.x) x=box.x;
+if(x>box.x+box.availW-40) x=box.x;
+const obj={type:'text',text:lay.text,x:x,y:y,size:lay.size,color:color||state.color||'#F2F6F5'};
+try{ pg().objects.push(obj); render(); pushHistory(); }catch(e){ console.warn('placeText',e&&e.message); }
+return {obj:obj,size:lay.size,lines:lay.lines,width:lay.width,pageW:Math.round(pr.w),x:x,y:y};
+}
+window.SB_FITTEXT=fitTextLines;
+window.SB_PLACETEXT=function(t,c){ return placeTextOnPage(t,c,null); };
+
 async function tidy(){
 if(busy||!autoOn) return;
 if(!hasAiKey()){ warnNoKey(); return; }
@@ -6442,13 +6529,22 @@ const s=clean(txt);
 if(!s) return;
 const pgc=pg();
 const idxs=objs.map(o=>pgc.objects.indexOf(o)).filter(i=>i>=0).sort((a,b)=>a-b);
-const color=(objs.find(o=>o.color)||{}).color||'#08222a';
+const _sc=(objs.find(o=>o.color)||{}).color||'#08222a';
+const color=(function(){ try{
+const lightBg=!!({'lines':1,'lightgrid':1,'lightplain':1})[(pg()||{}).bg];
+const h=String(_sc||'').replace('#','');
+let l=.5;
+if(h.length===6){ const r=parseInt(h.slice(0,2),16)/255,g=parseInt(h.slice(2,4),16)/255,b2=parseInt(h.slice(4,6),16)/255; l=0.2126*r+0.7152*g+0.0722*b2; }
+if(lightBg && l>0.62) return '#12303a';
+if(!lightBg && l<0.28) return '#F2F6F5';
+return _sc;
+}catch(e){ return _sc; } })();
 const snap={strokes:objs.map((o,i)=>({o:o,i:idxs[i]})), text:null};
 objs.forEach(o=>{ const k=pgc.objects.indexOf(o); if(k>=0) pgc.objects.splice(k,1); });
-const lay=layoutText(s,bb);
-const tobj={type:'text',text:lay.text,x:bb.x+2,y:bb.y+2,size:lay.size,color:color};
-pgc.objects.push(tobj); snap.text=tobj;
-render(); pushHistory(); chip(true,snap);
+const placed=placeTextOnPage(s,color,{x:bb.x+2,y:bb.y+2});
+const tobj=placed.obj;
+snap.text=tobj;
+chip(true,snap);
 }
 function undo(){
 const snap=lastSnap; if(!snap) return;
