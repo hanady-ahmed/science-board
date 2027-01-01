@@ -81,7 +81,7 @@
    "term": "الفصل الأول",
    "subject": "علوم",
    "book_type": "كتاب الطالب",
-   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf",
+   "url": "books/prim4.pdf",
    "file": "Science_Ar_prim4_t1.pdf",
    "page_count": 106,
    "read": true,
@@ -165,7 +165,8 @@
      "sections": []
     }
    ],
-   "sections_total": 0
+   "sections_total": 0,
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"
   },
   {
    "id": "prim5",
@@ -175,7 +176,7 @@
    "term": "الفصل الأول",
    "subject": "علوم",
    "book_type": "كتاب الطالب",
-   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Science_Ar_prim5_t1.pdf",
+   "url": "books/prim5.pdf",
    "file": "Science_Ar_prim5_t1.pdf",
    "page_count": 113,
    "read": true,
@@ -268,7 +269,8 @@
      "sections": []
     }
    ],
-   "sections_total": 0
+   "sections_total": 0,
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Science_Ar_prim5_t1.pdf"
   },
   {
    "id": "prim6",
@@ -278,7 +280,7 @@
    "term": "الفصل الأول",
    "subject": "علوم",
    "book_type": "كتاب الطالب",
-   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf",
+   "url": "books/prim6.pdf",
    "file": "Science_Primary6_T1.pdf",
    "page_count": 98,
    "read": true,
@@ -380,7 +382,8 @@
      "sections": []
     }
    ],
-   "sections_total": 0
+   "sections_total": 0,
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"
   },
   {
    "id": "prep1",
@@ -390,7 +393,7 @@
    "term": "الفصل الأول",
    "subject": "علوم",
    "book_type": "كتاب الطالب",
-   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_Prep1_T1.pdf",
+   "url": "books/prep1.pdf",
    "file": "Science_Prep1_T1.pdf",
    "page_count": 102,
    "read": true,
@@ -510,7 +513,8 @@
      "sections": []
     }
    ],
-   "sections_total": 0
+   "sections_total": 0,
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_Prep1_T1.pdf"
   },
   {
    "id": "prep2",
@@ -520,7 +524,7 @@
    "term": "الفصل الأول",
    "subject": "علوم",
    "book_type": "كتاب الطالب",
-   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_Ar_prep2_t1.pdf",
+   "url": "books/prep2.pdf",
    "file": "Science_Ar_prep2_t1.pdf",
    "page_count": 106,
    "read": true,
@@ -652,7 +656,8 @@
      ]
     }
    ],
-   "sections_total": 10
+   "sections_total": 10,
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_Ar_prep2_t1.pdf"
   },
   {
    "id": "prep3",
@@ -662,7 +667,7 @@
    "term": "الفصل الأول",
    "subject": "علوم",
    "book_type": "كتاب الطالب",
-   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_AR_Prp3_Tr1.pdf",
+   "url": "books/prep3.pdf",
    "file": "Science_AR_Prp3_Tr1.pdf",
    "page_count": 114,
    "read": true,
@@ -794,7 +799,8 @@
      ]
     }
    ],
-   "sections_total": 10
+   "sections_total": 10,
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_AR_Prp3_Tr1.pdf"
   },
   {
    "id": "sec1_integrated",
@@ -804,7 +810,7 @@
    "term": "الفصل الأول",
    "subject": "العلوم المتكاملة",
    "book_type": "كتاب الطالب — العلوم المتكاملة",
-   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf",
+   "url": "books/sec1_integrated.pdf",
    "file": "integratedscience_ARABIC_1_Secondary_TR1.pdf",
    "page_count": 114,
    "read": true,
@@ -942,7 +948,8 @@
      "sections": []
     }
    ],
-   "sections_total": 0
+   "sections_total": 0,
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"
   },
   {
    "id": "sec2_physics",
@@ -952,7 +959,7 @@
    "term": "الفصل الأول",
    "subject": "الفيزياء",
    "book_type": "كتاب الطالب — الفيزياء",
-   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Physics_Arabic_2_Secondary_TR1.pdf",
+   "url": "books/sec2_physics.pdf",
    "file": "Physics_Arabic_2_Secondary_TR1.pdf",
    "page_count": 98,
    "read": true,
@@ -1009,7 +1016,8 @@
      "sections": []
     }
    ],
-   "sections_total": 0
+   "sections_total": 0,
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Physics_Arabic_2_Secondary_TR1.pdf"
   },
   {
    "id": "sec2_chemistry",
@@ -1019,7 +1027,7 @@
    "term": "الفصل الأول",
    "subject": "الكيمياء",
    "book_type": "كتاب الطالب — الكيمياء",
-   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Chemistry_Arabic_2_Secondary_TR1.pdf",
+   "url": "books/sec2_chemistry.pdf",
    "file": "Chemistry_Arabic_2_Secondary_TR1.pdf",
    "page_count": 64,
    "read": true,
@@ -1058,7 +1066,8 @@
      "sections": []
     }
    ],
-   "sections_total": 0
+   "sections_total": 0,
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Chemistry_Arabic_2_Secondary_TR1.pdf"
   },
   {
    "id": "sec3_physics",
@@ -1068,7 +1077,7 @@
    "term": "الفصل الأول",
    "subject": "الفيزياء",
    "book_type": "كتاب الطالب — الفيزياء",
-   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_Arabic_Sec3.pdf",
+   "url": "books/sec3_physics.pdf",
    "file": "Physics_Arabic_Sec3.pdf",
    "page_count": 201,
    "read": true,
@@ -1161,7 +1170,8 @@
      "sections": []
     }
    ],
-   "sections_total": 0
+   "sections_total": 0,
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_Arabic_Sec3.pdf"
   },
   {
    "id": "sec3_chemistry",
@@ -1171,7 +1181,7 @@
    "term": "الفصل الأول",
    "subject": "الكيمياء",
    "book_type": "كتاب الطالب — الكيمياء",
-   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_Arabic_Sec3.pdf",
+   "url": "books/sec3_chemistry.pdf",
    "file": "Chemistry_Arabic_Sec3.pdf",
    "page_count": 188,
    "read": true,
@@ -1228,7 +1238,8 @@
      "sections": []
     }
    ],
-   "sections_total": 0
+   "sections_total": 0,
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_Arabic_Sec3.pdf"
   },
   {
    "id": "sec3_biology",
@@ -1238,7 +1249,7 @@
    "term": "الفصل الأول",
    "subject": "الأحياء",
    "book_type": "كتاب الطالب — الأحياء",
-   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_ARABIC_Sec3.pdf",
+   "url": "books/sec3_biology.pdf",
    "file": "Biology_ARABIC_Sec3.pdf",
    "page_count": 167,
    "read": true,
@@ -1313,7 +1324,8 @@
      "sections": []
     }
    ],
-   "sections_total": 0
+   "sections_total": 0,
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_ARABIC_Sec3.pdf"
   },
   {
    "id": "prim4_assmt",
@@ -1323,7 +1335,7 @@
    "term": "الفصل الأول",
    "subject": "علوم",
    "book_type": "كتاب الأداءات والتقييمات",
-   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/Book_of_Performance_and_Evaluations/Science_AR_prim4_t1_Assmt.pdf",
+   "url": "books/prim4_assmt.pdf",
    "file": "Science_AR_prim4_t1_Assmt.pdf",
    "page_count": 64,
    "read": true,
@@ -1334,7 +1346,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "sections_total": 0
+   "sections_total": 0,
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/Book_of_Performance_and_Evaluations/Science_AR_prim4_t1_Assmt.pdf"
   },
   {
    "id": "prep1_assmt",
@@ -1344,7 +1357,7 @@
    "term": "الفصل الأول",
    "subject": "علوم",
    "book_type": "كتاب الأداءات والتقييمات",
-   "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/Book_of_Performance_and_Evaluations/Science_ar_prep1_t1_Assmt.pdf",
+   "url": "books/prep1_assmt.pdf",
    "file": "Science_ar_prep1_t1_Assmt.pdf",
    "page_count": 74,
    "read": true,
@@ -1355,7 +1368,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "sections_total": 0
+   "sections_total": 0,
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/Book_of_Performance_and_Evaluations/Science_ar_prep1_t1_Assmt.pdf"
   }
  ],
  "extra_items": [
