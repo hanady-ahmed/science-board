@@ -71,6 +71,22 @@ h1{font-size:20px;margin:0;font-weight:800}
 
   <div id="paneF">
     <input class="search" id="q" placeholder="دوّري على قانون، رمز، أو كلمة… (كثافة، ρ، سرعة)">
+    <div class="gbar" id="gbar" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 4px">
+      <span style="font-size:12.5px;color:#9fb7bd;font-weight:800">الصف:</span>
+      <select id="gsel" style="background:#0d3540;color:#dff6ef;border:1.5px solid #1d5b68;border-radius:10px;padding:8px 10px;font:800 12.5px system-ui,Tahoma">
+        <option value="">كل الصفوف</option>
+        <option value="prim4">رابعة ابتدائي</option>
+        <option value="prim5">خامسة ابتدائي</option>
+        <option value="prim6">سادسة ابتدائي</option>
+        <option value="prep1">أولى إعدادي</option>
+        <option value="prep2">تانية إعدادي</option>
+        <option value="prep3">تالتة إعدادي</option>
+        <option value="sec1">أولى ثانوي</option>
+        <option value="sec2">تانية ثانوي</option>
+        <option value="sec3">تالتة ثانوي</option>
+      </select>
+      <button id="gclear" style="display:none;border:1.5px solid rgba(255,210,63,.7);background:transparent;color:#ffd23f;border-radius:10px;padding:8px 11px;font:800 12px system-ui,Tahoma;cursor:pointer">شوفي كل القوانين</button>
+    </div>
     <div class="chips" id="chips"></div>
     <div class="ghead" id="ghead" style="display:none"></div>
     <div class="grid" id="grid"></div>
@@ -90,6 +106,7 @@ const gParam=(params.get('g')||'').trim();
 const sParam=(params.get('s')||'').trim();
 const tParam=(params.get('t')||'').trim();
 let F=null,U=null,tab='formulas',subj='all',q='',qU='';
+let gradeSel=gParam||'';
 const $=s=>document.querySelector(s);
 
 function chip(label,val,on){ return '<button class="chip'+(on?' on':'')+'" data-subj="'+val+'">'+label+'</button>'; }
@@ -111,7 +128,7 @@ function fmtFactor(v){
 function renderFormulas(){
   const box=$('#grid'); if(!F){ box.innerHTML='<div class="hint">مش لاقي بيانات القوانين (library-formulas.json).</div>'; return; }
   let list=F.formulas.slice();
-  if(gParam) list=list.filter(x=>x.grade===gParam);
+  if(gradeSel) list=list.filter(x=>x.grade===gradeSel);
   if(sParam) list=list.filter(x=>x.subject===sParam);
   if(subj!=='all') list=list.filter(x=>x.subject===subj);
   if(tParam) list=list.filter(x=>String(x.term)===tParam);
@@ -122,11 +139,20 @@ function renderFormulas(){
       return hay.indexOf(needle)>=0;
     });
   }
-  const g=GRADE_AR[gParam]||gParam;
+  try{ const nf=$('#nF'); if(nf) nf.textContent='('+list.length+')'; }catch(e){}
+  const g=GRADE_AR[gradeSel]||gradeSel;
   const gh=$('#ghead');
-  if(gParam){ gh.style.display='block'; gh.textContent='مكتبة الصف: '+g+(sParam?(' · '+sParam):'')+(tParam?(' · الترم '+tParam):''); }
+  if(gradeSel){ gh.style.display='block'; gh.textContent='مكتبة الصف: '+g+(sParam?(' · '+sParam):'')+(tParam?(' · الترم '+tParam):''); }
   else gh.style.display='none';
-  $('#hint').textContent=list.length?('') : 'مفيش نتائج — جرّبي كلمة تانية أو شيلّي الفلتر.';
+  const gc=$('#gclear'); if(gc) gc.style.display=gradeSel?'inline-block':'none';
+  const gs=$('#gsel'); if(gs&&gs.value!==gradeSel) gs.value=gradeSel;
+  if(list.length){ $('#hint').textContent=''; }
+  else if(gradeSel){
+    const others=(F.formulas||[]).filter(x=>x.grade&&x.grade!==gradeSel).length;
+    $('#hint').innerHTML='مفيش قوانين للصف '+(GRADE_AR[gradeSel]||gradeSel)+' في المكتبة'+(others?(' — دي قوانين صفوف تانية ('+others+' قانون)'):'')+'. <button id="hintAll" style="margin-inline-start:6px;border:1.5px solid rgba(255,210,63,.7);background:#ffd23f;color:#08222a;border-radius:9px;padding:5px 10px;font:800 12px system-ui,Tahoma;cursor:pointer">شوفي كل القوانين</button>';
+    const hb=document.getElementById('hintAll'); if(hb) hb.onclick=function(){ gradeSel=''; try{ const u2=new URL(location.href); u2.searchParams.delete('g'); history.replaceState(null,'',u2); }catch(e){} renderFormulas(); };
+  }
+  else $('#hint').textContent='مفيش نتائج — جرّبي كلمة تانية.';
   box.innerHTML=list.map(function(x){
     const col=x.color_hint||'amber';
     const syms=(x.symbols||[]).map(s=>'<tr><td>'+s.sym+'</td><td>'+s.name+'</td><td>'+(s.unit||'')+'</td></tr>').join('');
@@ -161,6 +187,7 @@ function renderUnits(){
       return hay.indexOf(n)>=0;
     });
   }
+  try{ const nu=$('#nU'); if(nu) nu.textContent='('+list.length+')'; }catch(e){}
   box.innerHTML=list.map(function(u){
     const rows=(u.rows||[]).map(r=>'<tr><td>'+r.unit+'</td><td class="mono">'+r.symbol+'</td><td class="mono">'+fmtFactor(r.factor_to_base)+'</td></tr>').join('');
     return '<div class="card"><h3>'+u.title+'</h3>'+
@@ -170,6 +197,12 @@ function renderUnits(){
   }).join('');
 }
 
+function wireGrade(){
+const sel=document.getElementById('gsel');
+if(sel) sel.onchange=function(){ gradeSel=sel.value||''; try{ const u2=new URL(location.href); if(gradeSel) u2.searchParams.set('g',gradeSel); else u2.searchParams.delete('g'); history.replaceState(null,'',u2); }catch(e){} renderFormulas(); };
+const cl=document.getElementById('gclear');
+if(cl) cl.onclick=function(){ gradeSel=''; try{ const u2=new URL(location.href); u2.searchParams.delete('g'); history.replaceState(null,'',u2); }catch(e){} renderFormulas(); };
+}
 function paintChips(){
   const box=$('#chips');
   const subs=['all'].concat([...new Set((F&&F.formulas||[]).map(x=>x.subject))]);
@@ -198,6 +231,7 @@ Promise.all([
   F=res[0]; U=res[1];
   $('#nF').textContent=F?('('+F.formulas.length+')'):'';
   $('#nU').textContent=U?('('+U.units.length+')'):'';
+  try{ wireGrade(); }catch(e){}
   paintChips(); renderFormulas(); renderUnits();
 });
 </script>

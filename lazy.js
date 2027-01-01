@@ -936,17 +936,43 @@ function panel(){
 let p=document.getElementById('tblPanel');
 if(p) return p;
 p=document.createElement('div'); p.id='tblPanel';
-p.innerHTML='<div class="tp-h">جدول مقارنة</div>'+
+p.innerHTML='<div class="tp-h"><b>جدول مقارنة</b><button type="button" class="tp-x" id="tblClose" aria-label="إغلاق" title="إغلاق">&#10005;</button></div>'+
 '<button data-t="2x3"><b>٢ × ٣</b><span>عمودين و٣ صفوف</span></button>'+
 '<button data-t="2x4"><b>٢ × ٤</b><span>عمودين و٤ صفوف</span></button>'+
 '<button data-t="3x3"><b>٣ × ٣</b><span>٣ عواميد و٣ صفوف</span></button>'+
 '<button class="tp-ai" id="tblAi"><b>اعملي الجدول</b><span>بالذكاء الاصطناعي — من موضوع الدرس</span></button>';
 document.body.appendChild(p);
+try{
+const xb=p.querySelector('#tblClose');
+if(xb&&!xb.__w){ xb.__w=1; xb.onclick=function(ev){ ev.preventDefault(); ev.stopPropagation(); p.classList.remove('open'); }; }
+}catch(e){}
 try{ const tb=p.querySelector('#tblAi'); if(tb&&!tb.__w){ tb.__w=1; tb.onclick=function(ev){ ev.preventDefault(); ev.stopPropagation();
 var now=Date.now(); if(tb.__last&&now-tb.__last<800) return; tb.__last=now;
 var s2=document.getElementById('toolSearch'); if(s2&&!String(s2.value||'').trim()){ toast('اكتبي موضوع الدرس في خانة البحث الأول'); return; }
 var d=document.getElementById('btnCmds'); if(d) d.click();
 setTimeout(function(){ var b2=document.querySelector('#cmdPanel [data-ai="table"]'); if(b2){ b2.click(); p.classList.remove('open'); } else { toast('جرّبي تاني بعد شوية'); } },500); }; } }catch(e){}
+if(!p.__out){ p.__out=1;
+document.addEventListener('pointerdown',function(ev){
+try{
+const el=document.getElementById('tblPanel'); if(!el||!el.classList.contains('open')) return;
+if(el.contains(ev.target)) return;
+if(ev.target.closest&&ev.target.closest('#btnTable,#btnCmpTable,[data-tool="table"],#tblBtn')) return;
+el.classList.remove('open');
+}catch(e){}
+},true);
+document.addEventListener('keydown',function(ev){
+if(ev.key!=='Escape') return;
+try{ const el=document.getElementById('tblPanel'); if(el&&el.classList.contains('open')){ el.classList.remove('open'); ev.stopPropagation(); } }catch(e){}
+},true);
+document.addEventListener('click',function(ev){
+try{
+if(!ev.target||!ev.target.closest) return;
+if(!ev.target.closest('#tblClose')) return;
+const el=document.getElementById('tblPanel'); if(el) el.classList.remove('open');
+ev.stopPropagation();
+}catch(e){}
+},true);
+}
 p.addEventListener('click',ev=>{
 const b=ev.target.closest('[data-t]'); if(!b) return;
 const [c,r]=b.getAttribute('data-t').split('x').map(Number);
@@ -4386,12 +4412,12 @@ if(usable.length) return {items:pool.filter(it=>it.lang==='ar'||it.lang==='en'),
 return {items:pool,foreignOnly:pool.length>0};
 }
 const LOCAL_IMGS=[
-{t:'خلية نباتية',k:'خلية نبات نباتية بلاستيدة جدار خلوي فجوة plant cell',src:'images/plant-cell.png'},
-{t:'خلية حيوانية',k:'خلية حيوان حيوانية نواة ميتوكوندريا animal cell',src:'images/animal-cell.png'},
-{t:'القلب',k:'قلب دوري دم شرايين heart',src:'images/heart.png'},
-{t:'البناء الضوئي',k:'بناء ضوئي نبات ورقة كلوروفيل ضوء photosynthesis',src:'images/photosynthesis.png'},
-{t:'الجهاز التنفسي',k:'تنفس رئة رئتين قصبة هوائية respiratory lung',src:'images/respiratory.png'},
-{t:'دورة الماء',k:'ماء دورة تبخر تكاثف مطر سحاب water cycle',src:'images/water-cycle.png'},
+{t:'خلية نباتية',k:'خلية نبات نباتية بلاستيدة جدار خلوي فجوة plant cell',src:'images/plant-cell.webp'},
+{t:'خلية حيوانية',k:'خلية حيوان حيوانية نواة ميتوكوندريا animal cell',src:'images/animal-cell.webp'},
+{t:'القلب',k:'قلب دوري دم شرايين heart',src:'images/heart.webp'},
+{t:'البناء الضوئي',k:'بناء ضوئي نبات ورقة كلوروفيل ضوء photosynthesis',src:'images/photosynthesis.webp'},
+{t:'الجهاز التنفسي',k:'تنفس رئة رئتين قصبة هوائية respiratory lung',src:'images/respiratory-system.webp'},
+{t:'دورة الماء',k:'ماء دورة تبخر تكاثف مطر سحاب water cycle',src:'images/water-cycle.webp'},
 {t:'تصفيق',k:'تصفيق برافو تشجيع clap',src:'stickers/01-clap.png'},
 {t:'كأس',k:'كأس فوز جايزة trophy',src:'stickers/02-trophy.png'},
 {t:'فخور',k:'فخور فخورة proud',src:'stickers/03-proud.png'},
@@ -6173,14 +6199,84 @@ function elKeySet(v){ try{ localStorage.setItem(EL_KEY_LS,v); }catch(e){} }
 function arVoices(){
 try{ return (window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^ar/i.test(v.lang||'')); }catch(e){ return []; }
 }
-function arVoice(){
-const vs=arVoices();
-return vs.find(v=>/ar[-_]EG/i.test(v.lang)) || vs.find(v=>/ar[-_]SA/i.test(v.lang)) || vs[0] || null;
+/* sb-v82j: قايمة الأصوات بتيجي متأخرة في كروم — بنستنى حدث voiceschanged بدل ما نحكم بدري */
+function voicesReady(){
+return new Promise(function(res){
+try{
+if(!window.speechSynthesis){ res([]); return; }
+const now=speechSynthesis.getVoices()||[];
+if(now.length){ res(now); return; }
+let done=false;
+const fin=function(){ if(done) return; done=true; res((speechSynthesis.getVoices()||[])); };
+try{ speechSynthesis.onvoiceschanged=fin; }catch(e){}
+setTimeout(fin,1600);
+}catch(e){ res([]); }
+});
+}
+function pickArabic(list){
+const all=list||[];
+const ar=all.filter(function(v){ return /^ar/i.test(v.lang||'')||/arabic|عربي/i.test(v.name||''); });
+if(!ar.length) return null;
+return ar.find(function(v){ return /^ar[-_]?eg/i.test(v.lang||'')||/egypt/i.test(v.name||''); })
+|| ar.find(function(v){ return /^ar[-_]?sa/i.test(v.lang||''); })
+|| ar[0];
+}
+function arVoice(){ return pickArabic(arVoices()); }
+const TTS_NET_LS='hanady_tts_online';
+function ttsNetOn(){ try{ const v=localStorage.getItem(TTS_NET_LS); return v===null?true:(v==='1'); }catch(e){ return true; } }
+function ttsNetSet(v){ try{ localStorage.setItem(TTS_NET_LS, v?'1':'0'); }catch(e){} }
+function ttsMsg(txt){
+try{ toast(txt); }catch(e){}
+try{ const el=document.getElementById('elState'); if(el){ el.textContent=txt; el.style.color='#ffd23f'; } }catch(e){}
+}
+function ttsNoArabicMsg(){
+ttsMsg('مفيش صوت عربي متسطب على الجهاز — ويندوز: Settings ← Time & language ← Speech ← Add voices، اختاري عربي (مصر)، وبعدين جرّبي تاني.');
+}
+let VOICE_NET_AUD=null, VOICE_NET_STOP=false;
+function ttsChunks(text){
+const clean=String(text||'').replace(/\s+/g,' ').trim();
+if(!clean) return [];
+const out=[]; let cur='';
+clean.split(/(?<=[.!?؟،:])\s+/).forEach(function(sent){
+if((cur+' '+sent).trim().length<=170){ cur=(cur+' '+sent).trim(); return; }
+if(cur) out.push(cur);
+if(sent.length<=170){ cur=sent; return; }
+let rest=sent;
+while(rest.length>170){ let cut=rest.lastIndexOf(' ',170); if(cut<60) cut=170; out.push(rest.slice(0,cut)); rest=rest.slice(cut).trim(); }
+cur=rest;
+});
+if(cur) out.push(cur);
+return out;
+}
+function onlineSpeak(text, done){
+const parts=ttsChunks(text);
+if(!parts.length){ if(done) done(); return; }
+VOICE_NET_STOP=false;
+let i=0, failed=false;
+function fail(){
+if(failed) return; failed=true;
+ttsMsg('صوت النت مش راضي يشتغل — نزّلي صوت عربي على الجهاز من Settings ← Time & language ← Speech ← Add voices.');
+if(done) done();
+}
+function next(){
+if(VOICE_NET_STOP||failed){ if(done) done(); return; }
+if(i>=parts.length){ if(done) done(); return; }
+const q=encodeURIComponent(parts[i++]);
+const a=new Audio('https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=ar&q='+q);
+VOICE_NET_AUD=a;
+a.onended=next;
+a.onerror=function(){ if(VOICE_NET_STOP){ if(done) done(); return; } fail(); };
+const pr=a.play();
+if(pr&&pr.catch) pr.catch(function(){ fail(); });
+}
+next();
 }
 function speakStop(){
 VOICE_ALL=false;
 try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
 if(VOICE_EL_AUD){ try{ VOICE_EL_AUD.pause(); }catch(e){} VOICE_EL_AUD=null; }
+VOICE_NET_STOP=true;
+if(VOICE_NET_AUD){ try{ VOICE_NET_AUD.pause(); }catch(e){} VOICE_NET_AUD=null; }
 VOICE_BUSY=false;
 const b=$s('#animSpeak'); if(b) b.classList.remove('on');
 const a=$s('#animSpeakAll'); if(a) a.classList.remove('on');
@@ -6188,17 +6284,29 @@ const a=$s('#animSpeakAll'); if(a) a.classList.remove('on');
 function deviceSpeak(text, done){
 let finished=false;
 const fin=()=>{ if(finished) return; finished=true; setTimeout(()=>{ VOICE_BUSY=false; if(done) done(); },120); };
+if(!('speechSynthesis' in window)){
+if(ttsNetOn()&&navigator.onLine){ onlineSpeak(text, fin); return; }
+ttsMsg('الجهاز ده مش بيدعم القراءة بالصوت — شغّلي «صوت من النت» من إعدادات الصوت.');
+fin(); return;
+}
+voicesReady().then(function(list){
+const v=pickArabic(list);
+if(v){
 try{
-if(!('speechSynthesis' in window)){ toast('الجهاز ده مش بيدعم القراءة بالصوت'); fin(); return; }
-const v=arVoice();
-if(!v){ toast('مفيش صوت عربي على الجهاز. من إعدادات الجهاز نزّلي صوت عربي (عربي - مصر) وجرّبي تاني.'); fin(); return; }
 speechSynthesis.cancel();
 const u=new SpeechSynthesisUtterance(String(text||'').replace(/\s+/g,' ').trim());
 u.lang=v.lang; u.voice=v; u.rate=VOICE_SPD; u.pitch=1;
 u.onend=fin; u.onerror=fin;
 speechSynthesis.speak(u);
+try{ const el=document.getElementById('elState'); if(el){ el.textContent='صوت الجهاز: '+v.name; el.style.color='#51cd94'; } }catch(e){}
 setTimeout(fin, Math.max(4000, (String(text||'').length/9)*1000/VOICE_SPD + 4000));
-}catch(e){ console.warn('device tts',e); toast('القراءة بالصوت مش شغالة على الجهاز ده'); fin(); }
+}catch(e){ console.warn('device tts',e); if(ttsNetOn()&&navigator.onLine){ onlineSpeak(text, fin); } else { ttsMsg('القراءة بالصوت مش شغالة على الجهاز ده'); fin(); } }
+return;
+}
+if(ttsNetOn()&&navigator.onLine){ onlineSpeak(text, fin); return; }
+ttsNoArabicMsg();
+fin();
+}).catch(function(){ fin(); });
 }
 function elevenSpeak(text, done){
 const key=elKeyGet();
@@ -6372,9 +6480,42 @@ document.querySelectorAll('.spdb').forEach(b=>{
 b.onclick=()=>{ VOICE_SPD=parseFloat(b.dataset.spd)||1;
 document.querySelectorAll('.spdb').forEach(x=>x.classList.toggle('active',x===b)); };
 });
-if(window.speechSynthesis) speechSynthesis.onvoiceschanged=()=>{};
+try{ window.SB_TTS={pick:pickArabic,voices:voicesReady,net:ttsNetOn,setNet:ttsNetSet,noArabic:ttsNoArabicMsg,chunks:ttsChunks,paint:function(){ try{ if(typeof paintVoice==='function') paintVoice(); }catch(e){} }}; }catch(e){}
 const elIn=$s('#elKey'), elSt=$s('#elState');
 if(elIn){ elIn.value=elKeyGet(); if(elSt) elSt.textContent=elKeyGet()?'مفتاح محفوظ':'صوت الجهاز'; }
+const netCb=$s('#ttsNet'), netSt=$s('#ttsState');
+function paintTts(){
+try{
+const on=ttsNetOn();
+if(netCb) netCb.checked=on;
+if(netSt) netSt.textContent=on?'لو مفيش صوت عربي على الجهاز هستعمل صوت من النت':'صوت النت مقفول — لازم صوت عربي على الجهاز';
+}catch(e){}
+}
+paintTts();
+if(netCb) netCb.onchange=function(){ ttsNetSet(!!netCb.checked); paintTts(); toast(netCb.checked?'هستعمل صوت عربي من النت لو الجهاز مفيهوش':'صوت النت اتقفل'); };
+try{
+if(window.speechSynthesis){
+function paintVoice(){
+try{
+if(!elSt||elKeyGet()) return;
+const v=pickArabic((speechSynthesis.getVoices&&speechSynthesis.getVoices())||[]);
+if(v){ elSt.textContent='صوت الجهاز: '+v.name; elSt.style.color='#51cd94'; }
+else { elSt.textContent=ttsNetOn()?'مفيش صوت عربي على الجهاز — هستعمل صوت من النت':'مفيش صوت عربي على الجهاز'; elSt.style.color='#ffd23f'; }
+}catch(e){}
+}
+speechSynthesis.onvoiceschanged=function(){ paintVoice(); };
+setTimeout(paintVoice,1200); setTimeout(paintVoice,2600);
+}
+voicesReady().then(function(list){
+try{
+const v=pickArabic(list);
+if(elSt&&!elKeyGet()){
+if(v){ elSt.textContent='صوت الجهاز: '+v.name; elSt.style.color='#51cd94'; }
+else { elSt.textContent=ttsNetOn()?'مفيش صوت عربي على الجهاز — هستعمل صوت من النت':'مفيش صوت عربي على الجهاز'; elSt.style.color='#ffd23f'; }
+}
+}catch(e){}
+});
+}catch(e){}
 const elSv=$s('#elSave');
 if(elSv) elSv.onclick=()=>{
 const v=(elIn&&elIn.value||'').trim();
@@ -8660,7 +8801,13 @@ pane.querySelector('#tFold').onclick=function(){ const b=pane.querySelector('#tN
 notesOpen=!notesOpen; b.style.display=notesOpen?'block':'none'; pane.querySelector('#tFold').textContent=notesOpen?'−':'+'; };
 pane.querySelector('#tNewTab').onclick=function(){ if(book) window.open(book.url,'_blank','noopener'); };
 pane.querySelector('#tLink').onclick=function(){
-const btn=this; let u=location.href; try{ u=location.href.split('#')[0]; }catch(e){}
+const btn=this;
+let u='';
+try{
+const base=location.href.split('#')[0].replace(/[^/]*$/,'');
+const bu=(book&&book.url)?book.url:'';
+u=base+'student.html?book='+encodeURIComponent(bu)+'&page='+encodeURIComponent(String(page||1));
+}catch(e){ u=location.href; }
 if(window.SB_COPY){ window.SB_COPY(u,btn); } else { toast('اللينك: '+u); }
 };
 pane.querySelector('#tPin').onclick=function(){

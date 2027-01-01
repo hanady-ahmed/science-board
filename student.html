@@ -692,5 +692,74 @@ lagTimer=setInterval(()=>{
   else { showWait('اكتبي كود الدرس اللي المدرّسة قالته'); $('#failBox').style.display='flex'; }
 })();
 </script>
+
+<script>
+/* sb-v82j: عارض كتاب للطالب — يفتح على الصفحة اللي المدرّسة باعتتها (قراءة بس) */
+(function(){
+var q=null; try{ q=new URLSearchParams(location.search); }catch(e){}
+var bookUrl=q?(q.get('book')||''):'';
+var startPage=0; try{ startPage=parseInt((q&&q.get('page'))||'0',10)||0; }catch(e){ startPage=0; }
+if(!bookUrl) return;
+var PDF_VER='6.5.438';
+var SOURCES=[
+ {lib:new URL('pdfjs/pdf.min.mjs',location.href).href, wrk:new URL('pdfjs/pdf.worker.min.mjs',location.href).href},
+ {lib:'https://cdn.jsdelivr.net/npm/pdfjs-dist@'+PDF_VER+'/build/pdf.min.mjs', wrk:'https://cdn.jsdelivr.net/npm/pdfjs-dist@'+PDF_VER+'/build/pdf.worker.min.mjs'},
+ {lib:'https://unpkg.com/pdfjs-dist@'+PDF_VER+'/build/pdf.min.mjs', wrk:'https://unpkg.com/pdfjs-dist@'+PDF_VER+'/build/pdf.worker.min.mjs'}
+];
+var d=document.createElement('div');
+d.id='studBook';
+d.setAttribute('dir','rtl');
+d.style.cssText='position:fixed;inset:0;z-index:99999;background:#08222a;display:flex;flex-direction:column';
+d.innerHTML='<div style="display:flex;align-items:center;gap:8px;padding:9px 11px;border-bottom:1.5px solid #1d5b68;background:#0d3540">'+
+'<b style="flex:1;min-width:0;color:#dff6ef;font:800 12.5px system-ui,Tahoma;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">الكتاب</b>'+
+'<button id="sbPrev" style="border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#dff6ef;border-radius:9px;padding:7px 10px;font:900 13px system-ui,Tahoma;cursor:pointer">&#8249;</button>'+
+'<span id="sbNum" style="color:#ffd23f;font:900 12px system-ui,Tahoma;min-width:64px;text-align:center" dir="ltr">…</span>'+
+'<button id="sbNext" style="border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#dff6ef;border-radius:9px;padding:7px 10px;font:900 13px system-ui,Tahoma;cursor:pointer">&#8250;</button>'+
+'<button id="sbClose" style="border:1.5px solid rgba(255,210,63,.8);background:#ffd23f;color:#08222a;border-radius:9px;padding:7px 11px;font:900 11.5px system-ui,Tahoma;cursor:pointer">إغلاق</button></div>'+
+'<div id="sbScroll" style="flex:1;overflow:auto;background:#0b2a33;padding:8px;text-align:center"></div>'+
+'<div id="sbMsg" style="padding:10px 12px;color:#ffd23f;font:800 12px system-ui,Tahoma;background:#0d3540">بفتح الكتاب…</div>';
+document.body.appendChild(d);
+var scrollEl=d.querySelector('#sbScroll'), numEl=d.querySelector('#sbNum'), msgEl=d.querySelector('#sbMsg');
+var pdf=null, pages=0, cur=1, canvas=null;
+function setNum(n){ cur=n; numEl.textContent=n+' / '+pages; }
+function render(){
+if(!pdf) return;
+pdf.getPage(cur).then(function(pg){
+var avail=Math.max(200, scrollEl.clientWidth-20);
+var base=pg.getViewport({scale:1});
+var scale=avail/base.width;
+var vp=pg.getViewport({scale:scale});
+var dpr=Math.min(2,window.devicePixelRatio||1);
+if(!canvas){ canvas=document.createElement('canvas'); canvas.style.cssText='display:block;margin:0 auto;border-radius:6px;background:#fff'; scrollEl.appendChild(canvas); }
+canvas.width=Math.round(vp.width*dpr); canvas.height=Math.round(vp.height*dpr);
+canvas.style.width='100%';
+var ctx=canvas.getContext('2d');
+ctx.direction='ltr';
+pg.render({canvasContext:ctx,viewport:pg.getViewport({scale:scale*dpr})}).promise.then(function(){ scrollEl.scrollTop=0; });
+}).catch(function(){});
+}
+function loadLib(i){
+if(i>=SOURCES.length) return Promise.reject(new Error('no-lib'));
+var src=SOURCES[i];
+return import(src.lib).then(function(L){
+try{ L.GlobalWorkerOptions.workerSrc=src.wrk; }catch(e){}
+return L;
+}).catch(function(){ return loadLib(i+1); });
+}
+d.querySelector('#sbPrev').onclick=function(){ if(cur>1){ setNum(cur-1); render(); } };
+d.querySelector('#sbNext').onclick=function(){ if(pages&&cur<pages){ setNum(cur+1); render(); } };
+d.querySelector('#sbClose').onclick=function(){ try{ d.remove(); }catch(e){} };
+loadLib(0).then(function(L){
+return L.getDocument({url:bookUrl}).promise;
+}).then(function(doc){
+pdf=doc; pages=doc.numPages;
+var p=Math.max(1,Math.min(pages,startPage||1));
+setNum(p); render();
+msgEl.style.display='none';
+}).catch(function(){
+msgEl.textContent='مش قادر أفتح الكتاب — جرّبي تحديث الصفحة';
+});
+})();
+</script>
 </body>
 </html>
