@@ -208,6 +208,14 @@ font:inherit; font-size:12px; font-weight:700; color:#cfe0e2; cursor:pointer;
 .mini:hover{background:rgba(255,255,255,.12)}
 .mini.on{background:var(--accent); border-color:var(--accent); color:#08222a}
 .stgrid{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+.stput{display:block; width:100%; margin-top:2px; font-size:9.5px; font-weight:800; color:#08222a; background:var(--accent); border-radius:7px; padding:3px 4px; text-decoration:none; line-height:1.35; text-align:center}
+.stput:hover{background:var(--mint)}
+.m3put{display:block; width:100%; margin-top:5px; text-align:center; font:800 9.5px system-ui,Tahoma; color:#08222a; background:var(--accent); border-radius:7px; padding:4px 5px; text-decoration:none; line-height:1.35}
+.m3put:hover{background:var(--mint)}
+.m3put.busy{opacity:.6}
+.m3placef{position:absolute; top:8px; left:8px; z-index:6; border:0; border-radius:10px; background:var(--accent); color:#08222a; font:800 11px system-ui,Tahoma; padding:7px 11px; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.28)}
+.m3placef.off{background:rgba(8,34,42,.38); color:rgba(255,255,255,.6); cursor:default; box-shadow:none}
+.m3ctl button.off{opacity:.45; cursor:default}
 .st{
 border:1px solid rgba(255,255,255,.12); border-radius:13px; background:rgba(255,255,255,.04); cursor:pointer;
 padding:6px 4px 6px; display:flex; flex-direction:column; align-items:center; gap:4px;
@@ -2092,9 +2100,9 @@ const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll
 const stage=$('#stage'), bgC=$('#bgCanvas'), drawC=$('#drawCanvas');
 const bctx=bgC.getContext('2d'), dctx=drawC.getContext('2d');
 const FONT='"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif';
-const PALETTE=['#eaf7f4','#0f172a','#ffd23f','#ff6b35','#9be7c4','#7dd3fc','#f9a8d4','#c4b5fd'];
+const PALETTE=['#F2F6F5','#1F3A5F','#E8D9A0','#C97B4A','#9CC5A8','#A8CBD6','#D8A7C0','#B9AEDD'];
 const SIZES=[2,4,7,12];
-const NOTE_COLORS=['#ffd23f','#9be7c4','#ffd6a5','#a5d8ff','#ffc2e2','#ff9d7a'];
+const NOTE_COLORS=['#E8D9A0','#9CC5A8','#F5EFDC','#A8CBD6','#D8A7C0','#C97B4A'];
 const TSIZE={2:22,4:32,7:46,12:64};
 const SYM_GROUPS=[
 {h:'عناصر',items:['H','O','C','N','S','P','F','Cl','Br','I','Na','K','Ca','Mg','Al','Fe','Cu','Zn','Ag','Pb','Hg','Mn','Ba','Si','He','Ne','Ar']},
@@ -2106,7 +2114,7 @@ const SYM_GROUPS=[
 const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','=':'⁼','(':'⁽',')':'⁾','n':'ⁿ','i':'ⁱ','a':'ᵃ','x':'ˣ'};
 const SUB={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','+':'₊','-':'₋','=':'₌','(':'₍',')':'₎','n':'ₙ','x':'ₓ','a':'ₐ','e':'ₑ'};
 const state={
-pages:[], cur:0, tool:'pen', color:'#eaf7f4', size:4, noteColor:'#ffd23f', notePaper:'plain',
+pages:[], cur:0, tool:'pen', color:'#F2F6F5', size:4, noteColor:'#ffd23f', notePaper:'plain',
 view:{z:1,tx:0,ty:0}, pendingSticker:null, symbolObj:null, selected:null,
 drawing:null, drag:null, panning:null, resizing:null,
 history:[], hIndex:-1, W:0, H:0, dpr:1, lastPoint:null,
@@ -2841,6 +2849,11 @@ const b=document.createElement('button'); b.className='st'; b.dataset.k=k;
 const im=document.createElement('img'); im.src=IMGS[k].src; im.alt=STICKERS[k].label;
 const lb=document.createElement('span'); lb.textContent=STICKERS[k].label;
 b.appendChild(im); b.appendChild(lb);
+const put=document.createElement('u'); put.className='stput'; put.textContent='حطيها على السبورة';
+put.onclick=(ev)=>{ ev.preventDefault(); ev.stopPropagation();
+const cx=(state.W/2-state.view.tx)/state.view.z, cy=(state.H/2-state.view.ty)/state.view.z;
+try{ window.BOARD.placeSticker(k,cx,cy); render(); pushHistory(); toast('اتحطت على السبورة'); }catch(e){ toast('مش قادر أحطها'); } };
+b.appendChild(put);
 b.onclick=()=>{
 $$('#stgrid .st').forEach(x=>x.classList.remove('on')); b.classList.add('on');
 state.pendingSticker=k; toast('اضغطي على السبورة تحطي '+STICKERS[k].label); autoCloseDrawer();

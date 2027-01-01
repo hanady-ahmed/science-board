@@ -481,8 +481,7 @@ if(i===0){
 if(j===cols-1) r.push('وجه المقارنة');
 else r.push(HEADS[cols-2-j]||'');
 } else {
-if(j===cols-1) r.push(String(i));
-else r.push('');
+r.push('');
 }
 }
 cells.push(r);
@@ -545,7 +544,7 @@ const rh=o.rows[i]; let rx=x;
 for(let j=0;j<o.cols.length;j++){
 const cwid=o.cols[j];
 let t=String((o.cells[i]&&o.cells[i][j])||'');
-if(!t&&i>0&&j<o.cols.length-1) t='اكتبي';
+if(!t&&i>0) t='اكتبي';
 if(t){
 const bold=(i===0)||(j===0);
 let fs=Math.max(10,Math.min(o.fs, rh*0.42, cwid*0.34));
@@ -559,6 +558,17 @@ let ty=ry+rh/2-(lines.length-1)*lh/2;
 lines.forEach(ln=>{ ctx.fillText(ln, rx+cwid/2, ty); ty+=lh; });
 }
 rx+=cwid;
+}
+if(i>0){
+const bw=15, bx=x+w-bw-3, by=ry+3;
+ctx.save();
+ctx.fillStyle='rgba(255,210,63,.85)';
+ctx.beginPath();
+if(ctx.roundRect){ ctx.roundRect(bx,by,bw,bw,4); } else { ctx.rect(bx,by,bw,bw); }
+ctx.fill();
+ctx.fillStyle='#08222a'; ctx.font='800 10px '+F; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.direction='ltr';
+ctx.fillText(String(i), bx+bw/2, by+bw/2+0.5);
+ctx.restore();
 }
 ry+=rh;
 }
@@ -659,9 +669,12 @@ const o=state.selected;
 if(isTable(o)&&pg()&&pg().objects.indexOf(o)>=0){
 const b=buildBar(); const cv=cvEl(); const cr=cv.getBoundingClientRect(); const v=state.view;
 const sx=cr.left+v.tx+o.x*v.z, sy=cr.top+v.ty+o.y*v.z;
+const th=(o.title?Math.max(26,Math.round((o.fs||20)*1.7)):0);
 b.style.display='flex';
 b.style.left=Math.round(Math.max(8,Math.min(sx,window.innerWidth-300)))+'px';
-b.style.top=Math.round(Math.max(8,sy-46))+'px';
+let bt=cr.top+v.ty+(o.y+o.h)*v.z+8;
+if(bt+44>window.innerHeight-8) bt=Math.max(8, cr.top+v.ty+(o.y-th)*v.z-46);
+b.style.top=Math.round(bt)+'px';
 } else if(bar){ bar.style.display='none'; }
 }catch(e){}
 return r;
@@ -706,7 +719,7 @@ if(btn) btn.addEventListener('click',()=>window.SB_CTABLE.open());
 (function(){
 const F=(typeof FONT!=='undefined')?FONT:'Tahoma, Arial, sans-serif';
 const RTLRE=/[\u0600-\u06FF]/;
-const COLORS=['#ffd23f','#9be7c4','#ff6b35','#7cc7ff','#e0a3ff','#ff9fb2','#8ef0c8','#ffc38a'];
+const COLORS=['#F2F6F5','#F5EFDC','#A8CBD6','#9CC5A8','#E8D9A0','#1F3A5F'];
 function isChart(o){ return !!o&&o.type==='chart'; }
 function parse(text){
 const out=[];
@@ -826,7 +839,7 @@ add({type:'shape',shape:'line',x1:0,y1:pr.h/2,x2:pr.w,y2:pr.h/2,color:col,size:3
 const spots = n===2
 ? [{t:'القسم الأول',x:pr.w*0.75},{t:'القسم التاني',x:pr.w*0.25}]
 : [{t:'القسم الأول',x:pr.w*0.75,y:16},{t:'القسم التاني',x:pr.w*0.25,y:16},{t:'القسم التالت',x:pr.w*0.75,y:pr.h/2+16},{t:'القسم الرابع',x:pr.w*0.25,y:pr.h/2+16}];
-spots.forEach(s=>{ add({type:'text',text:s.t,x:Math.round(s.x-52),y:Math.round(s.y||16),size:26,color:'#ffd23f'}); });
+spots.forEach(s=>{ add({type:'text',text:s.t,x:Math.round(s.x-52),y:Math.round(s.y||16),size:26,color:'#E8D9A0'}); });
 render(); try{ pushHistory(); }catch(e){}
 toast(n===2?'الصفحة اتقسمت نصين — اكتبي عنوان كل قسم':'الصفحة اتقسمت ٤ أقسام');
 }
@@ -897,7 +910,7 @@ const p=pgOK(); if(!p) return;
 const pr=pageRect();
 let d='';
 try{ d=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }catch(e){ d=new Date().toLocaleDateString(); }
-p.objects.push({type:'text',text:d,x:Math.round(pr.w*0.5),y:18,size:22,color:'#9be7c4'});
+p.objects.push({type:'text',text:d,x:Math.round(pr.w*0.5),y:18,size:22,color:'#9CC5A8'});
 render(); try{ pushHistory(); }catch(e){}
 try{ if(typeof openEditor==='function') openEditor(Math.round(pr.w*0.5), 54); }catch(e){}
 toast('حطيت التاريخ — اكتبي عنوان الحصة في المكان اللي فوق');
@@ -1447,7 +1460,7 @@ function insert(eq){
 if(!eq) return null;
 const pr=pageRect();
 const h=Math.min(74,Math.max(36,pr.h*0.072));
-const o={type:'eq',parts:eqTokens(eq),name:eq.name_ar||'',x:0,y:0,w:300,h:h,color:'#eaf7f4',src:eq.id||''};
+const o={type:'eq',parts:eqTokens(eq),name:eq.name_ar||'',x:0,y:0,w:300,h:h,color:(String(state.pageBg||'').indexOf('light')===0?'#1F3A5F':'#F2F6F5'),src:eq.id||''};
 measure(o);
 o.x=Math.round(Math.max(20,(pr.w-o.w)/2));
 const existing=((typeof pg==='function'&&pg())?pg().objects:[]).filter(x=>x.type==='eq').length;
@@ -1588,7 +1601,7 @@ let lastObj=null;
 chunks.forEach((c,i)=>{
 const lines=c.split('\n').length;
 const size=Math.max(15,Math.min(26,Math.round(26-(lines>12?8:0))));
-const o={type:'text',text:c,x:Math.round(pr.w*0.06),y:Math.round(pr.h*0.10+i*(pr.h*0.42)),size:size,color:opts.color||'#eaf7f4'};
+const o={type:'text',text:c,x:Math.round(pr.w*0.06),y:Math.round(pr.h*0.10+i*(pr.h*0.42)),size:size,color:opts.color||(String(state.pageBg||'').indexOf('light')===0?'#1F3A5F':'#F2F6F5')};
 try{ pushFit(o); }catch(e){ p.objects.push(o); }
 lastObj=o;
 });
@@ -1599,11 +1612,11 @@ function makeTableFrom(headers,rows,title){
 const p=(typeof pg==='function')?pg():null; if(!p) return null;
 const pr=pageRect();
 const cols=Math.max(2,Math.min(5,headers.length||2));
-const all=[headers].concat(rows||[]);
+const all=[headers].concat(rows||[]).map(r=>Array.isArray(r)?r.slice().reverse():r);
 const nrows=Math.max(2,Math.min(8,all.length));
-const w=Math.min(pr.w-40,900);
+const w=Math.max(180,Math.round(pr.w-32));
 const cw=Math.round(w/cols);
-const FS0=19;
+const FS0=(cols>=5?11:(cols===4?12:13));
 /* ارتفاع كل صف على قد كلامه، وبعدين صغّر الكل لو مش داخل الصفحة */
 const rowsArr=[];
 for(let i=0;i<nrows;i++){
@@ -1700,7 +1713,7 @@ const spots = titles.length>=4
 ? [[0.75,0.06],[0.25,0.06],[0.75,0.54],[0.25,0.54]]
 : [[0.75,0.06],[0.25,0.06]];
 titles.slice(0,spots.length).forEach((ttl,i)=>{
-p.objects.push({type:'text',text:ttl,x:Math.round(pr.w*spots[i][0]-60),y:Math.round(pr.h*spots[i][1]),size:26,color:'#ffd23f'});
+p.objects.push({type:'text',text:ttl,x:Math.round(pr.w*spots[i][0]-60),y:Math.round(pr.h*spots[i][1]),size:26,color:'#E8D9A0'});
 });
 render(); try{ pushHistory(); }catch(e){}
 toast('العناوين اتحطت على الأقسام');
@@ -1712,7 +1725,7 @@ const j=await ask('لخّصي محتوى السبورة ده في ٣ نقط با
 {body:{temp:0.3,max:400}});
 const txt=String(j.text||'').trim();
 if(!txt){ toast('الرد رجع فاضي — جرّبي تاني'); return; }
-placeText(txt,{color:'#9be7c4'});
+placeText(txt,{color:'#9CC5A8'});
 toast('الملخص اتحط على السبورة');
 },
 async goal(){
@@ -1722,7 +1735,7 @@ const j=await ask('من محتوى السبورة ده اكتبي هدف الح�
 {body:{temp:0.3,max:200}});
 const txt=String(j.text||'').trim();
 if(!txt){ toast('الرد رجع فاضي — جرّبي تاني'); return; }
-placeText(txt,{color:'#ffd23f'});
+placeText(txt,{color:'#E8D9A0'});
 toast('هدف الحصة اتحط على السبورة');
 },
 async questions(){
@@ -1730,7 +1743,7 @@ const t=boardText();
 if(!t){ toast(MSG.empty); return; }
 const j=await ask('من محتوى الدرس ده اكتبي ٥ أسئلة قصيرة بالعربي (سؤال في كل سطر) تناسب مراجعة سريعة:\n'+t.slice(0,2500),
 {body:{temp:0.6,max:600}});
-placeText(String(j.text||'').trim(),{color:'#9be7c4'});
+placeText(String(j.text||'').trim(),{color:'#9CC5A8'});
 toast('الأسئلة اتحطت على السبورة');
 },
 async term(){
@@ -1908,16 +1921,19 @@ arr.forEach(m=>{
 h+='<button class="m3card" data-id="'+esc(m.id)+'">'+
 '<b>'+esc(m.name||m.name_ar||m.id)+'</b>'+
 (m.primary?'':'<i>بديل</i>')+
-'<span>'+esc(m.stage||'')+'</span></button>';
+'<span>'+esc(m.stage||'')+'</span>'+
+'<u class="m3put" data-put="'+esc(m.id)+'">حطيها على السبورة</u></button>';
 });
 h+='</div>';
 });
-h+='<div class="m3view" id="m3view"></div>'+
+h+='<div class="m3view" id="m3view"><button type="button" class="m3placef off" id="m3placef" disabled>حطيه على السبورة</button></div>'+
 '<div class="m3meta" id="m3meta"></div>'+
-'<div class="m3ctl"><button id="m3reset">رجّع الزاوية الأصلية</button><button id="m3full">ملء الشاشة</button><button id="m3place">حطيها على السبورة</button></div>'+
+'<div class="m3ctl"><button id="m3reset">رجّع الزاوية الأصلية</button><button id="m3full">ملء الشاشة</button><button id="m3place" class="off" disabled>حطيها على السبورة</button></div>'+
 '<div class="hint">المجسم بيتحمّل لما تدوسي عليه بس. الأسماء والوصف من models.json.</div>';
 p.innerHTML=h;
 p.querySelectorAll('[data-id]').forEach(b=>{ b.onclick=()=>{ open(b.getAttribute('data-id')); if(window.innerWidth<=760) big(true); }; });
+p.querySelectorAll('.m3put').forEach(b=>{ b.onclick=(ev)=>{ ev.preventDefault(); ev.stopPropagation(); placeModelById(b.getAttribute('data-put'),b); }; });
+const pf=document.getElementById('m3placef'); if(pf) pf.onclick=()=>placeOnBoard();
 document.getElementById('m3reset').onclick=()=>{ rot=Object.assign({},rot0); userZoom=false; applyFit(false); spin=true; draw(); };
 const pb=document.getElementById('m3place'); if(pb) pb.onclick=placeOnBoard;
 document.getElementById('m3full').onclick=()=>{
@@ -1955,11 +1971,11 @@ let ry=az; if(yawLimit) ry=Math.max(-yawLimit,Math.min(yawLimit,ry));
 rot0={x:el,y:ry}; rot={x:el,y:ry}; userZoom=false;
 const meta=document.getElementById('m3meta');
 if(meta) meta.innerHTML='<b>'+esc(m.name||m.name_ar||'')+'</b><span>'+esc(m.description||m.description_ar||'')+'</span>';
-spinner('بيتحمّل '+ (m.name||m.name_ar||'') +'…');
+spinner('بيتحمّل '+ (m.name||m.name_ar||'') +'…'); setPlaceBtn(false);
 try{ setTimeout(function(){ if(container&&container.scrollIntoView) container.scrollIntoView({block:'center',behavior:'smooth'}); },60); }catch(e){}
 const v=container.querySelector('.m3fail'); if(v) v.style.display='none';
-loadThree().then(()=>loadModel(m)).then(()=>{ spinnerOff(); const h=document.getElementById('m3hint'); if(h) h.style.display='none'; }).catch(e=>{
-spinnerOff();
+loadThree().then(()=>loadModel(m)).then(()=>{ spinnerOff(); setPlaceBtn(true); const h=document.getElementById('m3hint'); if(h) h.style.display='none'; }).catch(e=>{
+spinnerOff(); setPlaceBtn(false);
 const msg404=/three|GLTF/.test(String(e&&e.message))
 ? 'مش قادر أحمّل عارض المجسمات — اتأكدي إن مجلد vendor موجود'
 : 'المجسم ده لسه مش مرفوع على السبورة'+(m.name_ar||m.name?' — '+(m.name_ar||m.name):'');
@@ -2156,7 +2172,7 @@ if(ds.length>110) ds=ds.slice(0,108).replace(/\s+\S*$/,'')+'…';   /* ٣ سطو
 const meta=[cur.subject,cur.stage].filter(Boolean).join(' · ');
 const card=[nm,ds,meta].filter(Boolean).join('\n');
 const size=Math.max(14,Math.min(24,Math.round(vw*0.042)));
-const tObj=pushFit({type:'text',text:card,x:vx+vw*0.06,y:iy+ih+Math.round(vh*0.03),size:size,color:'#eaf7f4'});
+const tObj=pushFit({type:'text',text:card,x:vx+vw*0.06,y:iy+ih+Math.round(vh*0.03),size:size,color:'#F2F6F5'});
 if(tObj){
 tObj.x=Math.round(vx+mg); tObj.y=Math.round(iy+ih+Math.round(vh*0.03));
 const ls=String(tObj.text||'').split('\n');
@@ -2172,6 +2188,24 @@ toast('المجسم وبياناته اتحطوا على السبورة');
 im.onerror=function(){ toast('مش قادر آخد صورة المجسم — جرّبي تاني'); };
 im.src=url;
 }catch(e){ try{ toast('مش قادر أحط المجسم — جرّبي تاني'); }catch(_){} }
+}
+function setPlaceBtn(on,txt){
+const f=document.getElementById('m3placef'), c=document.getElementById('m3place');
+if(f){ f.disabled=!on; f.classList.toggle('off',!on); if(txt) f.textContent=txt; }
+if(c){ c.disabled=!on; c.classList.toggle('off',!on); }
+}
+function placeModelById(id,btn){
+const m=(DATA||[]).find(x=>x.id===id); if(!m) return;
+if(cur&&cur.id===id&&renderer&&mesh){ placeOnBoard(); return; }
+if(btn){ btn.classList.add('busy'); btn.textContent='بيتحمّل…'; }
+const done=function(){ if(btn){ btn.classList.remove('busy'); btn.textContent='حطيها على السبورة'; } };
+open(id);
+let n=0;
+const iv=setInterval(function(){
+n++;
+if(renderer&&mesh&&cur&&cur.id===id){ clearInterval(iv); done(); placeOnBoard(); return; }
+if(n>=100){ clearInterval(iv); done(); toast('المجسم مش راضي يتحمّل — جرّبي تاني'); }
+},200);
 }
 let painted=false;
 function ensure(){
@@ -2836,7 +2870,7 @@ $('#tblInfo').innerHTML='<div class="elbig"><div class="elsym">'+e[1]+'</div>'+
 $('#elToBoard').onclick=()=>{ insertSymbol(e[1]); toast(e[1]+' اتحط على السبورة'); };
 $('#elCardBtn').onclick=()=>{
 const t=(ar?ar+' ('+e[1]+')':'('+e[1]+')')+'\n'+e[0]+' · '+e[3];
-pushFit({type:'text',text:t,x:(state.W/2-state.view.tx)/state.view.z-120,y:(state.H/2-state.view.ty)/state.view.z-60,color:'#ffd23f',size:34});
+pushFit({type:'text',text:t,x:(state.W/2-state.view.tx)/state.view.z-120,y:(state.H/2-state.view.ty)/state.view.z-60,color:'#E8D9A0',size:34});
 render(); pushHistory(); $('#tableModal').classList.remove('open'); toast('البطاقة اتحطت');
 };
 }
@@ -3239,7 +3273,7 @@ b.textContent='حطيها على السبورة';
 b.style.cssText='border:0; border-radius:9px; padding:8px 12px; background:#ffd23f; color:#08222a; font:800 12px system-ui,Tahoma,Arial,sans-serif';
 b.onclick=()=>{
 try{
-pushFit({type:'text',text:eq,x:0,y:0,color:'#ffd23f',size:40});
+pushFit({type:'text',text:eq,x:0,y:0,color:'#E8D9A0',size:40});
 render(); pushHistory(); m.remove();
 toast('المعادلة اتحطت على السبورة');
 }catch(e){ toast('مش قادر أحطها'); }
@@ -3326,7 +3360,7 @@ toast(MIR.on?'الطلاب هيشوفوا السبورة':'الطلاب مش ه�
 function studBroadcast(m){
 STUD.conns.forEach(st=>{ if(st.live){ try{ st.conn.send(m); }catch(e){} } });
 }
-const STUD_COLORS=['#ffd23f','#9be7c4','#7dd3fc','#f9a8d4','#c4b5fd','#ff9d7a','#a5d8ff','#ffd6a5','#eaf7f4','#ffb3c1'];
+const STUD_COLORS=['#E8D9A0','#9CC5A8','#A8CBD6','#D8A7C0','#B9AEDD','#C97B4A','#F5EFDC','#1F3A5F','#F2F6F5','#3E6B4A'];
 let studColorIx=0;
 function studSavedCode(){ try{ return localStorage.getItem(STUD_CODE_KEY)||''; }catch(e){ return ''; } }
 function studSaveCode(c){ try{ localStorage.setItem(STUD_CODE_KEY,c); }catch(e){} }
@@ -4118,13 +4152,18 @@ imgStatus('بدوّر على «'+(kw||raw)+'»…');
 let items=[];
 let failed=0, tried=0;
 tried++;
-try{ items=items.concat(await searchCommons(kw||raw,30)); }
+try{ items=items.concat(await searchCommons((kw||raw)+' filetype:bitmap',30)); }
 catch(e){ failed++; console.warn('image search / commons:',e&&e.message||e); }
+if(kw&&/\u0600-\u06FF/.test(raw)){
+try{ items=items.concat(await searchCommons(raw+' filetype:bitmap',20)); }
+catch(e){ console.warn('image search / commons-ar:',e&&e.message||e); }
+}
 if(imgRank(items,kw||raw).items.length<8){
 tried++;
 try{ items=items.concat(await searchOpenverse(kw||raw,30)); }
 catch(e){ failed++; console.warn('image search / openverse:',e&&e.message||e); }
 }
+const seen={}; items=items.filter(it=>{ const k=String(it.full||it.thumb||''); if(!k||seen[k]) return false; seen[k]=1; return true; });
 const ranked=imgRank(items,kw||raw);
 items=ranked.items;
 const locals=imgLocalMatch(kw||raw);
