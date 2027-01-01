@@ -3490,12 +3490,20 @@ throw new Error('مكتبة الاتصال مش عايزة تحمّل'+(last?' �
 }
 function studDirty(){ if(STUD.dirty) return; STUD.dirty=true;
 requestAnimationFrame(()=>{ STUD.dirty=false; try{ render(); }catch(e){} }); }
+const SB_ICE=[
+{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},
+{urls:['stun:global.stun.twilio.com:3478']},
+{urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
+{urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
+{urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
+{urls:'turns:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}
+];
 function studCreatePeer(code,attempt){
 attempt=attempt||1;
 return new Promise((resolve,reject)=>{
 let done=false;
 let peer;
-try{ peer=new Peer(studPeerId(code),{debug:0}); }
+try{ peer=new Peer(studPeerId(code),{debug:2,config:{iceServers:SB_ICE,iceCandidatePoolSize:4}}); }
 catch(e){ return reject(e); }
 const t=setTimeout(()=>{ if(done) return; done=true; try{peer.destroy();}catch(e){}
 reject(new Error('السيرفر مش بيرد')); },16000);
@@ -3581,6 +3589,7 @@ function studAccept(conn){
 const sid=conn.peer;
 console.warn('[stud] incoming connection from', sid, 'open =', conn.open);
 conn.on('open',()=>console.warn('[stud] conn open with', sid));
+try{ const pc=conn.peerConnection; if(pc){ pc.oniceconnectionstatechange=()=>console.warn('[stud] iceConnectionState =', pc.iceConnectionState); pc.onconnectionstatechange=()=>console.warn('[stud] connectionState =', pc.connectionState); } }catch(e){}
 const st={sid:sid, conn:conn, num:studNextNum(), name:'', color:studNextColor(), stars:0,
 live:true, lost:false, lastSeen:Date.now(), ready:false, strokes:new Map(), joined:Date.now()};
 st.name='طالب '+st.num;

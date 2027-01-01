@@ -404,6 +404,14 @@ function failWith(msg,code){
   $('#failBox').style.display='flex';
   if(code) $('#code').value=code;
 }
+const SB_ICE=[
+{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},
+{urls:['stun:global.stun.twilio.com:3478']},
+{urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
+{urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
+{urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
+{urls:'turns:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}
+];
 function connect(code){
   if(connecting) return;
   if(!window.Peer){ failWith('مكتبة الاتصال مش موجودة — خدي الملف تاني من المدرّسة',code); return; }
@@ -412,7 +420,7 @@ function connect(code){
   dropConnection();
   showWait(WAIT.on?'مستني المدرّسة تفتح الحصة…':'بتصل بالسبورة…'); chip(WAIT.on?'مستني الحصة':'بتصل…',false);
   LSS(K_CODE,code);
-  try{ peer=new Peer(); }
+  try{ peer=new Peer({debug:2,config:{iceServers:SB_ICE,iceCandidatePoolSize:4}}); }
   catch(e){ connecting=false; failWith('المتصفح مش بيدعم الاتصال',code); return; }
   const t=setTimeout(()=>{ connecting=false; if(!connected) failWith('مش لاقي السبورة — اتأكدي من الكود',code); },14000);
   peer.on('open',()=>{
@@ -426,6 +434,7 @@ function connect(code){
       showBoard();
     });
     conn.on('data',onData);
+    try{ var pc=conn.peerConnection; if(pc){ pc.oniceconnectionstatechange=function(){ console.warn('[student] iceConnectionState =', pc.iceConnectionState); }; pc.onconnectionstatechange=function(){ console.warn('[student] connectionState =', pc.connectionState); }; } }catch(e){}
     conn.on('close',()=>{
       connected=false; silent=false; $('#lost').classList.remove('show');
       failWith('الاتصال قطع — بجرب أرجع لوحدي',code);
