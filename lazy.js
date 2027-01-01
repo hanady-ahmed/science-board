@@ -179,10 +179,10 @@ d.innerHTML='<div class="card pdfcard">'+
 document.body.appendChild(d);
 return d;
 }
-function openPdf(url,label){
+function openPdf(url,label,startPage){
 curUrl=url; curLabel=label||'كتاب';
 if(modal){ try{ modal.remove(); }catch(e){} modal=null; }
-doc=null; textCache=null; pageNo=1;
+doc=null; textCache=null; pageNo=Math.max(1,parseInt(startPage,10)||1);
 modal=shell(url,label);
 const st=modal.querySelector('#pdfStage');
 modal.addEventListener('click',function(e){
@@ -202,14 +202,15 @@ modal.querySelector('#pdfQ').addEventListener('keydown',function(e){ if(e.key===
 loadLib().then(function(m){
 return m.getDocument({url:url, cMapPacked:true}).promise;
 }).then(function(d){
-doc=d; pageNo=1;
+doc=d; pageNo=Math.max(1,Math.min(d.numPages,parseInt(startPage,10)||1));
 modal.querySelector('#pdfTot').textContent='من '+d.numPages;
 modal.querySelector('#pdfNo').max=d.numPages;
+try{ modal.querySelector('#pdfNo').value=pageNo; }catch(e){}
 render();
 }).catch(function(err){
 console.warn('pdf open failed',err&&err.message);
 st.innerHTML='<div class="pdfwait">الكتاب مش متحمّل هنا — ممكن يكون محتاج نت أو الملف مش متاح.<br>'+
-'<button class="copen" data-a="new" style="margin-top:10px">افتحي في تاب جديد</button></div>';
+'<button class="copen" data-a="new" style="margin-top:10px">افتحي الكتاب في تاب جديد — صفحة '+((parseInt(startPage,10)||1))+'</button></div>';
 });
 }
 function close(){ if(modal){ try{ modal.remove(); }catch(e){} } modal=null; doc=null; textCache=null; }
@@ -7761,6 +7762,13 @@ if(p==null&&pp==null) return '\u2014';
 const n=(p!=null)?String(p):String(pp);
 return '<span style="font-size:9px;opacity:.72">\u0635 </span>'+n;
 }
+function openBookAt(book,it){
+const target=(it&&it.page_pdf)?it.page_pdf:null;
+const lbl=(book&&book.grade?book.grade+' — ':'')+(book&&book.subject?book.subject:'كتاب');
+try{ if(window.SB_PDF&&window.SB_PDF.open){ window.SB_PDF.open(book.url,lbl,target); return; } }catch(e){ console.warn('pdf open',e&&e.message); }
+try{ window.open(book.url,'_blank','noopener'); }catch(e){ toast('مش قادر أفتح الكتاب'); return; }
+if(target) toast('الكتاب اتفتح — روحي لصفحة '+target);
+}
 function booksFor(){
 return ((DATA&&DATA.books)||[]).filter(function(b){ return b.grade===grade && b.status==='read_indexed' && (b.lessons||[]).length; });
 }
@@ -7814,7 +7822,7 @@ const acts=el('div'); acts.style.cssText='display:flex;gap:6px;margin-top:6px;fl
 if(it.page_pdf){
 const op=el('button',null,'افتحي الصفحة');
 op.style.cssText='border:1px solid rgba(155,231,196,.5);background:transparent;color:#9be7c4;border-radius:8px;padding:5px 9px;font:800 11px system-ui,Tahoma;cursor:pointer';
-op.onclick=function(ev){ ev.stopPropagation(); try{ window.open(book.url+'#page='+it.page_pdf,'_blank','noopener'); }catch(e){ toast('مش قادر أفتح الكتاب'); } };
+op.onclick=function(ev){ ev.stopPropagation(); openBookAt(book,it); };
 acts.appendChild(op);
 }
 const put=el('button',null,'حطي عنوان الدرس');
@@ -7831,6 +7839,8 @@ const oy=Math.round(Math.max(0,(0-vw.ty)/vw.z)+Math.min(pr.h*0.05,60));
 if(window.BOARD&&window.BOARD.addText){ window.BOARD.addText(line,ox,oy,size,'#F2F6F5'); }
 else { pushFit({type:'text',text:line,x:ox,y:oy,size:size,color:'#F2F6F5'}); if(window.BOARD&&window.BOARD.render) window.BOARD.render(); }
 try{ pushHistory(); }catch(e2){}
+try{ const sp=document.getElementById('splash'); if(sp&&sp.offsetParent!==null){ const sb=document.getElementById('spStart'); if(sb) sb.click(); } }catch(e3){}
+try{ if(window.SB_DRAWER&&window.SB_DRAWER.close) window.SB_DRAWER.close(); }catch(e3){}
 toast('العنوان اتحط على السبورة');
 }catch(e){ console.warn('curr place',e&&e.message); toast('مش قادر أحطه'); }
 };
@@ -7848,7 +7858,7 @@ const sp=el('div'); sp.innerHTML=pgHtml(s.page,s.page_pdf);
 sp.style.cssText='font:800 10.5px system-ui,Tahoma;color:#9be7c4;white-space:nowrap';
 sr.appendChild(sn); sr.appendChild(sp);
 if(s.page_pdf){ const o2=el('button',null,'افتحي'); o2.style.cssText='border:1px solid rgba(155,231,196,.4);background:transparent;color:#9be7c4;border-radius:7px;padding:3px 7px;font:800 10px system-ui,Tahoma;cursor:pointer';
-o2.onclick=function(){ try{ window.open(book.url+'#page='+s.page_pdf,'_blank','noopener'); }catch(e){} }; sr.appendChild(o2); }
+o2.onclick=function(ev){ ev.stopPropagation(); openBookAt(book,s); }; sr.appendChild(o2); }
 box.appendChild(sr);
 });
 hd.onclick=function(){ const on=box.style.display==='none'; box.style.display=on?'block':'none'; hd.textContent=(on?'▲ ':'▼ ')+'الأقسام ('+secs.length+')'; };
