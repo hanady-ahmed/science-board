@@ -379,6 +379,7 @@ function startWaiting(code){
   if(!WAIT.on){ WAIT.on=true; WAIT.t0=Date.now(); }
   if(code) WAIT.code=code;
   showWait('مستني المدرّسة تفتح الحصة…');
+  if(!WAIT.hintT){ WAIT.hintT=setTimeout(function(){ try{ if(!connected&&WAIT.on){ var m=$('#waitMsg'); if(m) m.textContent='مش لاقي السبورة — اتأكدي من الكود، أو اطلبي من المدرّسة تبعتلك صورة السبورة'; } }catch(e){} }, 20000); }
   const sp=$('#waitSpin'); if(sp) sp.style.display='block';
   const fb=$('#failBox'); if(fb) fb.style.display='none';
   chip('مستني الحصة',false);

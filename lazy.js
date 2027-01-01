@@ -3798,6 +3798,7 @@ $('#studLock').onclick=()=>studLock();
 $('#studNew').onclick=()=>{ studClearCode(); if(!STUD.on){ studStart(); return; } studStop(); setTimeout(studStart,150); };
 $('#studCopy').onclick=studInstructions;
 { const a=$('#studSend'); if(a) a.onclick=studSendLink; const b=$('#studCopyLink'); if(b) b.onclick=studCopyLink; }
+try{ const sh=document.getElementById('studShot'); if(sh&&!sh.__w){ sh.__w=1; sh.onclick=function(){ try{ window.SB_SHOT.send(); }catch(e){ toast('مش قادر آخد صورة'); } }; } }catch(e){}
 try{
 const lc=document.getElementById('studLinkCopy');
 if(lc&&!lc.__wired){ lc.__wired=1; lc.onclick=()=>{
@@ -7410,4 +7411,171 @@ toast('المجسم اتحط — اسحبي عليه يلف');
 return o;
 },items:items};
 }catch(e){ console.warn('m3d init',e&&e.message); }
+})();
+
+/* ===== header: "المزيد" menu for buttons that don't fit ===== */
+(function(){
+try{
+const hdr=document.querySelector('header.top'); if(!hdr) return;
+let btn=null, panel=null, moved=[];
+function mkBtn(){
+if(btn) return btn;
+btn=document.createElement('button'); btn.className='hbtn'; btn.id='btnMore'; btn.title='باقي الأزرار';
+btn.innerHTML='<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>المزيد</span>';
+btn.style.cssText='position:fixed;left:6px;top:6px;z-index:60;height:34px;min-width:46px;display:none;align-items:center;justify-content:center;gap:2px';
+btn.onclick=function(ev){ ev.preventDefault(); ev.stopPropagation(); open(); };
+hdr.appendChild(btn);
+return btn;
+}
+function mkPanel(){
+if(panel) return panel;
+panel=document.createElement('div'); panel.id='morePanel';
+panel.style.cssText='position:fixed;z-index:9997;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;border-radius:12px;background:#0b2a33;border:1px solid rgba(155,231,196,.45);box-shadow:0 12px 30px rgba(0,0,0,.5);max-height:56vh;overflow:auto';
+document.body.appendChild(panel);
+document.addEventListener('pointerdown',function(ev){
+if(!panel||panel.style.display==='none') return;
+if(panel.contains(ev.target)||(btn&&btn.contains(ev.target))) return;
+close();
+},true);
+return panel;
+}
+function overflowing(){
+const r=hdr.getBoundingClientRect();
+return [].slice.call(hdr.querySelectorAll('.hbtn')).filter(function(b){
+if(b===btn) return false;
+const q=b.getBoundingClientRect();
+return q.width>0 && (q.right>r.right-2 || q.left<r.left-2);
+});
+}
+function open(){
+const list=overflowing();
+const p=mkPanel();
+if(!list.length){ close(); return; }
+p.innerHTML='';
+moved=[];
+list.forEach(function(b){
+moved.push([b,b.parentNode,b.nextSibling]);
+p.appendChild(b);
+b.style.width='100%'; b.style.justifyContent='flex-start'; b.style.height='38px'; b.style.borderRadius='9px';
+var sp=b.querySelector('span'); if(sp){ sp.style.display='inline'; sp.style.fontSize='12px'; }
+b.addEventListener('click',function(){ setTimeout(close,60); },{once:true});
+});
+p.style.display='grid';
+const r=btn.getBoundingClientRect();
+p.style.top=Math.round(r.bottom+6)+'px';
+p.style.left=Math.round(Math.max(8,Math.min(r.left-8,window.innerWidth-260)))+'px';
+p.style.width='248px';
+}
+function close(){
+if(!panel||panel.style.display==='none') return;
+panel.style.display='none';
+moved.forEach(function(m){ const b=m[0], par=m[1], nx=m[2];
+try{ b.style.width=''; b.style.justifyContent=''; b.style.height=''; b.style.borderRadius=''; var sp2=b.querySelector('span'); if(sp2) sp2.style.display=''; if(nx&&nx.parentNode===par) par.insertBefore(b,nx); else par.appendChild(b); }catch(e){}
+});
+moved=[];
+}
+function refresh(){
+try{
+mkBtn();
+const r=hdr.getBoundingClientRect();
+const over=overflowing().length;
+btn.style.display=over>0?'flex':'none';
+try{ hdr.style.paddingLeft=over>0?'56px':''; }catch(e){}
+}catch(e){}
+}
+window.addEventListener('resize',function(){ close(); setTimeout(refresh,60); });
+document.addEventListener('click',function(ev){ if(ev.target.closest&&ev.target.closest('.tab,[data-pane]')) setTimeout(refresh,120); },true);
+setTimeout(refresh,900); setTimeout(refresh,2600);
+window.SB_MORE={open:open,close:close,refresh:refresh};
+}catch(e){ console.warn('more menu',e&&e.message); }
+})();
+
+/* ===== "صغّر العناصر لتناسب الصفحة" ===== */
+(function(){
+try{
+if(typeof window.render!=='function'||typeof window.pg!=='function') return;
+function scaleObj(o,k){
+if(!o||!isFinite(k)||k<=0||k>=1) return;
+if(o.type==='shape'){ o.x1*=k; o.y1*=k; o.x2*=k; o.y2*=k; return; }
+if(o.type==='stroke'){ (o.points||[]).forEach(function(p){ p.x*=k; p.y*=k; }); if(typeof o.size==='number') o.size=Math.max(1,o.size*k); return; }
+if(o.type==='table'){ o.x*=k; o.y*=k; o.cols=(o.cols||[]).map(function(c){ return c*k; }); o.rows=(o.rows||[]).map(function(r){ return r*k; }); o.fs=Math.max(9,(o.fs||14)*k); o.w=o.cols.reduce(function(a,b){return a+b;},0)+(o.gut||0); o.h=o.rows.reduce(function(a,b){return a+b;},0); return; }
+if(typeof o.x==='number'&&typeof o.y==='number'){
+o.x*=k; o.y*=k;
+if(typeof o.w==='number') o.w*=k;
+if(typeof o.h==='number') o.h*=k;
+if(typeof o.size==='number') o.size=Math.max(10,o.size*k);
+}
+}
+function overflow(){
+const p=(typeof pg==='function')?pg():null; if(!p) return null;
+const pr=pageRect(); let mx=0,my=0;
+(p.objects||[]).forEach(function(o){ try{ const b=bbox(o); if(isFinite(b.x+b.w)) mx=Math.max(mx,b.x+b.w); if(isFinite(b.y+b.h)) my=Math.max(my,b.y+b.h); }catch(e){} });
+if(mx>pr.w+2||my>pr.h+2) return {mx:mx,my:my,w:pr.w,h:pr.h};
+return null;
+}
+let btn=null;
+function paint(){
+const o=overflow();
+if(!btn){
+btn=document.createElement('button'); btn.id='fitPageBtn';
+btn.style.cssText='position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 66px);z-index:58;display:none;border:1px solid #ffd23f;background:#0d3540;color:#ffd23f;border-radius:11px;padding:8px 11px;font:800 11.5px system-ui,Tahoma;box-shadow:0 6px 16px rgba(0,0,0,.4);cursor:pointer';
+btn.textContent='صغّر العناصر لتناسب الصفحة';
+btn.onclick=function(ev){ ev.preventDefault(); ev.stopPropagation(); fit(); };
+document.body.appendChild(btn);
+}
+btn.style.display=o?'block':'none';
+}
+function fit(){
+const o=overflow(); if(!o){ toast('كله داخل الصفحة'); return; }
+const k=Math.min(o.w/o.mx, o.h/o.my, 1)*0.98;
+try{ (pg().objects||[]).forEach(function(ob){ scaleObj(ob,k); }); }catch(e){}
+render(); try{ pushHistory(); }catch(e){}
+toast('صغّرت العناصر بنسبة '+Math.round(k*100)+'% لتناسب الصفحة');
+paint();
+}
+const oR=window.render;
+window.render=function(){ const r=oR.apply(this,arguments); try{ paint(); }catch(e){} return r; };
+window.SB_FITPAGE={fit:fit,overflow:overflow};
+setTimeout(paint,1200);
+}catch(e){ console.warn('fitpage',e&&e.message); }
+})();
+
+/* ===== صورة السبورة للطلاب (مسار احتياطي لما WebRTC يفشل) ===== */
+(function(){
+try{
+if(typeof window.render!=='function'||typeof window.pg!=='function') return;
+function shot(maxW){
+maxW=maxW||1000;
+const p=pg(); if(!p) return null;
+const pr=pageRect();
+const k=Math.min(1,maxW/pr.w);
+const c=document.createElement('canvas');
+c.width=Math.round(pr.w*k); c.height=Math.round(pr.h*k);
+const g=c.getContext('2d');
+g.setTransform(k,0,0,k,0,0);
+try{ drawBackground(g,pr.w,pr.h,p.bg); }catch(e){}
+try{ if(typeof drawBgImage==='function') drawBgImage(g,p); }catch(e){}
+(p.objects||[]).forEach(function(o){ if(o.type==='curtain') return; if(typeof objectVisible==='function'&&!objectVisible(o)) return; try{ drawObject(g,o); }catch(e){} });
+try{ if(window.SB_M3D_LIVE&&SB_M3D_LIVE.paint) SB_M3D_LIVE.paint(g,1,p); }catch(e){}
+try{ if(typeof drawNotesTo==='function') drawNotesTo(g); }catch(e){}
+return c.toDataURL('image/jpeg',0.72);
+}
+function send(){
+const url=shot(1000);
+if(!url){ toast('مش قادر آخد صورة'); return; }
+try{
+const b64=url.split(',')[1];
+const bin=atob(b64); const arr=new Uint8Array(bin.length);
+for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+const file=new File([arr],'science-board-'+Date.now()+'.jpg',{type:'image/jpeg'});
+if(navigator.canShare&&navigator.canShare({files:[file]})){
+navigator.share({files:[file],title:'سبورة العلوم'}).then(function(){ toast('اتبعتت'); },function(){ toast('اتلغى الإرسال'); });
+return;
+}
+}catch(e){}
+const a=document.createElement('a'); a.href=url; a.download='science-board-'+Date.now()+'.jpg'; a.click();
+toast('الصورة اتنزّلت — ابعتيها للطلاب في جروب الحصة');
+}
+window.SB_SHOT={shot:shot,send:send};
+}catch(e){ console.warn('shot',e&&e.message); }
 })();
