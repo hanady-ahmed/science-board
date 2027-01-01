@@ -5119,10 +5119,27 @@ const url=buildUrl(final,sz[1],sz[2],null,model);
 runGen(url,final,en,st,prev,retry);
 });
 }
-function runGen(url,final,en,st,prev,retry){
+function runGen(url,final,en,st,prev,retry,tries){
+tries=tries||1;
 const im=new Image();
-const done=()=>{ busy=false; };
+let finished=false;
+const done=()=>{ finished=true; busy=false; };
+const fail=()=>{
+if(finished) return;
+finished=true; busy=false;
+if(tries<2){
+if(st) st.textContent='بحاول تاني…';
+try{ return runGen(url.replace(/&seed=\d+/,'&seed='+Math.floor(Math.random()*999999)),final,en,st,prev,retry,tries+1); }catch(e){}
+}
+if(st) st.textContent='مش قادرة أجيب الصورة دلوقتي — جرّبي تاني';
+if(prev) prev.innerHTML='<div class="hint" style="color:#ffb08a;line-height:1.8">مش قادرة أجيب الصورة دلوقتي — يمكن النت بطيء أو خدمة الصور مش متاحة.<br>جرّبي تاني بعد شوية.</div>';
+if(retry) retry.style.display='inline-block';
+toast('توليد الصورة فشل — جرّبي تاني');
+};
+const timer=setTimeout(fail,6000);
 im.onload=()=>{
+if(finished) return;
+clearTimeout(timer);
 done();
 lastUrl=url;
 if(st) st.textContent='جاهزة';
@@ -5153,13 +5170,11 @@ catch(e){ console.warn('img board',e); toast('مقدرتش أحطها، جرّب
 });
 };
 im.onerror=()=>{
-done();
-if(st) st.textContent='الطلب فشل — يمكن ضغط على الخدمة. جرّبي تاني بعد شوية.';
-if(retry) retry.style.display='inline-block';
-toast('توليد الصورة فشل، جرّبي تاني');
+clearTimeout(timer);
+fail();
 };
 im.src=url;
-setTimeout(()=>{ if(busy){ busy=false; if(st&&/بجهز/.test(st.textContent)) st.textContent='خد وقت أكتر من المتوقع… جرّبي تاني لو مفيش صورة'; if(retry) retry.style.display='inline-block'; } },45000);
+setTimeout(()=>{ if(busy&&!finished){ busy=false; if(st&&/بجهز|بحاول/.test(st.textContent)) st.textContent='خد وقت أكتر من المتوقع… جرّبي تاني لو مفيش صورة'; if(retry) retry.style.display='inline-block'; } },45000);
 }
 const btn=document.getElementById('btnImgGen');
 if(btn) btn.onclick=openModal;
@@ -6996,23 +7011,33 @@ sync();
 });
 }
 function next(){
-const list=stepped();
-const nx=list.filter(o=>o.hide)[0];
-if(!nx){ toast('كل حاجة ظاهرة خلاص'); return; }
-nx.hide=false; try{ render(); pushHistory(); }catch(e){}
+const hidden=objs().filter(o=>o&&o.hide).sort((a,b)=>((a.step||1e9)-(b.step||1e9)));
+if(!hidden.length){ toast('كل حاجة ظاهرة خلاص'); return; }
+hidden[0].hide=false;
+try{ render(); pushHistory(); }catch(e){}
+sync();
+const left=objs().filter(o=>o&&o.hide).length;
+toast(left?('اتظهر عنصر — فاضل '+left+' مخفي'):'اتظهر — كله ظاهر خلاص');
 }
 function prev(){
-const list=stepped().filter(o=>!o.hide);
-if(!list.length) return;
-list[list.length-1].hide=true; try{ render(); pushHistory(); }catch(e){}
+const vis=objs().filter(o=>o&&!o.hide);
+if(!vis.length){ toast('مفيش حاجة ظاهرة'); return; }
+vis.sort((a,b)=>((b.step||-1)-(a.step||-1)))[0].hide=true;
+try{ render(); pushHistory(); }catch(e){}
+sync();
+toast('اتخفى عنصر');
 }
 function setAll(hide){
-stepped().forEach(o=>{ o.hide=!!hide; });
+const list=objs().filter(Boolean);
+if(!list.length){ toast('السبورة فاضية'); return; }
+list.forEach(o=>{ o.hide=!!hide; });
 try{ render(); pushHistory(); }catch(e){}
+sync();
+toast((hide?'اتخفى ':'اتظهر ')+list.length+' عنصر');
 }
 function sync(){
 const c=document.getElementById('qCount');
-const list=stepped();
+const list=objs().filter(Boolean);
 if(c) c.textContent=(list.filter(o=>!o.hide).length)+'/'+list.length;
 }
 let layer=null;
@@ -7060,7 +7085,12 @@ html+='<div style="position:absolute;left:'+Math.round(x)+'px;top:'+Math.round(y
 if(L.innerHTML!==html) L.innerHTML=html;
 }
 let __viF=0;
-function tick(){ marks(); sync(); if((__viF++&3)===0){ try{ chipPlace(); }catch(e){} } requestAnimationFrame(tick); }
+function tick(){
+marks(); sync();
+try{ if(window.__pinchOn&&PTR&&PTR.size===0) window.__pinchOn=false; }catch(e){}
+if((__viF++&3)===0){ try{ chipPlace(); }catch(e){} }
+requestAnimationFrame(tick);
+}
 function chip(){
 let c=document.getElementById('visChip');
 if(!c){
@@ -7077,6 +7107,7 @@ else if(k==='plus') o.step=(typeof o.step==='number'?o.step:0)+1;
 else if(k==='minus'){ const n=(typeof o.step==='number'?o.step:1)-1; if(n<=0) delete o.step; else o.step=n; }
 try{ render(); pushHistory(); }catch(e){}
 chipSync();
+try{ sync(); }catch(e){}
 });
 }
 return c;
@@ -7090,14 +7121,18 @@ let viPos={l:-1,t:-1};
 function chipSync(){
 const c=chip();
 const o=(typeof state!=='undefined')?state.selected:null;
-if(!o||!objs().includes(o)){ c.style.display='none'; viPos={l:-1,t:-1}; return; }
+if(!o||!objs().includes(o)){ c.style.display='none'; c.dataset.sig=''; viPos={l:-1,t:-1}; return; }
 const hidden=!!o.hide;
 const step=(typeof o.step==='number')?o.step:'—';
+const __sig=hidden+'|'+step;
+if(c.dataset.sig!==__sig){
+c.dataset.sig=__sig;
 c.innerHTML=
 '<button type="button" data-c="toggle" title="'+(hidden?'مخفي — اضغطي لإظهاره':'ظاهر للطالب — اضغطي لإخفائه')+'" aria-label="ظاهر أو مخفي" style="'+VI_B+(hidden?';background:#ffd23f;color:#08222a;border-color:#ffd23f':'')+'">'+(hidden?VI_OFF:VI_EYE)+'</button>'+
 '<button type="button" data-c="plus" title="قدّمي خطوة في ترتيب الظهور" aria-label="خطوة لقدام" style="'+VI_B+'">'+VI_UP+'</button>'+
 '<span title="رقم الظهور في ترتيب العرض" style="min-width:32px;height:18px;line-height:18px;text-align:center;border-radius:7px;background:rgba(255,255,255,.08);font:800 11px system-ui,Tahoma;color:#ffd23f">'+step+'</span>'+
 '<button type="button" data-c="minus" title="أخّري خطوة في ترتيب الظهور" aria-label="خطوة لورا" style="'+VI_B+'">'+VI_DN+'</button>';
+}
 c.style.display='flex';
 chipPlace();
 }
@@ -7106,7 +7141,6 @@ const c=document.getElementById('visChip');
 if(!c||c.style.display==='none') return;
 const busy=((typeof state!=='undefined')&&(state.panning||window.__pinchOn));
 c.style.visibility=busy?'hidden':'visible';
-c.style.pointerEvents=busy?'none':'auto';
 if(busy) return;
 const o=(typeof state!=='undefined')?state.selected:null; if(!o) return;
 const cv=document.getElementById('drawCanvas'); if(!cv) return;

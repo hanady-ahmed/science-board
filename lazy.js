@@ -472,7 +472,21 @@ const w=Math.min(pr.w-70, 700), h=Math.min(pr.h-90, 90+ (rows-1)*86);
 const cw=Math.round(w/cols);
 const headH=56, rest=Math.max(60,Math.round((h-headH)/Math.max(1,rows-1)));
 const rowsArr=[]; for(let i=0;i<rows;i++) rowsArr.push(i===0?headH:rest);
-const cells=[]; for(let i=0;i<rows;i++){ const r=[]; for(let j=0;j<cols;j++) r.push(''); cells.push(r); }
+const cells=[];
+const HEADS=['الأولى','الثانية','الثالثة'];
+for(let i=0;i<rows;i++){
+const r=[];
+for(let j=0;j<cols;j++){
+if(i===0){
+if(j===cols-1) r.push('وجه المقارنة');
+else r.push(HEADS[cols-2-j]||'');
+} else {
+if(j===cols-1) r.push(String(i));
+else r.push('');
+}
+}
+cells.push(r);
+}
 const o={type:'table', x:Math.round((pr.w-sum(Array(cols).fill(cw)))/2), y:Math.round((pr.h-sum(rowsArr))/2),
 cols:Array(cols).fill(cw), rows:rowsArr, cells:cells, fs:20, header:true, title:title||'جدول مقارنة'};
 o.w=sum(o.cols); o.h=sum(o.rows);
@@ -503,13 +517,21 @@ if(o._lh&&Math.abs(o.h-o._lh)>0.5&&o._lh>0){ const k=o.h/o._lh; o.rows=o.rows.ma
 o.w=sum(o.cols); o.h=sum(o.rows); o._lw=o.w; o._lh=o.h;
 const x=o.x,y=o.y,w=o.w,h=o.h;
 ctx.save();
+if(o.title){
+const th=Math.max(26,Math.round(o.fs*1.7));
+ctx.fillStyle='#ffd23f'; ctx.fillRect(x,y-th,w,th);
+ctx.fillStyle='#08222a'; ctx.font='800 '+Math.round(th*0.55)+'px '+F;
+ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.direction='rtl';
+ctx.fillText(String(o.title).slice(0,40), x+w/2, y-th/2);
+ctx.textAlign='center';
+}
 ctx.fillStyle='rgba(8,34,42,.94)';
 ctx.fillRect(x,y,w,h);
-if(o.header&&o.rows.length){ ctx.fillStyle='rgba(255,210,63,.16)'; ctx.fillRect(x,y,w,o.rows[0]); }
-const c0=o.cols[0]||0;
-ctx.fillStyle='rgba(155,231,196,.07)'; ctx.fillRect(x,y,c0,h);
-if(o.header&&o.rows.length){ ctx.fillStyle='rgba(255,210,63,.16)'; ctx.fillRect(x,y,c0,o.rows[0]); }
-ctx.strokeStyle='rgba(155,231,196,.55)'; ctx.lineWidth=Math.max(1,1.6/v);
+if(o.header&&o.rows.length){ ctx.fillStyle='rgba(255,210,63,.26)'; ctx.fillRect(x,y,w,o.rows[0]); }
+const c0=o.cols[o.cols.length-1]||0;
+ctx.fillStyle='rgba(155,231,196,.10)'; ctx.fillRect(x+w-c0,y,c0,h);
+if(o.header&&o.rows.length){ ctx.fillStyle='rgba(255,210,63,.26)'; ctx.fillRect(x+w-c0,y,c0,o.rows[0]); }
+ctx.strokeStyle='rgba(155,231,196,.8)'; ctx.lineWidth=Math.max(1,1.8/v);
 let cx=x;
 for(let j=0;j<o.cols.length;j++){ cx+=o.cols[j]; if(j<o.cols.length-1){ ctx.beginPath(); ctx.moveTo(cx,y); ctx.lineTo(cx,y+h); ctx.stroke(); } }
 let cy=y;
@@ -522,12 +544,14 @@ for(let i=0;i<o.rows.length;i++){
 const rh=o.rows[i]; let rx=x;
 for(let j=0;j<o.cols.length;j++){
 const cwid=o.cols[j];
-const t=String((o.cells[i]&&o.cells[i][j])||'');
+let t=String((o.cells[i]&&o.cells[i][j])||'');
+if(!t&&i>0&&j<o.cols.length-1) t='اكتبي';
 if(t){
 const bold=(i===0)||(j===0);
 let fs=Math.max(10,Math.min(o.fs, rh*0.42, cwid*0.34));
 ctx.font=(bold?'800 ':'600 ')+fs+'px '+F;
-ctx.fillStyle=(i===0)?'#ffd23f':(j===0?'#9be7c4':'#eaf7f4');
+const empty=(t==='اكتبي');
+ctx.fillStyle=empty?'rgba(234,247,244,.32)':((i===0)?'#ffd23f':((j===o.cols.length-1)?'#9be7c4':'#eaf7f4'));
 ctx.direction=RTLRE.test(t)?'rtl':'ltr';
 const lines=wrap(ctx,t,cwid-14);
 const lh=fs*1.25;
@@ -557,7 +581,7 @@ return null;
 const oDraw=window.drawObject;
 window.drawObject=function(ctx,o){ if(isTable(o)){ drawTable(ctx,o); return; } return oDraw.apply(this,arguments); };
 const oBox=window.bbox;
-window.bbox=function(o){ if(isTable(o)) return {x:o.x,y:o.y,w:o.w,h:o.h}; return oBox.apply(this,arguments); };
+window.bbox=function(o){ if(isTable(o)){ const th=o.title?Math.max(26,Math.round((o.fs||20)*1.7)):0; return {x:o.x,y:o.y-th,w:o.w,h:o.h+th}; } return oBox.apply(this,arguments); };
 const oMove=window.moveObj;
 window.moveObj=function(o,dx,dy){ if(isTable(o)){ o.x+=dx; o.y+=dy; return; } return oMove.apply(this,arguments); };
 function openCell(o,cell){
@@ -1577,14 +1601,34 @@ const pr=pageRect();
 const cols=Math.max(2,Math.min(5,headers.length||2));
 const all=[headers].concat(rows||[]);
 const nrows=Math.max(2,Math.min(8,all.length));
-const w=Math.min(pr.w-70,700), h=Math.min(pr.h-90,80+(nrows-1)*80);
-const cw=Math.round(w/cols), headH=54, rest=Math.max(56,Math.round((h-headH)/Math.max(1,nrows-1)));
-const rowsArr=[]; for(let i=0;i<nrows;i++) rowsArr.push(i===0?headH:rest);
+const w=Math.min(pr.w-40,900);
+const cw=Math.round(w/cols);
+const FS0=19;
+/* ارتفاع كل صف على قد كلامه، وبعدين صغّر الكل لو مش داخل الصفحة */
+const rowsArr=[];
+for(let i=0;i<nrows;i++){
+let need=i===0?50:44;
+for(let j=0;j<cols;j++){
+const t=String((all[i]&&all[i][j])||'');
+const perLine=Math.max(4,Math.floor((cw-16)/(FS0*0.52)));
+const lines=Math.max(1,Math.ceil(t.length/perLine));
+need=Math.max(need,Math.round(lines*FS0*1.35+12));
+}
+rowsArr.push(Math.min(i===0?110:190,need));
+}
+let tot=rowsArr.reduce((a,b)=>a+b,0);
+let k=1;
+if(tot>pr.h-56) k=(pr.h-56)/tot;
+if(k<1){ for(let i=0;i<rowsArr.length;i++) rowsArr[i]=Math.max(28,Math.round(rowsArr[i]*k)); }
+const fs=Math.max(11,Math.round(FS0*Math.min(1,k)));
 const cells=[]; for(let i=0;i<nrows;i++){ const r=[]; for(let j=0;j<cols;j++){ r.push(String((all[i]&&all[i][j])||'')); } cells.push(r); }
-const o={type:'table',cols:Array(cols).fill(cw),rows:rowsArr,cells:cells,fs:19,header:true,title:title||''};
+const o={type:'table',cols:Array(cols).fill(cw),rows:rowsArr,cells:cells,fs:fs,header:true,title:title||''};
 o.w=cols*cw; o.h=rowsArr.reduce((a,b)=>a+b,0);
+const sp=freeSpot(o.w,o.h);
 try{ pushFit(o); }catch(e){ p.objects.push(o); }
-const sp=freeSpot(o.w,o.h); o.x=sp.x; o.y=sp.y;
+o.x=sp.x; o.y=sp.y;
+if(o.y+o.h>pr.h-8) o.y=Math.max(8,pr.h-8-o.h);
+if(o.title) o.y=Math.max(o.y, Math.round(o.fs*1.7)+12);
 render(); try{ pushHistory(); }catch(e){}
 return o;
 }
@@ -1606,8 +1650,10 @@ const p=(typeof pg==='function')?pg():null; if(!p||!data||!data.length) return n
 const pr=pageRect();
 const w=Math.min(pr.w-70,560), h=Math.min(pr.h-70,340);
 const o={type:'chart',kind:kind||'bar',x:0,y:0,w:w,h:h,data:data.slice(0,8),title:title||''};
+const sp=freeSpot(w,h);
 try{ pushFit(o); }catch(e){ p.objects.push(o); }
-const sp=freeSpot(w,h); o.x=sp.x; o.y=sp.y;
+o.x=sp.x; o.y=sp.y;
+if(o.y+o.h>pr.h-8) o.y=Math.max(8,pr.h-8-o.h);
 render(); try{ pushHistory(); }catch(e){}
 return o;
 }
@@ -1627,12 +1673,17 @@ return ()=>{ if(el.parentNode) el.parentNode.removeChild(el); };
 function topicFromSearch(){ const i=document.getElementById('toolSearch'); return i?String(i.value||'').trim():''; }
 const CMDS={
 async table(){
-const topic=topicFromSearch()||boardText().slice(0,300);
-if(!topic){ toast('اكتبي الموضوع في خانة «عايزة إيه» الأول'); return; }
+let topic=topicFromSearch()||boardText().slice(0,300);
+if(!topic){
+let ans='';
+try{ ans=String(window.prompt('الجدول عن إيه؟ اكتبي الموضوع','')||'').trim(); }catch(e){ ans=''; }
+if(!ans){ toast('اكتبي الموضوع الأول'); return; }
+topic=ans;
+}
 const sys='انت مدرّسة علوم. رجّع JSON فقط بالشكل: {"headers":["المعيار","عنصر ١","عنصر ٢"],"rows":[["...","...","..."]]} بالعربي، ٤ إلى ٦ صفوف، مختصر ومناسب للعرض على سبورة.';
 const j=await ask('اعملي جدول مقارنة عن: '+topic,{body:{json:true,system:sys,temp:0.4,max:700}});
 const d=parseJSON(j.text);
-if(!d||!d.headers){ placeText(j.text); toast('الرد اتحط على السبورة كنص'); return; }
+if(!d||!d.headers){ placeText(j.text); toast('الذكاء رجّع رد مش جدول — حطيته على السبورة كنص، جرّبي تاني'); return; }
 makeTableFrom(d.headers,d.rows||[],topic.slice(0,40));
 toast('الجدول اتحط على السبورة');
 },
@@ -1785,6 +1836,14 @@ return c.toDataURL('image/jpeg',0.72).split(',')[1];
 }catch(e){ return null; }
 }
 window.SB_AI={ready:ready,ask:ask,run:run,cmds:CMDS,boardText:boardText,last:()=>last,placeText:placeText,free:freeCmd,msg:msg};
+window.addEventListener('unhandledrejection',function(ev){
+try{
+const r=ev.reason||{};
+const c=r.code||(r.status?('http'+r.status):'');
+if(!c) return;
+toast(msg(c));
+}catch(e){}
+});
 })();
 (function(){
 const $=s=>document.querySelector(s);
@@ -3794,19 +3853,26 @@ return imgTermsFromArabic(raw);
 }
 function imgStripTags(h){ return String(h||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(); }
 async function searchCommons(q,limit){
+const first=String(q||'').trim();
+const words=first.split(/\s+/).filter(Boolean);
+const variants=[first, first+' diagram', (words[0]||first)];
+let lastErr=null;
+for(let attempt=0;attempt<3;attempt++){
+const qq=variants[attempt]||first;
 const url='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*'+
-'&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrnamespace=6&gsrlimit='+(limit||18)+
+'&generator=search&gsrsearch='+encodeURIComponent(qq)+'&gsrnamespace=6&gsrlimit='+(limit||18)+
 '&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=900';
-for(let attempt=0;attempt<2;attempt++){
+try{
 const r=await fetch(url,{mode:'cors',headers:{'Accept':'application/json'}});
 if(!r.ok) throw new Error('كومنز رجّع خطأ '+r.status);
 const j=await r.json();
 if(j.error){
-if(/too-busy|ratelimit/i.test(j.error.code||'')&&attempt===0){ await new Promise(s=>setTimeout(s,900)); continue; }
-throw new Error(j.error.info||j.error.code||'مشكلة في بحث كومنز');
+lastErr=new Error(j.error.info||j.error.code||'مشكلة في بحث كومنز');
+if(attempt<2){ await new Promise(s=>setTimeout(s,600)); continue; }
+throw lastErr;
 }
 const pages=(j.query&&j.query.pages)||{};
-return Object.keys(pages).map(k=>{
+const got=Object.keys(pages).map(k=>{
 const p=pages[k], ii=(p.imageinfo||[])[0]||{}, em=ii.extmetadata||{};
 return {source:'Wikimedia Commons', title:(p.title||'').replace(/^File:/,'').replace(/\.[a-z0-9]+$/i,''),
 thumb:ii.thumburl||ii.url, full:ii.url, page:ii.descriptionurl||('https://commons.wikimedia.org/wiki/'+encodeURIComponent(p.title||'')),
@@ -3815,13 +3881,30 @@ artist:imgStripTags((em.Artist||{}).value).slice(0,60), w:ii.width, h:ii.height,
 desc:imgStripTags((em.ImageDescription||{}).value).slice(0,400),
 cats:imgStripTags((em.Categories||{}).value).slice(0,300)};
 }).filter(x=>x.thumb);
+if(got.length) return got;
+if(attempt<2){ await new Promise(s=>setTimeout(s,600)); continue; }
+return [];
+}catch(e){
+lastErr=e;
+if(attempt<2){ await new Promise(s=>setTimeout(s,600)); continue; }
+throw e;
 }
+}
+if(lastErr) throw lastErr;
 return [];
 }
 async function searchOpenverse(q,limit){
+let cool=0; try{ cool=Number(localStorage.getItem('sb_ov_cd')||0)||0; }catch(e){}
+if(cool>Date.now()) throw new Error('أوبن-فيرس محظور مؤقتًا — استنى شوية');
 const url='https://api.openverse.org/v1/images/?q='+encodeURIComponent(q)+'&page_size='+(limit||18)+
 '&license_type=all-cc&mature=false';
 const r=await fetch(url,{mode:'cors',headers:{'Accept':'application/json'}});
+if(r.status===429){
+let waitMs=6*3600*1000;
+try{ const ra=Number(r.headers.get('retry-after')||0); if(ra>0) waitMs=Math.min(24*3600*1000, ra*1000); }catch(e){}
+try{ localStorage.setItem('sb_ov_cd', String(Date.now()+waitMs)); }catch(e){}
+throw new Error('أوبن-فيرس محظور مؤقتًا (429)');
+}
 if(!r.ok) throw new Error('أوبن-فيرس رجّع خطأ '+r.status);
 const j=await r.json();
 return (j.results||[]).map(it=>({
@@ -3920,6 +4003,44 @@ const usable=pool.filter(it=>it.lang==='ar'||it.lang==='en');
 if(usable.length) return {items:pool.filter(it=>it.lang==='ar'||it.lang==='en'),foreignOnly:false};
 return {items:pool,foreignOnly:pool.length>0};
 }
+const LOCAL_IMGS=[
+{t:'خلية نباتية',k:'خلية نبات نباتية بلاستيدة جدار خلوي فجوة plant cell',src:'images/plant-cell.png'},
+{t:'خلية حيوانية',k:'خلية حيوان حيوانية نواة ميتوكوندريا animal cell',src:'images/animal-cell.png'},
+{t:'القلب',k:'قلب دوري دم شرايين heart',src:'images/heart.png'},
+{t:'البناء الضوئي',k:'بناء ضوئي نبات ورقة كلوروفيل ضوء photosynthesis',src:'images/photosynthesis.png'},
+{t:'الجهاز التنفسي',k:'تنفس رئة رئتين قصبة هوائية respiratory lung',src:'images/respiratory.png'},
+{t:'دورة الماء',k:'ماء دورة تبخر تكاثف مطر سحاب water cycle',src:'images/water-cycle.png'},
+{t:'تصفيق',k:'تصفيق برافو تشجيع clap',src:'stickers/01-clap.png'},
+{t:'كأس',k:'كأس فوز جايزة trophy',src:'stickers/02-trophy.png'},
+{t:'فخور',k:'فخور فخورة proud',src:'stickers/03-proud.png'},
+{t:'بفكر',k:'تفكير بفكر سرحان think',src:'stickers/04-think.png'},
+{t:'فكرة',k:'فكرة لمبة نور bulb idea',src:'stickers/05-bulb.png'},
+{t:'تشجيع',k:'تشجيع تحميس cheer',src:'stickers/06-cheer.png'},
+{t:'صه',k:'صه سكوت هدوء shush',src:'stickers/07-shush.png'},
+{t:'غلط',k:'غلط خطأ مش صح wrong',src:'stickers/08-wrong.png'},
+{t:'ضحك',k:'ضحك هزار laugh',src:'stickers/09-laugh.png'},
+{t:'شاطر',k:'شاطر ممتاز برافو thumbsup',src:'stickers/10-thumbsup.png'},
+{t:'نجمة',k:'نجمة نجم نجاح star',src:'stickers/11-star.png'},
+{t:'صاروخ',k:'صاروخ انطلاق rocket',src:'stickers/12-rocket.png'}
+];
+function imgNrm(s){
+return String(s==null?'':s).toLowerCase()
+.replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+.replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+.replace(/[^\w\u0600-\u06FF]+/g,' ').replace(/\s+/g,' ').trim();
+}
+function imgLocalMatch(q){
+const n=imgNrm(q); if(!n) return [];
+const toks=n.split(' ').filter(w=>w.length>1);
+const out=[];
+LOCAL_IMGS.forEach(it=>{
+const hay=imgNrm(it.t+' '+it.k);
+let hit=(hay.indexOf(n)>=0);
+if(!hit) hit=toks.some(w=>hay.indexOf(w)>=0);
+if(hit) out.push({source:'مكتبتك', title:it.t, thumb:it.src, full:it.src, page:'', license:'من مكتبة السبورة', artist:'', w:0, h:0, local:true});
+});
+return out.slice(0,12);
+}
 function imgCard(it,ix){
 const c=document.createElement('button');
 c.className='imgcard'; c.dataset.ix=ix;
@@ -4006,10 +4127,20 @@ catch(e){ failed++; console.warn('image search / openverse:',e&&e.message||e); }
 }
 const ranked=imgRank(items,kw||raw);
 items=ranked.items;
+const locals=imgLocalMatch(kw||raw);
 if(!items.length){
+if(locals.length){
+imgStatus('مصادر النت مش راجعة نتايج دلوقتي — دي صور من مكتبتك',false);
+imgRenderGrid(locals);
+return;
+}
 imgStatus(failed>=tried?'مش قادرة أوصل للبحث دلوقتي، جرّبي تاني بعد شوية':'مفيش نتايج للكلمة دي، جرّبي كلمة تانية أو بالإنجليزي',true);
 $('#imgGrid').innerHTML='';
 return;
+}
+if(locals.length){
+items=locals.concat(items);
+imgStatus('فيه '+locals.length+' صورة من مكتبتك فوق، وبعدها نتايج النت',false);
 }
 const toks=imgTokens(kw||raw);
 const titleHit=items.slice(0,5).some(it=>{
@@ -4017,8 +4148,8 @@ const ti=String(it.title||'').toLowerCase();
 return toks.some(tk=>ti.indexOf(tk)>=0);
 });
 if(toks.length&&!titleHit){
-imgStatus('مفيش نتايج واضحة للكلمة دي، جرّبي كلمة أبسط أو أكتر تحديدًا (زي «دورة الماء» أو «فراشة»)',true);
-$('#imgGrid').innerHTML='';
+imgStatus('دي نتايج قريبة من «'+(kw||raw)+'» — لو مش اللي عايزاه جرّبي كلمة تانية أو بالإنجليزي',false);
+imgRenderGrid(items);
 return;
 }
 imgRenderGrid(items);
