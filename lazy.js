@@ -885,6 +885,7 @@ panel=document.createElement('div'); panel.id='cmdPanel';
 panel.innerHTML=
 '<div class="cm-top"><span>أوامر جاهزة</span><button type="button" id="cmClose" title="إغلاق" aria-label="إغلاق">&#10005;</button></div>'+
 '<div class="cm-minirow"><button type="button" id="cmMore">كل الأوامر</button></div>'+
+'<button data-c="newlesson"><b>درس جديد</b><span>صفحة بيضاء من غير ما يمسح اللي قبله</span></button>'+
 '<button data-c="div2"><b>قسمي السبورة لنصين</b><span>خط فاصل + عنوان لكل قسم</span></button>'+
 '<button data-c="div4"><b>قسمي السبورة ٤ أقسام</b><span>أربع خانات بعناوين</span></button>'+
 '<button data-c="arrange"><b>رتبي محتوى السبورة</b><span>يرتب العناصر في شبكة (مع تراجع)</span></button>'+
@@ -985,7 +986,8 @@ return;
 const b=ev.target.closest('[data-c]'); if(!b) return;
 const c=b.getAttribute('data-c');
 close();
-if(c==='div2') divide(2);
+if(c==='newlesson'){ if(window.SB_NEWLESSON) window.SB_NEWLESSON(); else toast('لسه بيتحمّل — جرّبي تاني'); }
+else if(c==='div2') divide(2);
 else if(c==='div4') divide(4);
 else if(c==='arrange') arrange();
 else if(c==='focus') focusSel();
