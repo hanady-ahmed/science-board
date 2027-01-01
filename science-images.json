@@ -41,7 +41,12 @@
    "bytes": 162336,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Plant_cell_structure_ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Plant_cell_structure_ar.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "التسميات صحيحة عمومًا، لكن سهم «هيكل خلوي غيطي» يحتاج تحققًا من موضعه.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "nucleus",
@@ -79,7 +84,12 @@
    "bytes": 97644,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Diagram_human_cell_nucleus_ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Diagram_human_cell_nucleus_ar.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "أسهم الثقوب النووية خشنة وتشير إلى الغلاف النووي كله. الباقي صحيح.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "mitochondrion",
@@ -118,7 +128,12 @@
    "bytes": 92146,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Mitochondrion_structure_ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Mitochondrion_structure_ar.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "«مخلفة الـATP» صياغة غير دقيقة لإنزيم ATP synthase، والسهم يشير إلى الموضع الصحيح.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "chloroplast",
@@ -158,7 +173,12 @@
    "bytes": 71962,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Chloroplast-cyanobacterium_comparison_ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Chloroplast-cyanobacterium_comparison_ar.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "«نوواني» و«غمد مخاطاني» صياغتان غير مألوفتين (الأصح: مادة نووية، غمد مخاطي). المقارنة بين الصانعة والبكتيريا الزرقاء صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "dna",
@@ -197,7 +217,12 @@
    "bytes": 29110,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:DNA_Chemical_Structure_Arabic.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:DNA_Chemical_Structure_Arabic.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "photosynthesis",
@@ -236,7 +261,12 @@
    "bytes": 44136,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Simple_photosynthesis_overview_-_Ar.png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Simple_photosynthesis_overview_-_Ar.png",
+   "accuracy_status": "ok",
+   "accuracy_note": "صحيح: التفاعلات الضوئية ← ATP وNADPH ← دورة كالفن ← سكر.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "bacteria",
@@ -278,7 +308,46 @@
    "bytes": 102596,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Prokaryote_cell_diagram.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Prokaryote_cell_diagram.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. التمييز بين الكبسولة والجدار والغشاء صحيح.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Cell wall",
+     "ar": "الجدار الخلوي"
+    },
+    {
+     "en": "Capsule",
+     "ar": "المحفظة"
+    },
+    {
+     "en": "Mesosome",
+     "ar": "الميزوزوم",
+     "uncertain": true
+    },
+    {
+     "en": "Ribosomes",
+     "ar": "الريبوسومات"
+    },
+    {
+     "en": "Cytoplasm",
+     "ar": "السيتوبلازم"
+    },
+    {
+     "en": "DNA (nucleoid)",
+     "ar": "الحمض النووي (النوية)"
+    },
+    {
+     "en": "Plasma membrane",
+     "ar": "الغشاء البلازمي"
+    },
+    {
+     "en": "Bacterial flagellum",
+     "ar": "السوط البكتيري"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "heart",
@@ -319,7 +388,12 @@
    "bytes": 183062,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Diagram_of_the_human_heart_(cropped)-ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Diagram_of_the_human_heart_(cropped)-ar.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "التسميات صحيحة. الشريان الرئوي مرسوم أرجوانيًا (اصطلاح لوني فقط).",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "circulatory-system",
@@ -359,7 +433,12 @@
    "bytes": 259318,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Circulatory_System_ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Circulatory_System_ar.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "neuron",
@@ -399,7 +478,12 @@
    "bytes": 247718,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Complete_neuron_cell_diagram_ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Complete_neuron_cell_diagram_ar.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "animal-cell",
@@ -439,7 +523,12 @@
    "bytes": 135462,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Animal_cell_structure_ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Animal_cell_structure_ar.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "عضو أخضر يشبه البلاستيدة مرسوم داخل خلية حيوانية بلا تسمية. السوط والفجوة الصغيرة مقبولان لخلية حيوانية عامة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "osmosis",
@@ -478,7 +567,12 @@
    "bytes": 36232,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Osmosis_diagram.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Osmosis_diagram.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "الاتجاه صحيح: الماء يتحرك نحو المحلول الأعلى تركيزًا.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "mitosis",
@@ -518,7 +612,12 @@
    "bytes": 52880,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Mitosis_Stages.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Mitosis_Stages.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "شريط طويل جدًا (1600×277) والتسميات صغيرة لا تُقرأ من آخر الفصل.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "meiosis",
@@ -556,7 +655,12 @@
    "bytes": 91200,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Meiosis_Stages.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Meiosis_Stages.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "شريط 1600×456 والتسميات دقيقة جدًا على السبورة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "virus",
@@ -595,7 +699,12 @@
    "bytes": 23078,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Virus_structure_simple.png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Virus_structure_simple.png",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "respiratory-system",
@@ -635,7 +744,12 @@
    "bytes": 259500,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Respiratory_system_complete_ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Respiratory_system_complete_ar.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "skeleton",
@@ -675,7 +789,12 @@
    "bytes": 24354,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:%D9%87%D9%8A%D9%83%D9%84_%D8%B9%D8%B8%D9%85%D9%8A_%D8%A3%D9%85%D8%A7%D9%85%D9%8A.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:%D9%87%D9%8A%D9%83%D9%84_%D8%B9%D8%B8%D9%85%D9%8A_%D8%A3%D9%85%D8%A7%D9%85%D9%8A.jpg",
+   "accuracy_status": "note",
+   "accuracy_note": "دقة منخفضة جدًا (310×599) لا تصلح للعرض على السبورة، و«العمود الفقاعي» بدل «الفقري».",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "nervous-system",
@@ -713,7 +832,12 @@
    "bytes": 283776,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Nervous_system_diagram-ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Nervous_system_diagram-ar.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "leaf",
@@ -753,7 +877,12 @@
    "bytes": 212920,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Leaf_Structure_ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Leaf_Structure_ar.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "flower",
@@ -794,7 +923,12 @@
    "bytes": 108514,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Mature_flower_diagram-ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Mature_flower_diagram-ar.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "«الغدة الرحيقية» و«المفصل» مصطلحان غير مألوفين، لكن البنية المشار إليها صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "digestive-system",
@@ -805,8 +939,8 @@
    "subj": "أحياء",
    "stage": "إعدادي",
    "grade": "",
-   "desc": "الجهاز الهضمي في الإنسان: الفم والمرئ والمعدة والأمعاء الدقيقة والغليظة",
-   "desc_ar": "الجهاز الهضمي في الإنسان: الفم والمرئ والمعدة والأمعاء الدقيقة والغليظة",
+   "desc": "أعضاء الجهاز الهضمي في الإنسان: الفم والبلعوم والمرئ والمعدة والكبد والمرارة والبنكرياس والأمعاء الدقيقة والغليظة والشرج",
+   "desc_ar": "أعضاء الجهاز الهضمي في الإنسان: الفم والبلعوم والمرئ والمعدة والكبد والمرارة والبنكرياس والأمعاء الدقيقة والغليظة والشرج",
    "alt": [
     "القناة الهضمية",
     "الهضم",
@@ -822,19 +956,24 @@
     "بنكرياس",
     "هضم"
    ],
-   "en_name": "Digestive system diagram ar",
+   "en_name": "Blausen 0316 DigestiveSystem-ar",
    "credit": "Wikimedia Commons",
    "license": "CC BY-SA 3.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-   "author": "Mariana Ruiz , Jmarchn",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_ar.svg",
-   "source": "https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_ar.svg",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "author": "BruceBlaus (Blausen.com staff, 2014)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Blausen_0316_DigestiveSystem-ar.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Blausen_0316_DigestiveSystem-ar.png",
    "width": 1600,
-   "height": 2028,
-   "bytes": 177918,
+   "height": 1600,
+   "bytes": 87846,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Blausen_0316_DigestiveSystem-ar.png",
+   "accuracy_status": "ok",
+   "accuracy_note": "استُبدلت الصورة القديمة (كانت فيها تسمية «العربية» بلا معنى). الصورة الجديدة: مقطع تشريحي كامل بتسميات عربية صحيحة كلها (فم، بلعوم، غدة لعابية، مرئ، معدة، كبد، مرارة، بنكرياس، أمعاء دقيقة، أمعاء غليظة، شرج) — تم التحقق منها بتكبير الموضع.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "kidney",
@@ -874,7 +1013,12 @@
    "bytes": 164868,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Blausen_0592_KidneyAnatomy_01_ar.png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Blausen_0592_KidneyAnatomy_01_ar.png",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "eye",
@@ -914,7 +1058,12 @@
    "bytes": 239356,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Schematic_diagram_of_the_human_eye-ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Schematic_diagram_of_the_human_eye-ar.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "«القرحية» خطأ إملائي (الصحيح: القرنية)، وصندوق العنبية/الجسم الهدبي/المشيمية يجمع أربع تسميات على سهمين فقط. باقي التسميات صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "muscle",
@@ -952,7 +1101,12 @@
    "bytes": 252898,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Blausen_0801_SkeletalMuscle-ar.png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Blausen_0801_SkeletalMuscle-ar.png",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "blood-components",
@@ -992,7 +1146,29 @@
    "bytes": 32658,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Illu_blood_components.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Illu_blood_components.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية جزئيًا. مكونات الدم صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Plasma",
+     "ar": "البلازما"
+    },
+    {
+     "en": "Formed elements",
+     "ar": "العناصر المكونة"
+    },
+    {
+     "en": "Leukocytes & thrombocytes",
+     "ar": "الكريات البيضاء والصفيحات"
+    },
+    {
+     "en": "Erythrocytes",
+     "ar": "الكريات الحمراء"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "protein-synthesis",
@@ -1033,7 +1209,12 @@
    "bytes": 204192,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Protein_synthesis_ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Protein_synthesis_ar.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات عربية مع بعض الإنجليزية. الخطوات 1-7 صحيحة، لكن «كلاسين» خطأ (الصحيح: سيستين).",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "cell-membrane",
@@ -1071,7 +1252,12 @@
    "bytes": 187476,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Cell_membrane_detailed_diagram_ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Cell_membrane_detailed_diagram_ar.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "plant-transport",
@@ -1111,7 +1297,12 @@
    "bytes": 105446,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Xylem_and_phloem_diagram.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Xylem_and_phloem_diagram.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "root",
@@ -1149,7 +1340,55 @@
    "bytes": 43310,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Root_(cross_section).svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Root_(cross_section).svg",
+   "accuracy_status": "note",
+   "accuracy_note": "مقطع عرضي في جذر نبات: التسميات الإنجليزية كلها صحيحة (الخشب، اللحاء، النخاع، الكامبيوم الأولي، المحيط الدائري، البشرة الداخلية، البارنشيمة، البشرة، الأسطوانة الوعائية، القشرة). الرسم مقطعي فقط، لا يُظهر الجذر كاملًا ولا الشعيرات الجذرية.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "xylem",
+     "ar": "الخشب"
+    },
+    {
+     "en": "phloem",
+     "ar": "اللحاء"
+    },
+    {
+     "en": "pith",
+     "ar": "النخاع"
+    },
+    {
+     "en": "procambium",
+     "ar": "الكامبيوم الأولي",
+     "uncertain": true
+    },
+    {
+     "en": "pericycle",
+     "ar": "المحيط الدائري",
+     "uncertain": true
+    },
+    {
+     "en": "endodermis",
+     "ar": "البشرة الداخلية"
+    },
+    {
+     "en": "parenchyma",
+     "ar": "النسيج البارنشيمي"
+    },
+    {
+     "en": "epidermis",
+     "ar": "البشرة"
+    },
+    {
+     "en": "vascular cylinder",
+     "ar": "الأسطوانة الوعائية"
+    },
+    {
+     "en": "cortex",
+     "ar": "القشرة"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "stomata",
@@ -1188,7 +1427,12 @@
    "bytes": 198912,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Stoma_Opening_Closing.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Stoma_Opening_Closing.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "أرقام 1-6 بلا مفتاح (الخلية الحارسة، الثغر، البلاستيدات). الرسم نفسه صحيح: حالة فتح وحالة إغلاق.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "ear",
@@ -1228,7 +1472,65 @@
    "bytes": 162642,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Human_Ear.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Human_Ear.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. الأجزاء صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Stapes",
+     "ar": "الركاب"
+    },
+    {
+     "en": "Malleus",
+     "ar": "المطرقة"
+    },
+    {
+     "en": "Incus",
+     "ar": "السندان"
+    },
+    {
+     "en": "Semicircular canals",
+     "ar": "القنوات الهلالية"
+    },
+    {
+     "en": "Vestibular nerve",
+     "ar": "العصب الدهليزي"
+    },
+    {
+     "en": "Cochlear nerve",
+     "ar": "العصب القوقعي"
+    },
+    {
+     "en": "Cochlea",
+     "ar": "القوقعة"
+    },
+    {
+     "en": "Auricle",
+     "ar": "صيوان الأذن"
+    },
+    {
+     "en": "External auditory canal",
+     "ar": "القناة السمعية الخارجية"
+    },
+    {
+     "en": "Tympanic cavity",
+     "ar": "التجويف الطبلي"
+    },
+    {
+     "en": "Tympanic membrane",
+     "ar": "غشاء الطبل"
+    },
+    {
+     "en": "Round window",
+     "ar": "النافذة المدورة"
+    },
+    {
+     "en": "Eustachian tube",
+     "ar": "قناة استاكيوس"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "cellular-respiration",
@@ -1267,7 +1569,12 @@
    "bytes": 24012,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Cellular_Respiration_Simple.png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Cellular_Respiration_Simple.png",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "diffusion",
@@ -1305,7 +1612,17 @@
    "bytes": 52564,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Blausen_0315_Diffusion.png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Blausen_0315_Diffusion.png",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. الرسم صحيح.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Diffusion",
+     "ar": "الانتشار"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "circuit-simple",
@@ -1345,7 +1662,12 @@
    "bytes": 13728,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Circuit_diagram.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Circuit_diagram.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "series-parallel",
@@ -1385,7 +1707,12 @@
    "bytes": 38522,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Series_and_parallel_circuits.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Series_and_parallel_circuits.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "الأرقام صحيحة: توالي 9 فولت على 1000 أوم = 9 مللي أمبير و4.5 فولت لكل مقاومة؛ توازي 18 مللي أمبير لكل فرع و36 الكلي.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "magnet",
@@ -1425,7 +1752,12 @@
    "bytes": 134208,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Bar_magnet_on_compass_board.png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Bar_magnet_on_compass_board.png",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "electromagnet",
@@ -1464,7 +1796,12 @@
    "bytes": 56690,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:VFPt_Solenoid_correct2.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:VFPt_Solenoid_correct2.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "lens",
@@ -1503,7 +1840,21 @@
    "bytes": 42518,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Lens_(PSF).png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Lens_(PSF).png",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "IMAGE",
+     "ar": "الصورة"
+    },
+    {
+     "en": "LENS",
+     "ar": "العدسة"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "prism",
@@ -1542,7 +1893,12 @@
    "bytes": 17024,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Light_dispersion_conceptual_waves.gif"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Light_dispersion_conceptual_waves.gif",
+   "accuracy_status": "note",
+   "accuracy_note": "الرسم بلا أي تسميات نصية: ضوء أبيض يدخل الموشور ويخرج طيفًا. المفهوم صحيح لكن الصورة تحتاج شرحًا شفهيًا.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "refraction",
@@ -1580,7 +1936,29 @@
    "bytes": 51964,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Common_plane_law_of_refraction.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Common_plane_law_of_refraction.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. انكسار الضوء صحيح.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Incident ray",
+     "ar": "الشعاع الساقط"
+    },
+    {
+     "en": "Refracted ray",
+     "ar": "الشعاع المنكسر"
+    },
+    {
+     "en": "Normal at point of incidence",
+     "ar": "العمود المقام عند نقطة السقوط"
+    },
+    {
+     "en": "Common plane",
+     "ar": "المستوى المشترك"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "mirror",
@@ -1619,7 +1997,42 @@
    "bytes": 51152,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Concave_mirror.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Concave_mirror.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Light comes from this side",
+     "ar": "الضوء يأتي من هذا الجانب"
+    },
+    {
+     "en": "Hard surface",
+     "ar": "السطح الصلب",
+     "uncertain": true
+    },
+    {
+     "en": "Reflective surface",
+     "ar": "السطح العاكس"
+    },
+    {
+     "en": "Focal length",
+     "ar": "البعد البؤري"
+    },
+    {
+     "en": "Center of curvature (2F)",
+     "ar": "مركز التكور (2F)"
+    },
+    {
+     "en": "Focus (F)",
+     "ar": "البؤرة (F)"
+    },
+    {
+     "en": "Principal axis",
+     "ar": "المحور الرئيسي"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "atom-structure",
@@ -1660,7 +2073,29 @@
    "bytes": 29656,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Atom_(PSF).png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Atom_(PSF).png",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Electron",
+     "ar": "الإلكترون"
+    },
+    {
+     "en": "Neutron",
+     "ar": "النيوترون"
+    },
+    {
+     "en": "Proton",
+     "ar": "البروتون"
+    },
+    {
+     "en": "Nucleus",
+     "ar": "النواة"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "periodic-table",
@@ -1699,7 +2134,29 @@
    "bytes": 127210,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Periodic_table.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Periodic_table.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "عناوين المجموعات والدورات واللانثانيدات والأكتينيدات بالإنجليزية، ورموز العناصر فقط. الجدول صحيح. قاموس labels_bi يغطي العناوين فقط، لا أسماء العناصر الـ118.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Group",
+     "ar": "المجموعة"
+    },
+    {
+     "en": "Period",
+     "ar": "الدورة"
+    },
+    {
+     "en": "Lanthanides",
+     "ar": "اللانثانيدات"
+    },
+    {
+     "en": "Actinides",
+     "ar": "الأكتينيدات"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "wave-parts",
@@ -1740,7 +2197,25 @@
    "bytes": 34376,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Wavelength.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Wavelength.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Wave",
+     "ar": "الموجة"
+    },
+    {
+     "en": "Wavelength",
+     "ar": "الطول الموجي"
+    },
+    {
+     "en": "Distance",
+     "ar": "المسافة"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "projectile",
@@ -1779,7 +2254,21 @@
    "bytes": 25778,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Projectile_motion.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Projectile_motion.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Displacement",
+     "ar": "الإزاحة"
+    },
+    {
+     "en": "Time",
+     "ar": "الزمن"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "ohms-law",
@@ -1817,7 +2306,12 @@
    "bytes": 23148,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Ohm%27s_law.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Ohm%27s_law.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "لا نص إنجليزي في الرسم: مثلث يربط U و R و I فقط، بلا عنوان ولا شرح. القانون نفسه صحيح، لكن الصورة تحتاج شرحًا شفهيًا من المعلم.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "states-of-matter",
@@ -1858,7 +2352,12 @@
    "bytes": 51478,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Solid_liquid_gas.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Solid_liquid_gas.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "ionic-bond",
@@ -1897,7 +2396,12 @@
    "bytes": 34282,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Ionic_bonding.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Ionic_bonding.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "بلا تسميات نصية. سهم انتقال الإلكترون من الفلز إلى اللافلز صحيح.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "covalent-bond",
@@ -1934,7 +2438,12 @@
    "bytes": 17468,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Covalent_bond_hydrogen.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Covalent_bond_hydrogen.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "لا تسميات نصية بالمعنى المعتاد: رموز 1e و 2e و H:H و H-H فقط. التكافؤ المشترك صحيح.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "salt-crystal",
@@ -1972,7 +2481,12 @@
    "bytes": 92688,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Sodium-chloride-3D-ionic.png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Sodium-chloride-3D-ionic.png",
+   "accuracy_status": "note",
+   "accuracy_note": "بلا تسميات نصية. شكل البلورة المكعبة وترتيب الأيونات صحيح.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "distillation",
@@ -2012,7 +2526,29 @@
    "bytes": 95248,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Distillation_(PSF).png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Distillation_(PSF).png",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "IMPURE LIQUID (BOILING)",
+     "ar": "السائل غير النقي (يغلي)"
+    },
+    {
+     "en": "COLD WATER IN",
+     "ar": "دخول الماء البارد"
+    },
+    {
+     "en": "OUT",
+     "ar": "خروج الماء"
+    },
+    {
+     "en": "DISTILLED LIQUID",
+     "ar": "السائل المقطر"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "acids-bases",
@@ -2053,7 +2589,89 @@
    "bytes": 89718,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:PH_scale.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:PH_scale.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "مقياس pH بالإنجليزية. القيم صحيحة (الليمون 2، الدم 7.4، الأمونيا 11).",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "battery acid",
+     "ar": "حمض البطارية"
+    },
+    {
+     "en": "gastric fluid",
+     "ar": "عصارة المعدة"
+    },
+    {
+     "en": "lemon juice",
+     "ar": "عصير الليمون"
+    },
+    {
+     "en": "carbonated beverages",
+     "ar": "المشروبات الغازية"
+    },
+    {
+     "en": "vinegar",
+     "ar": "الخل"
+    },
+    {
+     "en": "orange juice",
+     "ar": "عصير البرتقال"
+    },
+    {
+     "en": "pure rain (H2O in equilibrium with atmospheric CO2)",
+     "ar": "ماء المطر النقي"
+    },
+    {
+     "en": "beer",
+     "ar": "البيرة"
+    },
+    {
+     "en": "coffee",
+     "ar": "القهوة"
+    },
+    {
+     "en": "egg yolks",
+     "ar": "صفار البيض"
+    },
+    {
+     "en": "freshly distilled water",
+     "ar": "الماء المقطر حديثًا"
+    },
+    {
+     "en": "milk",
+     "ar": "اللبن"
+    },
+    {
+     "en": "blood",
+     "ar": "الدم"
+    },
+    {
+     "en": "seawater",
+     "ar": "ماء البحر"
+    },
+    {
+     "en": "baking soda (NaHCO3 solution)",
+     "ar": "بيكربونات الصوديوم"
+    },
+    {
+     "en": "milk of magnesia (Mg(OH)2 solution)",
+     "ar": "لبن المغنيسيا (هيدروكسيد المغنيسيوم)"
+    },
+    {
+     "en": "household ammonia (NH3)",
+     "ar": "الأمونيا المنزلية"
+    },
+    {
+     "en": "household bleach (NaClO solution)",
+     "ar": "المبيض المنزلي (هيبوكلوريت الصوديوم)"
+    },
+    {
+     "en": "household lye (NaOH solution)",
+     "ar": "الصودا الكاوية (هيدروكسيد الصوديوم)"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "water-molecule",
@@ -2092,7 +2710,12 @@
    "bytes": 23794,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Water_molecule.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Water_molecule.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "electrolysis",
@@ -2132,7 +2755,33 @@
    "bytes": 54978,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Electrolysis.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Electrolysis.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "9-12 V",
+     "ar": "٩-١٢ فولت"
+    },
+    {
+     "en": "H2",
+     "ar": "الهيدروجين"
+    },
+    {
+     "en": "O2",
+     "ar": "الأكسجين"
+    },
+    {
+     "en": "H2O",
+     "ar": "الماء"
+    },
+    {
+     "en": "Plus some salt or acid",
+     "ar": "مع قليل من الملح أو الحمض"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "water-cycle",
@@ -2171,7 +2820,41 @@
    "bytes": 104652,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Water_cycle.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Water_cycle.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. الدورة صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "WATER CYCLE",
+     "ar": "دورة الماء"
+    },
+    {
+     "en": "Evaporation from Oceans, Lakes & Streams",
+     "ar": "التبخر من المحيطات والبحيرات والأنهار"
+    },
+    {
+     "en": "Condensation",
+     "ar": "التكاثف"
+    },
+    {
+     "en": "Transpiration from Plants",
+     "ar": "النتح من النباتات"
+    },
+    {
+     "en": "Precipitation",
+     "ar": "الهطول"
+    },
+    {
+     "en": "Groundwater",
+     "ar": "المياه الجوفية"
+    },
+    {
+     "en": "Surface Runoff",
+     "ar": "الجريان السطحي"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "rock-cycle",
@@ -2209,7 +2892,62 @@
    "bytes": 103170,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Rock_cycle.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Rock_cycle.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. الدورة صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Rock Cycle",
+     "ar": "دورة الصخور"
+    },
+    {
+     "en": "Sedimentary Rock",
+     "ar": "الصخور الرسوبية"
+    },
+    {
+     "en": "Igneous Rock",
+     "ar": "الصخور النارية"
+    },
+    {
+     "en": "Metamorphic Rock",
+     "ar": "الصخور المتحولة"
+    },
+    {
+     "en": "Magma",
+     "ar": "الصهارة"
+    },
+    {
+     "en": "Melting",
+     "ar": "الانصهار"
+    },
+    {
+     "en": "Crystallization",
+     "ar": "التبلور"
+    },
+    {
+     "en": "Pressure and Temperature",
+     "ar": "الضغط والحرارة"
+    },
+    {
+     "en": "Diagenesis",
+     "ar": "التصخر",
+     "uncertain": true
+    },
+    {
+     "en": "Deposition",
+     "ar": "الترسيب"
+    },
+    {
+     "en": "Transport",
+     "ar": "النقل"
+    },
+    {
+     "en": "Erosion",
+     "ar": "التعرية"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "cloud-types",
@@ -2247,7 +2985,53 @@
    "bytes": 97796,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Cloud_types_(arabic_version).svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Cloud_types_(arabic_version).svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات مختلطة عربي/إنجليزي. أنواع السحب صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Cb",
+     "ar": "مزن ركامي"
+    },
+    {
+     "en": "Cc",
+     "ar": "سحاب سماوي"
+    },
+    {
+     "en": "Cs",
+     "ar": "سحاب طبقي"
+    },
+    {
+     "en": "Ci",
+     "ar": "سحاب ريشي"
+    },
+    {
+     "en": "Ac",
+     "ar": "ركامي متوسط"
+    },
+    {
+     "en": "As",
+     "ar": "طبقي متوسط"
+    },
+    {
+     "en": "Ns",
+     "ar": "طبقي مطير"
+    },
+    {
+     "en": "Sc",
+     "ar": "طبقي ركامي"
+    },
+    {
+     "en": "Cu",
+     "ar": "ركامي"
+    },
+    {
+     "en": "St",
+     "ar": "طبقي"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "nitrogen-cycle",
@@ -2284,7 +3068,65 @@
    "bytes": 177104,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Nitrogen_Cycle.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Nitrogen_Cycle.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. الدورة صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Atmospheric Nitrogen (N2)",
+     "ar": "النيتروجين الجوي"
+    },
+    {
+     "en": "Plants",
+     "ar": "النباتات"
+    },
+    {
+     "en": "Assimilation",
+     "ar": "التمثيل"
+    },
+    {
+     "en": "Nitrogen-fixing bacteria living in legume root nodules",
+     "ar": "البكتيريا المثبتة للنيتروجين في عقيدات جذور البقوليات"
+    },
+    {
+     "en": "Decomposers (aerobic and anaerobic bacteria and fungi)",
+     "ar": "المحللات (بكتيريا وفطريات هوائية ولا هوائية)"
+    },
+    {
+     "en": "Ammonification",
+     "ar": "الأمينة"
+    },
+    {
+     "en": "Ammonium (NH4+)",
+     "ar": "الأمونيوم"
+    },
+    {
+     "en": "Nitrification",
+     "ar": "النترة"
+    },
+    {
+     "en": "Nitrifying bacteria",
+     "ar": "البكتيريا النترتة"
+    },
+    {
+     "en": "Nitrites (NO2-)",
+     "ar": "النتريت"
+    },
+    {
+     "en": "Nitrates (NO3-)",
+     "ar": "النترات"
+    },
+    {
+     "en": "Denitrifying Bacteria",
+     "ar": "البكتيريا المزيلة للنيتروجين"
+    },
+    {
+     "en": "Nitrogen-fixing soil bacteria",
+     "ar": "بكتيريا التربة المثبتة للنيتروجين"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "carbon-cycle",
@@ -2321,7 +3163,12 @@
    "bytes": 144222,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Carbon_cycle-cute_diagram_ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Carbon_cycle-cute_diagram_ar.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "moon-phases",
@@ -2360,7 +3207,12 @@
    "bytes": 37464,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Moon_phases_-ar.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Moon_phases_-ar.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "plate-tectonics",
@@ -2398,7 +3250,12 @@
    "bytes": 201026,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Plate_tectonics_Americas.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Plate_tectonics_Americas.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "solar-system",
@@ -2439,7 +3296,12 @@
    "bytes": 46128,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Planets2008-ar.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Planets2008-ar.jpg",
+   "accuracy_status": "note",
+   "accuracy_note": "الأحجام والمسافات غير متناسبة مع الواقع (تركيب). سيريس مذكور خارج قائمة الكواكب القزمة. التسميات صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "earth-layers",
@@ -2478,7 +3340,12 @@
    "bytes": 40276,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Earth-crust-cutaway-arabic.png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Earth-crust-cutaway-arabic.png",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات مختلطة. الطبقات صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "volcano",
@@ -2518,7 +3385,12 @@
    "bytes": 292508,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Volcano_(PSF).png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Volcano_(PSF).png",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "sun",
@@ -2557,7 +3429,12 @@
    "bytes": 31000,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Sun_parts_big-ar.png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Sun_parts_big-ar.png",
+   "accuracy_status": "note",
+   "accuracy_note": "دقة منخفضة (468×332) وتسميات مختلطة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "eclipse",
@@ -2597,7 +3474,12 @@
    "bytes": 86834,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Solar_eclipse.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Solar_eclipse.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "greenhouse",
@@ -2635,7 +3517,37 @@
    "bytes": 244042,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Greenhouse-effect.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Greenhouse-effect.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Sunlight",
+     "ar": "ضوء الشمس"
+    },
+    {
+     "en": "UV",
+     "ar": "الأشعة فوق البنفسجية"
+    },
+    {
+     "en": "Thermal radiation",
+     "ar": "الإشعاع الحراري"
+    },
+    {
+     "en": "With Greenhouse gases",
+     "ar": "مع غازات الدفيئة"
+    },
+    {
+     "en": "No Greenhouse gases",
+     "ar": "بدون غازات الدفيئة"
+    },
+    {
+     "en": "Greenhouse Effect",
+     "ar": "الاحتباس الحراري"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "soil-profile",
@@ -2675,7 +3587,12 @@
    "bytes": 285424,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Soil_profile.png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Soil_profile.png",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "star-life",
@@ -2715,7 +3632,12 @@
    "bytes": 150132,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Star_life_cycles_red_dwarf_en.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Star_life_cycles_red_dwarf_en.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "fault",
@@ -2755,7 +3677,12 @@
    "bytes": 72152,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Fault-Horst-Graben-ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Fault-Horst-Graben-ar.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "geologic-time",
@@ -2794,7 +3721,12 @@
    "bytes": 162466,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Geologic_Clock_with_events_and_periods_ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Geologic_Clock_with_events_and_periods_ar.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "التسميات عربية بالكامل. المقياس الزمني والتواريخ صحيحة، والاسم يوضح أنها تقريبية.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "universe-scale",
@@ -2833,7 +3765,12 @@
    "bytes": 217580,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:XDF-scale-ar.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:XDF-scale-ar.jpg",
+   "accuracy_status": "note",
+   "accuracy_note": "الاسم أوسع من الصورة: توضح مقارنة أحجام فقط.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "fossil",
@@ -2872,7 +3809,12 @@
    "bytes": 232842,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Fossil_(PSF).png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Fossil_(PSF).png",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "fungi",
@@ -2912,7 +3854,12 @@
    "bytes": 274052,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Mushroom_(PSF).png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Mushroom_(PSF).png",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "amoeba",
@@ -2952,7 +3899,41 @@
    "bytes": 60160,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Amoeba_(PSF).png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Amoeba_(PSF).png",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية (pseudopod, nucleus, vacuole). الرسم صحيح.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Pseudopod",
+     "ar": "القدم الكاذبة"
+    },
+    {
+     "en": "Contractile vacuole",
+     "ar": "الفجوة المنقبضة"
+    },
+    {
+     "en": "Food vacuole",
+     "ar": "الفجوة الغذائية"
+    },
+    {
+     "en": "Nucleus",
+     "ar": "النواة"
+    },
+    {
+     "en": "Membrane",
+     "ar": "الغشاء"
+    },
+    {
+     "en": "Endoplasm",
+     "ar": "الإندوبلازم"
+    },
+    {
+     "en": "Ectoplasm",
+     "ar": "الإكتوبلازم"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "chromosome",
@@ -2991,7 +3972,12 @@
    "bytes": 207626,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Condenced_chromosome.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Condenced_chromosome.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "dna-replication",
@@ -3029,46 +4015,122 @@
    "bytes": 93114,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:DNA_replication_en.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:DNA_replication_en.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "stem",
    "file": "stem.webp",
-   "name_ar": "الساق",
-   "title": "الساق",
+   "name_ar": "أجزاء النبات",
+   "title": "أجزاء النبات",
    "subject": "أحياء",
    "subj": "أحياء",
    "stage": "إعدادي",
    "grade": "",
-   "desc": "تركيب ساق النبات ووظيفتها في النقل والدعم",
-   "desc_ar": "تركيب ساق النبات ووظيفتها في النقل والدعم",
+   "desc": "رسم نبات كامل: الزهرة والبرعم القمي والعقدة والسلامية والورقة (النصل والعنق) والجذر الوتدي والجذور الجانبية",
+   "desc_ar": "رسم نبات كامل: الزهرة والبرعم القمي والعقدة والسلامية والورقة (النصل والعنق) والجذر الوتدي والجذور الجانبية",
    "alt": [
-    "ساق النبات",
-    "تركيب الساق"
+    "أجزاء النبات",
+    "الساق",
+    "الجذر",
+    "الورقة",
+    "الزهرة"
    ],
    "kw": [
-    "plant stem"
+    "plant parts",
+    "plant organs"
    ],
    "keywords_ar": [
     "ساق",
-    "نبات",
-    "نقل",
-    "دعم",
-    "عقد"
+    "جذر",
+    "ورقة",
+    "زهرة",
+    "عقدة",
+    "سلامية"
    ],
-   "en_name": "Stem (PSF)",
+   "en_name": "Plant (Kelvinsong)",
    "credit": "Wikimedia Commons",
-   "license": "Public domain",
-   "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
-   "author": "Pearson Scott Foresman",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Stem_(PSF).png",
-   "source": "https://commons.wikimedia.org/wiki/File:Stem_(PSF).png",
-   "width": 612,
-   "height": 680,
-   "bytes": 53554,
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "author": "Kelvinsong",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Plant.svg",
+   "source": "https://commons.wikimedia.org/wiki/File:Plant.svg",
+   "width": 1158,
+   "height": 1600,
+   "bytes": 85724,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Stem_(PSF).png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Plant.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "استُبدلت الصورة القديمة (كانت كلمة STEM مرتين فقط بلا محتوى). الرسم الجديد صحيح ويُظهر النبات كاملًا بتسميات إنجليزية دقيقة (عقدة، سلامية، برعم إبطي، جذر وتدي)؛ التسميات العربية في labels_bi.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Reproductive shoot (flower)",
+     "ar": "الفرع التكاثري (الزهرة)"
+    },
+    {
+     "en": "Modified leaves (petals)",
+     "ar": "أوراق معدلة (البتلات)"
+    },
+    {
+     "en": "Stamens and carpels",
+     "ar": "الأسدية والكرابل"
+    },
+    {
+     "en": "Apical bud",
+     "ar": "البرعم القمي"
+    },
+    {
+     "en": "Node",
+     "ar": "العقدة"
+    },
+    {
+     "en": "Internode",
+     "ar": "السلامية"
+    },
+    {
+     "en": "Axillary bud",
+     "ar": "البرعم الإبطي"
+    },
+    {
+     "en": "Another apical bud",
+     "ar": "برعم قمي آخر"
+    },
+    {
+     "en": "Vegetative shoot",
+     "ar": "الفرع الخضري"
+    },
+    {
+     "en": "Leaf Blade",
+     "ar": "نصل الورقة"
+    },
+    {
+     "en": "Petiole",
+     "ar": "عنق الورق"
+    },
+    {
+     "en": "Taproot",
+     "ar": "الجذر الوتدي"
+    },
+    {
+     "en": "Lateral roots",
+     "ar": "الجذور الجانبية"
+    },
+    {
+     "en": "shoot system",
+     "ar": "المجموع الخضري"
+    },
+    {
+     "en": "root system",
+     "ar": "المجموع الجذري"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "chemical-reaction",
@@ -3106,7 +4168,12 @@
    "bytes": 40124,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Chemical_reactions.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Chemical_reactions.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "الرسم يستخدم الحروف A و B و C و D فقط، بلا أسماء مواد ولا شروط تفاعل. المعادلة صحيحة لكنها بلا سياق.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "solutions",
@@ -3146,7 +4213,12 @@
    "bytes": 85746,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:SaltInWaterSolutionLiquid.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:SaltInWaterSolutionLiquid.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "seed-germination",
@@ -3186,7 +4258,12 @@
    "bytes": 82150,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Stages_of_germination_in_pea_plants.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Stages_of_germination_in_pea_plants.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "حروف A-H بلا مفتاح: لا يعرف الطالب ما يشير إليه كل حرف.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "energy-life",
@@ -3225,7 +4302,12 @@
    "bytes": 79932,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Energy_and_life-ar.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Energy_and_life-ar.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "sound-wave",
@@ -3265,7 +4347,12 @@
    "bytes": 65344,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Sine_waves_different_frequencies.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Sine_waves_different_frequencies.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pressure",
@@ -3303,7 +4390,12 @@
    "bytes": 36408,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Pressure_exerted_by_collisions.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Pressure_exerted_by_collisions.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "food-chain",
@@ -3341,7 +4433,12 @@
    "bytes": 211284,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Food_chain.png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Food_chain.png",
+   "accuracy_status": "note",
+   "accuracy_note": "بلا تسميات نصية، لكن ترتيب السلسلة صحيح.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pollination",
@@ -3383,7 +4480,12 @@
    "bytes": 189890,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Bee_carpenter_with_pollen.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Bee_carpenter_with_pollen.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "seasons",
@@ -3424,7 +4526,12 @@
    "bytes": 106938,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:North_season.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:North_season.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "igneous-rock",
@@ -3465,7 +4572,12 @@
    "bytes": 294406,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:BasaltColumns_PortoSanto.JPG"
+   "license_page": "https://commons.wikimedia.org/wiki/File:BasaltColumns_PortoSanto.JPG",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "weathering",
@@ -3505,7 +4617,12 @@
    "commercial_ok": true,
    "license_verified": "2027-01-01",
    "license_page": "https://commons.wikimedia.org/wiki/File:Weathering_9039.jpg",
-   "replaced_for_attribution": true
+   "replaced_for_attribution": true,
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "minerals",
@@ -3545,7 +4662,12 @@
    "bytes": 70028,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Quartz-Uvarovite-LTH15C.JPG"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Quartz-Uvarovite-LTH15C.JPG",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "volcano-scheme",
@@ -3586,7 +4708,12 @@
    "bytes": 91476,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Volcano_scheme.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Volcano_scheme.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "أرقام 1-15 بلا مفتاح.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "earthquake-epicenter",
@@ -3627,7 +4754,12 @@
    "bytes": 39726,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Epicenter.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Epicenter.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات كورية على الرسم. التمييز بين البؤرة والمركز السطحي صحيح.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "groundwater-table",
@@ -3667,7 +4799,12 @@
    "bytes": 38356,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Water_table.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Water_table.svg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "fold",
@@ -3707,7 +4844,12 @@
    "bytes": 138848,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:%D8%B7%D9%8A%D8%A9_%D9%85%D8%AD%D8%AF%D8%A8%D8%A9.png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:%D8%B7%D9%8A%D8%A9_%D9%85%D8%AD%D8%AF%D8%A8%D8%A9.png",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "sedimentary-rock",
@@ -3747,7 +4889,12 @@
    "bytes": 275796,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:050201-7_slab_of_skeletal_grainstone.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:050201-7_slab_of_skeletal_grainstone.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "metamorphic-rock",
@@ -3789,7 +4936,12 @@
    "bytes": 238630,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Schist.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Schist.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "erosion",
@@ -3830,7 +4982,12 @@
    "bytes": 204994,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Athari_za_Ukataji_miti_ovyo.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Athari_za_Ukataji_miti_ovyo.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "lion",
@@ -3866,7 +5023,12 @@
    "bytes": 247610,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "elephant",
@@ -3902,7 +5064,12 @@
    "bytes": 251418,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "camel",
@@ -3938,7 +5105,12 @@
    "bytes": 206560,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Camelus_dromedarius_in_Nuweiba.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Camelus_dromedarius_in_Nuweiba.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "fennec",
@@ -3974,7 +5146,12 @@
    "bytes": 298970,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Fennec_Fox_Vulpes_zerda.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Fennec_Fox_Vulpes_zerda.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "dolphin",
@@ -4010,7 +5187,12 @@
    "bytes": 210738,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "bat",
@@ -4046,7 +5228,12 @@
    "bytes": 82412,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Skraidantis_egipto_%C5%A1uo_(cropped).jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Skraidantis_egipto_%C5%A1uo_(cropped).jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "cow",
@@ -4082,7 +5269,12 @@
    "bytes": 303850,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "horse",
@@ -4118,7 +5310,12 @@
    "bytes": 251516,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Halterstandingshotarabianone.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Halterstandingshotarabianone.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "falcon",
@@ -4154,7 +5351,12 @@
    "bytes": 265190,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "eagle",
@@ -4190,7 +5392,12 @@
    "bytes": 191692,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pigeon",
@@ -4226,7 +5433,12 @@
    "bytes": 250074,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Columba_livia_(Rock_Dove,_wild),_Duncansby_Head,_Caithness,_Scotland_1.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Columba_livia_(Rock_Dove,_wild),_Duncansby_Head,_Caithness,_Scotland_1.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "duck",
@@ -4262,7 +5474,12 @@
    "bytes": 295770,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "ostrich",
@@ -4298,7 +5515,12 @@
    "bytes": 302192,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Struthio_camelus_-_Etosha_2014_(3).jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Struthio_camelus_-_Etosha_2014_(3).jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "hoopoe",
@@ -4334,7 +5556,12 @@
    "bytes": 225280,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Upupa_epops_Madrid_01.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Upupa_epops_Madrid_01.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "tilapia",
@@ -4370,7 +5597,12 @@
    "bytes": 284546,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Til%C3%A1pia_ou_Sarotherodon_niloticus_2.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Til%C3%A1pia_ou_Sarotherodon_niloticus_2.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "clownfish",
@@ -4406,7 +5638,12 @@
    "bytes": 179668,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Clown_fish_in_the_Andaman_Coral_Reef.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Clown_fish_in_the_Andaman_Coral_Reef.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "shark",
@@ -4442,7 +5679,12 @@
    "bytes": 108254,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:White_shark.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:White_shark.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "frog",
@@ -4478,7 +5720,12 @@
    "bytes": 248778,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:European_Common_Frog_Rana_temporaria.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:European_Common_Frog_Rana_temporaria.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "crocodile",
@@ -4514,7 +5761,12 @@
    "bytes": 244990,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:NileCrocodile.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:NileCrocodile.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "chameleon",
@@ -4550,7 +5802,12 @@
    "bytes": 253222,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Panther_Chameleon_738367_(cropped).jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Panther_Chameleon_738367_(cropped).jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "turtle",
@@ -4586,7 +5843,12 @@
    "bytes": 305530,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Chelonia_mydas_is_going_for_the_air_edit.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Chelonia_mydas_is_going_for_the_air_edit.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "snake",
@@ -4622,7 +5884,12 @@
    "bytes": 199018,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Trimeresurus_sabahi_fucatus,_Banded_pit_viper_-_Takua_Pa_District,_Phang-nga_Province_(46710893582).jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Trimeresurus_sabahi_fucatus,_Banded_pit_viper_-_Takua_Pa_District,_Phang-nga_Province_(46710893582).jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "bee",
@@ -4658,7 +5925,12 @@
    "bytes": 250046,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "butterfly",
@@ -4694,7 +5966,12 @@
    "bytes": 187980,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Fesoj_-_Papilio_machaon_(by).jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Fesoj_-_Papilio_machaon_(by).jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "ant",
@@ -4730,7 +6007,12 @@
    "bytes": 82362,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Red_Ant_-_March_2025.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Red_Ant_-_March_2025.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "ladybug",
@@ -4766,7 +6048,12 @@
    "bytes": 118394,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Coccinella-septempunctata-15-fws.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Coccinella-septempunctata-15-fws.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "dragonfly",
@@ -4802,7 +6089,12 @@
    "bytes": 130224,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Red_grasshawk_(Neurothemis_fluctuans)_male_Phuket_2.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Red_grasshawk_(Neurothemis_fluctuans)_male_Phuket_2.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "scorpion",
@@ -4839,7 +6131,12 @@
    "license_recorded": "Attribution (free license)",
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Deathstalker_ST_07.JPG"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Deathstalker_ST_07.JPG",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-seed",
@@ -4875,7 +6172,12 @@
    "bytes": 246292,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D0%B7%D0%BD%D0%BE%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%B8%D0%B5_%D1%81%D0%B5%D0%BC%D1%8F%D0%BD.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D0%B7%D0%BD%D0%BE%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%B8%D0%B5_%D1%81%D0%B5%D0%BC%D1%8F%D0%BD.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-bean",
@@ -4911,7 +6213,12 @@
    "bytes": 264900,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:French_beans_J1.JPG"
+   "license_page": "https://commons.wikimedia.org/wiki/File:French_beans_J1.JPG",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-root",
@@ -4947,7 +6254,12 @@
    "bytes": 46404,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Primary_and_secondary_cotton_roots.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Primary_and_secondary_cotton_roots.jpg",
+   "accuracy_status": "note",
+   "accuracy_note": "دقة منخفضة جدًا (360×270).",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-leaf",
@@ -4983,7 +6295,12 @@
    "bytes": 154042,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Lisc_lipy.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Lisc_lipy.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-flower",
@@ -5019,7 +6336,12 @@
    "bytes": 143184,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Magnolia_grandiflora_-_flower_1.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Magnolia_grandiflora_-_flower_1.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-photosynthesis",
@@ -5055,7 +6377,33 @@
    "bytes": 79518,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Photosynthesis_en.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Photosynthesis_en.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "light",
+     "ar": "الضوء"
+    },
+    {
+     "en": "carbon dioxide",
+     "ar": "ثاني أكسيد الكربون"
+    },
+    {
+     "en": "oxygen",
+     "ar": "الأكسجين"
+    },
+    {
+     "en": "carbohydrates",
+     "ar": "الكربوهيدرات"
+    },
+    {
+     "en": "water",
+     "ar": "الماء"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-plant",
@@ -5091,7 +6439,12 @@
    "bytes": 290446,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Fr%C3%BChling_bl%C3%BChender_Kirschenbaum.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Fr%C3%BChling_bl%C3%BChender_Kirschenbaum.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-evaporation",
@@ -5128,7 +6481,12 @@
    "commercial_ok": true,
    "license_verified": "2027-01-01",
    "license_page": "https://commons.wikimedia.org/wiki/File:Watervapor_cup.jpg",
-   "replaced_for_attribution": true
+   "replaced_for_attribution": true,
+   "accuracy_status": "note",
+   "accuracy_note": "الصورة عامة؛ لا تُظهر التبخر كعملية.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-condensation",
@@ -5164,7 +6522,12 @@
    "bytes": 107866,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Cloud_over_A340_wing.JPG"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Cloud_over_A340_wing.JPG",
+   "accuracy_status": "note",
+   "accuracy_note": "الصورة عامة لا تُظهر عملية التكاثف نفسها؛ الاسم أوسع من مضمون الصورة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-rain",
@@ -5200,7 +6563,12 @@
    "bytes": 263344,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Hard_rain_on_a_roof.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Hard_rain_on_a_roof.jpg",
+   "accuracy_status": "note",
+   "accuracy_note": "الصورة عامة؛ لا تُظهر دورة المطر.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-solid",
@@ -5236,7 +6604,12 @@
    "bytes": 66660,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Insulincrystals.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Insulincrystals.jpg",
+   "accuracy_status": "note",
+   "accuracy_note": "الصورة عامة لا تُظهر خصائص الحالة الصلبة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-liquid",
@@ -5272,7 +6645,12 @@
    "bytes": 101718,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Water_drop_001.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Water_drop_001.jpg",
+   "accuracy_status": "note",
+   "accuracy_note": "الصورة عامة لا تُظهر خصائص الحالة السائلة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-gas",
@@ -5308,7 +6686,12 @@
    "bytes": 30658,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Purplesmoke.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Purplesmoke.jpg",
+   "accuracy_status": "note",
+   "accuracy_note": "الصورة عامة لا تُظهر خصائص الحالة الغازية؛ الاسم أوسع من مضمون الصورة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-eye",
@@ -5344,7 +6727,12 @@
    "bytes": 264372,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Human_eye_with_blood_vessels.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Human_eye_with_blood_vessels.jpg",
+   "accuracy_status": "note",
+   "accuracy_note": "صورة فوتوغرافية لعين حقيقية، مطابقة للاسم، وقد تكون غير مريحة لبعض الطلاب.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-ear",
@@ -5380,7 +6768,12 @@
    "bytes": 263062,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Human_right_ear_(cropped).jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Human_right_ear_(cropped).jpg",
+   "accuracy_status": "note",
+   "accuracy_note": "صورة فوتوغرافية لأذن حقيقية، مطابقة للاسم.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-skeleton",
@@ -5416,7 +6809,12 @@
    "bytes": 106186,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Human-Skeleton.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Human-Skeleton.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-digestive",
@@ -5452,7 +6850,29 @@
    "bytes": 151532,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_en.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_en.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Mouth",
+     "ar": "الفم"
+    },
+    {
+     "en": "Salivary glands",
+     "ar": "الغدد اللعابية"
+    },
+    {
+     "en": "Small intestine",
+     "ar": "الأمعاء الدقيقة"
+    },
+    {
+     "en": "Large intestine",
+     "ar": "الأمعاء الغليظة"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-respiratory",
@@ -5488,7 +6908,53 @@
    "bytes": 212676,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Respiratory_system_complete_en.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Respiratory_system_complete_en.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Paranasal sinuses",
+     "ar": "الجيوب الأنفية"
+    },
+    {
+     "en": "Nose",
+     "ar": "الأنف"
+    },
+    {
+     "en": "Larynx",
+     "ar": "الحنجرة"
+    },
+    {
+     "en": "Trachea",
+     "ar": "القصبة الهوائية"
+    },
+    {
+     "en": "Right lung",
+     "ar": "الرئة اليمنى"
+    },
+    {
+     "en": "Left lung",
+     "ar": "الرئة اليسرى"
+    },
+    {
+     "en": "Lobar bronchus",
+     "ar": "القصبة الفصية"
+    },
+    {
+     "en": "Superior",
+     "ar": "العلوي"
+    },
+    {
+     "en": "Inferior",
+     "ar": "السفلي"
+    },
+    {
+     "en": "Middle",
+     "ar": "الأوسط"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-circulatory",
@@ -5524,7 +6990,209 @@
    "bytes": 304232,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Circulatory_System_en.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Circulatory_System_en.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "A. = artery",
+     "ar": "شريان"
+    },
+    {
+     "en": "V. = vein",
+     "ar": "وريد"
+    },
+    {
+     "en": "Venous sinuses",
+     "ar": "الجيوب الوريدية"
+    },
+    {
+     "en": "Basilar a.",
+     "ar": "الشريان القاعدي"
+    },
+    {
+     "en": "Internal carotid a.",
+     "ar": "الشريان السباتي الداخلي"
+    },
+    {
+     "en": "External carotid a.",
+     "ar": "الشريان السباتي الخارجي"
+    },
+    {
+     "en": "External jugular v.",
+     "ar": "الوريد الوداجي الخارجي"
+    },
+    {
+     "en": "Internal jugular v.",
+     "ar": "الوريد الوداجي الداخلي"
+    },
+    {
+     "en": "Vertebral a.",
+     "ar": "الشريان الفقري"
+    },
+    {
+     "en": "Common carotid a.",
+     "ar": "الشريان السباتي المشترك"
+    },
+    {
+     "en": "Aorta",
+     "ar": "الأبهر"
+    },
+    {
+     "en": "Pulmonary a. and v.",
+     "ar": "الشريان والوريد الرئوي"
+    },
+    {
+     "en": "Coronary a. and v.",
+     "ar": "الشريان والوريد التاجي"
+    },
+    {
+     "en": "Descending aorta",
+     "ar": "الأبهر النازل"
+    },
+    {
+     "en": "Celiac trunk",
+     "ar": "الجذع الزللي"
+    },
+    {
+     "en": "Splenic a. and v.",
+     "ar": "الشريان والوريد الطحالي"
+    },
+    {
+     "en": "Superior mesenteric a. and v.",
+     "ar": "الشريان والوريد المساريقي العلوي"
+    },
+    {
+     "en": "Renal a. and v.",
+     "ar": "الشريان والوريد الكلوي"
+    },
+    {
+     "en": "Gonadal a. and v.",
+     "ar": "الشريان والوريد التناسلي"
+    },
+    {
+     "en": "Common iliac a. and v.",
+     "ar": "الشريان والوريد الحرقفي المشترك"
+    },
+    {
+     "en": "Internal iliac a. and v.",
+     "ar": "الشريان والوريد الحرقفي الداخلي"
+    },
+    {
+     "en": "External iliac a. and v.",
+     "ar": "الشريان والوريد الحرقفي الخارجي"
+    },
+    {
+     "en": "Common femoral a. and v.",
+     "ar": "الشريان والوريد الفخذي المشترك"
+    },
+    {
+     "en": "Deep femoral a. and v.",
+     "ar": "الشريان والوريد الفخذي العميق"
+    },
+    {
+     "en": "Femoral a. and v.",
+     "ar": "الشريان والوريد الفخذي"
+    },
+    {
+     "en": "Popliteal a. and v.",
+     "ar": "الشريان والوريد المأبضي"
+    },
+    {
+     "en": "Great saphenous v.",
+     "ar": "الوريد الصافن الكبير"
+    },
+    {
+     "en": "Small saphenous v.",
+     "ar": "الوريد الصافن الصغير"
+    },
+    {
+     "en": "Anterior tibial a. and v.",
+     "ar": "الشريان والوريد الظنبوبي الأمامي"
+    },
+    {
+     "en": "Posterior tibial a. and v.",
+     "ar": "الشريان والوريد الظنبوبي الخلفي"
+    },
+    {
+     "en": "Peroneal a. and v.",
+     "ar": "الشريان والوريد الشظوي"
+    },
+    {
+     "en": "Dorsal venous arch",
+     "ar": "القوس الوريدي الظهري"
+    },
+    {
+     "en": "Dorsal digital vein",
+     "ar": "الوريد الإصبعي الظهري"
+    },
+    {
+     "en": "Arcuate a.",
+     "ar": "الشريان المقوس"
+    },
+    {
+     "en": "Dorsal digital a.",
+     "ar": "الشريان الإصبعي الظهري"
+    },
+    {
+     "en": "Palmar digital v.",
+     "ar": "الوريد الإصبعي الراحي"
+    },
+    {
+     "en": "Digital a.",
+     "ar": "الشريان الإصبعي"
+    },
+    {
+     "en": "Median cubital v.",
+     "ar": "الوريد المرفقي المتوسط"
+    },
+    {
+     "en": "Basilic v.",
+     "ar": "الوريد البازيلي"
+    },
+    {
+     "en": "Cephalic v.",
+     "ar": "الوريد الرأسي"
+    },
+    {
+     "en": "Brachial a. and v.",
+     "ar": "الشريان والوريد العضدي"
+    },
+    {
+     "en": "Axillary a. and v.",
+     "ar": "الشريان والوريد الإبطي"
+    },
+    {
+     "en": "Subclavian a. and v.",
+     "ar": "الشريان والوريد تحت الترقوي"
+    },
+    {
+     "en": "Superior vena cava",
+     "ar": "الوريد الأجوف العلوي"
+    },
+    {
+     "en": "Inferior vena cava",
+     "ar": "الوريد الأجوف السفلي"
+    },
+    {
+     "en": "Hepatic v.",
+     "ar": "الوريد الكبدي"
+    },
+    {
+     "en": "(Hepatic) portal v.",
+     "ar": "الوريد البابي (الكبدي)"
+    },
+    {
+     "en": "Ulnar a.",
+     "ar": "الشريان الزندي"
+    },
+    {
+     "en": "Radial a.",
+     "ar": "الشريان الكعبري"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-solar-panel",
@@ -5560,7 +7228,12 @@
    "bytes": 263208,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Dji_fly_20230602_13826_PM_27_1719032149374_photo_optimized.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Dji_fly_20230602_13826_PM_27_1719032149374_photo_optimized.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-wind-turbine",
@@ -5596,7 +7269,12 @@
    "bytes": 188564,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Windmills_D1-D4_(Thornton_Bank).jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Windmills_D1-D4_(Thornton_Bank).jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-magnet",
@@ -5632,7 +7310,12 @@
    "bytes": 169112,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Magnetite_sample_with_neodymium_magnet.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Magnetite_sample_with_neodymium_magnet.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-bulb",
@@ -5668,7 +7351,12 @@
    "bytes": 57620,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Gluehlampe_01_KMJ.png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Gluehlampe_01_KMJ.png",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-solar-system",
@@ -5704,7 +7392,217 @@
    "bytes": 80336,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Solar_System_True_Color_EN.png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Solar_System_True_Color_EN.png",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Solar System",
+     "ar": "المجموعة الشمسية"
+    },
+    {
+     "en": "Sun",
+     "ar": "الشمس"
+    },
+    {
+     "en": "Neptune",
+     "ar": "نبتون"
+    },
+    {
+     "en": "Uranus",
+     "ar": "أورانوس"
+    },
+    {
+     "en": "Saturn",
+     "ar": "زحل"
+    },
+    {
+     "en": "Jupiter",
+     "ar": "المشتري"
+    },
+    {
+     "en": "Mars",
+     "ar": "المريخ"
+    },
+    {
+     "en": "Earth",
+     "ar": "الأرض"
+    },
+    {
+     "en": "Venus",
+     "ar": "الزهرة"
+    },
+    {
+     "en": "Mercury",
+     "ar": "عطارد"
+    },
+    {
+     "en": "Moon",
+     "ar": "القمر"
+    },
+    {
+     "en": "Phobos",
+     "ar": "فوبوس"
+    },
+    {
+     "en": "Deimos",
+     "ar": "ديموس"
+    },
+    {
+     "en": "Ceres",
+     "ar": "سيريس"
+    },
+    {
+     "en": "Triton",
+     "ar": "تريتون"
+    },
+    {
+     "en": "Miranda",
+     "ar": "ميراندا"
+    },
+    {
+     "en": "Ariel",
+     "ar": "أرييل"
+    },
+    {
+     "en": "Umbriel",
+     "ar": "أومبريل"
+    },
+    {
+     "en": "Titania",
+     "ar": "تيتانيا"
+    },
+    {
+     "en": "Oberon",
+     "ar": "أوبيرون"
+    },
+    {
+     "en": "Mimas",
+     "ar": "ميماس"
+    },
+    {
+     "en": "Enceladus",
+     "ar": "إنسيلادوس"
+    },
+    {
+     "en": "Tethys",
+     "ar": "تيثيس"
+    },
+    {
+     "en": "Dione",
+     "ar": "ديون"
+    },
+    {
+     "en": "Rhea",
+     "ar": "ريا"
+    },
+    {
+     "en": "Titan",
+     "ar": "تيتان"
+    },
+    {
+     "en": "Iapetus",
+     "ar": "إيابيتوس"
+    },
+    {
+     "en": "Io",
+     "ar": "آيو"
+    },
+    {
+     "en": "Europa",
+     "ar": "أوروبا"
+    },
+    {
+     "en": "Ganymede",
+     "ar": "غانيميد"
+    },
+    {
+     "en": "Callisto",
+     "ar": "كاليستو"
+    },
+    {
+     "en": "Sedna",
+     "ar": "سيدنا"
+    },
+    {
+     "en": "Eris",
+     "ar": "إيريس"
+    },
+    {
+     "en": "Dysnomia",
+     "ar": "ديسنوميا"
+    },
+    {
+     "en": "Gonggong",
+     "ar": "غونغونغ"
+    },
+    {
+     "en": "Xiangliu",
+     "ar": "شيانغليو"
+    },
+    {
+     "en": "Makemake",
+     "ar": "ماكيماكي"
+    },
+    {
+     "en": "S/2015 (136472) 1",
+     "ar": "قمر ماكيماكي (S/2015 (136472) 1)"
+    },
+    {
+     "en": "Quaoar",
+     "ar": "كواور"
+    },
+    {
+     "en": "Weywot",
+     "ar": "ويووت"
+    },
+    {
+     "en": "Haumea",
+     "ar": "هاوميا"
+    },
+    {
+     "en": "Namaka",
+     "ar": "ناماكا"
+    },
+    {
+     "en": "Hi'iaka",
+     "ar": "هيأكا"
+    },
+    {
+     "en": "Pluto",
+     "ar": "بلوتو"
+    },
+    {
+     "en": "Charon",
+     "ar": "شارون"
+    },
+    {
+     "en": "Styx",
+     "ar": "ستيكس"
+    },
+    {
+     "en": "Nix",
+     "ar": "نيكس"
+    },
+    {
+     "en": "Kerberos",
+     "ar": "كيربيروس"
+    },
+    {
+     "en": "Hydra",
+     "ar": "هيدرا"
+    },
+    {
+     "en": "Orcus",
+     "ar": "أوركوس"
+    },
+    {
+     "en": "Vanth",
+     "ar": "فانث"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-moon",
@@ -5741,7 +7639,12 @@
    "commercial_ok": true,
    "license_verified": "2027-01-01",
    "license_page": "https://commons.wikimedia.org/wiki/File:Moon_merged_small.jpg",
-   "replaced_for_attribution": true
+   "replaced_for_attribution": true,
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-earth-rotation",
@@ -5777,7 +7680,12 @@
    "bytes": 283420,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:EpicEarth-Globespin-tilt-23.4.gif"
+   "license_page": "https://commons.wikimedia.org/wiki/File:EpicEarth-Globespin-tilt-23.4.gif",
+   "accuracy_status": "note",
+   "accuracy_note": "الاسم «دوران الأرض» والصورة كرة أرضية ساكنة لا تُظهر الدوران ولا الميل.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-sun",
@@ -5813,7 +7721,12 @@
    "bytes": 198866,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:The_Sun_in_white_light.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:The_Sun_in_white_light.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-polar-bear",
@@ -5849,7 +7762,12 @@
    "bytes": 79692,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Polar_Bear_-_Alaska_(cropped).jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Polar_Bear_-_Alaska_(cropped).jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-cactus",
@@ -5885,7 +7803,12 @@
    "bytes": 271804,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Various_Cactaceae.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Various_Cactaceae.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-camel-adapt",
@@ -5921,7 +7844,12 @@
    "bytes": 266326,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:07._Camel_Profile,_near_Silverton,_NSW,_07.07.2007.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:07._Camel_Profile,_near_Silverton,_NSW,_07.07.2007.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-pollution",
@@ -5957,7 +7885,12 @@
    "bytes": 157138,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Power_plant_Burshtyn_TES,_Ukraine-6057a.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Power_plant_Burshtyn_TES,_Ukraine-6057a.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-recycling",
@@ -5993,7 +7926,12 @@
    "bytes": 20376,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:RecyclingSymbolGreen.png"
+   "license_page": "https://commons.wikimedia.org/wiki/File:RecyclingSymbolGreen.png",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-forest",
@@ -6029,7 +7967,12 @@
    "bytes": 233982,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Amazon_Rainforest.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Amazon_Rainforest.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-desert",
@@ -6065,7 +8008,12 @@
    "bytes": 65768,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Rub_al_Khali_002.JPG"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Rub_al_Khali_002.JPG",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-water-cycle",
@@ -6101,7 +8049,12 @@
    "bytes": 133920,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Water_cycle-ar.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Water_cycle-ar.jpg",
+   "accuracy_status": "note",
+   "accuracy_note": "نسخة عربية من رسم USGS: كل التسميات عربية. الدورة كاملة وصحيحة (تبخر، تكاثف، هطول، جريان سطحي، مياه جوفية).",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-skin",
@@ -6137,7 +8090,103 @@
    "bytes": 178174,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Skin_layers.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Skin_layers.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Thick skin (hairless)",
+     "ar": "الجلد السميك (بلا شعر)"
+    },
+    {
+     "en": "Thin skin (hairy)",
+     "ar": "الجلد الرقيق (المشعر)"
+    },
+    {
+     "en": "Epidermis",
+     "ar": "البشرة"
+    },
+    {
+     "en": "Dermis",
+     "ar": "الأدمة"
+    },
+    {
+     "en": "Subcutis/hypodermis",
+     "ar": "تحت الجلد"
+    },
+    {
+     "en": "Superficial arteriovenous plexus",
+     "ar": "الضفيرة الشريانية الوريدية السطحية"
+    },
+    {
+     "en": "Papillary dermis",
+     "ar": "الأدمة الحلمية"
+    },
+    {
+     "en": "Reticular dermis",
+     "ar": "الأدمة الشبكية"
+    },
+    {
+     "en": "Meissner's corpuscle",
+     "ar": "جسيم ميسنر"
+    },
+    {
+     "en": "Sweat duct",
+     "ar": "القناة العرقية"
+    },
+    {
+     "en": "Deep arteriovenous plexus",
+     "ar": "الضفيرة الشريانية الوريدية العميقة"
+    },
+    {
+     "en": "Subcutaneous fat",
+     "ar": "الدهن تحت الجلد"
+    },
+    {
+     "en": "Dermal nerve fibres",
+     "ar": "الألياف العصبية الأدمية"
+    },
+    {
+     "en": "Eccrine sweat gland",
+     "ar": "الغدة العرقية الإيكرينية",
+     "uncertain": true
+    },
+    {
+     "en": "Pacinian corpuscle",
+     "ar": "جسيم باتشيني"
+    },
+    {
+     "en": "Hair shaft",
+     "ar": "جذع الشعرة"
+    },
+    {
+     "en": "Opening of sweat duct",
+     "ar": "فتحة القناة العرقية"
+    },
+    {
+     "en": "Dermal papillae",
+     "ar": "الحلمات الأدمية"
+    },
+    {
+     "en": "Arrector pili muscle",
+     "ar": "العضلة الناصبة للشعرة"
+    },
+    {
+     "en": "Sebaceous Gland",
+     "ar": "الغدة الدهنية"
+    },
+    {
+     "en": "Hair follicle",
+     "ar": "جريب الشعرة"
+    },
+    {
+     "en": "Eccrine sweat duct",
+     "ar": "القناة العرقية الإيكرينية",
+     "uncertain": true
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-melting",
@@ -6173,7 +8222,12 @@
    "bytes": 135168,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Ice_melting.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Ice_melting.jpg",
+   "accuracy_status": "note",
+   "accuracy_note": "الصورة عامة لا تُظهر عملية الانصهار نفسها؛ الاسم أوسع من مضمون الصورة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-water",
@@ -6209,7 +8263,12 @@
    "bytes": 91696,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Water_drop_from_leaf.jpg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Water_drop_from_leaf.jpg",
+   "accuracy_status": "ok",
+   "accuracy_note": "",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-teeth",
@@ -6245,43 +8304,136 @@
    "bytes": 200414,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Human_tooth_diagram-en.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Human_tooth_diagram-en.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "تسميات إنجليزية. صحيحة.",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [
+    {
+     "en": "Enamel",
+     "ar": "المينا"
+    },
+    {
+     "en": "Dentin",
+     "ar": "العاج"
+    },
+    {
+     "en": "Gingiva",
+     "ar": "اللثة"
+    },
+    {
+     "en": "Pulp chamber (blood vessels & nerves)",
+     "ar": "تجويف اللب (أوعية دموية وأعصاب)"
+    },
+    {
+     "en": "Cementum",
+     "ar": "الملاط"
+    },
+    {
+     "en": "Jaw bone",
+     "ar": "عظم الفك"
+    },
+    {
+     "en": "Crown",
+     "ar": "التاج"
+    },
+    {
+     "en": "Neck",
+     "ar": "العنق"
+    },
+    {
+     "en": "Root",
+     "ar": "الجذر"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
-   "id": "pr-tongue",
-   "file": "pr-tongue.webp",
-   "name_ar": "اللسان",
-   "title": "اللسان",
+   "id": "taste-buds",
+   "file": "taste-buds.webp",
+   "name_ar": "اللسان وبراعم التذوق",
+   "title": "اللسان وبراعم التذوق",
    "subject": "أحياء",
    "subj": "أحياء",
-   "stage": "ابتدائي",
-   "grade": "الصف الأول الابتدائي",
-   "desc": "اللسان وحاسة التذوق",
-   "desc_ar": "اللسان وحاسة التذوق",
+   "stage": "إعدادي",
+   "grade": "",
+   "desc": "حليمات اللسان الأربع (الخيطية والفطرية والورقية والكأسية) وبراعم التذوق داخلها، مع مقطع نسيجي لبرعم تذوق",
+   "desc_ar": "حليمات اللسان الأربع (الخيطية والفطرية والورقية والكأسية) وبراعم التذوق داخلها، مع مقطع نسيجي لبرعم تذوق",
    "alt": [
+    "براعم التذوق",
     "اللسان",
-    "الحواس"
+    "حاسة التذوق",
+    "حليمات اللسان"
    ],
    "kw": [
-    "pr-tongue"
+    "taste buds",
+    "tongue papillae"
    ],
    "keywords_ar": [
-    "الحواس",
-    "اللسان"
+    "تذوق",
+    "لسان",
+    "حليمة",
+    "برعم تذوق"
    ],
-   "en_name": "Taste buds",
+   "en_name": "1402 The Tongue",
    "credit": "Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "author": "MesserWoland",
-   "source_url": "https://commons.wikimedia.org/wiki/File:Taste_buds.svg",
-   "source": "https://commons.wikimedia.org/wiki/File:Taste_buds.svg",
-   "width": 1600,
-   "height": 2727,
-   "bytes": 99098,
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "author": "OpenStax (Anatomy & Physiology)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:1402_The_Tongue.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:1402_The_Tongue.jpg",
+   "license_page": "https://commons.wikimedia.org/wiki/File:1402_The_Tongue.jpg",
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Taste_buds.svg"
+   "accuracy_status": "note",
+   "accuracy_note": "بديل صحيح لخريطة مناطق التذوق القديمة: يعرض أنواع الحليمات وبراعم التذوق بلا أي تقسيم مناطق. التسميات إنجليزية (انظر labels_bi).",
+   "accuracy_checked": "2027-01-01",
+   "width": 1600,
+   "height": 1346,
+   "bytes": 113686,
+   "labels_bi": [
+    {
+     "en": "Taste buds",
+     "ar": "براعم التذوق"
+    },
+    {
+     "en": "Circumvallate papilla",
+     "ar": "الحلمة الكأسية"
+    },
+    {
+     "en": "Fungiform papilla",
+     "ar": "الحلمة الفطرية"
+    },
+    {
+     "en": "Filiform papilla",
+     "ar": "الحلمة الخيطية"
+    },
+    {
+     "en": "Foliate papilla",
+     "ar": "الحلمة الورقية"
+    },
+    {
+     "en": "Taste hairs",
+     "ar": "أهداب التذوق"
+    },
+    {
+     "en": "Taste pore",
+     "ar": "ثقبة التذوق"
+    },
+    {
+     "en": "Basal cell",
+     "ar": "الخلية القاعدية"
+    },
+    {
+     "en": "Gustatory cell",
+     "ar": "الخلية الذوقية"
+    },
+    {
+     "en": "Transitional cell",
+     "ar": "الخلية الانتقالية"
+    }
+   ],
+   "labels_bi_checked": "2027-01-01"
   },
   {
    "id": "pr-nose",
@@ -6317,7 +8469,12 @@
    "bytes": 155528,
    "commercial_ok": true,
    "license_verified": "2027-01-01",
-   "license_page": "https://commons.wikimedia.org/wiki/File:Olfactory_system.svg"
+   "license_page": "https://commons.wikimedia.org/wiki/File:Olfactory_system.svg",
+   "accuracy_status": "note",
+   "accuracy_note": "أرقام 1-6 بلا مفتاح رغم دقة الرسم (الظهارة الشمية، البصلة، المستقبلات).",
+   "accuracy_checked": "2027-01-01",
+   "labels_bi": [],
+   "labels_bi_checked": "2027-01-01"
   }
  ],
  "license_audit": {
@@ -6331,5 +8488,15 @@
    "pr-evaporation",
    "weathering"
   ]
+ },
+ "labels_bi": {
+  "date": "2027-01-01",
+  "method": "قراءة المصطلحات المطبوعة على كل رسم بالعين، مع ترجمة عربية واحدة لكل مصطلح",
+  "images_with_terms": 30,
+  "images_without_english_text": 136,
+  "total_terms": 320,
+  "uncertain_terms": 7,
+  "note": "الصور ذات التسميات العربية أصلًا لها labels_bi فارغة (لا مصطلحات إنجليزية مطبوعة).",
+  "uncertain_note": "المصطلحات المعلّمة uncertain:true ترجمتها العربية غير مؤكدة 100%، وتُراجع قبل الطبع."
  }
 }
