@@ -3010,9 +3010,12 @@ drawBackground(c,W,H,page.bg);
 if(typeof drawBgImage==='function') drawBgImage(c,page);
 if(typeof drawWatermark==='function') drawWatermark(c,W,H);
 c.save(); c.beginPath(); c.rect(0,0,W,H); c.clip();
+window.__mirroring=true;
+try{
 page.objects.forEach(o=>{ if(o.type==='curtain') return;
 if(o.type==='image'&&o.share!==true) return;   /* الصور بتفضل خاصة لحد ما تشاركيها */
 if(typeof objectVisible==='function'&&!objectVisible(o)) return; drawObject(c,o); });
+} finally { window.__mirroring=false; }
 c.restore();
 drawNotesTo(c);
 return out.toDataURL('image/jpeg',q);
