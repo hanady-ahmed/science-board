@@ -1,8 +1,8 @@
-/* سبورة العلوم — service worker
+/* Hanady's Biology Board — service worker
    الطريقة: الصفحة (navigation) بتتجاب من الشبكة الأول وبعدين الكاش،
    فالتحديث بيوصل مع أول reload. باقي الملفات من الكاش وبعدين الشبكة.
    كتب الوزارة (/books/*.pdf) ليها قاعدة لوحدها: كاش ثابت + stale-while-revalidate. */
-const VER = 'sb-v81';
+const VER = 'sb-v82i';
 /* كاش الكتب: اسمه ثابت ما يتغيرش مع رقم النسخة، عشان تحديث السبورة ما يمسحش الكتب اللي اتنزلت */
 const BOOKS = 'sb-books-v1';
 const BOOK_MAX = 5;                 /* أقصى عدد كتب في الكاش — الأقدم بيتشال */

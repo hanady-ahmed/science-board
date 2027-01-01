@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مكتبة القوانين والوحدات — Hanady's Biology Board</title>
+<meta name="theme-color" content="#0F2B33">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230F2B33%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2219%22%20fill%3D%22none%22%20stroke%3D%22%238FD3B8%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%226.5%22%20fill%3D%22%23FFD23F%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{--bg:#0b2630;--card:#10333d;--line:rgba(255,255,255,.10);--ink:#dff6ef;--muted:#8fb3b8;--gold:#FFD23F;--mint:#8FD3B8;--blue:#4A7FA6;--plum:#9B6B8F;--terra:#B85C3C}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic",system-ui,-apple-system,Tahoma,serif}
+a{color:var(--mint)}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.logo{width:40px;height:40px;border-radius:12px;background:#0F2B33;display:grid;place-items:center;border:1px solid var(--line)}
+h1{font-size:20px;margin:0;font-weight:800}
+.sub{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:2px}
+.spacer{flex:1}
+.btn{height:40px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#12313a}
+.tabs{display:flex;gap:8px;margin:6px 0 14px;flex-wrap:wrap}
+.tab{height:38px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.tab.on{background:var(--gold);border-color:var(--gold);color:#12313a}
+.search{width:100%;height:46px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:14.5px;padding:0 14px;margin-bottom:10px}
+.search::placeholder{color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{height:34px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.chip.on{background:rgba(255,210,63,.18);border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0;overflow:hidden}
+.card h3{margin:0 0 8px;font-size:16px;font-weight:800}
+.card .en{font-size:11.5px;color:var(--muted);font-weight:700;margin-inline-start:6px}
+.fAr{font-size:13.5px;line-height:1.85;color:#eaf7f2;margin:0 0 6px;text-align:right}
+.fEn{max-width:100%;min-width:0;direction:ltr;text-align:left;font-family:"DejaVu Sans Mono",ui-monospace,monospace;font-size:13px;line-height:1.7;color:#cfe9df;background:rgba(0,0,0,.22);border-radius:10px;padding:8px 11px;margin:0 0 9px;white-space:nowrap;overflow-x:auto}
+.f{font-family:"DejaVu Sans Mono",ui-monospace,monospace;direction:ltr;text-align:left;background:rgba(0,0,0,.22);border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.7;color:#eaf7f2;margin:0 0 9px;white-space:pre-wrap;word-break:break-word}
+.syms{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12.5px;margin:0 0 8px}
+.syms td{padding:3px 6px;border-bottom:1px dashed rgba(255,255,255,.08);overflow-wrap:anywhere}
+.syms td:first-child{color:var(--mint);font-weight:800;white-space:nowrap;width:34%}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.08);margin-inline-end:6px;margin-top:2px}
+.badge.blue{background:rgba(74,127,166,.28);color:#cfe6f7}
+.badge.purple{background:rgba(155,107,143,.28);color:#f0d9ea}
+.badge.green{background:rgba(143,211,184,.22);color:#d6f2e6}
+.badge.amber{background:rgba(255,210,63,.20);color:#ffe9a8}
+.note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:6px}
+.hint{font-size:12.5px;color:var(--muted);padding:10px 0}
+.utab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.utab th,.utab td{padding:5px 7px;border-bottom:1px solid rgba(255,255,255,.08);text-align:right}
+.utab th{color:var(--muted);font-size:11.5px}
+.utab td.mono{direction:ltr;text-align:left;font-family:"DejaVu Sans Mono",monospace}
+.ghead{font-size:13px;color:var(--gold);font-weight:800;margin:2px 0 10px}
+@media (max-width:430px){.grid{grid-template-columns:1fr}h1{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg width="26" height="26" viewBox="0 0 64 64"><circle cx="32" cy="32" r="19" fill="none" stroke="#8FD3B8" stroke-width="3"/><circle cx="32" cy="32" r="6.5" fill="#FFD23F"/></svg></div>
+    <div>
+      <h1>مكتبة القوانين والوحدات</h1>
+      <div class="sub">Hanady's Biology Board</div>
+    </div>
+    <div class="spacer"></div>
+    <a class="btn" href="./index.html">رجوع للسبورة</a>
+  </header>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="formulas">القوانين <span id="nF"></span></button>
+    <button class="tab" data-tab="units">الوحدات <span id="nU"></span></button>
+  </div>
+
+  <div id="paneF">
+    <input class="search" id="q" placeholder="دوّري على قانون، رمز، أو كلمة… (كثافة، ρ، سرعة)">
+    <div class="chips" id="chips"></div>
+    <div class="ghead" id="ghead" style="display:none"></div>
+    <div class="grid" id="grid"></div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <div id="paneU" style="display:none">
+    <input class="search" id="qu" placeholder="دوّري على كمية أو وحدة… (الطول، متر)">
+    <div class="grid" id="gridU"></div>
+  </div>
+</div>
+
+<script>
+const GRADE_AR={prim4:'رابعة ابتدائي',prim5:'خامسة ابتدائي',prim6:'سادسة ابتدائي',prep1:'أولى إعدادي',prep2:'تانية إعدادي',prep3:'تالتة إعدادي',sec1:'أولى ثانوي',sec2:'تانية ثانوي',sec3:'تالتة ثانوي'};
+const params=new URLSearchParams(location.search);
+const gParam=(params.get('g')||'').trim();
+const sParam=(params.get('s')||'').trim();
+const tParam=(params.get('t')||'').trim();
+let F=null,U=null,tab='formulas',subj='all',q='',qU='';
+const $=s=>document.querySelector(s);
+
+function chip(label,val,on){ return '<button class="chip'+(on?' on':'')+'" data-subj="'+val+'">'+label+'</button>'; }
+
+function formulaHtml(f){
+  const raw=String(f||'');
+  const parts=raw.split('|').map(function(p){ return p.trim(); }).filter(function(p){ return p.length; });
+  if(parts.length<2) return '<div class="fAr">'+raw+'</div>';
+  const ar=parts[0], en=parts.slice(1).join('  |  ');
+  return '<div class="fAr">'+ar+'</div><div class="fEn"><bdi dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">'+en+'</bdi></div>';
+}
+function fmtFactor(v){
+  if(v===null||v===undefined||isNaN(v)) return '';
+  const a=Math.abs(Number(v));
+  if(Number.isInteger(Number(v))&&a<1e9) return String(v);
+  if(a>=0.001&&a<1e6){ const r=parseFloat(Number(v).toPrecision(5)); return String(r); }
+  return Number(v).toExponential(3);
+}
+function renderFormulas(){
+  const box=$('#grid'); if(!F){ box.innerHTML='<div class="hint">مش لاقي بيانات القوانين (library-formulas.json).</div>'; return; }
+  let list=F.formulas.slice();
+  if(gParam) list=list.filter(x=>x.grade===gParam);
+  if(sParam) list=list.filter(x=>x.subject===sParam);
+  if(subj!=='all') list=list.filter(x=>x.subject===subj);
+  if(tParam) list=list.filter(x=>String(x.term)===tParam);
+  if(q){
+    const needle=q.toLowerCase();
+    list=list.filter(x=>{
+      const hay=[x.title,x.title_en,x.formula,x.notes,(x.tags||[]).join(' '),(x.symbols||[]).map(s=>s.sym+' '+s.name).join(' ')].join(' ').toLowerCase();
+      return hay.indexOf(needle)>=0;
+    });
+  }
+  const g=GRADE_AR[gParam]||gParam;
+  const gh=$('#ghead');
+  if(gParam){ gh.style.display='block'; gh.textContent='مكتبة الصف: '+g+(sParam?(' · '+sParam):'')+(tParam?(' · الترم '+tParam):''); }
+  else gh.style.display='none';
+  $('#hint').textContent=list.length?('') : 'مفيش نتائج — جرّبي كلمة تانية أو شيلّي الفلتر.';
+  box.innerHTML=list.map(function(x){
+    const col=x.color_hint||'amber';
+    const syms=(x.symbols||[]).map(s=>'<tr><td>'+s.sym+'</td><td>'+s.name+'</td><td>'+(s.unit||'')+'</td></tr>').join('');
+    return '<div class="card">'+
+      '<h3>'+x.title+'<span class="en">'+(x.title_en||'')+'</span></h3>'+
+      formulaHtml(x.formula)+
+      (syms?('<table class="syms">'+syms+'</table>'):'')+
+      '<div><span class="badge '+col+'">'+(x.subject||'')+'</span>'+
+      '<span class="badge">'+(GRADE_AR[x.grade]||x.grade||'')+'</span>'+
+      (x.term?('<span class="badge">الترم '+x.term+'</span>'):'')+
+      (x.in_book?'<span class="badge green">في الكتاب</span>':'<span class="badge">مش مطبوع في الكتاب</span>')+
+      (x.grade_estimated?'<span class="badge">الصف تقديري</span>':'')+
+      '</div>'+
+      (x.notes?('<div class="note">'+x.notes+'</div>'):'')+
+      '</div>';
+  }).join('');
+  // shrink long Latin formula blocks so they never scroll or break
+  box.querySelectorAll('.fEn').forEach(function(el){
+    let fs=13;
+    let guard=0;
+    while(el.scrollWidth>el.clientWidth+1 && fs>9 && guard<8){ fs-=0.75; el.style.fontSize=fs+'px'; guard++; }
+  });
+}
+
+function renderUnits(){
+  const box=$('#gridU'); if(!U){ box.innerHTML='<div class="hint">مش لاقي بيانات الوحدات (library-units.json).</div>'; return; }
+  let list=U.units.slice();
+  if(qU){
+    const n=qU.toLowerCase();
+    list=list.filter(u=>{
+      const hay=[u.title,u.quantity,u.base_unit,(u.rows||[]).map(r=>r.unit+' '+r.symbol+' '+r.ar_symbol).join(' ')].join(' ').toLowerCase();
+      return hay.indexOf(n)>=0;
+    });
+  }
+  box.innerHTML=list.map(function(u){
+    const rows=(u.rows||[]).map(r=>'<tr><td>'+r.unit+'</td><td class="mono">'+r.symbol+'</td><td class="mono">'+fmtFactor(r.factor_to_base)+'</td></tr>').join('');
+    return '<div class="card"><h3>'+u.title+'</h3>'+
+      '<div class="badge amber">الوحدة الأساسية: '+(u.base_unit||'')+'</div>'+
+      '<table class="utab"><thead><tr><th>الوحدة</th><th>الرمز</th><th>معامل التحويل</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+      '</div>';
+  }).join('');
+}
+
+function paintChips(){
+  const box=$('#chips');
+  const subs=['all'].concat([...new Set((F&&F.formulas||[]).map(x=>x.subject))]);
+  box.innerHTML=subs.map(s=>chip(s==='all'?'الكل':s,s,subj===s)).join('');
+  [...box.querySelectorAll('.chip')].forEach(b=>{
+    b.onclick=function(){ subj=b.dataset.subj; paintChips(); renderFormulas(); };
+  });
+}
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=function(){
+    tab=t.dataset.tab;
+    document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+    $('#paneF').style.display=(tab==='formulas')?'':'none';
+    $('#paneU').style.display=(tab==='units')?'':'none';
+    if(tab==='units') renderUnits(); else renderFormulas();
+  };
+});
+$('#q').oninput=function(){ q=$('#q').value.trim(); renderFormulas(); };
+$('#qu').oninput=function(){ qU=$('#qu').value.trim(); renderUnits(); };
+
+Promise.all([
+  fetch('library-formulas.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  fetch('library-units.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)
+]).then(function(res){
+  F=res[0]; U=res[1];
+  $('#nF').textContent=F?('('+F.formulas.length+')'):'';
+  $('#nU').textContent=U?('('+U.units.length+')'):'';
+  paintChips(); renderFormulas(); renderUnits();
+});
+</script>
+</body>
+</html>

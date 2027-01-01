@@ -3249,7 +3249,7 @@ const w=window.open('','_blank');
 if(!w){ toast('المتصفح منع فتح نافذة الطباعة'); return; }
 const back=location.href.split('#')[0];
 w.document.write('<html dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
-'<title>سبورة العلوم — '+stamp()+'</title>'+
+'<title>Hanady\'s Biology Board — '+stamp()+'</title>'+
 '<style>@page{size:landscape;margin:8mm}html,body{margin:0;background:#08222a}'+
 '.pbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0d3540;border-bottom:2px solid #1d5b68}'+
 '.pbar .back{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:#ffd23f;color:#08222a;border:0;border-radius:12px;padding:14px 16px;font:800 16px system-ui,Tahoma,Arial,sans-serif;cursor:pointer}'+
@@ -4074,7 +4074,7 @@ catch(e){ toast('مش قادر أنسخ — اكتبي الكود: '+STUD.code);
 function studParentText(){
 const t=studQrTarget();
 if(!t) return '';
-return 'سبورة العلوم — أ. هنادي أحمد.\nافتح اللينك ده وهتدخل على طول من غير ما تكتب أي حاجة:\n'+t;
+return 'Hanady\'s Biology Board — أ. هنادي أحمد.\nافتح اللينك ده وهتدخل على طول من غير ما تكتب أي حاجة:\n'+t;
 }
 function studSendLink(){
 const t=studQrTarget();
@@ -7142,6 +7142,7 @@ const na=function(d){ const r=oa.apply(this,arguments); try{
 if(d&&Array.isArray(d.quiz)&&d.quiz.length){ qs=d.quiz.map(clean); persist(); if($('#qzModal')&&$('#qzModal').classList.contains('open')) drawList(); }
 }catch(e){} return r; };
 na.__qzWrapped=1; window.applyDoc=na;
+try{ window.SB_QUIZ_RESTORE=function(list){ try{ qs=(list||[]).map(clean); persist(); if($('#qzModal')&&$('#qzModal').classList.contains('open')) drawList(); }catch(e){} }; }catch(e){}
 }
 }catch(e){ console.warn('quiz doc hook',e); }
 window.SB_QUIZ={all:()=>qs,play:play,edit:openEditor,reset:()=>{ qs=defaults(); persist(); },save:persist};
@@ -7901,7 +7902,7 @@ const bin=atob(b64); const arr=new Uint8Array(bin.length);
 for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
 const file=new File([arr],'science-board-'+Date.now()+'.jpg',{type:'image/jpeg'});
 if(navigator.canShare&&navigator.canShare({files:[file]})){
-navigator.share({files:[file],title:'سبورة العلوم'}).then(function(){ toast('اتبعتت'); },function(){ toast('اتلغى الإرسال'); });
+navigator.share({files:[file],title:'Hanady\'s Biology Board'}).then(function(){ toast('اتبعتت'); },function(){ toast('اتلغى الإرسال'); });
 return;
 }
 }catch(e){}
@@ -7948,7 +7949,7 @@ const html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"
 '.f{margin-top:4mm;font-size:9pt;color:#666}'+
 '.ws{margin-top:6mm;text-align:right}.wt{font-size:10pt;color:#555;margin-bottom:2mm}'+
 '.ln{border-bottom:1px solid #bbb;height:9mm}</style></head><body>'+
-'<h1>سبورة العلوم — أ. هنادي أحمد</h1><h2>'+title+'</h2>'+
+'<h1>Hanady\'s Biology Board — أ. هنادي أحمد</h1><h2>'+title+'</h2>'+
 imgs.map(function(u){ return '<div class="p"><img src="'+u+'">'+(withAnswers?'':'<div class="ws"><div class="wt">مساحة للكتابة</div>'+Array(7).join('<div class="ln"></div>')+'</div>')+'</div>'; }).join('')+
 '</body></html>';
 return html;

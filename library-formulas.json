@@ -1,0 +1,2391 @@
+{
+ "version": 1,
+ "country": "EG",
+ "curriculum": "العلوم – المرحلة الابتدائية والإعدادية (مصر) – الترم الأول من كتب السبورة",
+ "subjects_colors": {
+  "فيزياء": "blue",
+  "كيمياء": "purple",
+  "أحياء": "green",
+  "علوم عامة": "amber"
+ },
+ "counts": {
+  "total": 40,
+  "in_book_true": 27,
+  "in_book_false": 13,
+  "by_subject": {
+   "فيزياء": 24,
+   "كيمياء": 14,
+   "أحياء": 2
+  },
+  "unverified": [],
+  "grade_estimated": [
+   "density",
+   "weight",
+   "speed",
+   "work",
+   "mech_power",
+   "heat_specific",
+   "pressure",
+   "liquid_pressure",
+   "kinetic_energy",
+   "potential_energy",
+   "efficiency",
+   "photosynthesis",
+   "respiration"
+  ],
+  "with_example": 40
+ },
+ "formulas": [
+  {
+   "id": "density",
+   "title": "الكثافة",
+   "title_en": "Density",
+   "formula": "الكثافة = الكتلة ÷ الحجم   |   ρ = m ÷ V",
+   "formula_latex": "\\rho = \\frac{m}{V}",
+   "symbols": [
+    {
+     "sym": "ρ / ث",
+     "name": "الكثافة",
+     "unit": "كجم/م³"
+    },
+    {
+     "sym": "m / ك",
+     "name": "الكتلة",
+     "unit": "كجم"
+    },
+    {
+     "sym": "V / ح",
+     "name": "الحجم",
+     "unit": "م³"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep1",
+   "grade_num": 7,
+   "term": 1,
+   "in_book": false,
+   "notes": "الكثافة خاصية تميّز المادة، ووحدتها كجم/م³ (أو جم/سم³). درس «المادة وخصائصها» في منهج أولى إعدادي، لكن القانون نفسه لم يظهر مطبوعًا في الصفحات اللي راجعتها من كتاب الترم الأول.",
+   "tags": [
+    "كثافة",
+    "مادة",
+    "قانون"
+   ],
+   "grade_estimated": true,
+   "verified": true,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "book": null,
+   "page": null,
+   "example": {
+    "question": "قطعة خشب كتلتها 600 جم وحجمها 1000 سم³. احسب كثافتها.",
+    "given": {
+     "m": "600 جم",
+     "V": "1000 سم³"
+    },
+    "law": "ρ = m ÷ V",
+    "steps": "ρ = 600 ÷ 1000 = 0.6 جم/سم³",
+    "steps_detail": [
+     "اكتب القانون: ρ = m ÷ V",
+     "عوّض بالوحدات المتناسبة: 600 ÷ 1000",
+     "ρ = 0.6 جم/سم³ = 600 كجم/م³"
+    ],
+    "answer": 0.6,
+    "answer_unit": "جم/سم³"
+   }
+  },
+  {
+   "id": "weight",
+   "title": "الوزن",
+   "title_en": "Weight",
+   "formula": "الوزن = الكتلة × عجلة الجاذبية   |   W = m × g",
+   "formula_latex": "W = m \\times g",
+   "symbols": [
+    {
+     "sym": "W / و",
+     "name": "الوزن",
+     "unit": "نيوتن"
+    },
+    {
+     "sym": "m / ك",
+     "name": "الكتلة",
+     "unit": "كجم"
+    },
+    {
+     "sym": "g / ج",
+     "name": "عجلة الجاذبية",
+     "unit": "م/ث²"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep1",
+   "grade_num": 7,
+   "term": 1,
+   "in_book": false,
+   "notes": "g على سطح الأرض ≈ 9.8 م/ث² (وتُستخدم 10 للتقريب في بعض المسائل). الوزن قوة ووحدته النيوتن، والكتلة وحدتها الكيلوجرام. الدرس في وحدة قوى الجاذبية، والقانون مكتوب هنا بالصيغة القياسية.",
+   "tags": [
+    "وزن",
+    "جاذبية",
+    "قوة",
+    "قانون"
+   ],
+   "grade_estimated": true,
+   "verified": true,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "book": null,
+   "page": null,
+   "example": {
+    "question": "جسم كتلته 5 كجم على سطح الأرض. احسب وزنه (g = 9.8 م/ث²).",
+    "given": {
+     "m": "5 كجم",
+     "g": "9.8 م/ث²"
+    },
+    "law": "W = m × g",
+    "steps": "W = 5 × 9.8 = 49 نيوتن",
+    "steps_detail": [
+     "اكتب القانون: W = m × g",
+     "عوّض: 5 × 9.8",
+     "W = 49 نيوتن (الكتلة 5 كجم لم تتغير، الوزن هو اللي اتحسب)"
+    ],
+    "answer": 49,
+    "answer_unit": "نيوتن"
+   }
+  },
+  {
+   "id": "speed",
+   "title": "السرعة",
+   "title_en": "Speed",
+   "formula": "السرعة = المسافة ÷ الزمن   |   ع = ف ÷ ز   |   v = d ÷ t",
+   "formula_latex": "v = \\frac{d}{t}",
+   "symbols": [
+    {
+     "sym": "v / ع",
+     "name": "السرعة",
+     "unit": "م/ث"
+    },
+    {
+     "sym": "d / ف",
+     "name": "المسافة",
+     "unit": "م"
+    },
+    {
+     "sym": "t / ز",
+     "name": "الزمن",
+     "unit": "ث"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 2,
+   "in_book": false,
+   "notes": "الرمز العربي «ع = ف ÷ ز» هو المتعارف عليه في الكتب المصرية. القانون في مقرر الحركة بالترم الثاني، وكتاب الترم الثاني غير متوفر على السبورة، فالحكم على الصف/الترم تقديري.",
+   "tags": [
+    "سرعة",
+    "حركة",
+    "قانون"
+   ],
+   "grade_estimated": true,
+   "verified": true,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "book": null,
+   "page": null,
+   "example": {
+    "question": "سيارة قطعت 150 كم في 3 ساعات. احسب سرعتها.",
+    "given": {
+     "d": "150 كم",
+     "t": "3 ساعات"
+    },
+    "law": "v = d ÷ t",
+    "steps": "v = 150 ÷ 3 = 50 كم/س",
+    "steps_detail": [
+     "اكتب القانون: ع = ف ÷ ز",
+     "عوّض: 150 ÷ 3",
+     "ع = 50 كم/س = 50 ÷ 3.6 ≈ 13.9 م/ث"
+    ],
+    "answer": 50,
+    "answer_unit": "كم/س"
+   }
+  },
+  {
+   "id": "work",
+   "title": "الشغل",
+   "title_en": "Work",
+   "formula": "الشغل = القوة × المسافة   |   ش = ق × ف   |   W = F × d",
+   "formula_latex": "W = F \\times d",
+   "symbols": [
+    {
+     "sym": "W / ش",
+     "name": "الشغل",
+     "unit": "جول"
+    },
+    {
+     "sym": "F / ق",
+     "name": "القوة",
+     "unit": "نيوتن"
+    },
+    {
+     "sym": "d / ف",
+     "name": "الإزاحة في اتجاه القوة",
+     "unit": "م"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 2,
+   "in_book": false,
+   "notes": "الشغل = قوة × إزاحة في اتجاه القوة، ووحدته الجول = نيوتن·متر. موضع الدرس تقديري (الترم الثاني).",
+   "tags": [
+    "شغل",
+    "طاقة",
+    "قانون"
+   ],
+   "grade_estimated": true,
+   "verified": true,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "book": null,
+   "page": null,
+   "example": {
+    "question": "قوة 20 نيوتن حرّكت جسمًا 3 متر في اتجاهها. احسب الشغل.",
+    "given": {
+     "F": "20 نيوتن",
+     "d": "3 متر"
+    },
+    "law": "W = F × d",
+    "steps": "W = 20 × 3 = 60 جول",
+    "steps_detail": [
+     "اكتب القانون: ش = ق × ف",
+     "عوّض: 20 × 3",
+     "ش = 60 جول"
+    ],
+    "answer": 60,
+    "answer_unit": "جول"
+   }
+  },
+  {
+   "id": "mech_power",
+   "title": "القدرة الميكانيكية",
+   "title_en": "Mechanical power",
+   "formula": "القدرة = الشغل ÷ الزمن   |   قد = ش ÷ ن   |   P = W ÷ t",
+   "formula_latex": "P = \\frac{W}{t}",
+   "symbols": [
+    {
+     "sym": "P / قد",
+     "name": "القدرة",
+     "unit": "واط"
+    },
+    {
+     "sym": "W / ش",
+     "name": "الشغل",
+     "unit": "جول"
+    },
+    {
+     "sym": "t / ن",
+     "name": "الزمن",
+     "unit": "ث"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 2,
+   "in_book": false,
+   "notes": "نفس شكل قانون القدرة الكهربية (P = E ÷ t) اللي في الكتاب ص٥٠، لكن بالشغل الميكانيكي. الوحدة واحدة: الواط.",
+   "tags": [
+    "قدرة",
+    "شغل",
+    "قانون"
+   ],
+   "grade_estimated": true,
+   "verified": true,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "book": null,
+   "page": null,
+   "example": {
+    "question": "آلة بذلت شغلًا 60 جول في 4 ثوانٍ. احسب قدرتها.",
+    "given": {
+     "W": "60 جول",
+     "t": "4 ث"
+    },
+    "law": "P = W ÷ t",
+    "steps": "P = 60 ÷ 4 = 15 واط",
+    "steps_detail": [
+     "اكتب القانون: قد = ش ÷ ن",
+     "عوّض: 60 ÷ 4",
+     "قد = 15 واط"
+    ],
+    "answer": 15,
+    "answer_unit": "واط"
+   }
+  },
+  {
+   "id": "heat_specific",
+   "title": "كمية الحرارة (الحرارة النوعية)",
+   "title_en": "Heat energy / specific heat",
+   "formula": "كمية الحرارة = الكتلة × الحرارة النوعية × فرق درجة الحرارة   |   ط = ك × ح.ن × Δد   |   Q = m × c × ΔT",
+   "formula_latex": "Q = m \\times c \\times \\Delta T",
+   "symbols": [
+    {
+     "sym": "Q / ط",
+     "name": "كمية الحرارة",
+     "unit": "جول"
+    },
+    {
+     "sym": "m / ك",
+     "name": "الكتلة",
+     "unit": "كجم"
+    },
+    {
+     "sym": "c / ح.ن",
+     "name": "الحرارة النوعية",
+     "unit": "جول/(كجم·°م)"
+    },
+    {
+     "sym": "ΔT / Δد",
+     "name": "فرق درجة الحرارة",
+     "unit": "°م"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep2",
+   "grade_num": 8,
+   "term": 1,
+   "in_book": false,
+   "notes": "الكتاب (ثانية إعدادي، ص٢٨) فيه تعريف الحرارة النوعية وجدول قيمها (ماء 4180، ثلج 2090، ألومنيوم 900، حديد 450، نحاس 385، زئبق 140 جول/كجم·°م)، لكن صيغة Q = m c ΔT نفسها مش مطبوعة في الصفحة، فسجلتها in_book = false مع الاحتفاظ بمرجع الجدول.",
+   "tags": [
+    "حرارة",
+    "حرارة نوعية",
+    "طاقة",
+    "قانون"
+   ],
+   "grade_estimated": true,
+   "verified": true,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "book": null,
+   "page": null,
+   "example": {
+    "question": "2 كجم ماء ارتفعت درجة حرارتها 10 °م. احسب كمية الحرارة (ح.ن للماء = 4180 جول/كجم·°م).",
+    "given": {
+     "m": "2 كجم",
+     "c": "4180 جول/كجم·°م",
+     "ΔT": "10 °م"
+    },
+    "law": "Q = m × c × ΔT",
+    "steps": "Q = 2 × 4180 × 10 = 83600 جول",
+    "steps_detail": [
+     "اكتب القانون: ط = ك × ح.ن × Δد",
+     "عوّض: 2 × 4180 × 10",
+     "ط = 83600 جول = 83.6 كيلوجول"
+    ],
+    "answer": 83600,
+    "answer_unit": "جول"
+   }
+  },
+  {
+   "id": "current_strength",
+   "title": "شدة التيار الكهربي",
+   "title_en": "Electric current",
+   "formula": "شدة التيار = الكمية الكهربية ÷ الزمن   |   ت = ك ÷ ز   |   I = Q ÷ t",
+   "formula_latex": "I = \\frac{Q}{t}",
+   "symbols": [
+    {
+     "sym": "I / ت",
+     "name": "شدة التيار",
+     "unit": "أمبير"
+    },
+    {
+     "sym": "Q / ك",
+     "name": "الكمية الكهربية (الشحنة)",
+     "unit": "كولوم"
+    },
+    {
+     "sym": "t / ز",
+     "name": "الزمن",
+     "unit": "ثانية"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 37,
+   "notes": "مطبوع في الكتاب بصيغة I = Q/t. الأمبير = كولوم/ثانية.",
+   "tags": [
+    "تيار",
+    "كهرباء",
+    "قانون"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "example": {
+    "question": "مرّت كمية كهربية 12 كولوم في سلك خلال 4 ثوانٍ. احسب شدة التيار.",
+    "given": {
+     "Q": "12 كولوم",
+     "t": "4 ث"
+    },
+    "law": "I = Q ÷ t",
+    "steps": "I = 12 ÷ 4 = 3 أمبير",
+    "steps_detail": [
+     "اكتب القانون: ت = ك ÷ ز",
+     "عوّض: 12 ÷ 4",
+     "ت = 3 أمبير"
+    ],
+    "answer": 3,
+    "answer_unit": "أمبير"
+   }
+  },
+  {
+   "id": "charge",
+   "title": "الكمية الكهربية (الشحنة)",
+   "title_en": "Electric charge",
+   "formula": "الكمية الكهربية = شدة التيار × الزمن   |   ك = ت × ز   |   Q = I × t",
+   "formula_latex": "Q = I \\times t",
+   "symbols": [
+    {
+     "sym": "Q / ك",
+     "name": "الشحنة",
+     "unit": "كولوم"
+    },
+    {
+     "sym": "I / ت",
+     "name": "شدة التيار",
+     "unit": "أمبير"
+    },
+    {
+     "sym": "t / ز",
+     "name": "الزمن",
+     "unit": "ثانية"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 37,
+   "notes": "نفس قانون ص٣٧ بعد ترتيبه لإيجاد الشحنة (الكتاب بيطلب حساب كمية الكهربية في المسائل).",
+   "tags": [
+    "شحنة",
+    "كهرباء",
+    "قانون"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "example": {
+    "question": "تيار شدته 2 أمبير يمر لمدة دقيقة. احسب الكمية الكهربية.",
+    "given": {
+     "I": "2 أمبير",
+     "t": "60 ثانية"
+    },
+    "law": "Q = I × t",
+    "steps": "Q = 2 × 60 = 120 كولوم",
+    "steps_detail": [
+     "حوّل الزمن: 1 دقيقة = 60 ثانية",
+     "اكتب القانون: ك = ت × ز",
+     "عوّض: 2 × 60 = 120 كولوم"
+    ],
+    "answer": 120,
+    "answer_unit": "كولوم"
+   }
+  },
+  {
+   "id": "voltage",
+   "title": "فرق الجهد الكهربي",
+   "title_en": "Potential difference",
+   "formula": "فرق الجهد = الطاقة الكهربية ÷ الكمية الكهربية   |   جـ = ط ÷ ك   |   V = W ÷ Q",
+   "formula_latex": "V = \\frac{W}{Q}",
+   "symbols": [
+    {
+     "sym": "V / جـ",
+     "name": "فرق الجهد",
+     "unit": "فولت"
+    },
+    {
+     "sym": "W / ط",
+     "name": "الطاقة الكهربية (الشغل)",
+     "unit": "جول"
+    },
+    {
+     "sym": "Q / ك",
+     "name": "الكمية الكهربية",
+     "unit": "كولوم"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 39,
+   "notes": "مطبوع في الكتاب ص٣٩. الفولت = جول/كولوم.",
+   "tags": [
+    "جهد",
+    "كهرباء",
+    "قانون"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "example": {
+    "question": "لنقل شحنة 4 كولوم بُذلت طاقة 60 جول. احسب فرق الجهد.",
+    "given": {
+     "W": "60 جول",
+     "Q": "4 كولوم"
+    },
+    "law": "V = W ÷ Q",
+    "steps": "V = 60 ÷ 4 = 15 فولت",
+    "steps_detail": [
+     "اكتب القانون: جـ = ط ÷ ك",
+     "عوّض: 60 ÷ 4",
+     "جـ = 15 فولت"
+    ],
+    "answer": 15,
+    "answer_unit": "فولت"
+   }
+  },
+  {
+   "id": "ohm",
+   "title": "قانون أوم",
+   "title_en": "Ohm's law",
+   "formula": "فرق الجهد = شدة التيار × المقاومة   |   جـ = ت × م   |   V = I × R",
+   "formula_latex": "V = I \\times R",
+   "symbols": [
+    {
+     "sym": "V / جـ",
+     "name": "فرق الجهد",
+     "unit": "فولت"
+    },
+    {
+     "sym": "I / ت",
+     "name": "شدة التيار",
+     "unit": "أمبير"
+    },
+    {
+     "sym": "R / م",
+     "name": "المقاومة",
+     "unit": "أوم"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 47,
+   "notes": "مطبوع في الكتاب ص٤٧ مع الصورتين المشتقتين (I = V/R و R = V/I).",
+   "tags": [
+    "أوم",
+    "مقاومة",
+    "كهرباء",
+    "قانون"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "example": {
+    "question": "مقاومة 5 أوم يمر بها تيار 2 أمبير. احسب فرق الجهد بين طرفيها.",
+    "given": {
+     "I": "2 أمبير",
+     "R": "5 أوم"
+    },
+    "law": "V = I × R",
+    "steps": "V = 2 × 5 = 10 فولت",
+    "steps_detail": [
+     "اكتب قانون أوم: جـ = ت × م",
+     "عوّض: 2 × 5",
+     "جـ = 10 فولت"
+    ],
+    "answer": 10,
+    "answer_unit": "فولت"
+   }
+  },
+  {
+   "id": "ohm_current",
+   "title": "شدة التيار من قانون أوم",
+   "title_en": "Current from Ohm's law",
+   "formula": "شدة التيار = فرق الجهد ÷ المقاومة   |   ت = جـ ÷ م   |   I = V ÷ R",
+   "formula_latex": "I = \\frac{V}{R}",
+   "symbols": [
+    {
+     "sym": "I / ت",
+     "name": "شدة التيار",
+     "unit": "أمبير"
+    },
+    {
+     "sym": "V / جـ",
+     "name": "فرق الجهد",
+     "unit": "فولت"
+    },
+    {
+     "sym": "R / م",
+     "name": "المقاومة",
+     "unit": "أوم"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 47,
+   "notes": "صورة مشتقة من قانون أوم، مطبوعة ص٤٧.",
+   "tags": [
+    "أوم",
+    "تيار",
+    "كهرباء",
+    "قانون"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "example": {
+    "question": "مقاومة 4 أوم موصلة بفرق جهد 12 فولت. احسب شدة التيار.",
+    "given": {
+     "V": "12 فولت",
+     "R": "4 أوم"
+    },
+    "law": "I = V ÷ R",
+    "steps": "I = 12 ÷ 4 = 3 أمبير",
+    "steps_detail": [
+     "من قانون أوم: ت = جـ ÷ م",
+     "عوّض: 12 ÷ 4",
+     "ت = 3 أمبير"
+    ],
+    "answer": 3,
+    "answer_unit": "أمبير"
+   }
+  },
+  {
+   "id": "ohm_resistance",
+   "title": "المقاومة من قانون أوم",
+   "title_en": "Resistance from Ohm's law",
+   "formula": "المقاومة = فرق الجهد ÷ شدة التيار   |   م = جـ ÷ ت   |   R = V ÷ I",
+   "formula_latex": "R = \\frac{V}{I}",
+   "symbols": [
+    {
+     "sym": "R / م",
+     "name": "المقاومة",
+     "unit": "أوم"
+    },
+    {
+     "sym": "V / جـ",
+     "name": "فرق الجهد",
+     "unit": "فولت"
+    },
+    {
+     "sym": "I / ت",
+     "name": "شدة التيار",
+     "unit": "أمبير"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 48,
+   "notes": "مطبوعة ص٤٨.",
+   "tags": [
+    "أوم",
+    "مقاومة",
+    "كهرباء",
+    "قانون"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "example": {
+    "question": "فرق الجهد بين طرفي مقاومة 12 فولت ويمر بها تيار 3 أمبير. احسب المقاومة.",
+    "given": {
+     "V": "12 فولت",
+     "I": "3 أمبير"
+    },
+    "law": "R = V ÷ I",
+    "steps": "R = 12 ÷ 3 = 4 أوم",
+    "steps_detail": [
+     "من قانون أوم: م = جـ ÷ ت",
+     "عوّض: 12 ÷ 3",
+     "م = 4 أوم"
+    ],
+    "answer": 4,
+    "answer_unit": "أوم"
+   }
+  },
+  {
+   "id": "resistance_graph",
+   "title": "المقاومة من ميل المنحنى",
+   "title_en": "Resistance from the V-I graph slope",
+   "formula": "المقاومة = (جـ٢ − جـ١) ÷ (ت٢ − ت١)   |   R = ΔV ÷ ΔI",
+   "formula_latex": "R = \\frac{V_2 - V_1}{I_2 - I_1}",
+   "symbols": [
+    {
+     "sym": "R / م",
+     "name": "المقاومة",
+     "unit": "أوم"
+    },
+    {
+     "sym": "ΔV",
+     "name": "فرق الجهد بين نقطتين",
+     "unit": "فولت"
+    },
+    {
+     "sym": "ΔI",
+     "name": "فرق شدة التيار بينهما",
+     "unit": "أمبير"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 48,
+   "notes": "الكتاب بيحسب المقاومة من ميل الخط المستقيم في العلاقة البيانية بين فرق الجهد وشدة التيار (ص٤٨).",
+   "tags": [
+    "أوم",
+    "مقاومة",
+    "رسم بياني",
+    "قانون"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "example": {
+    "question": "من العلاقة البيانية بين فرق الجهد وشدة التيار: النقطة (1.5 أمبير، 6 فولت) والنقطة (3 أمبير، 12 فولت). احسب المقاومة من الميل.",
+    "given": {
+     "(ت١، جـ١)": "(1.5 A، 6 V)",
+     "(ت٢، جـ٢)": "(3 A، 12 V)"
+    },
+    "law": "R = (V2 − V1) ÷ (I2 − I1)",
+    "steps": "R = (12 − 6) ÷ (3 − 1.5) = 6 ÷ 1.5 = 4 أوم",
+    "steps_detail": [
+     "اطرح فرق الجهد: 12 − 6 = 6 فولت",
+     "اطرح شدة التيار: 3 − 1.5 = 1.5 أمبير",
+     "اقسم: 6 ÷ 1.5 = 4 أوم"
+    ],
+    "answer": 4,
+    "answer_unit": "أوم"
+   }
+  },
+  {
+   "id": "series_resistance",
+   "title": "المقاومة المكافئة على التوالي",
+   "title_en": "Resistors in series",
+   "formula": "المقاومة المكافئة = عدد المقاومات × مقاومة الواحدة   |   مَ = ن × م",
+   "formula_latex": "R' = n \\times R",
+   "symbols": [
+    {
+     "sym": "R' / مَ",
+     "name": "المقاومة المكافئة",
+     "unit": "أوم"
+    },
+    {
+     "sym": "n",
+     "name": "عدد المقاومات المتساوية",
+     "unit": "—"
+    },
+    {
+     "sym": "R / م",
+     "name": "مقاومة الواحدة",
+     "unit": "أوم"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 49,
+   "notes": "مطبوع ص٤٩ لحالة المقاومات المتساوية على التوالي.",
+   "tags": [
+    "توالي",
+    "مقاومة",
+    "كهرباء",
+    "قانون"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "example": {
+    "question": "ثلاث مقاومات متساوية، كل واحدة 5 أوم، موصلة على التوالي. احسب المقاومة المكافئة.",
+    "given": {
+     "n": "3",
+     "R": "5 أوم"
+    },
+    "law": "R' = n × R",
+    "steps": "R' = 3 × 5 = 15 أوم",
+    "steps_detail": [
+     "على التوالي: مَ = ن × م",
+     "عوّض: 3 × 5",
+     "مَ = 15 أوم (أكبر من أي مقاومة)"
+    ],
+    "answer": 15,
+    "answer_unit": "أوم"
+   }
+  },
+  {
+   "id": "parallel_resistance",
+   "title": "المقاومة المكافئة على التوازي",
+   "title_en": "Resistors in parallel",
+   "formula": "المقاومة المكافئة = مقاومة الواحدة ÷ عدد المقاومات   |   مَ = م ÷ ن",
+   "formula_latex": "R' = \\frac{R}{n}",
+   "symbols": [
+    {
+     "sym": "R' / مَ",
+     "name": "المقاومة المكافئة",
+     "unit": "أوم"
+    },
+    {
+     "sym": "R / م",
+     "name": "مقاومة الواحدة",
+     "unit": "أوم"
+    },
+    {
+     "sym": "n",
+     "name": "عدد المقاومات المتساوية",
+     "unit": "—"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 49,
+   "notes": "مطبوع ص٤٩ لحالة المقاومات المتساوية على التوازي. المقاومة المكافئة على التوازي أصغر من أصغر مقاومة.",
+   "tags": [
+    "توازي",
+    "مقاومة",
+    "كهرباء",
+    "قانون"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "example": {
+    "question": "ثلاث مقاومات متساوية، كل واحدة 12 أوم، موصلة على التوازي. احسب المقاومة المكافئة.",
+    "given": {
+     "n": "3",
+     "R": "12 أوم"
+    },
+    "law": "R' = R ÷ n",
+    "steps": "R' = 12 ÷ 3 = 4 أوم",
+    "steps_detail": [
+     "على التوازي: مَ = م ÷ ن",
+     "عوّض: 12 ÷ 3",
+     "مَ = 4 أوم (أصغر من أي مقاومة)"
+    ],
+    "answer": 4,
+    "answer_unit": "أوم"
+   }
+  },
+  {
+   "id": "electric_power",
+   "title": "القدرة الكهربية",
+   "title_en": "Electric power",
+   "formula": "القدرة = الطاقة ÷ الزمن   |   ق = ط ÷ ن   |   P = E ÷ t",
+   "formula_latex": "P = \\frac{E}{t}",
+   "symbols": [
+    {
+     "sym": "P / ق",
+     "name": "القدرة",
+     "unit": "واط"
+    },
+    {
+     "sym": "E / ط",
+     "name": "الطاقة الكهربية",
+     "unit": "جول"
+    },
+    {
+     "sym": "t / ن",
+     "name": "الزمن",
+     "unit": "ثانية"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 50,
+   "notes": "مطبوع ص٥٠. الواط = جول/ثانية.",
+   "tags": [
+    "قدرة",
+    "كهرباء",
+    "قانون"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "example": {
+    "question": "جهاز يستهلك 600 جول في 5 ثوانٍ. احسب قدرته.",
+    "given": {
+     "E": "600 جول",
+     "t": "5 ث"
+    },
+    "law": "P = E ÷ t",
+    "steps": "P = 600 ÷ 5 = 120 واط",
+    "steps_detail": [
+     "اكتب القانون: ق = ط ÷ ن",
+     "عوّض: 600 ÷ 5",
+     "ق = 120 واط"
+    ],
+    "answer": 120,
+    "answer_unit": "واط"
+   }
+  },
+  {
+   "id": "electric_energy",
+   "title": "الطاقة الكهربية",
+   "title_en": "Electric energy",
+   "formula": "الطاقة = القدرة × الزمن   |   ط = ق × ن   |   E = P × t",
+   "formula_latex": "E = P \\times t",
+   "symbols": [
+    {
+     "sym": "E / ط",
+     "name": "الطاقة",
+     "unit": "جول"
+    },
+    {
+     "sym": "P / ق",
+     "name": "القدرة",
+     "unit": "واط"
+    },
+    {
+     "sym": "t / ن",
+     "name": "الزمن",
+     "unit": "ثانية"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 51,
+   "notes": "مطبوع ص٥١.",
+   "tags": [
+    "طاقة",
+    "كهرباء",
+    "قانون"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "example": {
+    "question": "مصباح قدرته 100 واط يعمل 30 دقيقة. احسب الطاقة المستهلكة بالجول.",
+    "given": {
+     "P": "100 واط",
+     "t": "30 دقيقة"
+    },
+    "law": "E = P × t",
+    "steps": "E = 100 × 1800 = 180000 جول",
+    "steps_detail": [
+     "حوّل الزمن: 30 دقيقة = 1800 ثانية",
+     "اكتب القانون: ط = ق × ن",
+     "عوّض: 100 × 1800 = 180000 جول = 0.05 ك.و.س"
+    ],
+    "answer": 180000,
+    "answer_unit": "جول"
+   }
+  },
+  {
+   "id": "kwh_to_joule",
+   "title": "تحويل الكيلووات·ساعة إلى جول",
+   "title_en": "kWh to joules",
+   "formula": "1 كيلووات·ساعة = 3.6 × 10⁶ جول   |   1 kW.h = 3.6 × 10⁶ J",
+   "formula_latex": "1\\ \\mathrm{kW\\cdot h} = 3.6 \\times 10^{6}\\ \\mathrm{J}",
+   "symbols": [
+    {
+     "sym": "kW.h",
+     "name": "كيلووات·ساعة",
+     "unit": "—"
+    },
+    {
+     "sym": "J",
+     "name": "جول",
+     "unit": "—"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 51,
+   "notes": "مطبوع ص٥١: 1 kW.h = 1000 W × 3600 s = 3.6 × 10⁶ J.",
+   "tags": [
+    "طاقة",
+    "تحويل",
+    "كهرباء",
+    "قانون"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "example": {
+    "question": "حوّل 2 كيلووات·ساعة إلى جول.",
+    "given": {
+     "E": "2 kW.h"
+    },
+    "law": "1 kW.h = 3.6 × 10⁶ J",
+    "steps": "E = 2 × 3.6 × 10⁶ = 7.2 × 10⁶ جول = 7200000 جول",
+    "steps_detail": [
+     "القانون: 1 ك.و.س = 3.6 × 10⁶ جول",
+     "اضرب في عدد الكيلووات·ساعة: 2 × 3.6 × 10⁶",
+     "النتيجة: 7.2 × 10⁶ جول"
+    ],
+    "answer": 7200000,
+    "answer_unit": "جول"
+   }
+  },
+  {
+   "id": "energy_cost",
+   "title": "تكلفة استهلاك الكهرباء",
+   "title_en": "Cost of electricity",
+   "formula": "التكلفة = الطاقة بالكيلووات·ساعة × سعر الكيلووات·ساعة   |   التكلفة = (القدرة بالكيلووات × الزمن بالساعات) × السعر",
+   "formula_latex": "\\text{Cost} = (P_{\\mathrm{kW}} \\times t_{\\mathrm{h}}) \\times \\text{price}",
+   "symbols": [
+    {
+     "sym": "P(kW)",
+     "name": "القدرة بالكيلووات",
+     "unit": "كيلوواط"
+    },
+    {
+     "sym": "t(h)",
+     "name": "الزمن بالساعات",
+     "unit": "ساعة"
+    },
+    {
+     "sym": "price",
+     "name": "سعر الكيلووات·ساعة",
+     "unit": "—"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 51,
+   "notes": "الكتاب ص٥١ بيشرح السلسلة: القدرة بالواط ÷ 1000 = كيلووات، ثم الطاقة = القدرة × الزمن بالساعات، ثم التكلفة = الطاقة × سعر الكيلووات·ساعة.",
+   "tags": [
+    "طاقة",
+    "كهرباء",
+    "تكلفة",
+    "قانون"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "example": {
+    "question": "سخّان قدرته 2000 واط يعمل 5 ساعات يوميًا، وسعر الكيلووات·ساعة 1.5 جنيه. احسب التكلفة اليومية.",
+    "given": {
+     "P": "2000 واط",
+     "t": "5 ساعات",
+     "price": "1.5 جنيه/kW.h"
+    },
+    "law": "التكلفة = (P(kW) × t) × السعر",
+    "steps": "P(kW) = 2000 ÷ 1000 = 2 kW، E = 2 × 5 = 10 kW.h، التكلفة = 10 × 1.5 = 15 جنيه",
+    "steps_detail": [
+     "حوّل القدرة: 2000 ÷ 1000 = 2 كيلووات",
+     "احسب الطاقة: 2 × 5 = 10 ك.و.س",
+     "التكلفة: 10 × 1.5 = 15 جنيه (السعر هنا مثال، غيّره لسعر الشريحة الحقيقي)"
+    ],
+    "answer": 15,
+    "answer_unit": "جنيه"
+   }
+  },
+  {
+   "id": "pressure",
+   "title": "الضغط",
+   "title_en": "Pressure",
+   "formula": "الضغط = القوة ÷ المساحة   |   ض = ق ÷ س   |   P = F ÷ A",
+   "formula_latex": "P = \\frac{F}{A}",
+   "symbols": [
+    {
+     "sym": "P / ض",
+     "name": "الضغط",
+     "unit": "باسكال"
+    },
+    {
+     "sym": "F / ق",
+     "name": "القوة العمودية",
+     "unit": "نيوتن"
+    },
+    {
+     "sym": "A / س",
+     "name": "المساحة",
+     "unit": "م²"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep2",
+   "grade_num": 8,
+   "term": 2,
+   "in_book": false,
+   "notes": "الباسكال = نيوتن/م². الدرس في الترم الثاني (غير متوفر كتابه)، فالصف/الترم تقديري والقانون مكتوب بالصيغة القياسية.",
+   "tags": [
+    "ضغط",
+    "قوة",
+    "قانون"
+   ],
+   "grade_estimated": true,
+   "verified": true,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "book": null,
+   "page": null,
+   "example": {
+    "question": "قوة 100 نيوتن تؤثر عموديًا على مساحة 2 م². احسب الضغط.",
+    "given": {
+     "F": "100 نيوتن",
+     "A": "2 م²"
+    },
+    "law": "P = F ÷ A",
+    "steps": "P = 100 ÷ 2 = 50 باسكال",
+    "steps_detail": [
+     "اكتب القانون: ض = ق ÷ س",
+     "عوّض: 100 ÷ 2",
+     "ض = 50 باسكال = 50 نيوتن/م²"
+    ],
+    "answer": 50,
+    "answer_unit": "باسكال"
+   }
+  },
+  {
+   "id": "liquid_pressure",
+   "title": "ضغط السائل",
+   "title_en": "Pressure in a liquid",
+   "formula": "ضغط السائل = الكثافة × عجلة الجاذبية × العمق   |   ض = ث × ج × ل   |   P = ρ × g × h",
+   "formula_latex": "P = \\rho \\times g \\times h",
+   "symbols": [
+    {
+     "sym": "P / ض",
+     "name": "الضغط",
+     "unit": "باسكال"
+    },
+    {
+     "sym": "ρ / ث",
+     "name": "كثافة السائل",
+     "unit": "كجم/م³"
+    },
+    {
+     "sym": "g / ج",
+     "name": "عجلة الجاذبية",
+     "unit": "م/ث²"
+    },
+    {
+     "sym": "h / ل",
+     "name": "عمق النقطة",
+     "unit": "م"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep2",
+   "grade_num": 8,
+   "term": 2,
+   "in_book": false,
+   "notes": "الضغط يزيد بزيادة العمق والكثافة ولا يعتمد على شكل الإناء. موضع الدرس تقديري.",
+   "tags": [
+    "ضغط",
+    "سوائل",
+    "قانون"
+   ],
+   "grade_estimated": true,
+   "verified": true,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "book": null,
+   "page": null,
+   "example": {
+    "question": "احسب ضغط الماء على عمق 3 متر (كثافة الماء 1000 كجم/م³، g = 9.8 م/ث²).",
+    "given": {
+     "ρ": "1000 كجم/م³",
+     "g": "9.8 م/ث²",
+     "h": "3 م"
+    },
+    "law": "P = ρ × g × h",
+    "steps": "P = 1000 × 9.8 × 3 = 29400 باسكال",
+    "steps_detail": [
+     "اكتب القانون: ض = ث × ج × ل",
+     "عوّض: 1000 × 9.8 × 3",
+     "ض = 29400 باسكال ≈ 29.4 كيلوباسكال"
+    ],
+    "answer": 29400,
+    "answer_unit": "باسكال"
+   }
+  },
+  {
+   "id": "kinetic_energy",
+   "title": "طاقة الحركة",
+   "title_en": "Kinetic energy",
+   "formula": "طاقة الحركة = ½ × الكتلة × مربع السرعة   |   طح = ½ × ك × ع²   |   KE = ½ × m × v²",
+   "formula_latex": "KE = \\tfrac{1}{2} m v^{2}",
+   "symbols": [
+    {
+     "sym": "KE / طح",
+     "name": "طاقة الحركة",
+     "unit": "جول"
+    },
+    {
+     "sym": "m / ك",
+     "name": "الكتلة",
+     "unit": "كجم"
+    },
+    {
+     "sym": "v / ع",
+     "name": "السرعة",
+     "unit": "م/ث"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 2,
+   "in_book": false,
+   "notes": "موضع الدرس تقديري (الطاقة في الترم الثاني). الانتباه: السرعة مربعة، فأي مضاعفة للسرعة تضاعف الطاقة أربع مرات.",
+   "tags": [
+    "طاقة حركة",
+    "طاقة",
+    "قانون"
+   ],
+   "grade_estimated": true,
+   "verified": true,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "book": null,
+   "page": null,
+   "example": {
+    "question": "جسم كتلته 2 كجم يتحرك بسرعة 4 م/ث. احسب طاقة حركته.",
+    "given": {
+     "m": "2 كجم",
+     "v": "4 م/ث"
+    },
+    "law": "KE = ½ × m × v²",
+    "steps": "KE = ½ × 2 × 16 = 16 جول",
+    "steps_detail": [
+     "ربّع السرعة: 4 × 4 = 16",
+     "عوّض: ½ × 2 × 16",
+     "طح = 16 جول"
+    ],
+    "answer": 16,
+    "answer_unit": "جول"
+   }
+  },
+  {
+   "id": "potential_energy",
+   "title": "طاقة الوضع",
+   "title_en": "Potential energy",
+   "formula": "طاقة الوضع = الكتلة × عجلة الجاذبية × الارتفاع   |   طو = ك × ج × ل   |   PE = m × g × h",
+   "formula_latex": "PE = m \\times g \\times h",
+   "symbols": [
+    {
+     "sym": "PE / طو",
+     "name": "طاقة الوضع",
+     "unit": "جول"
+    },
+    {
+     "sym": "m / ك",
+     "name": "الكتلة",
+     "unit": "كجم"
+    },
+    {
+     "sym": "g / ج",
+     "name": "عجلة الجاذبية",
+     "unit": "م/ث²"
+    },
+    {
+     "sym": "h / ل",
+     "name": "الارتفاع",
+     "unit": "م"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 2,
+   "in_book": false,
+   "notes": "موضع الدرس تقديري. g ≈ 9.8 م/ث².",
+   "tags": [
+    "طاقة وضع",
+    "طاقة",
+    "قانون"
+   ],
+   "grade_estimated": true,
+   "verified": true,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "book": null,
+   "page": null,
+   "example": {
+    "question": "جسم كتلته 2 كجم مرفوع 5 متر. احسب طاقة وضعه (g = 9.8 م/ث²).",
+    "given": {
+     "m": "2 كجم",
+     "g": "9.8 م/ث²",
+     "h": "5 م"
+    },
+    "law": "PE = m × g × h",
+    "steps": "PE = 2 × 9.8 × 5 = 98 جول",
+    "steps_detail": [
+     "اكتب القانون: طو = ك × ج × ل",
+     "عوّض: 2 × 9.8 × 5",
+     "طو = 98 جول"
+    ],
+    "answer": 98,
+    "answer_unit": "جول"
+   }
+  },
+  {
+   "id": "efficiency",
+   "title": "الكفاءة",
+   "title_en": "Efficiency",
+   "formula": "الكفاءة = (الطاقة الناتجة ÷ الطاقة الداخلة) × 100%",
+   "formula_latex": "\\eta = \\frac{E_{\\text{out}}}{E_{\\text{in}}} \\times 100\\%",
+   "symbols": [
+    {
+     "sym": "η",
+     "name": "الكفاءة",
+     "unit": "%"
+    },
+    {
+     "sym": "E(out)",
+     "name": "الطاقة الناتجة المفيدة",
+     "unit": "جول"
+    },
+    {
+     "sym": "E(in)",
+     "name": "الطاقة الداخلة",
+     "unit": "جول"
+    }
+   ],
+   "subject": "فيزياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 2,
+   "in_book": false,
+   "notes": "الكفاءة دايمًا أقل من 100% في الأجهزة الحقيقية، لأن جزء من الطاقة يتحول لحرارة. موضع الدرس تقديري.",
+   "tags": [
+    "كفاءة",
+    "طاقة",
+    "قانون"
+   ],
+   "grade_estimated": true,
+   "verified": true,
+   "color_hint": "blue",
+   "icon": "⚡",
+   "book": null,
+   "page": null,
+   "example": {
+    "question": "جهاز استهلك 1000 جول وأنتج 800 جول طاقة مفيدة. احسب كفاءته.",
+    "given": {
+     "E(in)": "1000 جول",
+     "E(out)": "800 جول"
+    },
+    "law": "η = (E(out) ÷ E(in)) × 100",
+    "steps": "η = (800 ÷ 1000) × 100 = 80%",
+    "steps_detail": [
+     "اقسم: 800 ÷ 1000 = 0.8",
+     "اضرب في 100",
+     "الكفاءة = 80% (الـ 20% الباقية فقدت حرارة)"
+    ],
+    "answer": 80,
+    "answer_unit": "%"
+   }
+  },
+  {
+   "id": "neutralization_hcl",
+   "title": "تعادل حمض الهيدروكلوريك مع هيدروكسيد الصوديوم",
+   "title_en": "Neutralisation: HCl + NaOH",
+   "formula": "هيدروكسيد الصوديوم + حمض الهيدروكلوريك → كلوريد الصوديوم + ماء   |   NaOH + HCl → NaCl + H₂O",
+   "formula_latex": "\\mathrm{NaOH + HCl \\rightarrow NaCl + H_2O}",
+   "symbols": [
+    {
+     "sym": "NaOH",
+     "name": "هيدروكسيد الصوديوم (قاعدة)",
+     "unit": "—"
+    },
+    {
+     "sym": "HCl",
+     "name": "حمض الهيدروكلوريك",
+     "unit": "—"
+    },
+    {
+     "sym": "NaCl",
+     "name": "كلوريد الصوديوم (ملح)",
+     "unit": "—"
+    },
+    {
+     "sym": "H₂O",
+     "name": "ماء",
+     "unit": "—"
+    }
+   ],
+   "subject": "كيمياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 10,
+   "notes": "مطبوع ص١٠. تفاعل تعادل: قاعدة + حمض → ملح + ماء.",
+   "tags": [
+    "تعادل",
+    "حمض",
+    "قاعدة",
+    "معادلة"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "purple",
+   "icon": "🧪",
+   "example": {
+    "question": "تحقق إن معادلة تعادل NaOH مع HCl موزونة.",
+    "given": {
+     "المعادلة": "NaOH + HCl → NaCl + H₂O"
+    },
+    "law": "عدد ذرات كل عنصر متساوٍ في المتفاعلات والنواتج",
+    "steps": "المتفاعلات: Na=1، O=1، H=2، Cl=1 | النواتج: Na=1، Cl=1، H=2، O=1",
+    "steps_detail": [
+     "المتفاعلات: Na=1، O=1، H=2، Cl=1 | النواتج: Na=1، Cl=1، H=2، O=1",
+     "العدد متساوٍ على الجانبين",
+     "إذن المعادلة موزونة"
+    ],
+    "answer": "موزونة",
+    "answer_unit": null
+   }
+  },
+  {
+   "id": "carbonate_acid",
+   "title": "تفاعل كربونات الصوديوم مع الحمض",
+   "title_en": "Carbonate + acid",
+   "formula": "كربونات الصوديوم + حمض الهيدروكلوريك → كلوريد الصوديوم + ماء + ثاني أكسيد الكربون   |   Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂",
+   "formula_latex": "\\mathrm{Na_2CO_3 + 2HCl \\rightarrow 2NaCl + H_2O + CO_2}",
+   "symbols": [
+    {
+     "sym": "Na₂CO₃",
+     "name": "كربونات الصوديوم",
+     "unit": "—"
+    },
+    {
+     "sym": "HCl",
+     "name": "حمض الهيدروكلوريك",
+     "unit": "—"
+    },
+    {
+     "sym": "NaCl",
+     "name": "كلوريد الصوديوم",
+     "unit": "—"
+    },
+    {
+     "sym": "CO₂",
+     "name": "ثاني أكسيد الكربون (غاز)",
+     "unit": "—"
+    }
+   ],
+   "subject": "كيمياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 10,
+   "notes": "مطبوع ص١٠. الملح + الحمض → ملح جديد + ماء + غاز CO₂ (يُكشف عنه بماء الجير الرائق فيتعكر).",
+   "tags": [
+    "كربونات",
+    "حمض",
+    "معادلة",
+    "غاز"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "purple",
+   "icon": "🧪",
+   "example": {
+    "question": "تحقق من موازنة معادلة كربونات الصوديوم مع الحمض.",
+    "given": {
+     "المعادلة": "Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂"
+    },
+    "law": "عدد ذرات كل عنصر متساوٍ في المتفاعلات والنواتج",
+    "steps": "المتفاعلات: Na=2، C=1، O=3، H=2، Cl=2 | النواتج: Na=2، Cl=2، H=2، O=1+2=3، C=1",
+    "steps_detail": [
+     "المتفاعلات: Na=2، C=1، O=3، H=2، Cl=2 | النواتج: Na=2، Cl=2، H=2، O=1+2=3، C=1",
+     "العدد متساوٍ على الجانبين",
+     "إذن المعادلة موزونة"
+    ],
+    "answer": "موزونة",
+    "answer_unit": null
+   }
+  },
+  {
+   "id": "precipitation_agcl",
+   "title": "تفاعل ترسيب كلوريد الفضة",
+   "title_en": "Precipitation: AgNO₃ + NaCl",
+   "formula": "نترات الفضة + كلوريد الصوديوم → نترات الصوديوم + كلوريد الفضة (راسب)   |   AgNO₃ + NaCl → NaNO₃ + AgCl↓",
+   "formula_latex": "\\mathrm{AgNO_3 + NaCl \\rightarrow NaNO_3 + AgCl \\downarrow}",
+   "symbols": [
+    {
+     "sym": "AgNO₃",
+     "name": "نترات الفضة",
+     "unit": "—"
+    },
+    {
+     "sym": "NaCl",
+     "name": "كلوريد الصوديوم",
+     "unit": "—"
+    },
+    {
+     "sym": "NaNO₃",
+     "name": "نترات الصوديوم",
+     "unit": "—"
+    },
+    {
+     "sym": "AgCl",
+     "name": "كلوريد الفضة (راسب أبيض)",
+     "unit": "—"
+    }
+   ],
+   "subject": "كيمياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 11,
+   "notes": "مطبوع ص١١. السهم ↓ معناه راسب. تفاعل ترسيب يُستخدم للكشف عن أيون الكلوريد.",
+   "tags": [
+    "ترسيب",
+    "معادلة",
+    "كشف"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "purple",
+   "icon": "🧪",
+   "example": {
+    "question": "تحقق من موازنة معادلة الترسيب.",
+    "given": {
+     "المعادلة": "AgNO₃ + NaCl → NaNO₃ + AgCl↓"
+    },
+    "law": "عدد ذرات كل عنصر متساوٍ في المتفاعلات والنواتج",
+    "steps": "المتفاعلات: Ag=1، N=1، O=3، Na=1، Cl=1 | النواتج: Na=1، N=1، O=3، Ag=1، Cl=1",
+    "steps_detail": [
+     "المتفاعلات: Ag=1، N=1، O=3، Na=1، Cl=1 | النواتج: Na=1، N=1، O=3، Ag=1، Cl=1",
+     "العدد متساوٍ على الجانبين",
+     "إذن المعادلة موزونة"
+    ],
+    "answer": "موزونة",
+    "answer_unit": null
+   }
+  },
+  {
+   "id": "redox_zn_cu",
+   "title": "الأكسدة والاختزال: الزنك مع كبريتات النحاس",
+   "title_en": "Redox: Zn + Cu²⁺",
+   "formula": "زنك + أيون النحاس الثنائي → أيون الزنك + نحاس   |   Zn⁰ + Cu²⁺ → Zn²⁺ + Cu⁰",
+   "formula_latex": "\\mathrm{Zn^{0} + Cu^{2+} \\rightarrow Zn^{2+} + Cu^{0}}",
+   "symbols": [
+    {
+     "sym": "Zn",
+     "name": "الزنك (يتأكسد)",
+     "unit": "—"
+    },
+    {
+     "sym": "Cu²⁺",
+     "name": "أيون النحاس الثنائي (يُختزل)",
+     "unit": "—"
+    },
+    {
+     "sym": "Zn²⁺",
+     "name": "أيون الزنك",
+     "unit": "—"
+    },
+    {
+     "sym": "Cu",
+     "name": "النحاس",
+     "unit": "—"
+    }
+   ],
+   "subject": "كيمياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 12,
+   "notes": "مطبوع ص١٢. الزنك يفقد إلكترونات فيتأكسد، وأيون النحاس يكتسبها فيُختزل. اللون الأزرق للمحلول يختفي ويزداد الاحمرار.",
+   "tags": [
+    "أكسدة",
+    "اختزال",
+    "معادلة",
+    "فلزات"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "purple",
+   "icon": "🧪",
+   "example": {
+    "question": "تحقق من انتقال الإلكترونات والشحنة في تفاعل الزنك مع أيون النحاس.",
+    "given": {
+     "المعادلة": "Zn⁰ + Cu²⁺ → Zn²⁺ + Cu⁰"
+    },
+    "law": "عدد الإلكترونات المفقودة = عدد الإلكترونات المكتسبة، ومجموع الشحنة متساوٍ على الجانبين",
+    "steps": "المتفاعلات: Zn يفقد 2e⁻ (يتأكسد)، Cu²⁺ يكتسب 2e⁻ (يُختزل) | الشحنة: 0 + (+2) = +2، والنواتج (+2) + 0 = +2",
+    "steps_detail": [
+     "الزنك يتأكسد: Zn → Zn²⁺ + 2e⁻",
+     "أيون النحاس يُختزل: Cu²⁺ + 2e⁻ → Cu",
+     "الإلكترونات متساوية (2 = 2) والشحنة متساوية (+2 = +2)، إذن المعادلة موزونة"
+    ],
+    "answer": "موزونة",
+    "answer_unit": null
+   }
+  },
+  {
+   "id": "oxidation_half",
+   "title": "نصف تفاعل الأكسدة",
+   "title_en": "Oxidation half-reaction",
+   "formula": "الزنك → أيون الزنك + إلكترونين   |   Zn → Zn²⁺ + 2e⁻",
+   "formula_latex": "\\mathrm{Zn \\rightarrow Zn^{2+} + 2e^{-}}",
+   "symbols": [
+    {
+     "sym": "Zn",
+     "name": "الزنك",
+     "unit": "—"
+    },
+    {
+     "sym": "Zn²⁺",
+     "name": "أيون الزنك",
+     "unit": "—"
+    },
+    {
+     "sym": "e⁻",
+     "name": "إلكترون",
+     "unit": "—"
+    }
+   ],
+   "subject": "كيمياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 12,
+   "notes": "مطبوع ص١٢. الأكسدة = فقد إلكترونات.",
+   "tags": [
+    "أكسدة",
+    "إلكترونات",
+    "معادلة"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "purple",
+   "icon": "🧪",
+   "example": {
+    "question": "تحقق من موازنة نصف تفاعل الأكسدة.",
+    "given": {
+     "المعادلة": "Zn → Zn²⁺ + 2e⁻"
+    },
+    "law": "الشحنة متساوية على الجانبين",
+    "steps": "الشحنة: يسار = 0، يمين = (+2) + (2 × −1) = 0",
+    "steps_detail": [
+     "شحنة الزنك الذري = 0",
+     "شحنة أيون الزنك = +2 وشحنة الإلكترونين = −2",
+     "0 = 0، إذن نصف التفاعل موزون"
+    ],
+    "answer": "موزون",
+    "answer_unit": null
+   }
+  },
+  {
+   "id": "reduction_half",
+   "title": "نصف تفاعل الاختزال",
+   "title_en": "Reduction half-reaction",
+   "formula": "أيون النحاس + إلكترونين → نحاس   |   Cu²⁺ + 2e⁻ → Cu",
+   "formula_latex": "\\mathrm{Cu^{2+} + 2e^{-} \\rightarrow Cu}",
+   "symbols": [
+    {
+     "sym": "Cu²⁺",
+     "name": "أيون النحاس الثنائي",
+     "unit": "—"
+    },
+    {
+     "sym": "e⁻",
+     "name": "إلكترون",
+     "unit": "—"
+    },
+    {
+     "sym": "Cu",
+     "name": "النحاس",
+     "unit": "—"
+    }
+   ],
+   "subject": "كيمياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 13,
+   "notes": "مطبوع ص١٣. الاختزال = اكتساب إلكترونات. عدد الإلكترونات المفقودة = عدد المكتسبة.",
+   "tags": [
+    "اختزال",
+    "إلكترونات",
+    "معادلة"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "purple",
+   "icon": "🧪",
+   "example": {
+    "question": "تحقق من موازنة نصف تفاعل الاختزال.",
+    "given": {
+     "المعادلة": "Cu²⁺ + 2e⁻ → Cu"
+    },
+    "law": "الشحنة متساوية على الجانبين",
+    "steps": "الشحنة: يسار = (+2) + (−2) = 0، يمين = 0",
+    "steps_detail": [
+     "شحنة أيون النحاس = +2 والإلكترونين = −2",
+     "المجموع على اليسار = 0",
+     "يساوي شحنة النحاس الذري = 0، إذن موزون"
+    ],
+    "answer": "موزون",
+    "answer_unit": null
+   }
+  },
+  {
+   "id": "synthesis_mg_br",
+   "title": "تفاعل المغنيسيوم مع البروم",
+   "title_en": "Mg + Br₂",
+   "formula": "مغنيسيوم + بروم → بروميد المغنيسيوم   |   Mg + Br₂ → MgBr₂",
+   "formula_latex": "\\mathrm{Mg + Br_2 \\rightarrow MgBr_2}",
+   "symbols": [
+    {
+     "sym": "Mg",
+     "name": "المغنيسيوم",
+     "unit": "—"
+    },
+    {
+     "sym": "Br₂",
+     "name": "البروم",
+     "unit": "—"
+    },
+    {
+     "sym": "MgBr₂",
+     "name": "بروميد المغنيسيوم",
+     "unit": "—"
+    }
+   ],
+   "subject": "كيمياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 13,
+   "notes": "مطبوع ص١٣. تفاعل اتحاد مباشر بين فلز ولا فلز.",
+   "tags": [
+    "اتحاد",
+    "معادلة",
+    "فلزات"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "purple",
+   "icon": "🧪",
+   "example": {
+    "question": "تحقق من موازنة معادلة اتحاد المغنيسيوم مع البروم.",
+    "given": {
+     "المعادلة": "Mg + Br₂ → MgBr₂"
+    },
+    "law": "عدد ذرات كل عنصر متساوٍ في المتفاعلات والنواتج",
+    "steps": "المتفاعلات: Mg=1، Br=2 | النواتج: Mg=1، Br=2",
+    "steps_detail": [
+     "المتفاعلات: Mg=1، Br=2 | النواتج: Mg=1، Br=2",
+     "العدد متساوٍ على الجانبين",
+     "إذن المعادلة موزونة"
+    ],
+    "answer": "موزونة",
+    "answer_unit": null
+   }
+  },
+  {
+   "id": "combustion_mg",
+   "title": "احتراق المغنيسيوم في الأكسجين",
+   "title_en": "Combustion of magnesium",
+   "formula": "مغنيسيوم + أكسجين → أكسيد المغنيسيوم   |   2Mg + O₂ → 2MgO",
+   "formula_latex": "\\mathrm{2Mg + O_2 \\xrightarrow{\\Delta} 2MgO}",
+   "symbols": [
+    {
+     "sym": "Mg",
+     "name": "المغنيسيوم",
+     "unit": "—"
+    },
+    {
+     "sym": "O₂",
+     "name": "الأكسجين",
+     "unit": "—"
+    },
+    {
+     "sym": "MgO",
+     "name": "أكسيد المغنيسيوم (مسحوق أبيض)",
+     "unit": "—"
+    }
+   ],
+   "subject": "كيمياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 17,
+   "notes": "مطبوع ص١٧. احتراق الفلزات ينتج أكاسيد فلزية قاعدية تذوب في الماء مكوّنة محاليل قلوية.",
+   "tags": [
+    "احتراق",
+    "فلزات",
+    "أكسيد",
+    "معادلة"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "purple",
+   "icon": "🧪",
+   "example": {
+    "question": "تحقق من موازنة احتراق المغنيسيوم.",
+    "given": {
+     "المعادلة": "2Mg + O₂ → 2MgO"
+    },
+    "law": "عدد ذرات كل عنصر متساوٍ في المتفاعلات والنواتج",
+    "steps": "المتفاعلات: Mg=2، O=2 | النواتج: Mg=2، O=2",
+    "steps_detail": [
+     "المتفاعلات: Mg=2، O=2 | النواتج: Mg=2، O=2",
+     "العدد متساوٍ على الجانبين",
+     "إذن المعادلة موزونة"
+    ],
+    "answer": "موزونة",
+    "answer_unit": null
+   }
+  },
+  {
+   "id": "combustion_carbon",
+   "title": "احتراق الكربون في الأكسجين",
+   "title_en": "Combustion of carbon",
+   "formula": "كربون + أكسجين → ثاني أكسيد الكربون   |   C + O₂ → CO₂",
+   "formula_latex": "\\mathrm{C + O_2 \\xrightarrow{\\Delta} CO_2}",
+   "symbols": [
+    {
+     "sym": "C",
+     "name": "الكربون (فحم)",
+     "unit": "—"
+    },
+    {
+     "sym": "O₂",
+     "name": "الأكسجين",
+     "unit": "—"
+    },
+    {
+     "sym": "CO₂",
+     "name": "ثاني أكسيد الكربون",
+     "unit": "—"
+    }
+   ],
+   "subject": "كيمياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 18,
+   "notes": "مطبوع ص١٨. احتراق اللافلزات ينتج أكاسيد حمضية تذوب في الماء مكوّنة محاليل حمضية.",
+   "tags": [
+    "احتراق",
+    "كربون",
+    "أكسيد",
+    "معادلة"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "purple",
+   "icon": "🧪",
+   "example": {
+    "question": "تحقق من موازنة احتراق الكربون.",
+    "given": {
+     "المعادلة": "C + O₂ → CO₂"
+    },
+    "law": "عدد ذرات كل عنصر متساوٍ في المتفاعلات والنواتج",
+    "steps": "المتفاعلات: C=1، O=2 | النواتج: C=1، O=2",
+    "steps_detail": [
+     "المتفاعلات: C=1، O=2 | النواتج: C=1، O=2",
+     "العدد متساوٍ على الجانبين",
+     "إذن المعادلة موزونة"
+    ],
+    "answer": "موزونة",
+    "answer_unit": null
+   }
+  },
+  {
+   "id": "combustion_methane_complete",
+   "title": "الاحتراق التام للميثان",
+   "title_en": "Complete combustion of methane",
+   "formula": "ميثان + 2 أكسجين → ثاني أكسيد الكربون + 2 ماء + حرارة   |   CH₄ + 2O₂ → CO₂ + 2H₂O + حرارة",
+   "formula_latex": "\\mathrm{CH_4 + 2O_2 \\xrightarrow{\\Delta} CO_2 + 2H_2O + heat}",
+   "symbols": [
+    {
+     "sym": "CH₄",
+     "name": "الميثان (غاز طبيعي / بوتاجاز)",
+     "unit": "—"
+    },
+    {
+     "sym": "O₂",
+     "name": "الأكسجين",
+     "unit": "—"
+    },
+    {
+     "sym": "CO₂",
+     "name": "ثاني أكسيد الكربون",
+     "unit": "—"
+    },
+    {
+     "sym": "H₂O",
+     "name": "بخار الماء",
+     "unit": "—"
+    }
+   ],
+   "subject": "كيمياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 19,
+   "notes": "مطبوع ص١٩ (المعادلة ①). اللهب الأزرق في الموقد علامة على احتراق تام.",
+   "tags": [
+    "احتراق",
+    "ميثان",
+    "هيدروكربونات",
+    "معادلة"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "purple",
+   "icon": "🧪",
+   "example": {
+    "question": "تحقق من موازنة الاحتراق التام للميثان.",
+    "given": {
+     "المعادلة": "CH₄ + 2O₂ → CO₂ + 2H₂O"
+    },
+    "law": "عدد ذرات كل عنصر متساوٍ في المتفاعلات والنواتج",
+    "steps": "المتفاعلات: C=1، H=4، O=4 | النواتج: C=1، O=2+2=4، H=4",
+    "steps_detail": [
+     "المتفاعلات: C=1، H=4، O=4 | النواتج: C=1، O=2+2=4، H=4",
+     "العدد متساوٍ على الجانبين",
+     "إذن المعادلة موزونة"
+    ],
+    "answer": "موزونة",
+    "answer_unit": null
+   }
+  },
+  {
+   "id": "combustion_methane_incomplete_co",
+   "title": "الاحتراق غير التام للميثان (أول أكسيد الكربون)",
+   "title_en": "Incomplete combustion (CO)",
+   "formula": "2 ميثان + 3 أكسجين → 2 أول أكسيد كربون + 4 ماء + حرارة   |   2CH₄ + 3O₂ → 2CO + 4H₂O + حرارة",
+   "formula_latex": "\\mathrm{2CH_4 + 3O_2 \\xrightarrow{\\Delta} 2CO + 4H_2O + heat}",
+   "symbols": [
+    {
+     "sym": "CH₄",
+     "name": "الميثان",
+     "unit": "—"
+    },
+    {
+     "sym": "O₂",
+     "name": "الأكسجين",
+     "unit": "—"
+    },
+    {
+     "sym": "CO",
+     "name": "أول أكسيد الكربون (غاز سام)",
+     "unit": "—"
+    },
+    {
+     "sym": "H₂O",
+     "name": "بخار الماء",
+     "unit": "—"
+    }
+   ],
+   "subject": "كيمياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 19,
+   "notes": "مطبوع ص١٩ (المعادلة ②). ينتج عند نقص الأكسجين، وأول أكسيد الكربون سام عديم اللون والرائحة.",
+   "tags": [
+    "احتراق",
+    "ميثان",
+    "تلوث",
+    "معادلة"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "purple",
+   "icon": "🧪",
+   "example": {
+    "question": "تحقق من موازنة الاحتراق غير التام (أول أكسيد الكربون).",
+    "given": {
+     "المعادلة": "2CH₄ + 3O₂ → 2CO + 4H₂O"
+    },
+    "law": "عدد ذرات كل عنصر متساوٍ في المتفاعلات والنواتج",
+    "steps": "المتفاعلات: C=2، H=8، O=6 | النواتج: C=2، O=2+4=6، H=8",
+    "steps_detail": [
+     "المتفاعلات: C=2، H=8، O=6 | النواتج: C=2، O=2+4=6، H=8",
+     "العدد متساوٍ على الجانبين",
+     "إذن المعادلة موزونة"
+    ],
+    "answer": "موزونة",
+    "answer_unit": null
+   }
+  },
+  {
+   "id": "combustion_methane_incomplete_soot",
+   "title": "الاحتراق غير التام للميثان (سناج الكربون)",
+   "title_en": "Incomplete combustion (soot)",
+   "formula": "ميثان + أكسجين → كربون (سناج) + 2 ماء + حرارة   |   CH₄ + O₂ → C + 2H₂O + حرارة",
+   "formula_latex": "\\mathrm{CH_4 + O_2 \\xrightarrow{\\Delta} C + 2H_2O + heat}",
+   "symbols": [
+    {
+     "sym": "CH₄",
+     "name": "الميثان",
+     "unit": "—"
+    },
+    {
+     "sym": "O₂",
+     "name": "الأكسجين",
+     "unit": "—"
+    },
+    {
+     "sym": "C",
+     "name": "الكربون (سناج أسود)",
+     "unit": "—"
+    },
+    {
+     "sym": "H₂O",
+     "name": "بخار الماء",
+     "unit": "—"
+    }
+   ],
+   "subject": "كيمياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 19,
+   "notes": "مطبوع ص١٩ (المعادلة ③). السناج يترسب على الأواني ويقلل كفاءة التسخين.",
+   "tags": [
+    "احتراق",
+    "ميثان",
+    "سناج",
+    "معادلة"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "purple",
+   "icon": "🧪",
+   "example": {
+    "question": "تحقق من موازنة الاحتراق غير التام (سناج).",
+    "given": {
+     "المعادلة": "CH₄ + O₂ → C + 2H₂O"
+    },
+    "law": "عدد ذرات كل عنصر متساوٍ في المتفاعلات والنواتج",
+    "steps": "المتفاعلات: C=1، H=4، O=2 | النواتج: C=1، H=4، O=2",
+    "steps_detail": [
+     "المتفاعلات: C=1، H=4، O=2 | النواتج: C=1، H=4، O=2",
+     "العدد متساوٍ على الجانبين",
+     "إذن المعادلة موزونة"
+    ],
+    "answer": "موزونة",
+    "answer_unit": null
+   }
+  },
+  {
+   "id": "sodium_water",
+   "title": "تفاعل الصوديوم مع الماء",
+   "title_en": "Sodium + water",
+   "formula": "2 صوديوم + 2 ماء → 2 هيدروكسيد صوديوم + هيدروجين   |   2Na + 2H₂O → 2NaOH + H₂↑",
+   "formula_latex": "\\mathrm{2Na + 2H_2O \\rightarrow 2NaOH + H_2\\uparrow}",
+   "symbols": [
+    {
+     "sym": "Na",
+     "name": "الصوديوم",
+     "unit": "—"
+    },
+    {
+     "sym": "H₂O",
+     "name": "الماء",
+     "unit": "—"
+    },
+    {
+     "sym": "NaOH",
+     "name": "هيدروكسيد الصوديوم",
+     "unit": "—"
+    },
+    {
+     "sym": "H₂",
+     "name": "الهيدروجين (غاز)",
+     "unit": "—"
+    }
+   ],
+   "subject": "كيمياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 14,
+   "notes": "مطبوع ص١٤ في أسئلة تقويم الدرس الأول. تفاعل عنيف ينتج غاز هيدروجين قابل للاشتعال.",
+   "tags": [
+    "فلزات",
+    "ماء",
+    "معادلة"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "purple",
+   "icon": "🧪",
+   "example": {
+    "question": "تحقق من موازنة تفاعل الصوديوم مع الماء.",
+    "given": {
+     "المعادلة": "2Na + 2H₂O → 2NaOH + H₂↑"
+    },
+    "law": "عدد ذرات كل عنصر متساوٍ في المتفاعلات والنواتج",
+    "steps": "المتفاعلات: Na=2، H=4، O=2 | النواتج: Na=2، O=2، H=2+2=4",
+    "steps_detail": [
+     "المتفاعلات: Na=2، H=4، O=2 | النواتج: Na=2، O=2، H=2+2=4",
+     "العدد متساوٍ على الجانبين",
+     "إذن المعادلة موزونة"
+    ],
+    "answer": "موزونة",
+    "answer_unit": null
+   }
+  },
+  {
+   "id": "magnesium_hcl",
+   "title": "تفاعل المغنيسيوم مع حمض الهيدروكلوريك",
+   "title_en": "Mg + HCl",
+   "formula": "مغنيسيوم + 2 حمض هيدروكلوريك → كلوريد المغنيسيوم + هيدروجين   |   Mg + 2HCl → MgCl₂ + H₂↑",
+   "formula_latex": "\\mathrm{Mg + 2HCl \\rightarrow MgCl_2 + H_2\\uparrow}",
+   "symbols": [
+    {
+     "sym": "Mg",
+     "name": "المغنيسيوم",
+     "unit": "—"
+    },
+    {
+     "sym": "HCl",
+     "name": "حمض الهيدروكلوريك",
+     "unit": "—"
+    },
+    {
+     "sym": "MgCl₂",
+     "name": "كلوريد المغنيسيوم",
+     "unit": "—"
+    },
+    {
+     "sym": "H₂",
+     "name": "الهيدروجين",
+     "unit": "—"
+    }
+   ],
+   "subject": "كيمياء",
+   "grade": "prep3",
+   "grade_num": 9,
+   "term": 1,
+   "in_book": true,
+   "book": "العلوم – الصف الثالث الإعدادي – الترم الأول",
+   "page": 14,
+   "notes": "مطبوع ص١٤. فلز + حمض مخفف → ملح + هيدروجين (يُكشف عنه بالشظية المشتعلة فتشتعل بفرقعة).",
+   "tags": [
+    "فلزات",
+    "حمض",
+    "معادلة"
+   ],
+   "verified": true,
+   "grade_estimated": false,
+   "color_hint": "purple",
+   "icon": "🧪",
+   "example": {
+    "question": "تحقق من موازنة تفاعل المغنيسيوم مع الحمض.",
+    "given": {
+     "المعادلة": "Mg + 2HCl → MgCl₂ + H₂↑"
+    },
+    "law": "عدد ذرات كل عنصر متساوٍ في المتفاعلات والنواتج",
+    "steps": "المتفاعلات: Mg=1، H=2، Cl=2 | النواتج: Mg=1، Cl=2، H=2",
+    "steps_detail": [
+     "المتفاعلات: Mg=1، H=2، Cl=2 | النواتج: Mg=1، Cl=2، H=2",
+     "العدد متساوٍ على الجانبين",
+     "إذن المعادلة موزونة"
+    ],
+    "answer": "موزونة",
+    "answer_unit": null
+   }
+  },
+  {
+   "id": "photosynthesis",
+   "title": "معادلة البناء الضوئي",
+   "title_en": "Photosynthesis",
+   "formula": "6 ثاني أكسيد كربون + 6 ماء → (ضوء ويخضور) → سكر جلوكوز + 6 أكسجين   |   6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
+   "formula_latex": "\\mathrm{6CO_2 + 6H_2O \\xrightarrow[chlorophyll]{light} C_6H_{12}O_6 + 6O_2}",
+   "symbols": [
+    {
+     "sym": "CO₂",
+     "name": "ثاني أكسيد الكربون",
+     "unit": "—"
+    },
+    {
+     "sym": "H₂O",
+     "name": "الماء",
+     "unit": "—"
+    },
+    {
+     "sym": "C₆H₁₂O₆",
+     "name": "الجلوكوز",
+     "unit": "—"
+    },
+    {
+     "sym": "O₂",
+     "name": "الأكسجين",
+     "unit": "—"
+    }
+   ],
+   "subject": "أحياء",
+   "grade": "prim6",
+   "grade_num": 6,
+   "term": 1,
+   "in_book": false,
+   "notes": "درس البناء الضوئي في سادسة ابتدائي مكتوب بالكلمات (ثاني أكسيد الكربون + ماء + ضوء + يخضور → سكر + أكسجين)، والصيغة الكيميائية بالرموز مش مطبوعة، فسجلتها in_book = false.",
+   "tags": [
+    "بناء ضوئي",
+    "نبات",
+    "معادلة"
+   ],
+   "grade_estimated": true,
+   "verified": true,
+   "color_hint": "green",
+   "icon": "🌿",
+   "book": null,
+   "page": null,
+   "example": {
+    "question": "تحقق من موازنة معادلة البناء الضوئي.",
+    "given": {
+     "المعادلة": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂"
+    },
+    "law": "عدد ذرات كل عنصر متساوٍ في المتفاعلات والنواتج",
+    "steps": "المتفاعلات: C=6، O=12+6=18، H=12 | النواتج: C=6، H=12، O=6+12=18",
+    "steps_detail": [
+     "المتفاعلات: C=6، O=12+6=18، H=12 | النواتج: C=6، H=12، O=6+12=18",
+     "العدد متساوٍ على الجانبين",
+     "إذن المعادلة موزونة"
+    ],
+    "answer": "موزونة",
+    "answer_unit": null
+   }
+  },
+  {
+   "id": "respiration",
+   "title": "معادلة التنفس الخلوي",
+   "title_en": "Cellular respiration",
+   "formula": "سكر جلوكوز + 6 أكسجين → 6 ثاني أكسيد كربون + 6 ماء + طاقة   |   C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + طاقة",
+   "formula_latex": "\\mathrm{C_6H_{12}O_6 + 6O_2 \\rightarrow 6CO_2 + 6H_2O + energy}",
+   "symbols": [
+    {
+     "sym": "C₆H₁₂O₆",
+     "name": "الجلوكوز",
+     "unit": "—"
+    },
+    {
+     "sym": "O₂",
+     "name": "الأكسجين",
+     "unit": "—"
+    },
+    {
+     "sym": "CO₂",
+     "name": "ثاني أكسيد الكربون",
+     "unit": "—"
+    },
+    {
+     "sym": "H₂O",
+     "name": "الماء",
+     "unit": "—"
+    }
+   ],
+   "subject": "أحياء",
+   "grade": "prep2",
+   "grade_num": 8,
+   "term": 1,
+   "in_book": false,
+   "notes": "الكتاب بيشرح التنفس الخلوي بالكلمات (أكسدة الجلوكوز لإنتاج الطاقة)، والصيغة بالرموز مش مطبوعة في الصفحات اللي راجعتها. معاكسة للبناء الضوئي.",
+   "tags": [
+    "تنفس",
+    "خلية",
+    "طاقة",
+    "معادلة"
+   ],
+   "grade_estimated": true,
+   "verified": true,
+   "color_hint": "green",
+   "icon": "🌿",
+   "book": null,
+   "page": null,
+   "example": {
+    "question": "تحقق من موازنة معادلة التنفس الخلوي.",
+    "given": {
+     "المعادلة": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O"
+    },
+    "law": "عدد ذرات كل عنصر متساوٍ في المتفاعلات والنواتج",
+    "steps": "المتفاعلات: C=6، H=12، O=6+12=18 | النواتج: C=6، O=12+6=18، H=12",
+    "steps_detail": [
+     "المتفاعلات: C=6، H=12، O=6+12=18 | النواتج: C=6، O=12+6=18، H=12",
+     "العدد متساوٍ على الجانبين",
+     "إذن المعادلة موزونة"
+    ],
+    "answer": "موزونة",
+    "answer_unit": null
+   }
+  }
+ ]
+}
