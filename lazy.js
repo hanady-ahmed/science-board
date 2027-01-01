@@ -480,11 +480,32 @@ say('التنزيل اتقطع — جرّبي تاني');
 btn.onclick=start;
 refresh();
 }
-window.SB_PDF={open:openPdf,close:close,pageImage:pageImage};
-function pageImage(url,pageNo2){
-return loadLib().then(function(m){
+const __docCache={};
+function getDoc(url){
+if(__docCache[url]) return __docCache[url];
+__docCache[url]=loadLib().then(function(m){
 return m.getDocument({url:url,cMapPacked:true,disableStream:true,disableRange:false,rangeChunkSize:262144}).promise;
-}).then(function(d){
+}).catch(function(e){ delete __docCache[url]; throw e; });
+return __docCache[url];
+}
+function renderTo(cv,doc,pageNo2,cssW){
+return doc.getPage(Math.max(1,Math.min(doc.numPages,parseInt(pageNo2,10)||1))).then(function(pg2){
+const base=pg2.getViewport({scale:1});
+const dpr=Math.min(window.devicePixelRatio||1,2);
+const scale=(Math.max(80,cssW)/base.width)*dpr;
+const vp=pg2.getViewport({scale:scale});
+cv.width=Math.round(vp.width); cv.height=Math.round(vp.height);
+cv.style.width=Math.round(Math.max(80,cssW))+'px';
+cv.style.height=Math.round(vp.height/dpr)+'px';
+const ctx=cv.getContext('2d');
+return pg2.render({canvasContext:ctx,viewport:vp}).promise.then(function(){
+return {w:Math.round(vp.width/dpr),h:Math.round(vp.height/dpr),pages:doc.numPages};
+});
+});
+}
+window.SB_PDF={open:openPdf,close:close,pageImage:pageImage,getDoc:getDoc,renderTo:renderTo};
+function pageImage(url,pageNo2){
+return getDoc(url).then(function(d){
 const pn=Math.max(1,Math.min(d.numPages,parseInt(pageNo2,10)||1));
 return d.getPage(pn).then(function(pg2){
 const vp=pg2.getViewport({scale:2});
@@ -8279,7 +8300,7 @@ try{
 const F2='system-ui,Tahoma,Arial,sans-serif';
 const CK='sb_teach_split_v1';
 let on=false, pane=null, grip=null, strip=null, idx=null, book=null, page=1, zoom=1;
-let notesOpen=false, noteTab='pts', split=0.55, frameOK=null, frameTimer=null;
+let notesOpen=false, noteTab='pts', split=0.55, frameOK=null, frameTimer=null, renderTok=0;
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function stageEl(){ return document.getElementById('stage'); }
 function isPhone(){ return window.innerWidth<700; }
@@ -8317,8 +8338,8 @@ d.innerHTML=
 '<button type="button" id="tZo" style="width:30px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#eaf7f4;border-radius:8px;padding:7px 0;font:900 13px '+F2+';cursor:pointer">−</button>'+
 '<button type="button" id="tZi" style="width:30px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#eaf7f4;border-radius:8px;padding:7px 0;font:900 13px '+F2+';cursor:pointer">+</button>'+
 '</div>'+
-'<div id="tStage" style="flex:1 1 auto;min-height:110px;border-radius:10px;overflow:hidden;background:#fff;position:relative">'+
-'<iframe id="tFrame" title="صفحة الكتاب" style="width:100%;height:100%;border:0;display:block;background:#fff"></iframe>'+
+'<div id="tStage" style="flex:1 1 auto;min-height:110px;border-radius:10px;overflow:auto;background:#e9eef1;position:relative;-webkit-overflow-scrolling:touch">'+
+'<canvas id="tCanvas" style="display:block;margin:0 auto;background:#fff"></canvas>'+
 '<div id="tLoad" style="position:absolute;left:0;right:0;top:0;padding:7px;display:none;align-items:center;gap:8px;justify-content:center;background:rgba(8,34,42,.92);color:#ffd23f;font:900 11px '+F2+'">'+
 '<span style="width:13px;height:13px;border:2.5px solid rgba(255,210,63,.3);border-top-color:#ffd23f;border-radius:50%;display:inline-block;animation:sbturn .8s linear infinite"></span>جاري تحميل الدرس…</div>'+
 '<div id="tFail" style="display:none;position:absolute;left:8px;right:8px;bottom:8px;background:rgba(13,53,64,.97);border:1px solid rgba(255,210,63,.5);color:#eaf7f4;padding:10px;border-radius:10px;font:800 11.5px '+F2+';line-height:1.6;flex-direction:column;gap:8px;align-items:stretch">'+
@@ -8397,31 +8418,37 @@ sel.onchange=function(){ book=bs[+sel.value]||null; page=1; frameOK=null; paintF
 book=bs[0]||null; page=1; frameOK=null;
 paintFrame(); paintNotes();
 }
+function stageBox(){ const st=pane&&pane.querySelector('#tStage'); return st; }
 function paintFrame(){
-const f=pane&&pane.querySelector('#tFrame'); const fail=pane&&pane.querySelector('#tFail'); const ld=pane&&pane.querySelector('#tLoad');
+const cv=pane&&pane.querySelector('#tCanvas'); const fail=pane&&pane.querySelector('#tFail'); const ld=pane&&pane.querySelector('#tLoad');
 const lbl=pane.querySelector('#tPage'); if(lbl) lbl.textContent='صفحة '+page;
 paintStrip();
-if(!f||!book) return;
-frameOK=null;
+if(!cv||!book) return;
+if(!(window.SB_PDF&&window.SB_PDF.getDoc&&window.SB_PDF.renderTo)){ if(fail) fail.style.display='flex'; return; }
 if(fail) fail.style.display='none';
 if(ld) ld.style.display='flex';
-f.style.display='block';
 try{ clearTimeout(frameTimer); }catch(e){}
-frameTimer=setTimeout(function(){ if(frameOK!==true){ frameOK=false; try{ f.style.display='none'; }catch(e){} if(ld) ld.style.display='none'; if(fail) fail.style.display='flex'; } },15000);
-f.onload=function(){
+const myTok=++renderTok;
+frameTimer=setTimeout(function(){ if(myTok!==renderTok) return; if(ld) ld.style.display='none'; if(fail) fail.style.display='flex'; },20000);
+const box=stageBox();
+const cssW=Math.max(120,Math.round(((box&&box.clientWidth)||240)*zoom)-8);
+window.SB_PDF.getDoc(book.url).then(function(doc){
+if(myTok!==renderTok) return null;
+return window.SB_PDF.renderTo(cv,doc,page,cssW).then(function(res){
+if(myTok!==renderTok) return;
 try{ clearTimeout(frameTimer); }catch(e){}
-let bad=false;
-try{
-const d=f.contentDocument;
-if(d){
-const t=String((d.body&&d.body.innerText)||d.title||'').slice(0,600);
-if(/\b404\b|not\s*found|الصفحة غير موجودة/i.test(t)) bad=true;
-}
-}catch(e){ bad=false; }
-if(bad){ frameOK=false; f.style.display='none'; if(ld) ld.style.display='none'; if(fail) fail.style.display='flex'; }
-else { frameOK=true; f.style.display='block'; if(ld) ld.style.display='none'; if(fail) fail.style.display='none'; }
-};
-f.src=book.url+'#page='+page+'&zoom=page-fit';
+if(ld) ld.style.display='none';
+if(fail) fail.style.display='none';
+frameOK=true;
+try{ window.__teachPages=res.pages; }catch(e){}
+const lbl2=pane.querySelector('#tPage'); if(lbl2) lbl2.textContent='صفحة '+page+' من '+res.pages;
+});
+}).catch(function(e){
+if(myTok!==renderTok) return;
+try{ clearTimeout(frameTimer); }catch(e){}
+if(ld) ld.style.display='none'; if(fail) fail.style.display='flex';
+frameOK=false;
+});
 }
 function paintNotes(){
 const body=pane&&pane.querySelector('#tNotesBody'); if(!body) return;
@@ -8445,7 +8472,12 @@ t.style.background=noteTab==='tms'?'#51cd94':'rgba(255,255,255,.06)'; t.style.co
 function wire(){
 pane.querySelector('#tExit').onclick=function(){ if(isPhone()&&sheetOpen){ toggleSheet(false); return; } toggle(false); };
 pane.querySelector('#tPrev').onclick=function(){ if(page>1){ page--; paintFrame(); } };
-pane.querySelector('#tNext').onclick=function(){ page++; paintFrame(); };
+pane.querySelector('#tNext').onclick=function(){
+const cv2=pane.querySelector('#tCanvas');
+let max=0; try{ max=(window.__teachPages|0); }catch(e){}
+if(max&&page>=max){ toast('دي آخر صفحة'); return; }
+page++; paintFrame();
+};
 pane.querySelector('#tZi').onclick=function(){ zoom=Math.min(2,zoom+0.25); paintFrame(); };
 pane.querySelector('#tZo').onclick=function(){ zoom=Math.max(0.75,zoom-0.25); paintFrame(); };
 pane.querySelector('#tTabP').onclick=function(){ noteTab='pts'; paintNotes(); };
@@ -8530,7 +8562,8 @@ b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 5h9v14H4z"/><path d="M15 7l5 3
 b.onclick=function(){ toggle(); };
 ref.parentNode.insertBefore(b, ref);
 }
-window.addEventListener('resize',function(){ if(on) applyLayout(); });
+let rzT=null;
+window.addEventListener('resize',function(){ if(!on) return; applyLayout(); clearTimeout(rzT); rzT=setTimeout(function(){ if(on&&book&&frameOK) paintFrame(); },350); });
 loadSplit();
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
 setTimeout(mount,1200);
