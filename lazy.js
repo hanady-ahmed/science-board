@@ -2627,25 +2627,10 @@ ctx.beginPath(); ctx.arc(p.x,p.y,R,0,Math.PI*2);
 ctx.strokeStyle='rgba(255,210,63,.55)'; ctx.lineWidth=2/state.view.z; ctx.stroke();
 ctx.restore();
 }
-function spotChip(){
-let ch=$('#spotChip'); if(ch) return ch;
-ch=document.createElement('div'); ch.id='spotChip';
-ch.textContent='وضع التركيز شغال — دوسي هنا للإلغاء';
-ch.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:70px;z-index:95;display:none;'+
-'background:#ffd23f;color:#08222a;font:800 13px system-ui,Tahoma;padding:9px 16px;border-radius:999px;'+
-'box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;border:2px solid #08222a;white-space:nowrap';
-ch.onclick=function(ev){ ev.stopPropagation(); if(state.spotlight) spotOff(); else spotOn(); };
-document.body.appendChild(ch); return ch;
-}
+function spotChip(){ return document.getElementById('spotBtn'); }
 function spotNarrow(){ try{ return !!(window.matchMedia&&window.matchMedia('(max-width:980px)').matches); }catch(e){ return false; } }
 function spotChipPaint(){
-const ch=spotChip(), on=!!state.spotlight, narrow=spotNarrow();
-if(!on&&!narrow){ ch.style.display='none'; return; }
-ch.style.display='block';
-ch.textContent=on?'وضع التركيز شغال — دوسي هنا للإلغاء':'تركيز';
-ch.style.background=on?'#ffd23f':'rgba(8,34,42,.94)';
-ch.style.color=on?'#08222a':'#ffd23f';
-ch.style.borderColor=on?'#08222a':'rgba(255,210,63,.85)';
+try{ if(window.SB_FLOAT&&window.SB_FLOAT.paint) window.SB_FLOAT.paint(); }catch(e){}
 }
 function spotOn(){
 state.spotlight=true;
@@ -2667,7 +2652,7 @@ if(ev.key==='Escape'&&state.spotlight){ ev.preventDefault(); ev.stopPropagation(
 document.addEventListener('pointerdown',function(ev){
 if(!state.spotlight) return;
 const t=ev.target;
-if(t&&t.closest&&t.closest('#spotChip')) return;
+if(t&&t.closest&&t.closest('#floatBar')) return;
 let inside=false;
 try{
 const c=dctx.canvas, r=c.getBoundingClientRect();
@@ -7829,15 +7814,29 @@ const put=el('button',null,'حطي عنوان الدرس');
 put.style.cssText='border:0;background:#9be7c4;color:#08222a;border-radius:8px;padding:5px 9px;font:800 11px system-ui,Tahoma;cursor:pointer';
 put.onclick=function(ev){
 ev.stopPropagation();
-const line=(it.title||'')+'\n'+(SHORT[grade]||'')+(it.page!=null?' — صفحة '+it.page:'');
+const line=String(it.title||'').replace(/\s+/g,' ').trim();
+const sub=(SHORT[grade]||'')+(it.page!=null?' \u00b7 \u0635\u0641\u062d\u0629 '+it.page:'');
 try{
 const pr=pageRect();
-const size=Math.max(20,Math.min(34,Math.round(pr.w*0.045)));
 const vw=(window.BOARD&&window.BOARD.state&&window.BOARD.state.view)||{z:1,tx:0,ty:0};
-const ox=Math.round(Math.max(0,(0-vw.tx)/vw.z)+pr.w*0.06);
-const oy=Math.round(Math.max(0,(0-vw.ty)/vw.z)+Math.min(pr.h*0.05,60));
-if(window.BOARD&&window.BOARD.addText){ window.BOARD.addText(line,ox,oy,size,'#F2F6F5'); }
-else { pushFit({type:'text',text:line,x:ox,y:oy,size:size,color:'#F2F6F5'}); if(window.BOARD&&window.BOARD.render) window.BOARD.render(); }
+const vrw=(window.BOARD&&window.BOARD.state&&window.BOARD.state.W)||pr.w;
+const availW=Math.max(150,Math.round(vrw-56));
+let size=Math.max(20,Math.min(34,Math.round(pr.w*0.045)));
+dctx.font='700 '+size+'px '+FONT;
+let tw=dctx.measureText(line).width;
+if(tw>availW){ size=Math.max(12,Math.floor(size*availW/tw)); dctx.font='700 '+size+'px '+FONT; tw=dctx.measureText(line).width; }
+let ssize=Math.max(12,Math.round(size*0.62));
+dctx.font='700 '+ssize+'px '+FONT;
+const sw2=dctx.measureText(sub).width;
+if(sw2>availW){ ssize=Math.max(10,Math.floor(ssize*availW/sw2)); }
+const ox=Math.round(Math.max(0,(0-vw.tx)/vw.z)+Math.max(12,Math.min(pr.w*0.06,availW*0.05)));
+const oy=Math.round(Math.max(0,(0-vw.ty)/vw.z)+Math.min(pr.h*0.05,64));
+const B=(window.BOARD&&window.BOARD.state)||null;
+const P=B?B.pages[B.cur]:null;
+const put=function(txt,px,py,sz,col){ const o={type:'text',text:txt,x:px,y:py,size:sz,color:col}; if(P) P.objects.push(o); return o; };
+put(line,ox,oy,size,'#F2F6F5');
+if(sub) put(sub,ox,Math.round(oy+size*1.55),ssize,'#9be7c4');
+if(window.BOARD&&window.BOARD.render) window.BOARD.render();
 try{ pushHistory(); }catch(e2){}
 try{ const sp=document.getElementById('splash'); if(sp&&sp.offsetParent!==null){ const sb=document.getElementById('spStart'); if(sb) sb.click(); } }catch(e3){}
 try{ if(window.SB_DRAWER&&window.SB_DRAWER.close) window.SB_DRAWER.close(); }catch(e3){}
