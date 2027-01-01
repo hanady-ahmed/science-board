@@ -180,7 +180,8 @@
     }
    ],
    "sections_total": 0,
-   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf"
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf",
+   "type": "كتاب"
   },
   {
    "id": "prim5",
@@ -284,7 +285,8 @@
     }
    ],
    "sections_total": 0,
-   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Science_Ar_prim5_t1.pdf"
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Science_Ar_prim5_t1.pdf",
+   "type": "كتاب"
   },
   {
    "id": "prim6",
@@ -397,7 +399,8 @@
     }
    ],
    "sections_total": 0,
-   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf"
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf",
+   "type": "كتاب"
   },
   {
    "id": "prep1",
@@ -528,7 +531,8 @@
     }
    ],
    "sections_total": 0,
-   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_Prep1_T1.pdf"
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_Prep1_T1.pdf",
+   "type": "كتاب"
   },
   {
    "id": "prep2",
@@ -671,7 +675,8 @@
     }
    ],
    "sections_total": 10,
-   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_Ar_prep2_t1.pdf"
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_Ar_prep2_t1.pdf",
+   "type": "كتاب"
   },
   {
    "id": "prep3",
@@ -814,7 +819,8 @@
     }
    ],
    "sections_total": 10,
-   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_AR_Prp3_Tr1.pdf"
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_AR_Prp3_Tr1.pdf",
+   "type": "كتاب"
   },
   {
    "id": "sec1_integrated",
@@ -963,7 +969,8 @@
     }
    ],
    "sections_total": 0,
-   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf"
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf",
+   "type": "كتاب"
   },
   {
    "id": "sec2_physics",
@@ -1031,7 +1038,8 @@
     }
    ],
    "sections_total": 0,
-   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Physics_Arabic_2_Secondary_TR1.pdf"
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Physics_Arabic_2_Secondary_TR1.pdf",
+   "type": "كتاب"
   },
   {
    "id": "sec2_chemistry",
@@ -1081,7 +1089,8 @@
     }
    ],
    "sections_total": 0,
-   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Chemistry_Arabic_2_Secondary_TR1.pdf"
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Chemistry_Arabic_2_Secondary_TR1.pdf",
+   "type": "كتاب"
   },
   {
    "id": "sec3_physics",
@@ -1185,7 +1194,8 @@
     }
    ],
    "sections_total": 0,
-   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_Arabic_Sec3.pdf"
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_Arabic_Sec3.pdf",
+   "type": "كتاب"
   },
   {
    "id": "sec3_chemistry",
@@ -1253,7 +1263,8 @@
     }
    ],
    "sections_total": 0,
-   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_Arabic_Sec3.pdf"
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_Arabic_Sec3.pdf",
+   "type": "كتاب"
   },
   {
    "id": "sec3_biology",
@@ -1339,7 +1350,8 @@
     }
    ],
    "sections_total": 0,
-   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_ARABIC_Sec3.pdf"
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_ARABIC_Sec3.pdf",
+   "type": "كتاب"
   },
   {
    "id": "prim4_assmt",
@@ -1361,7 +1373,8 @@
    "lessons_with_pdf_page": 0,
    "lessons": [],
    "sections_total": 0,
-   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/Book_of_Performance_and_Evaluations/Science_AR_prim4_t1_Assmt.pdf"
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/Book_of_Performance_and_Evaluations/Science_AR_prim4_t1_Assmt.pdf",
+   "type": "كتاب"
   },
   {
    "id": "prep1_assmt",
@@ -1383,7 +1396,8 @@
    "lessons_with_pdf_page": 0,
    "lessons": [],
    "sections_total": 0,
-   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/Book_of_Performance_and_Evaluations/Science_ar_prep1_t1_Assmt.pdf"
+   "url_ministry": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/Book_of_Performance_and_Evaluations/Science_ar_prep1_t1_Assmt.pdf",
+   "type": "كتاب"
   },
   {
    "id": "kw-g5-science-3659",
@@ -2173,7 +2187,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-11p-pwxww_",
@@ -2195,7 +2210,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-1EotPXRUDp",
@@ -2313,7 +2329,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-1_hr3uUd9A",
@@ -2335,7 +2352,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-16CaAh9hG3",
@@ -2357,7 +2375,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-1v4YXDjtRm",
@@ -2379,7 +2398,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-1FnjF89AW3",
@@ -2449,7 +2469,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-1bJtx9pvwi",
@@ -2471,7 +2492,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-1BlM7I5JTS",
@@ -2493,7 +2515,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-1MpbB4xno5",
@@ -2515,7 +2538,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-1w2pgXmNeE",
@@ -2537,7 +2561,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-1ShdOZHrHE",
@@ -2559,7 +2584,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-1bx5FY8XUV",
@@ -2581,7 +2607,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-1EtIVumiuK",
@@ -2603,7 +2630,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-1Yyb2hsuHI",
@@ -2625,7 +2653,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-12JCM4pwyj",
@@ -2647,7 +2676,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-1NLeM73c2W",
@@ -2669,7 +2699,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-1dWqgQKBop",
@@ -2691,7 +2722,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-1cuCw5Nn74",
@@ -2713,7 +2745,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "sa-afedne-pdf-1JAFFkWqWv",
@@ -2735,7 +2768,8 @@
    "lessons_total": 0,
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
-   "lessons": []
+   "lessons": [],
+   "type": "كتاب"
   },
   {
    "id": "om-0",
@@ -3573,7 +3607,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم - الكيمياء - كتاب النشاط - الصف التاسع - الفصل الأول"
+   "title": "العلوم - الكيمياء - كتاب النشاط - الصف التاسع - الفصل الأول",
+   "type": "كتاب"
   },
   {
    "id": "om-35",
@@ -3595,7 +3630,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم - الكيمياء - كتاب الطالب - الصف التاسع - الفصل الأول"
+   "title": "العلوم - الكيمياء - كتاب الطالب - الصف التاسع - الفصل الأول",
+   "type": "كتاب"
   },
   {
    "id": "om-36",
@@ -3617,7 +3653,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم - الفيزياء - كتاب النشاط - الصف التاسع - الفصل الأول"
+   "title": "العلوم - الفيزياء - كتاب النشاط - الصف التاسع - الفصل الأول",
+   "type": "كتاب"
   },
   {
    "id": "om-37",
@@ -3639,7 +3676,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم - الفيزياء - كتاب الطالب - الصف التاسع - الفصل الأول"
+   "title": "العلوم - الفيزياء - كتاب الطالب - الصف التاسع - الفصل الأول",
+   "type": "كتاب"
   },
   {
    "id": "om-38",
@@ -3709,7 +3747,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم - الكيمياء - كتاب النشاط - الصف التاسع - الفصل الثاني"
+   "title": "العلوم - الكيمياء - كتاب النشاط - الصف التاسع - الفصل الثاني",
+   "type": "كتاب"
   },
   {
    "id": "om-41",
@@ -3731,7 +3770,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم - الكيمياء - كتاب الطالب - الصف التاسع - الفصل الثاني"
+   "title": "العلوم - الكيمياء - كتاب الطالب - الصف التاسع - الفصل الثاني",
+   "type": "كتاب"
   },
   {
    "id": "om-42",
@@ -3753,7 +3793,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم - الفيزياء - كتاب النشاط - الصف التاسع - الفصل الثاني"
+   "title": "العلوم - الفيزياء - كتاب النشاط - الصف التاسع - الفصل الثاني",
+   "type": "كتاب"
   },
   {
    "id": "om-43",
@@ -3775,7 +3816,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم - الفيزياء - كتاب الطالب - الصف التاسع - الفصل الثاني"
+   "title": "العلوم - الفيزياء - كتاب الطالب - الصف التاسع - الفصل الثاني",
+   "type": "كتاب"
   },
   {
    "id": "om-44",
@@ -3845,7 +3887,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم - الكيمياء - كتاب النشاط - الصف العاشر - الفصل الأول"
+   "title": "العلوم - الكيمياء - كتاب النشاط - الصف العاشر - الفصل الأول",
+   "type": "كتاب"
   },
   {
    "id": "om-47",
@@ -3867,7 +3910,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم - الكيمياء - كتاب الطالب - الصف العاشر - الفصل الأول"
+   "title": "العلوم - الكيمياء - كتاب الطالب - الصف العاشر - الفصل الأول",
+   "type": "كتاب"
   },
   {
    "id": "om-48",
@@ -3889,7 +3933,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم - الفيزياء - كتاب النشاط - الصف العاشر - الفصل الأول"
+   "title": "العلوم - الفيزياء - كتاب النشاط - الصف العاشر - الفصل الأول",
+   "type": "كتاب"
   },
   {
    "id": "om-49",
@@ -3911,7 +3956,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم - الفيزياء - كتاب الطالب - الصف العاشر - الفصل الأول"
+   "title": "العلوم - الفيزياء - كتاب الطالب - الصف العاشر - الفصل الأول",
+   "type": "كتاب"
   },
   {
    "id": "om-50",
@@ -3981,7 +4027,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم - الكيمياء - كتاب النشاط - الصف العاشر - الفصل الثاني"
+   "title": "العلوم - الكيمياء - كتاب النشاط - الصف العاشر - الفصل الثاني",
+   "type": "كتاب"
   },
   {
    "id": "om-53",
@@ -4003,7 +4050,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم - الكيمياء - كتاب الطالب - الصف العاشر - الفصل الثاني"
+   "title": "العلوم - الكيمياء - كتاب الطالب - الصف العاشر - الفصل الثاني",
+   "type": "كتاب"
   },
   {
    "id": "om-54",
@@ -4025,7 +4073,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم - الفيزياء - كتاب النشاط - الصف العاشر - الفصل الثاني"
+   "title": "العلوم - الفيزياء - كتاب النشاط - الصف العاشر - الفصل الثاني",
+   "type": "كتاب"
   },
   {
    "id": "om-55",
@@ -4047,7 +4096,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم - الفيزياء - كتاب الطالب - الصف العاشر - الفصل الثاني"
+   "title": "العلوم - الفيزياء - كتاب الطالب - الصف العاشر - الفصل الثاني",
+   "type": "كتاب"
   },
   {
    "id": "om-56",
@@ -4165,7 +4215,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الكيمياء - كتاب الطالب - الصف الحادي عشر - الفصل الأول"
+   "title": "الكيمياء - كتاب الطالب - الصف الحادي عشر - الفصل الأول",
+   "type": "كتاب"
   },
   {
    "id": "om-61",
@@ -4187,7 +4238,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الكيمياء - كتاب النشاط - الصف الحادي عشر - الفصل الأول"
+   "title": "الكيمياء - كتاب النشاط - الصف الحادي عشر - الفصل الأول",
+   "type": "كتاب"
   },
   {
    "id": "om-62",
@@ -4209,7 +4261,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الكيمياء - كتاب الطالب - الصف الحادي عشر - الفصل الثاني"
+   "title": "الكيمياء - كتاب الطالب - الصف الحادي عشر - الفصل الثاني",
+   "type": "كتاب"
   },
   {
    "id": "om-63",
@@ -4231,7 +4284,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الكيمياء - كتاب النشاط - الصف الحادي عشر - الفصل الثاني"
+   "title": "الكيمياء - كتاب النشاط - الصف الحادي عشر - الفصل الثاني",
+   "type": "كتاب"
   },
   {
    "id": "om-64",
@@ -4253,7 +4307,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الفيزياء - كتاب الطالب - الصف الحادي عشر - الفصل الأول"
+   "title": "الفيزياء - كتاب الطالب - الصف الحادي عشر - الفصل الأول",
+   "type": "كتاب"
   },
   {
    "id": "om-65",
@@ -4275,7 +4330,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الفيزياء - كتاب النشاط - الصف الحادي عشر - الفصل الأول"
+   "title": "الفيزياء - كتاب النشاط - الصف الحادي عشر - الفصل الأول",
+   "type": "كتاب"
   },
   {
    "id": "om-66",
@@ -4297,7 +4353,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الفيزياء - كتاب الطالب - الصف الحادي عشر - الفصل الثاني"
+   "title": "الفيزياء - كتاب الطالب - الصف الحادي عشر - الفصل الثاني",
+   "type": "كتاب"
   },
   {
    "id": "om-67",
@@ -4319,7 +4376,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الفيزياء - كتاب النشاط - الصف الحادي عشر - الفصل الثاني"
+   "title": "الفيزياء - كتاب النشاط - الصف الحادي عشر - الفصل الثاني",
+   "type": "كتاب"
   },
   {
    "id": "om-68",
@@ -4365,7 +4423,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم والبيئة - كتاب النشاط - الصف الحادي عشر - الفصل الأول"
+   "title": "العلوم والبيئة - كتاب النشاط - الصف الحادي عشر - الفصل الأول",
+   "type": "كتاب"
   },
   {
    "id": "om-70",
@@ -4387,7 +4446,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم والبيئة - كتاب الطالب - الصف الحادي عشر - الفصل الثاني"
+   "title": "العلوم والبيئة - كتاب الطالب - الصف الحادي عشر - الفصل الثاني",
+   "type": "كتاب"
   },
   {
    "id": "om-71",
@@ -4409,7 +4469,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "العلوم والبيئة - كتاب النشاط - الصف الحادي عشر - الفصل الثاني"
+   "title": "العلوم والبيئة - كتاب النشاط - الصف الحادي عشر - الفصل الثاني",
+   "type": "كتاب"
   },
   {
    "id": "om-72",
@@ -4527,7 +4588,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الكيمياء - كتاب الطالب - الصف الثاني عشر - الفصل الأول"
+   "title": "الكيمياء - كتاب الطالب - الصف الثاني عشر - الفصل الأول",
+   "type": "كتاب"
   },
   {
    "id": "om-77",
@@ -4549,7 +4611,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الكيمياء - كتاب النشاط - الصف الثاني عشر - الفصل الأول"
+   "title": "الكيمياء - كتاب النشاط - الصف الثاني عشر - الفصل الأول",
+   "type": "كتاب"
   },
   {
    "id": "om-78",
@@ -4571,7 +4634,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الكيمياء - كتاب الطالب - الصف الثاني عشر - الفصل الثاني"
+   "title": "الكيمياء - كتاب الطالب - الصف الثاني عشر - الفصل الثاني",
+   "type": "كتاب"
   },
   {
    "id": "om-79",
@@ -4593,7 +4657,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الكيمياء - كتاب النشاط - الصف الثاني عشر - الفصل الثاني"
+   "title": "الكيمياء - كتاب النشاط - الصف الثاني عشر - الفصل الثاني",
+   "type": "كتاب"
   },
   {
    "id": "om-80",
@@ -4615,7 +4680,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الأحياء - كتاب الطالب - الصف الثاني عشر - الفصل الأول (1)"
+   "title": "الأحياء - كتاب الطالب - الصف الثاني عشر - الفصل الأول (1)",
+   "type": "كتاب"
   },
   {
    "id": "om-81",
@@ -4637,7 +4703,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الأحياء - كتاب النشاط - الصف الثاني عشر - الفصل الأول (1)"
+   "title": "الأحياء - كتاب النشاط - الصف الثاني عشر - الفصل الأول (1)",
+   "type": "كتاب"
   },
   {
    "id": "om-82",
@@ -4659,7 +4726,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الأحياء - كتاب الطالب - الصف الثاني عشر - الفصل الثاني (1)"
+   "title": "الأحياء - كتاب الطالب - الصف الثاني عشر - الفصل الثاني (1)",
+   "type": "كتاب"
   },
   {
    "id": "om-83",
@@ -4681,7 +4749,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الأحياء - كتاب النشاط - الصف الثاني عشر - الفصل الثاني (1)"
+   "title": "الأحياء - كتاب النشاط - الصف الثاني عشر - الفصل الثاني (1)",
+   "type": "كتاب"
   },
   {
    "id": "om-84",
@@ -4703,7 +4772,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الأحياء - كتاب الطالب - الصف الثاني عشر - الفصل الأول (2)"
+   "title": "الأحياء - كتاب الطالب - الصف الثاني عشر - الفصل الأول (2)",
+   "type": "كتاب"
   },
   {
    "id": "om-85",
@@ -4725,7 +4795,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الأحياء - كتاب النشاط - الصف الثاني عشر - الفصل الأول (2)"
+   "title": "الأحياء - كتاب النشاط - الصف الثاني عشر - الفصل الأول (2)",
+   "type": "كتاب"
   },
   {
    "id": "om-86",
@@ -4747,7 +4818,8 @@
    "lessons_with_page": 0,
    "lessons_with_pdf_page": 0,
    "lessons": [],
-   "title": "الأحياء - كتاب النشاط - الصف الثاني عشر - الفصل الثاني (2)"
+   "title": "الأحياء - كتاب النشاط - الصف الثاني عشر - الفصل الثاني (2)",
+   "type": "كتاب"
   },
   {
    "country": "الإمارات",
