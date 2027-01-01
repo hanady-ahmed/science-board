@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head><meta name="robots" content="noindex, nofollow">
 <script>
-window.SB_VER='sb-v70'; window.SB_VERSION='sb-v70';
+window.SB_VER='sb-v71'; window.SB_VERSION='sb-v71';
 try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
@@ -3246,13 +3246,17 @@ try{
 const MAXW=1600;
 let w=im.naturalWidth||1, h=im.naturalHeight||1;
 if(w>MAXW){ h=Math.round(h*MAXW/w); w=MAXW; }
-if(w===im.naturalWidth&&f.size<700*1024){ addImage(src,w,h); return; }
+if(w===im.naturalWidth&&f.size<700*1024){ const k2='img_'+Date.now()+'_'+Math.round(Math.random()*1e6);
+ try{ idbPut(k2,src).catch(function(){}); }catch(e){}
+ addImage(src,w,h,function(o){ try{ o.ik=k2; }catch(e){} }); return; }
 const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
 const cx=cv.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,w,h); cx.drawImage(im,0,0,w,h);
 let out=cv.toDataURL('image/jpeg',0.85);
 if(out.length>3.2*1024*1024){ out=cv.toDataURL('image/jpeg',0.72); }
 if(out.length>4.2*1024*1024){ toast('الصورة كبيرة — جرّبي واحدة أصغر'); return; }
-addImage(out,w,h);
+const key='img_'+Date.now()+'_'+Math.round(Math.random()*1e6);
+try{ idbPut(key,out).catch(function(){}); }catch(e){}
+addImage(out,w,h,function(o){ try{ o.ik=key; }catch(e){} });
 }catch(e){ addImage(src); }
 };
 im.onerror=()=>{ addImage(src); };
@@ -4755,7 +4759,40 @@ function lsnIdx(){ try{ return JSON.parse(localStorage.getItem(LSN_IDX)||'[]'); 
 function lsnSetIdx(a){ try{ localStorage.setItem(LSN_IDX,JSON.stringify(a)); }catch(e){} }
 function lsnCur(){ try{ return localStorage.getItem(LSN_CUR)||''; }catch(e){ return ''; } }
 function lsnSetCur(id){ try{ localStorage.setItem(LSN_CUR,id); }catch(e){} }
-function lsnWrite(id,d){ localStorage.setItem(LSN_P+id, JSON.stringify(d)); }
+function lsnWrite(id,d){
+let out=d;
+try{ out=JSON.parse(JSON.stringify(d)); (out.pages||[]).forEach(function(pg2){ (pg2.objects||[]).forEach(function(o){ if(o&&o.ik&&o.src) o.src=''; }); }); }catch(e){ out=d; }
+localStorage.setItem(LSN_P+id, JSON.stringify(out));
+}
+/* صور مضافة من الجهاز: تتخزن في IndexedDB عشان الدرس مايتقلش على localStorage */
+const IDB_NAME='sb_imgs_v1', IDB_STORE='imgs';
+let __idbP=null;
+function idb(){
+if(__idbP) return __idbP;
+__idbP=new Promise(function(res,rej){
+try{
+if(!window.indexedDB) return rej(new Error('no idb'));
+const rq=indexedDB.open(IDB_NAME,1);
+rq.onupgradeneeded=function(){ try{ rq.result.createObjectStore(IDB_STORE); }catch(e){} };
+rq.onsuccess=function(){ res(rq.result); };
+rq.onerror=function(){ rej(rq.error||new Error('idb')); };
+}catch(e){ rej(e); }
+});
+return __idbP;
+}
+function idbPut(key,val){
+return idb().then(function(db){ return new Promise(function(res,rej){
+const tx=db.transaction(IDB_STORE,'readwrite'); tx.objectStore(IDB_STORE).put(val,key);
+tx.oncomplete=function(){ res(true); }; tx.onerror=function(){ rej(tx.error); };
+}); });
+}
+function idbGet(key){
+return idb().then(function(db){ return new Promise(function(res,rej){
+const tx=db.transaction(IDB_STORE,'readonly'); const rq=tx.objectStore(IDB_STORE).get(key);
+rq.onsuccess=function(){ res(rq.result||null); }; rq.onerror=function(){ rej(rq.error); };
+}); });
+}
+window.SB_IMGSTORE={put:idbPut,get:idbGet};
 function lsnRead(id){ try{ return JSON.parse(localStorage.getItem(LSN_P+id)||'null'); }catch(e){ return null; } }
 function lsnDrop(id){ try{ localStorage.removeItem(LSN_P+id); }catch(e){} }
 function lsnName(id){ const r=lsnIdx().find(x=>x.id===id); return r?r.name:'درس'; }
@@ -4811,6 +4848,17 @@ lsnMigrate();
 const id=lsnEnsureCur();
 const d=lsnRead(id);
 if(!d||!d.pages||!d.pages.length) return false;
+const __pend=[];
+try{ d.pages.forEach(function(pg2){ (pg2.objects||[]).forEach(function(o){ if(o&&o.ik&&!o.src){ __pend.push(idbGet(o.ik).then(function(v){ if(v) o.src=v; }).catch(function(){})); } }); }); }catch(e){}
+if(__pend.length){
+Promise.all(__pend).then(function(){
+d.pages.forEach(p=>{ (p.objects||[]).forEach(o=>{
+if(o.type==='image'&&o.src&&!IMG_CACHE[o.src]){ const im=new Image(); im.onload=render; im.src=o.src; IMG_CACHE[o.src]=im; }
+}); });
+applyDoc(d); pushHistory();
+});
+return true;
+}
 d.pages.forEach(p=>{ (p.objects||[]).forEach(o=>{
 if(o.type==='image'&&o.src&&!IMG_CACHE[o.src]){ const im=new Image(); im.onload=render; im.src=o.src; IMG_CACHE[o.src]=im; }
 }); });
@@ -5262,6 +5310,9 @@ function loadLesson(id){
 doAutosave();
 const d=lsnRead(id);
 if(!d||!d.pages||!d.pages.length){ toast('الدرس ده فاضي أو اتشال'); return; }
+const pend=[];
+try{ d.pages.forEach(function(pg2){ (pg2.objects||[]).forEach(function(o){ if(o&&o.ik&&!o.src){ pend.push(idbGet(o.ik).then(function(v){ if(v){ o.src=v; } }).catch(function(){})); } }); }); }catch(e){}
+if(pend.length){ Promise.all(pend).then(function(){ applyDoc(d); pushHistory(); toast('اتفتح: '+lsnName(id)); }); lsnSetCur(id); return; }
 d.pages.forEach(p=>{ (p.objects||[]).forEach(o=>{
 if(o.type==='image'&&o.src&&!IMG_CACHE[o.src]){ const im=new Image(); im.onload=render; im.src=o.src; IMG_CACHE[o.src]=im; }
 }); });
