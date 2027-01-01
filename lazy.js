@@ -1156,6 +1156,7 @@ rr(g,-pw/2-s*0.19,s*0.14,s*0.24,s*0.44,s*0.11); g.fill(); g.stroke();
 g.restore();
 }
 function start(k){
+try{ if(window.SB_SND) SB_SND.play(k); }catch(e){}
 ensure(); size(); cv.style.display='block';
 kind=k; t0=performance.now(); parts=[];
 const W=innerWidth,H=innerHeight;
@@ -1441,8 +1442,8 @@ const F=(typeof FONT!=='undefined')?FONT:'Tahoma, Arial, sans-serif';
 let last={count:0,cap:200};
 function ready(){ return !!(window.SB_GEN_READY&&SB_GEN_READY()); }
 const MSG={
-nosync:'الأمر ده محتاج تفعيل المزامنة الأول — من إعدادات المزامنة في السبورة.',
-auth:'توكن الذكاء الاصطناعي مرفوض — محتاج يتظبط مرة واحدة.',
+nosync:'الذكاء الاصطناعي مش متاح دلوقتي — جرّبي تاني.',
+auth:'الذكاء الاصطناعي مش متاح دلوقتي — جرّبي تاني.',
 http503:'جوجل مشغول دلوقتي — جرّبي تاني بعد لحظة.',
 http429:'جوجل مشغول دلوقتي — جرّبي تاني بعد لحظة.',
 busy:'جوجل مشغول دلوقتي — جرّبي تاني بعد لحظة.',
