@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head><meta name="robots" content="noindex, nofollow">
 <script>
-window.SB_VER='sb-v75'; window.SB_VERSION='sb-v75';
+window.SB_VER='sb-v76'; window.SB_VERSION='sb-v76';
 try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
@@ -5259,15 +5259,88 @@ let rows='';
 if(!a.length) rows='<div style="color:#9fb7bd;font:700 13px '+F2+';padding:10px">مفيش دروس محفوظة لسه.</div>';
 a.forEach(x=>{
 let dt=''; try{ dt=new Date(x.at).toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}); }catch(e){}
-rows+='<div class="lsnrow'+(x.id===cur?' cur':'')+'" data-id="'+x.id+'">'+
-'<div style="flex:1"><div class="nm">'+esc(x.name)+(x.id===cur?' — الحالي':'')+'</div><div class="dt">'+dt+'</div></div>'+
+rows+='<div class="lsnrow'+(x.id===cur?' cur':'')+(x.when?' copy':'')+'" data-id="'+x.id+'"'+(x.when?' style="flex-wrap:wrap"':'')+'>'+
+'<div style="flex:'+(x.when?'1 1 100%;min-width:100%':'1')+'"><div class="nm">'+esc(x.name)+(x.id===cur?' — الحالي':'')+(x.when?' <span class="lsntag">'+(x.when==='before'?'قبل':'بعد')+'</span>':'')+'</div><div class="dt">'+dt+'</div></div>'+
 '<button class="open" data-a="open">افتحي</button>'+
+(x.when?'<button data-a="restore">رجّعيها</button>':'')+
 '<button data-a="ren">غيّري الاسم</button>'+
 '<button class="del" data-a="del">امسحي</button></div>';
 });
 return rows;
 }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function copyLabel(kind){ return kind==='before'?'قبل الحصة':'بعد الحصة'; }
+function copyStamp(){ try{ return new Date().toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}); }catch(e){ try{ return new Date().toLocaleString(); }catch(e2){ return ''; } } }
+function copySave(kind){
+doAutosave();
+const src=lsnEnsureCur();
+const d=lsnRead(src);
+if(!d||!d.pages||!d.pages.length){ toast('مفيش درس مفتوح'); return null; }
+const base=lsnName(src);
+const name=base+' — '+copyLabel(kind)+' · '+copyStamp();
+const id=lsnCreate(name,d);
+const a=lsnIdx(); const r=a.find(x=>x.id===id);
+if(r){ r.of=src; r.when=kind; r.base=base; lsnSetIdx(a); }
+lsnSetCur(src);
+refreshLessons();
+toast('اتحفظت نسخة '+copyLabel(kind)+' — الدرس الأصلي زي ما هو');
+if(window.SB_SYNC&&window.SB_SYNC.ready&&window.SB_SYNC.ready()){ try{ window.SB_SYNC.pushLesson(id); }catch(e){} }
+return id;
+}
+function copyRestore(id){
+const a=lsnIdx(); const r=a.find(x=>x.id===id);
+const target=(r&&r.of)||lsnCur();
+const d=lsnRead(id);
+if(!d||!d.pages||!d.pages.length){ toast('النسخة دي فاضية أو اتشالت'); return; }
+if(!confirm('أرجّع «'+lsnName(id)+'» على الدرس الأصلي؟ اللي في الدرس الأصلي دلوقتي هيتغيّر.')) return;
+lsnSetCur(target);
+const pend=[];
+try{ d.pages.forEach(function(p2){ (p2.objects||[]).forEach(function(o){ if(o&&o.ik&&!o.src){ pend.push(idbGet(o.ik).then(function(v){ if(v) o.src=v; }).catch(function(){})); } }); }); }catch(e){}
+const fin=function(){
+d.pages.forEach(function(p3){ (p3.objects||[]).forEach(function(o){ if(o.type==='image'&&o.src&&!IMG_CACHE[o.src]){ const im=new Image(); im.onload=render; im.src=o.src; IMG_CACHE[o.src]=im; } }); });
+applyDoc(d); pushHistory();
+toast('رجعت النسخة على الدرس الأصلي');
+refreshLessons();
+};
+if(pend.length) Promise.all(pend).then(fin); else fin();
+}
+function copyStats(d){
+const out={pages:(d&&d.pages||[]).length,n:0,types:{}};
+(d&&d.pages||[]).forEach(function(p){ (p.objects||[]).forEach(function(o){ out.n++; const t=(o&&o.type)||'?'; out.types[t]=(out.types[t]||0)+1; }); });
+return out;
+}
+const TYPENAMES={note:'استيكي',text:'كتابة',ink:'قلم',image:'صورة',link:'لينك',shape:'شكل',symbol:'رمز'};
+function compareCopies(){
+const cur=lsnCur();
+const rec=lsnIdx().find(function(x){ return x.id===cur; });
+const orig=(rec&&rec.of)||cur;
+const list=lsnIdx().filter(function(x){ return x.of===orig; });
+const before=list.find(function(x){ return x.when==='before'; });
+const after=list.find(function(x){ return x.when==='after'; });
+if(!before||!after){ toast('محتاجة نسخة «قبل الحصة» ونسخة «بعد الحصة» لنفس الدرس'); return; }
+const db=lsnRead(before.id), da=lsnRead(after.id);
+if(!db||!da){ toast('نسخة منهم مش موجودة'); return; }
+const sb=copyStats(db), sa=copyStats(da);
+const dn=sa.n-sb.n;
+const diff=dn>0?('+'+dn+' عنصر'):(dn<0?('−'+Math.abs(dn)+' عنصر'):'مفيش فرق في عدد العناصر');
+let rows='';
+Object.keys(Object.assign({},sb.types,sa.types)).forEach(function(t){
+const x=sb.types[t]||0, y=sa.types[t]||0;
+if(x===y) return;
+const d2=y-x;
+rows+='<div class="cmpline"><span>'+(TYPENAMES[t]||t)+'</span><span dir="ltr">'+x+' → '+y+' ('+(d2>0?'+':'')+d2+')</span></div>';
+});
+if(!rows) rows='<div class="cmpline"><span>التفاصيل</span><span>مفيش تغيير في نوع العناصر</span></div>';
+const m=mk('<div class="chead"><b>قبل وبعد الحصة</b><button class="x" data-a="close">&#10005;</button></div>'+
+'<div class="hint" style="margin:6px 0 10px">'+esc((rec&&rec.base)||lsnName(orig))+'</div>'+
+'<div class="cmpline"><span>قبل</span><span dir="ltr">'+sb.n+' عنصر · '+sb.pages+' صفحة</span></div>'+
+'<div class="cmpline"><span>بعد</span><span dir="ltr">'+sa.n+' عنصر · '+sa.pages+' صفحة</span></div>'+
+'<div class="cmpline" style="border-top:1.5px solid #1d5b68;margin-top:6px;padding-top:8px"><span>الفرق</span><span>'+diff+'</span></div>'+
+rows+
+'<div class="hint" style="margin-top:10px;color:#9fb7bd">ده مقارنة أعداد وأنواع. المعاينة المصغّرة للصفحتين لسه مش موجودة.</div>',560);
+open(m);
+m.addEventListener('click',function(e){ if(e.target.dataset.a==='close'){ close(m); } });
+}
 function openLessons(tab){
 if(lsnModal){ close(lsnModal); lsnModal=null; }
 lsnModal=mk('<div class="chead"><b>المكتبة</b><button class="x" data-a="close">&#10005;</button></div>'+
@@ -5279,6 +5352,11 @@ lsnModal=mk('<div class="chead"><b>المكتبة</b><button class="x" data-a="c
 '<button id="drvSave" class="drvb">احفظي الدرس على درايف</button>'+
 '<button id="drvOpen" class="drvb">افتحي درس من درايف</button>'+
 '<span id="drvHint">ظبّطي المزامنة الأول</span>'+
+'</div>'+
+'<div id="cpBar" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px">'+
+'<button id="cpBefore" class="drvb">حفظ كنسخة قبل الحصة</button>'+
+'<button id="cpAfter" class="drvb">حفظ كنسخة بعد الحصة</button>'+
+'<button id="cpCmp" class="drvb">قارني قبل وبعد</button>'+
 '</div>'+
 '<div id="drvProg" style="display:none;margin-top:9px">'+
 '<div style="height:9px;background:#08222a;border:1.5px solid #1d5b68;border-radius:7px;overflow:hidden">'+
@@ -5306,6 +5384,10 @@ const a=e.target.dataset.a;
 if(a==='close'){ close(box); lsnModal=null; return; }
 if(e.target.id==='lsnNew'){ newLesson(); return; }
 if(e.target.id==='drvSave'){ if(window.SB_SYNC) window.SB_SYNC.drvSave(); return; }
+if(e.target.id==='cpBefore'){ copySave('before'); return; }
+if(e.target.id==='cpAfter'){ copySave('after'); return; }
+if(e.target.id==='cpCmp'){ compareCopies(); return; }
+if(e.target.dataset.a==='restore'){ const rr=e.target.closest('.lsnrow'); if(rr) copyRestore(rr.dataset.id); return; }
 if(e.target.id==='drvOpen'){ if(window.SB_SYNC) window.SB_SYNC.drvOpen(); return; }
 const row=e.target.closest('.lsnrow'); if(!row) return;
 const id=row.dataset.id;
@@ -6206,29 +6288,34 @@ drvMsg(failMsg(e)+' — نسختك محفوظة على الجهاز زي ما ه
 return false;
 });
 }
-function drvSave(){
-if(busy) return;
-if(!ready()){ drvMsg('ظبّطي المزامنة الأول','err'); paintBar(); return; }
-let id='', d=null, name='';
-try{ if(typeof doAutosave==='function') doAutosave(); }catch(e){}
-try{ id=lsnEnsureCur(); d=lsnRead(id); name=lsnName(id); }catch(e){ d=null; }
-if(!id||!d){ drvMsg('مفيش درس مفتوح أحفظه','err'); return; }
+function pushLesson(id,opts){
+opts=opts||{};
+if(busy) return Promise.resolve(false);
+if(!ready()) return Promise.resolve(false);
+let d=null, name='';
+try{ d=lsnRead(id); name=lsnName(id); }catch(e){ d=null; }
+if(!id||!d) return Promise.resolve(false);
 const at=Date.now();
 drvBusy(true,'بحفظ…');
 drvMsg('بجهّز الدرس بصوره…','busy');
 progShow('بجهّز الدرس بصوره…');
-preparePayload(d).then(function(r){
+return preparePayload(d).then(function(r){
 if(r.over){
+if(opts.silent){ progHide(); drvBusy(false); return false; }
 progHide(); drvBusy(false);
 const ok=confirm('الدرس كبير ('+mb(r.bytes)+' ميجا) — تحفظيه من غير الصور ولا تقلّلي عددها؟');
 if(!ok){ drvMsg('ماحفظتش — الدرس '+mb(r.bytes)+' ميجا بالصور، وده أكبر من '+Math.round(LIM/1048576)+' ميجا','warn'); return false; }
 return conflictThenPut(id,name,at,d,'من غير الصور');
 }
 return conflictThenPut(id,name,at,r.doc,'بالصور');
-}).catch(function(e){
-progHide(); drvBusy(false);
-drvMsg('مش قادر أجهّز الدرس — جرّبي تاني','err');
-});
+}).catch(function(){ progHide(); drvBusy(false); return false; });
+}
+function drvSave(){
+if(!ready()){ drvMsg('ظبّطي المزامنة الأول','err'); paintBar(); return; }
+let id='';
+try{ if(typeof doAutosave==='function') doAutosave(); id=lsnEnsureCur(); }catch(e){}
+if(!id){ drvMsg('مفيش درس مفتوح أحفظه','err'); return; }
+return pushLesson(id);
 }
 function closePicker(){
 if(!picker) return;
@@ -6324,6 +6411,10 @@ st.textContent='.drvb{background:#12434d;color:#dff6ef;border:1.5px solid #1d5b6
 '@keyframes drvsp{to{transform:rotate(360deg)}}'+
 '#drvMsg{min-height:18px;margin-top:8px;font:800 12.5px '+F2+';line-height:1.6}'+
 '.drvrow{display:flex;align-items:center;gap:10px;padding:10px;border:1.5px solid #1d5b68;border-radius:12px;background:#08222a;margin-bottom:8px}'+
+'.lsnrow.copy{flex-wrap:wrap}'+
+'.lsnrow.copy>div:first-child{flex:1 1 100%;min-width:0}'+
+'.lsntag{display:inline-block;background:#ffd23f;color:#08222a;border-radius:6px;padding:1px 6px;font:800 10.5px '+F2+';vertical-align:1px}'+
+'.cmpline{display:flex;justify-content:space-between;gap:10px;padding:7px 0;color:#dff6ef;font:800 12.5px '+F2+'}'+
 '.drvpick{background:#ffd23f;color:#08222a;border:0;border-radius:9px;padding:9px 13px;font:800 13px '+F2+';cursor:pointer}';
 document.head.appendChild(st);
 paintSettings();
@@ -6331,7 +6422,7 @@ paintBar();
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
 else boot();
-window.SB_SYNC={connect:connect,disconnect:disconnect,drvSave:drvSave,drvOpen:drvOpen,paintBar:paintBar,paintSettings:paintSettings,ready:ready,ep:epGet,key:keyGet,revs:revMap,opList:opList,opGet:opGet,opPut:opPut,opDel:opDel,list:opList};
+window.SB_SYNC={connect:connect,disconnect:disconnect,drvSave:drvSave,pushLesson:pushLesson,drvOpen:drvOpen,paintBar:paintBar,paintSettings:paintSettings,ready:ready,ep:epGet,key:keyGet,revs:revMap,opList:opList,opGet:opGet,opPut:opPut,opDel:opDel,list:opList};
 })();(function(){
 const PAPERS={plain:{k:'lightplain',label:'فاضية'},lines:{k:'lines',label:'سطور'},grid:{k:'lightgrid',label:'مربعات'}};
 function gripEl(){ return document.getElementById('pageGrip'); }
