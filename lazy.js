@@ -7753,8 +7753,10 @@ const row=el('div'); row.style.cssText='border:1px solid rgba(155,231,196,.28);b
 const top=el('div'); top.style.cssText='display:flex;align-items:center;gap:8px';
 const name=el('div',null,it.title||'—');
 name.style.cssText='flex:1;font:800 12.5px system-ui,Tahoma;color:#eaf7f4;line-height:1.5';
-const pg=el('div',null,(it.page==null?'—':String(it.page)));
-pg.style.cssText='font:800 11px system-ui,Tahoma;color:#9be7c4;min-width:22px;text-align:center';
+const pnum=(it.page!=null)?String(it.page):(it.page_pdf!=null?String(it.page_pdf):'—');
+const pg=el('div');
+pg.innerHTML=(it.page==null&&it.page_pdf!=null)?('<span style="font-size:9px;opacity:.72">ص </span>'+pnum):pnum;
+pg.style.cssText='font:800 11px system-ui,Tahoma;color:#9be7c4;min-width:22px;text-align:center;white-space:nowrap';
 top.appendChild(name); top.appendChild(pg);
 row.appendChild(top);
 const acts=el('div'); acts.style.cssText='display:flex;gap:6px;margin-top:6px;flex-wrap:wrap';
@@ -7791,7 +7793,9 @@ const box=el('div'); box.style.cssText='display:none;margin-top:6px;border-top:1
 secs.forEach(function(s){
 const sr=el('div'); sr.style.cssText='display:flex;gap:8px;align-items:center;padding:3px 0';
 const sn=el('div',null,s.title||'—'); sn.style.cssText='flex:1;font:700 11.5px system-ui,Tahoma;color:#cfe0e2';
-const sp=el('div',null,(s.page==null?'—':String(s.page))); sp.style.cssText='font:800 10.5px system-ui,Tahoma;color:#9be7c4';
+const spv=(s.page!=null)?String(s.page):(s.page_pdf!=null?String(s.page_pdf):'—');
+const sp=el('div'); sp.innerHTML=(s.page==null&&s.page_pdf!=null)?('<span style="font-size:8.5px;opacity:.72">ص </span>'+spv):spv;
+sp.style.cssText='font:800 10.5px system-ui,Tahoma;color:#9be7c4;white-space:nowrap';
 sr.appendChild(sn); sr.appendChild(sp);
 if(s.page_pdf){ const o2=el('button',null,'افتحي'); o2.style.cssText='border:1px solid rgba(155,231,196,.4);background:transparent;color:#9be7c4;border-radius:7px;padding:3px 7px;font:800 10px system-ui,Tahoma;cursor:pointer';
 o2.onclick=function(){ try{ window.open(book.url+'#page='+s.page_pdf,'_blank','noopener'); }catch(e){} }; sr.appendChild(o2); }
