@@ -1437,16 +1437,15 @@ window.SB_EQ={insert:insert,load:load,ensure:ensure};
 })();
 (function(){
 const $=s=>document.querySelector(s);
-const URL_AI='https://script.google.com/macros/s/AKfycbxbuXyj4mJgUO-Y4dmcIQ2DwgB8lxjEUhYMhnrNwuXIKKgxqWT7F_94_rsh6kS1eYbC/exec';
 const F=(typeof FONT!=='undefined')?FONT:'Tahoma, Arial, sans-serif';
 let last={count:0,cap:200};
-const FALLBACK_KEY='DAyu1o9pSPwb9YixYp7zff2Qsi1dTi8LkubCjyfW';
-function cfg(){ try{ return JSON.parse(localStorage.getItem('sb_sync_cfg')||'{}')||{}; }catch(e){ return {}; } }
-function token(){ const c=cfg(); const pw=String(c.pw||'').trim(); return pw||FALLBACK_KEY; }
-function ready(){ return true; }
+function ready(){ return !!(window.SB_GEN_READY&&SB_GEN_READY()); }
 const MSG={
 nosync:'الأمر ده محتاج تفعيل المزامنة الأول — من إعدادات المزامنة في السبورة.',
-auth:'كلمة سر المزامنة مش مطابقة — راجعيها في إعدادات المزامنة.',
+auth:'توكن الذكاء الاصطناعي مرفوض — محتاج يتظبط مرة واحدة.',
+http503:'جوجل مشغول دلوقتي — جرّبي تاني بعد لحظة.',
+http429:'جوجل مشغول دلوقتي — جرّبي تاني بعد لحظة.',
+busy:'جوجل مشغول دلوقتي — جرّبي تاني بعد لحظة.',
 net:'مفيش اتصال بالنت — الأمر ده محتاج نت. السبورة شغالة عادي من غيره.',
 badjson:'الرد رجع مش مفهوم — جرّبي تاني بعد شوية.',
 limit:'وصلنا سقف طلبات اليوم (٢٠٠) — بيتصفّر ١٠ الصبح.',
@@ -1456,15 +1455,11 @@ def:'حصلت مشكلة في الطلب — جرّبي تاني.'
 function msg(code){ return MSG[code]||MSG.def; }
 async function ask(prompt,opt){
 opt=opt||{};
-const k=token();
-let r;
+const o=Object.assign({},opt.body||{},opt);
+let j;
 try{
-r=await fetch(URL_AI,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-body:JSON.stringify(Object.assign({op:'ai',k:k,prompt:prompt},opt.body||{})),redirect:'follow'});
-}catch(e){ throw {code:'net'}; }
-let t=''; try{ t=await r.text(); }catch(e){ throw {code:'net'}; }
-let j=null; try{ j=JSON.parse(t); }catch(e){ throw {code:'badjson'}; }
-if(!j||j.ok!==true) throw {code:(j&&j.err)||'def'};
+j=await SB_GEN({prompt:prompt,json:o.json||false,system:o.system||'',temp:o.temp,max:o.max,image:o.image});
+}catch(e){ throw {code:(e&&e.code)||'def'}; }
 if(typeof j.count==='number'){ last.count=j.count; if(typeof j.cap==='number') last.cap=j.cap; warnCap(); }
 return j;
 }
@@ -3624,23 +3619,14 @@ async function imgTranslate(q){
 const raw=String(q||'').trim();
 if(!raw) return '';
 if(/^[A-Za-z0-9\-\s]+$/.test(raw)) return raw;
-const key=(typeof getKey==='function')?getKey():'';
-if(!key) return imgTermsFromArabic(raw);
-const models=(typeof OCR_MODELS!=='undefined')?OCR_MODELS:['gemini-3.5-flash-lite'];
+if(!(window.SB_GEN_READY&&SB_GEN_READY())) return imgTermsFromArabic(raw);
 const prompt='Turn this Arabic science-classroom image search into 2 to 5 short English search keywords for an image library. '+
 'Reply with the keywords only, no quotes, no explanation. Query: '+raw;
-for(const m of models){
 try{
-const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key),
-{method:'POST',headers:{'Content-Type':'application/json'},
-body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0,maxOutputTokens:40}})});
-if(!res.ok) continue;
-const j=await res.json();
-const t=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts||[])
-.map(p=>p.text||'').join(' ').replace(/["'\n]/g,' ').trim();
+const r=await SB_GEN({prompt:prompt,temp:0,max:40});
+const t=String(r.text||'').replace(/["'\n]/g,' ').trim();
 if(t) return t.slice(0,80);
 }catch(e){}
-}
 return imgTermsFromArabic(raw);
 }
 function imgStripTags(h){ return String(h||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(); }
@@ -5579,24 +5565,20 @@ const GX_MODELS=(typeof OCR_MODELS!=='undefined')?OCR_MODELS:['gemini-3.5-flash-
 let GX_PLAIN='';
 function gxKey(){ try{ return (typeof getKey==='function')?getKey():''; }catch(e){ return ''; } }
 async function gxAsk(prompt){
-const key=gxKey();
-if(!key){ const e=new Error('NOKEY'); throw e; }
-let last=null;
-for(const m of GX_MODELS){
-const url='https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key);
-let res;
-try{ res=await gxFetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
-body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.65}})},14000); }
-catch(e){ if(e&&e.name==='AbortError'){ last=new Error('TIMEOUT'); continue; } throw new Error('NET'); }
-if(res.status===404){ last=new Error('MODEL'); continue; }
-if(!res.ok){ throw new Error('HTTP'+res.status); }
-let j=null; try{ j=await res.json(); }catch(e){ throw new Error('PARSE'); }
-const parts=((((j.candidates||[])[0]||{}).content||{}).parts)||[];
-const txt=parts.map(p=>p.text||'').join('\n').trim();
-if(txt) return txt;
-last=new Error('EMPTY');
+if(!(window.SB_GEN_READY&&SB_GEN_READY())) throw new Error('NOSYNC');
+try{
+const r=await SB_GEN({prompt:prompt,temp:0.65,max:900});
+const txt=String(r.text||'').trim();
+if(!txt) throw new Error('EMPTY');
+return txt;
+}catch(e){
+const c=String((e&&e.code)||'');
+if(c==='nosync') throw new Error('NOSYNC');
+if(c==='net') throw new Error('NET');
+if(c==='auth') throw new Error('AUTH');
+if(c==='limit') throw new Error('LIMIT');
+throw new Error(c==='def'?'FAIL':'FAIL');
 }
-throw last||new Error('FAIL');
 }
 function gxCtx(){
 const up=cur.steps.slice(0,idx+1).map((s,i)=>(i+1)+') '+s.cap).join('\n');
@@ -5613,11 +5595,11 @@ function gxBusy(msg){ const b=$s('#gxBody'); if(b) b.textContent=msg; const st=$
 function gxErr(e){
 const m=String(e&&e.message||'');
 let msg='حصلت مشكلة، جرّبي تاني بعد شوية.';
-if(m==='NOKEY') msg='محتاج مفتاح Gemini. من الإعدادات (زرار الإعدادات) الصقي المفتاح واحفظيه، وبعدها ارجعي هنا.';
+if(m==='NOKEY'||m==='NOSYNC') msg='الذكاء الاصطناعي بيمشي على المزامنة — اربطي المزامنة الأول من إعدادات المزامنة، وبعدها ارجعي هنا.';
 else if(m==='NET') msg='مش عارف أوصل بالإنترنت. اتأكدي من الاتصال وجرّبي تاني.';
 else if(m==='MODEL'||m==='EMPTY'||m==='TIMEOUT') msg='خدمة الذكاء الاصطناعي اتغيّرت من عند جوجل. جرّبي تاني بعد شوية، ولو المشكلة كملت قولّيلي أحدّثها.';
-else if(/^HTTP401|^HTTP403/.test(m)) msg='المفتاح مرفوض. راجعي المفتاح في الإعدادات.';
-else if(/^HTTP429/.test(m)) msg='ضغط على المفتاح (429). استني دقيقة وجرّبي تاني.';
+else if(m==='AUTH') msg='مفتاح الذكاء الاصطناعي على السيرفر مش مطابق — محتاج يتظبط مرة واحدة.';
+else if(m==='LIMIT') msg='وصلنا سقف طلبات اليوم — بيتصفّر الصبح.';
 const b=$s('#gxBody'); if(b) b.textContent=msg;
 console.warn('gemini',e);
 }

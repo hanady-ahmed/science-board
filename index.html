@@ -67,7 +67,7 @@
 </script>
 
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0d3540">
 <link rel="manifest" href="manifest.json">
@@ -1319,6 +1319,11 @@ body.m3bigbody #railToggle,body.m3bigbody #dock,body.m3bigbody #topBar,body.m3bi
 .m3ctl button:hover{background:#9be7c4;color:#08222a}
 body[data-theme="light"] .m3card{background:#f4f8fa;color:#0f172a;border-color:#cbd5e1}
 #cmdPanel .cm-note{font:600 11px/1.6 system-ui,Tahoma;color:#8fa8a4;background:rgba(0,0,0,.16);border:1px dashed rgba(155,231,196,.28);border-radius:9px;padding:7px 9px;margin:3px 0 2px}
+#tblPanel,#cmdPanel,#pSizeMenu{position:fixed}
+.pxclose{position:absolute;top:6px;left:6px;width:27px;height:27px;border-radius:9px;border:1px solid rgba(255,255,255,.24);background:rgba(0,0,0,.28);color:#ffd23f;font:800 14px/1 system-ui,Tahoma;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
+.pxclose:active{background:#ffd23f;color:#08222a;border-color:#ffd23f}
+html,body{overscroll-behavior:none;-webkit-overflow-scrolling:auto}
+#stage,.stage{touch-action:none}
 </style>
 </head>
 <body>
@@ -2678,8 +2683,10 @@ nc.appendChild(b);
 });
 $$('.tab').forEach(t=>{
 t.onclick=()=>{
+const wasActive=t.classList.contains('active');
 $$('.tab').forEach(x=>x.classList.remove('active'));
 $$('.pane').forEach(x=>x.classList.remove('active'));
+if(wasActive){ try{ closeDrawer(); }catch(e){} return; }
 t.classList.add('active'); $('#'+t.dataset.pane).classList.add('active');
 };
 });
@@ -3541,14 +3548,17 @@ const k = typed || getKey();
 if(!k){ keyStatus(); toast('اكتبي المفتاح في الخانة الأول، وبعدين اضغطي جرّب'); try{ $('#keyInput').focus(); }catch(e){} return; }
 if(typed) takeFieldKey();
 if(!navigator.onLine){ toast('مفيش نت دلوقتي — المفتاح محفوظ، وجرّبي الاختبار لما النت يرجع'); return; }
-toast('بجرّب المفتاح...');
+toast('بجرّب...');
 try{
-const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(k));
-if(r.ok){ keyStatus(); setKeyStatusText('المفتاح شغال ومحفوظ ✓','#9be7c4'); toast('المفتاح شغال ✓ — اتحفظ على الجهاز'); }
-else if(r.status===400||r.status===403){ setKeyStatusText('المفتاح نفسه غلط — جوجل رفضته','#ff6b35'); toast('المفتاح نفسه غلط (جوجل رفضه). راجعيه من جديد'); }
-else if(r.status===429){ setKeyStatusText('المفتاح شغال بس عليه ضغط دلوقتي','#ffd23f'); toast('المفتاح شغال، بس عليه ضغط دلوقتي. استني دقيقة وجرّبي تاني'); }
-else { setKeyStatusText('مش عارف أتأكد من المفتاح دلوقتي','#ffd23f'); toast('مش عارف أتأكد من المفتاح دلوقتي. جرّبي تاني بعد شوية'); }
-}catch(err){ toast('مش عارف أوصل بالنت — المفتاح محفوظ، جرّبي تاني لما النت يرجع'); }
+await SB_GEN({prompt:'اكتب كلمة: تمام',max:16});
+keyStatus(); setKeyStatusText('الذكاء الاصطناعي شغال ✓','#9be7c4'); toast('الذكاء الاصطناعي شغال ✓');
+}catch(err){
+const code=String((err&&err.code)||'');
+if(code==='nosync'){ setKeyStatusText('اربطي المزامنة الأول','#ffd23f'); toast('اربطي المزامنة الأول — الذكاء الاصطناعي بيمشي عليها'); }
+else if(code==='auth'){ setKeyStatusText('مفتاح السيرفر مش مطابق','#ff6b35'); toast('مفتاح الذكاء الاصطناعي على السيرفر مش مطابق — محتاج يتظبط مرة واحدة'); }
+else if(code==='limit'){ setKeyStatusText('سقف طلبات اليوم خلص','#ffd23f'); toast('وصلنا سقف طلبات اليوم — بيتصفّر الصبح'); }
+else { setKeyStatusText('مش عارف أتأكد دلوقتي','#ffd23f'); toast('مش عارف أتأكد دلوقتي — جرّبي تاني بعد شوية'); }
+}
 }
 $('#keyTest').onclick=()=>doKeyTest();
 const OCR_PROMPT='Transcribe every piece of handwritten or printed text in this image exactly as written. Keep Arabic as Arabic and English as English, keep line breaks. Convert chemical formulas to proper notation: subscript digits for atom counts and superscript for charges (e.g. H2O -> H₂O, SO4-2 -> SO₄²⁻). Return only the transcription, no commentary, no quotes.';
@@ -3560,23 +3570,10 @@ try{ return await fetch(url,Object.assign({},opt,c?{signal:c.signal}:{})); }
 finally{ clearTimeout(t); }
 }
 async function ocrRequest(b64){
-const key=getKey();
-let lastErr=null;
-for(const m of OCR_MODELS){
-const url='https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key);
-let res;
-try{ res=await gxFetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
-body:JSON.stringify({contents:[{parts:[{text:OCR_PROMPT},{inline_data:{mime_type:'image/png',data:b64}}]}]})},14000); }
-catch(e){ if(e&&e.name==='AbortError'){ lastErr=new Error('الموديل '+m+' وقّع'); continue; } throw e; }
-if(res.status===404){ lastErr=new Error('الموديل '+m+' مش متاح'); continue; }
-if(!res.ok){ const t=await res.text(); throw new Error('HTTP '+res.status+': '+t.slice(0,160)); }
-const j=await res.json();
-const parts=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];
-const txt=parts.map(p=>p.text||'').join('\n').trim();
+const r=await SB_GEN({prompt:OCR_PROMPT,image:{mime:'image/png',data:b64},max:900});
+const txt=String(r.text||'').trim();
 if(!txt) throw new Error('رجّع فاضي');
 return txt;
-}
-throw lastErr||new Error('مفيش موديل متاح');
 }
 let ocrMode=false, ocrBox=null;
 function startOcrBox(e){
@@ -5767,26 +5764,14 @@ if(/(.)\1{4,}/.test(s)) return null;
 return s;
 }
 async function readRegion(dataUrl){
-const key=(typeof getKey==='function')?getKey():'';
-if(!key) return null;
-const models=(typeof OCR_MODELS!=='undefined')?OCR_MODELS:['gemini-3.5-flash-lite'];
+if(!(window.SB_GEN_READY&&SB_GEN_READY())) return null;
 const b64=dataUrl.split(',')[1];
 const prompt='الصورة دي فيها كتابة يد عربية على سبورة بيضاء. اكتب النص اللي فيها بس، من غير أي كلام تاني ولا شرح. لو مش قادر تقراها بثقة اكتب: ????';
-for(const m of models){
-let res;
 try{
-res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key),
-{method:'POST',headers:{'Content-Type':'application/json'},
-body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:'image/png',data:b64}}]}],
-generationConfig:{temperature:0,maxOutputTokens:80}})});
-}catch(e){ console.warn('tidy net',e); return null; }
-if(!res.ok){ console.warn('tidy http',res.status); continue; }
-let j=null; try{ j=await res.json(); }catch(e){ return null; }
-const parts=(((j.candidates||[])[0]||{}).content||{}).parts||[];
-const txt=parts.map(p=>p.text||'').join(' ').trim();
-if(txt) return txt;
-}
-return null;
+const r=await SB_GEN({prompt:prompt,image:{mime:'image/png',data:b64},temp:0,max:80});
+const txt=String(r.text||'').trim();
+return txt||null;
+}catch(e){ console.warn('tidy ai',e&&e.code); return null; }
 }
 function chip(show,snap){
 const c=$('#tidyChip'); if(!c) return;
@@ -6439,6 +6424,80 @@ menu.addEventListener('click',ev=>{ const b=ev.target.closest('[data-sz]'); if(!
 document.addEventListener('click',close);
 document.addEventListener('keydown',ev=>{ if(ev.key==='Escape') close(); });
 window.SB_PGSIZE={apply:apply,fit:fitView};
+})();(function(){
+const IDS=['tblPanel','cmdPanel','pSizeMenu'];
+function closePanel(p){ try{ p.classList.remove('open'); }catch(e){} }
+function mk(p){
+if(!p||p.querySelector('.pxclose')) return;
+const b=document.createElement('button');
+b.type='button'; b.className='pxclose'; b.title='إغلاق'; b.setAttribute('aria-label','إغلاق');
+b.innerHTML='&#10005;';
+b.addEventListener('click',function(ev){ ev.preventDefault(); ev.stopPropagation(); closePanel(p); });
+p.appendChild(b);
+}
+function scan(){ IDS.forEach(function(id){ const p=document.getElementById(id); if(p) mk(p); }); }
+try{ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+scan();
+function openOnes(){
+return IDS.map(function(id){ return document.getElementById(id); })
+.filter(function(p){ return p && p.classList.contains('open'); });
+}
+document.addEventListener('keydown',function(ev){
+if(ev.key!=='Escape') return;
+const o=openOnes(); if(!o.length) return;
+ev.preventDefault(); ev.stopPropagation();
+o.forEach(closePanel);
+},true);
+document.addEventListener('pointerdown',function(ev){
+const o=openOnes(); if(!o.length) return;
+if(o.some(function(p){ return p.contains(ev.target); })) return;
+if(ev.target.closest&&ev.target.closest('#btnCmpTable,#btnCmds,#pSizeBtn,#btnPenSize')) return;
+o.forEach(closePanel);
+},true);
+})();(function(){
+const DEF_URL='https://script.google.com/macros/s/AKfycbxbuXyj4mJgUO-Y4dmcIQ2DwgB8lxjEUhYMhnrNwuXIKKgxqWT7F_94_rsh6kS1eYbC/exec';
+const DEF_K='FVGRfyrrNqT24CUMBZPeMM01Li2ssQjW';
+function cfg(){ try{ return JSON.parse(localStorage.getItem('sb_sync_cfg')||'{}')||{}; }catch(e){ return {}; } }
+function url(){ const u=String(cfg().url||'').trim(); return u||DEF_URL; }
+function key(){ const k=String(cfg().pw||'').trim(); return k||DEF_K; }
+function ready(){ return true; }
+async function once(body){
+let r;
+try{ r=await fetch(url(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),redirect:'follow'}); }
+catch(e){ const er=new Error('NET'); er.code='net'; throw er; }
+let t=''; try{ t=await r.text(); }catch(e){ const er=new Error('NET'); er.code='net'; throw er; }
+let j=null; try{ j=JSON.parse(t); }catch(e){ const er=new Error('BADJSON'); er.code='badjson'; throw er; }
+return j;
+}
+async function gen(opt){
+opt=opt||{};
+const body={op:'ai', k:key(), prompt:String(opt.prompt||'')};
+if(opt.system) body.system=opt.system;
+if(opt.json) body.json=true;
+if(typeof opt.temp==='number') body.temp=opt.temp;
+if(typeof opt.max==='number') body.max=opt.max;
+if(opt.image&&opt.image.data) body.image={mime:opt.image.mime||'image/png', data:opt.image.data};
+let j=await once(body);
+let code=(j&&j.ok===true)?'':String((j&&j.err)||'def');
+if(code==='http503'||code==='http429'||code==='busy'||code==='503'||code==='429'){
+await new Promise(function(res){ setTimeout(res,2000); });
+j=await once(body);
+code=(j&&j.ok===true)?'':String((j&&j.err)||'def');
+}
+if(code){ const er=new Error('ERR:'+code); er.code=code; throw er; }
+return j;
+}
+window.SB_GEN=gen; window.SB_GEN_READY=ready; window.SB_GEN_CFG=cfg;
+})();(function(){
+['gesturestart','gesturechange','gestureend'].forEach(function(t){
+document.addEventListener(t,function(e){ e.preventDefault(); },{passive:false});
+});
+document.addEventListener('touchmove',function(e){
+if(e.touches && e.touches.length>1){ e.preventDefault(); }
+},{passive:false});
+document.addEventListener('dblclick',function(e){
+if(e.target&&e.target.closest&&e.target.closest('#drawCanvas,#bgCanvas,.stage')) e.preventDefault();
+},{passive:false});
 })();
 </script>
 <script id="sbLazy" type="text/plain" data-external="lazy.js"></script>
