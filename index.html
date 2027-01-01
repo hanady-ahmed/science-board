@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head><meta name="robots" content="noindex, nofollow">
 <script>
-window.SB_VER='sb-v54'; window.SB_VERSION='sb-v54';
+window.SB_VER='sb-v56'; window.SB_VERSION='sb-v56';
 try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
@@ -4095,6 +4095,7 @@ $('#setClose').onclick=()=>$('#setModal').classList.remove('open');
 function cleanKey(v){ return String(v||'').replace(/[\s\u200e\u200f\u00a0]+/g,''); }
 function fieldKey(){ const el=$('#keyInput'); return el? cleanKey(el.value) : ''; }
 function keyLooksRight(k){ const s=String(k||''); return s.length>20 && s.indexOf(' ')<0; }
+function refreshTidyLabel(){ try{ if(window.SB_TIDYLABEL) window.SB_TIDYLABEL(); }catch(e){} }
 function setKeyStatusText(t,c){ const el=$('#keyStatus'); if(el){ el.textContent=t; el.style.color=c||'#9be7c4'; } }
 function takeFieldKey(){
 const v=fieldKey();
@@ -4106,7 +4107,7 @@ return '';
 }
 saveKey(v);
 const el=$('#keyInput'); if(el) el.value='';
-keyStatus();
+keyStatus(); refreshTidyLabel();
 return v;
 }
 $('#keySave').onclick=()=>{
@@ -6321,14 +6322,40 @@ pg().objects=[]; state.selected=null; state.drawing=null;
 render(); pushHistory(); toast('اتمسحت الصفحة — تقدرى ترجعيها بزرار التراجع');
 };
 }
+let keyWarned=false;
+function hasAiKey(){ try{ if(typeof window.SB_GEN_READY!=='function') return true; return !!window.SB_GEN_READY(); }catch(e){ return true; } }
+function keyChip(){
+let c=document.getElementById('sbKeyChip');
+if(c) return c;
+c=document.createElement('div'); c.id='sbKeyChip';
+c.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 218px);z-index:78;display:flex;align-items:center;gap:10px;background:#0d3540;border:1px solid rgba(255,210,63,.6);border-radius:14px;padding:8px 10px 8px 14px;box-shadow:0 6px 18px rgba(0,0,0,.5);color:#dff6ef;font:800 13.5px system-ui,Tahoma;max-width:min(92vw,430px)';
+const t=document.createElement('span'); t.textContent='محتاج تشغيل الذكاء — من الإعدادات ⚙';
+const go=document.createElement('button'); go.type='button'; go.textContent='افتحي الإعدادات';
+go.style.cssText='height:38px;padding:0 12px;border-radius:10px;border:1px solid #ffd23f;background:#ffd23f;color:#08222a;font:800 12.5px system-ui,Tahoma;white-space:nowrap;cursor:pointer';
+go.onclick=function(){ try{ c.remove(); }catch(e){} try{ openSettings(); setTimeout(function(){ const i=document.getElementById('keyInput'); if(i){ try{ i.focus(); }catch(e){} try{ i.scrollIntoView({block:'center'}); }catch(e){} } },260); }catch(e){} };
+c.appendChild(t); c.appendChild(go);
+document.body.appendChild(c);
+setTimeout(function(){ try{ c.remove(); }catch(e){} },14000);
+return c;
+}
+function warnNoKey(){
+if(keyWarned) return;
+keyWarned=true;
+try{ keyChip(); }catch(e){ try{ toast('التحويل لنص محتاج مفتاح — من الإعدادات'); }catch(e2){} }
+}
 function label(){
 const b=$('#autoTidyBtn'); if(!b) return;
+const hasKey=hasAiKey();
+if(!hasKey){ b.textContent='محتاج تشغيل الذكاء — التحويل التلقائي واقف'; b.classList.remove('go'); return; }
 b.textContent = autoOn ? 'مشغّل — بتحوّل كتابتي لنص بعد ثانيتين' : 'مقفول — الكتابة بتفضل زي ما هي';
 b.classList.toggle('go',autoOn);
 }
+window.SB_TIDYLABEL=label;
+setTimeout(label,800); setTimeout(label,2200);
 function wireToggle(){
 const b=$('#autoTidyBtn'); if(!b) return;
 b.onclick=()=>{
+if(!hasAiKey()){ warnNoKey(); label(); return; }
 autoOn=!autoOn;
 try{ localStorage.setItem(LS_ON, autoOn?'1':'0'); }catch(e){}
 label();
@@ -6399,10 +6426,11 @@ if(cur) lines.push(cur);
 return {text:lines.join('\n'),size:size};
 }
 async function tidy(){
+if(busy||!autoOn) return;
+if(!hasAiKey()){ warnNoKey(); return; }
 const objs=burst.filter(o=>pg().objects.indexOf(o)>=0);
 burst=[];
-if(busy||!autoOn||!objs.length) return;
-if(typeof getKey==='function' && !getKey()) return;
+if(!objs.length) return;
 const bb=bbOf(objs);
 if(!bb||bb.w<36||bb.h<18) return;
 if(objs.length>60) return;
