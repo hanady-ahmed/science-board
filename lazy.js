@@ -173,6 +173,11 @@ d.innerHTML='<div class="card pdfcard">'+
 '<div class="pdfsearch"><input id="pdfQ" dir="auto" placeholder="دوّري جوه الكتاب"><button data-a="find">دوّري</button></div>'+
 '<button data-a="new" class="pdfnew">افتحي في تاب جديد</button>'+
 '</div>'+
+'<div class="pdfdlrow" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:2px 10px 8px">'+
+'<button type="button" id="pdfDl" style="height:34px;padding:0 12px;border-radius:9px;border:1px solid rgba(155,231,196,.5);background:rgba(155,231,196,.14);color:#9be7c4;font:800 12px system-ui,Tahoma;cursor:pointer">\u2913 \u0646\u0632\u0651\u0644\u064a \u0627\u0644\u0643\u062a\u0627\u0628</button>'+
+'<button type="button" id="pdfDlClear" style="display:none;height:34px;padding:0 10px;border-radius:9px;border:1px solid rgba(255,210,63,.5);background:transparent;color:#ffd23f;font:800 11.5px system-ui,Tahoma;cursor:pointer">\u0627\u0645\u0633\u062d\u064a \u0623\u0642\u062f\u0645 \u0643\u062a\u0627\u0628</button>'+
+'<span id="pdfDlState" style="font:700 11px system-ui,Tahoma;color:#cfe0e2"></span>'+
+'</div>'+
 '<div id="pdfHits" class="pdfhits"></div>'+
 '<div id="pdfStage" class="pdfstage"><div class="pdfwait">بيتحمّل الكتاب…</div></div>'+
 '</div>';
@@ -185,6 +190,7 @@ if(modal){ try{ modal.remove(); }catch(e){} modal=null; }
 doc=null; textCache=null; pageNo=Math.max(1,parseInt(startPage,10)||1);
 modal=shell(url,label);
 const st=modal.querySelector('#pdfStage');
+try{ wireBookDownload(url, modal); }catch(e){ console.warn('dl wire', e&&e.message); }
 modal.addEventListener('click',function(e){
 const a=e.target.closest&&e.target.closest('[data-a]');
 if(!a) return;
@@ -263,6 +269,75 @@ return '<button class="pdfhit" data-p="'+n+'">صفحة '+n+'</button>';
 }).join('')+(pages.length>12?'<span class="pdfhint">+'+ (pages.length-12) +' صفحة</span>':'');
 hits.querySelectorAll('.pdfhit').forEach(function(b){ b.onclick=function(){ go(+b.dataset.p); }; });
 });
+}
+
+/* ===== تنزيل الكتاب على الجهاز (بطلب منها، مش تلقائي) ===== */
+const BCACHE='sb-books-v1', BMAX=5;
+function absBookUrl(u){ try{ return new URL(u,location.href).href; }catch(e){ return String(u); } }
+function fmtMB(n){ return (Math.max(0,n)/1048576).toFixed(1); }
+function wireBookDownload(url, modal){
+const btn=modal.querySelector('#pdfDl'); if(!btn) return;
+const stateEl=modal.querySelector('#pdfDlState');
+const clearBtn=modal.querySelector('#pdfDlClear');
+const key=absBookUrl(url);
+let busy=false;
+function setBtn(txt,dis){ btn.textContent=txt; btn.disabled=!!dis;
+btn.style.opacity=dis&&/✓/.test(txt)?'0.85':'1';
+btn.style.background=dis&&/✓/.test(txt)?'rgba(155,231,196,.22)':'rgba(155,231,196,.14)'; }
+function say(t){ if(stateEl) stateEl.textContent=t||''; }
+async function refresh(){
+try{
+const c=await caches.open(BCACHE);
+const hit=await c.match(key);
+const keys=await c.keys();
+if(hit){ setBtn('✓ الكتاب على جهازك',true); say(keys.length+' من '+BMAX+' كتب على الجهاز'); }
+else { setBtn('⤓ نزّلي الكتاب',false); say(''); }
+}catch(e){ setBtn('⤓ نزّلي الكتاب',false); }
+}
+async function start(){
+if(busy) return; busy=true;
+if(clearBtn) clearBtn.style.display='none';
+setBtn('بنزّل…',true); say('بجهز التنزيل…');
+try{
+const c=await caches.open(BCACHE);
+let keys=await c.keys();
+if(keys.length>=BMAX && !keys.some(function(k){ return k.url===key; })){
+busy=false; setBtn('⤓ نزّلي الكتاب',false);
+say('في '+keys.length+' كتب في الكاش (الحد '+BMAX+') — امسحي كتاب قديم الأول');
+if(clearBtn){ clearBtn.style.display='inline-block';
+clearBtn.onclick=async function(){ try{ const cc=await caches.open(BCACHE); await cc.delete(keys[0].url); }catch(e){} clearBtn.style.display='none'; say('مسحت أقدم كتاب — ببدأ التنزيل…'); start(); }; }
+return;
+}
+const r=await fetch(key,{cache:'no-store'});
+if(!r||!r.ok){ busy=false; setBtn('⤓ نزّلي الكتاب',false); say('الملف مش متاح دلوقتي — جرّبي تاني'); return; }
+const total=+(r.headers.get('content-length')||0);
+let got=0; const parts=[];
+if(r.body && r.body.getReader){
+const rd=r.body.getReader();
+for(;;){
+const s=await rd.read(); if(s.done) break;
+parts.push(s.value); got+=s.value.length;
+say(total? ('نزّلت '+fmtMB(got)+' من '+fmtMB(total)+' ميجا · '+Math.min(99,Math.round(got/total*100))+'%') : ('نزّلت '+fmtMB(got)+' ميجا'));
+}
+} else { const ab=await r.arrayBuffer(); parts.push(new Uint8Array(ab)); got=ab.byteLength; }
+const blob=new Blob(parts,{type:'application/pdf'});
+try{ await c.put(key, new Response(blob,{headers:{'content-type':'application/pdf','content-length':String(blob.size)}})); }
+catch(e){
+busy=false; setBtn('⤓ نزّلي الكتاب',false);
+say(e&&e.name==='QuotaExceededError'? 'مساحة الجهاز خلصت — امسحي كتاب قديم أو فضّي مساحة' : 'مش قادر أخزّن الكتاب على الجهاز');
+return;
+}
+busy=false;
+await refresh();
+keys=await c.keys();
+say('اتحفظ على الجهاز ('+fmtMB(blob.size)+' ميجا) · '+keys.length+' من '+BMAX+' كتب');
+}catch(e){
+busy=false; setBtn('⤓ نزّلي الكتاب',false);
+say('التنزيل اتقطع — جرّبي تاني');
+}
+}
+btn.onclick=start;
+refresh();
 }
 window.SB_PDF={open:openPdf,close:close};
 })();
