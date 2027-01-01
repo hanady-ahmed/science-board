@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head><meta name="robots" content="noindex, nofollow">
 <script>
-window.SB_VER='sb-v64'; window.SB_VERSION='sb-v64';
+window.SB_VER='sb-v65'; window.SB_VERSION='sb-v65';
 try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
@@ -1153,7 +1153,8 @@ animation:tin .16s ease-out}
 .tmsg.out{opacity:0;transition:opacity .18s}
 .curchiprow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .imgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:6px}
-.imcard{background:#0a2b34;border:1.5px solid #1d5b68;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.imcard{background:#0a2b34;border:1.5px solid #1d5b68;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;height:100%}
+.imgrid{align-items:stretch}
 .imthumb{aspect-ratio:4/3;background:#08222a;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .imthumb img{width:100%;height:100%;object-fit:contain}
 .immeta{display:flex;flex-direction:column;gap:3px;padding:8px 9px 4px}
@@ -1590,7 +1591,7 @@ header.top .hbtn{width:36px}
     <button class="tbtn" id="btnImgGen" title="ولّد صورة بالذكاء الاصطناعي من وصف بالعربي"><svg viewBox="0 0 24 24"><path d="M12 3l1.6 3.8L17.5 8.5l-3.9 1.7L12 14l-1.6-3.8L6.5 8.5l3.9-1.7z"/><path d="M18 14l.8 1.9 1.9.8-1.9.8L18 19.4l-.8-1.9-1.9-.8 1.9-.8z"/><path d="M5 14l.7 1.6 1.6.7-1.6.7L5 18.6l-.7-1.6-1.6-.7 1.6-.7z"/></svg><span>ولّد صورة</span></button>
     <button class="tbtn" id="btnLink" title="حطي لينك على السبورة — فيديو، ملف درايف، أو أي صفحة"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg><span>لينك</span></button>
     <button class="tbtn" id="btnImgSearch" title="بحث عن صورة أو فيديو من مكتبات مفتوحة"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8 11a3 3 0 016 0"/></svg><span>بحث عن صورة</span></button>
-    <button class="tbtn" id="btnImg" title="استيكرات علمية جاهزة (خلية، ورقة، ميكروسكوب…)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg><span>صورة</span></button>
+    <button class="tbtn" id="btnImg" title="أضيفي صورة من جهازك — سكرين شوت أو صورة، بتتحط على السبورة وتكتبي عليها"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg><span>صورة</span></button>
     <div class="rg" data-g="عرض">عرض وشاشة</div>
     <button class="tbtn" data-tool="curtain" title="ستارة — تغطي جزء لحد ما تكشفيه"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M11 5v14M15 5v14M19 5v14"/></svg><span>ستارة</span></button>
     <button class="tbtn" id="btnLaser" title="ليزر — مؤشر للشرح"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>ليزر</span></button>
@@ -3234,8 +3235,29 @@ im.src=src;
 function readFiles(files){
 Array.from(files||[]).forEach(f=>{
 if(!/^image\//.test(f.type)) return;
+if(f.size>40*1024*1024){ toast('الصورة كبيرة — جرّبي واحدة أصغر'); return; }
 const fr=new FileReader();
-fr.onload=()=>addImage(fr.result);
+fr.onload=()=>{
+const src=String(fr.result||'');
+const im=new Image();
+im.onload=()=>{
+try{
+const MAXW=1600;
+let w=im.naturalWidth||1, h=im.naturalHeight||1;
+if(w>MAXW){ h=Math.round(h*MAXW/w); w=MAXW; }
+if(w===im.naturalWidth&&f.size<700*1024){ addImage(src,w,h); return; }
+const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+const cx=cv.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,w,h); cx.drawImage(im,0,0,w,h);
+let out=cv.toDataURL('image/jpeg',0.85);
+if(out.length>3.2*1024*1024){ out=cv.toDataURL('image/jpeg',0.72); }
+if(out.length>4.2*1024*1024){ toast('الصورة كبيرة — جرّبي واحدة أصغر'); return; }
+addImage(out,w,h);
+}catch(e){ addImage(src); }
+};
+im.onerror=()=>{ addImage(src); };
+im.src=src;
+};
+fr.onerror=()=>toast('مش قادر أقرا الصورة');
 fr.readAsDataURL(f);
 });
 }

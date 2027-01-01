@@ -244,9 +244,9 @@ try{
 const st=document.createElement('style');
 st.textContent='.imterms{margin-top:6px;padding:6px 8px;border:1px solid rgba(155,231,196,.28);border-radius:9px;background:rgba(255,255,255,.04)}'+
 '.imterms .imth{font:900 11px system-ui,Tahoma;color:#ffd23f;padding-bottom:4px}'+
-'.imterms .imtr{display:flex;align-items:baseline;gap:6px;padding:2px 0}'+
-'.imterms .imta{flex:1 1 auto;min-width:0;font:800 12px system-ui,Tahoma;color:#eaf7f4;line-height:1.45;overflow-wrap:anywhere}'+
-'.imterms .imte{flex:0 1 auto;max-width:46%;font:700 10.5px system-ui,Tahoma;color:#9be7c4;direction:ltr;white-space:normal;overflow-wrap:anywhere;text-align:left}'+
+'.imterms .imtr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;padding:2px 0}'+
+'.imterms .imta{flex:1 1 auto;min-width:0;font:800 12px system-ui,Tahoma;color:#eaf7f4;line-height:1.45;word-break:normal;overflow-wrap:break-word;hyphens:none}'+
+'.imterms .imte{flex:0 1 auto;max-width:100%;font:700 10.5px system-ui,Tahoma;color:#9be7c4;direction:ltr;white-space:normal;word-break:normal;overflow-wrap:break-word;hyphens:none;text-align:left}'+
 '.imterms .imtm{font:700 10.5px system-ui,Tahoma;color:#9be7c4;padding-top:3px}'+
 '.imbtns .cimgsheet{border:1px solid rgba(255,210,63,.5);background:transparent;color:#ffd23f}';
 document.head.appendChild(st);
@@ -480,7 +480,20 @@ say('التنزيل اتقطع — جرّبي تاني');
 btn.onclick=start;
 refresh();
 }
-window.SB_PDF={open:openPdf,close:close};
+window.SB_PDF={open:openPdf,close:close,pageImage:pageImage};
+function pageImage(url,pageNo2){
+return loadLib().then(function(m){
+return m.getDocument({url:url,cMapPacked:true,disableStream:true,disableRange:false,rangeChunkSize:262144}).promise;
+}).then(function(d){
+const pn=Math.max(1,Math.min(d.numPages,parseInt(pageNo2,10)||1));
+return d.getPage(pn).then(function(pg2){
+const vp=pg2.getViewport({scale:2});
+const cv=document.createElement('canvas'); cv.width=Math.round(vp.width); cv.height=Math.round(vp.height);
+const ctx=cv.getContext('2d');
+return pg2.render({canvasContext:ctx,viewport:vp}).promise.then(function(){ return {data:cv.toDataURL('image/jpeg',0.9),w:vp.width/2,h:vp.height/2}; });
+});
+});
+}
 })();
 (function(){
 const F2='system-ui,Tahoma,Arial,sans-serif';
@@ -8095,6 +8108,7 @@ try{ window.open(url,'_blank','noopener'); }catch(e){ toast('مش قادر أف�
 if(target) toast('الكتاب اتفتح — روحي لصفحة '+target);
 }
 window.SB_OPENBOOK={external:isExternalBook,probe:probePdf,viewer:openExternalInViewer,copy:copyLink};
+try{ window.SB_COPY=copyLink; }catch(e){}
 function booksFor(){
 return booksOf().filter(function(b){ return gKey(b.grade,b.stage)===grade && b.status==='read_indexed' && (b.lessons||[]).length; });
 }
@@ -8257,4 +8271,151 @@ body.appendChild(list);
 setTimeout(build,1400); setTimeout(build,3200);
 window.SB_CURRICULUM={ensure:ensure,render:render,get data(){return DATA;}};
 }catch(e){ console.warn('curriculum init',e&&e.message); }
+})();
+
+/* ===== وضع الشرح — صفحة الدرس على جنب + سبورة على الجنب التاني ===== */
+(function(){
+try{
+const F2='system-ui,Tahoma,Arial,sans-serif';
+let on=false, pane=null, idx=null, book=null, page=1, zoom=1, notesOpen=true, noteTab='pts';
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function stageEl(){ return document.getElementById('stage'); }
+function books(){
+const bs=(idx&&idx.books)||[];
+return bs.filter(function(b){ return b&&b.url&&/^books\//.test(String(b.url).replace(/^\.\//,'')) && (b.lessons||[]).length; });
+}
+function loadIdx(){
+if(idx) return Promise.resolve(idx);
+return fetch('curriculum-index.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():Promise.reject(); })
+.then(function(j){ idx=j; return j; }).catch(function(){ idx={books:[]}; return idx; });
+}
+function shell(){
+const d=document.createElement('div'); d.id='teachPane';
+d.style.cssText='flex:0 0 58%;max-width:58%;min-width:0;display:flex;flex-direction:column;gap:6px;padding:6px;background:#08222a;border:1px solid rgba(155,231,196,.35);border-radius:14px;overflow:hidden;height:100%;box-sizing:border-box';
+d.innerHTML=
+'<div style="display:flex;align-items:center;gap:6px">'+
+'<b style="flex:1;font:900 12.5px '+F2+';color:#eaf7f4">وضع الشرح — الدرس قدامك</b>'+
+'<button type="button" id="tExit" style="border:1.5px solid rgba(255,210,63,.8);background:#ffd23f;color:#08222a;border-radius:999px;padding:7px 12px;font:900 11.5px '+F2+';cursor:pointer">✕ خروج</button>'+
+'</div>'+
+'<select id="tBook" style="width:100%;background:#0d3540;color:#eaf7f4;border:1px solid rgba(155,231,196,.4);border-radius:9px;padding:8px;font:800 11.5px '+F2+'"></select>'+
+'<div style="display:flex;gap:5px;align-items:center">'+
+'<button type="button" id="tPrev" style="flex:1;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#eaf7f4;border-radius:8px;padding:7px;font:800 11px '+F2+';cursor:pointer">◀ السابقة</button>'+
+'<span id="tPage" style="min-width:56px;text-align:center;font:900 11.5px '+F2+';color:#ffd23f">صفحة 1</span>'+
+'<button type="button" id="tNext" style="flex:1;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#eaf7f4;border-radius:8px;padding:7px;font:800 11px '+F2+';cursor:pointer">التالية ▶</button>'+
+'<button type="button" id="tZo" style="width:30px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#eaf7f4;border-radius:8px;padding:7px 0;font:900 13px '+F2+';cursor:pointer">−</button>'+
+'<button type="button" id="tZi" style="width:30px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#eaf7f4;border-radius:8px;padding:7px 0;font:900 13px '+F2+';cursor:pointer">+</button>'+
+'</div>'+
+'<div style="flex:1 1 auto;min-height:120px;border-radius:10px;overflow:hidden;background:#fff">'+
+'<iframe id="tFrame" title="صفحة الكتاب" style="width:100%;height:100%;border:0;display:block"></iframe></div>'+
+'<div style="display:flex;gap:5px">'+
+'<button type="button" id="tPin" style="flex:1;border:0;background:#51cd94;color:#08222a;border-radius:9px;padding:8px;font:900 11.5px '+F2+';cursor:pointer">ثبّتي الصفحة على السبورة</button>'+
+'<button type="button" id="tLink" style="flex:1;border:1px solid rgba(255,210,63,.6);background:transparent;color:#ffd23f;border-radius:9px;padding:8px;font:900 11.5px '+F2+';cursor:pointer">ابعت اللينك للطلبة</button>'+
+'</div>'+
+'<div id="tNotes" style="flex:0 0 auto;max-height:34%;overflow:auto;border:1px solid rgba(155,231,196,.28);border-radius:10px;background:rgba(255,255,255,.04);padding:6px 8px">'+
+'<div style="display:flex;gap:5px;align-items:center;padding-bottom:4px">'+
+'<button type="button" id="tTabP" style="flex:1;border:0;border-radius:7px;padding:5px;font:900 10.5px '+F2+';cursor:pointer">نقاط الدرس</button>'+
+'<button type="button" id="tTabT" style="flex:1;border:0;border-radius:7px;padding:5px;font:900 10.5px '+F2+';cursor:pointer">المصطلحات</button>'+
+'<button type="button" id="tFold" style="width:28px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#eaf7f4;border-radius:7px;padding:4px;font:900 11px '+F2+';cursor:pointer">−</button>'+
+'</div>'+
+'<div id="tNotesBody" style="font:700 11px '+F2+';color:#cfe0e2;line-height:1.6"></div></div>';
+return d;
+}
+function paintBooks(){
+const sel=pane.querySelector('#tBook'); if(!sel) return;
+const bs=books();
+sel.innerHTML=bs.map(function(b,i){ return '<option value="'+i+'">'+esc((b.grade||'')+' — '+(b.subject||'')+(b.country&&b.country!=='مصر'?(' · '+b.country):''))+'</option>'; }).join('');
+if(!bs.length){ sel.innerHTML='<option>مفيش كتب في books/</option>'; }
+sel.onchange=function(){ const i=+sel.value; book=bs[i]||null; page=1; paintFrame(); paintNotes(); };
+book=bs[0]||null; page=1;
+paintFrame(); paintNotes();
+}
+function paintFrame(){
+const f=pane&&pane.querySelector('#tFrame'); if(!f) return;
+if(!book){ f.removeAttribute('src'); return; }
+const url=book.url;
+f.src=url+'#page='+page+'&zoom='+(zoom===1?'page-fit':('page-width'))+(zoom>1?('&scale='+zoom):'');
+const lbl=pane.querySelector('#tPage'); if(lbl) lbl.textContent='صفحة '+page;
+}
+function paintNotes(){
+const body=pane&&pane.querySelector('#tNotesBody'); if(!body) return;
+const bs=books(); const b=book||bs[0]||null;
+if(noteTab==='pts'){
+const ls=((b&&b.lessons)||[]).map(function(it){ return it.title||''; }).filter(Boolean);
+body.innerHTML=ls.length?ls.map(function(t,i){ return '<div style="padding:2px 0;border-top:'+(i?'1px solid rgba(255,255,255,.06)':'0')+'">'+(i+1)+'. '+esc(t)+'</div>'; }).join(''):'<div style="color:#8fb3b8">مفيش نقاط محفوظة للكتاب ده.</div>';
+}else{
+body.innerHTML='<div style="color:#8fb3b8">المصطلحات بتظهر لما تفتحي صورة عليها مصطلحات من مكتبة الصور.</div>';
+try{
+fetch('science-images.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():Promise.reject(); }).then(function(j){
+const imgs=(j.images||j.items||[]).filter(function(x){ return (x.labels_bi||[]).length; });
+const seen={}, out=[];
+imgs.forEach(function(x){ (x.labels_bi||[]).forEach(function(t){ const k=(t.ar||'')+'|'+(t.en||''); if(seen[k]) return; seen[k]=1; out.push(t); }); });
+if(!out.length){ body.innerHTML='<div style="color:#8fb3b8">مفيش مصطلحات في مكتبة الصور.</div>'; return; }
+body.innerHTML=out.slice(0,60).map(function(t){ return '<div style="display:flex;flex-wrap:wrap;gap:2px 6px;padding:2px 0"><span style="flex:1;min-width:0">'+esc(t.ar||'')+'</span><span style="color:#9be7c4;direction:ltr;font-size:10px">'+esc(t.en||'')+'</span></div>'; }).join('');
+}).catch(function(){ body.innerHTML='<div style="color:#8fb3b8">مكتبة الصور مش متحمّلة.</div>'; });
+}catch(e){}
+}
+const p=pane.querySelector('#tTabP'), t=pane.querySelector('#tTabT');
+if(p&&t){ p.style.background=noteTab==='pts'?'#51cd94':'rgba(255,255,255,.06)'; p.style.color=noteTab==='pts'?'#08222a':'#cfe0e2';
+ t.style.background=noteTab==='tms'?'#51cd94':'rgba(255,255,255,.06)'; t.style.color=noteTab==='tms'?'#08222a':'#cfe0e2'; }
+}
+function wire(){
+pane.querySelector('#tExit').onclick=()=>toggle(false);
+pane.querySelector('#tPrev').onclick=()=>{ if(page>1){ page--; paintFrame(); } };
+pane.querySelector('#tNext').onclick=()=>{ page++; paintFrame(); };
+pane.querySelector('#tZi').onclick=()=>{ zoom=Math.min(2,zoom+0.25); paintFrame(); };
+pane.querySelector('#tZo').onclick=()=>{ zoom=Math.max(0.75,zoom-0.25); paintFrame(); };
+pane.querySelector('#tTabP').onclick=()=>{ noteTab='pts'; paintNotes(); };
+pane.querySelector('#tTabT').onclick=()=>{ noteTab='tms'; paintNotes(); };
+pane.querySelector('#tFold').onclick=()=>{ const b=pane.querySelector('#tNotesBody'); if(!b) return;
+notesOpen=!notesOpen; b.style.display=notesOpen?'':'none'; pane.querySelector('#tFold').textContent=notesOpen?'−':'+'; };
+pane.querySelector('#tLink').onclick=function(){
+const btn=this;
+let u=location.href; try{ u=location.href.split('#')[0]; }catch(e){}
+if(window.SB_COPY){ window.SB_COPY(u,btn); } else { toast('اللينك: '+u); }
+};
+pane.querySelector('#tPin').onclick=function(){
+const btn=this;
+if(!book){ toast('اختاري كتاب الأول'); return; }
+if(!(window.SB_PDF&&window.SB_PDF.pageImage)){ toast('عارض الكتاب مش جاهز'); return; }
+btn.textContent='بثبّت…';
+window.SB_PDF.pageImage(book.url,page).then(function(res){
+if(window.BOARD&&window.BOARD.addImage){ window.BOARD.addImage(res.data,res.w,res.h); toast('الصفحة اتحطت على السبورة — اكتبي عليها'); }
+btn.textContent='ثبّتي الصفحة على السبورة';
+}).catch(function(){ btn.textContent='ثبّتي الصفحة على السبورة'; toast('مش قادر أثبّت الصفحة — جرّبي من العارض'); });
+};
+}
+function toggle(v){
+const st=stageEl(); if(!st) return;
+on=(v===undefined)?!on:!!v;
+if(on){
+if(!pane){ pane=shell(); st.parentNode.insertBefore(pane, st.nextSibling); wire(); }
+pane.style.display='flex';
+st.style.flex='0 0 40%';
+st.style.maxWidth='40%';
+loadIdx().then(function(){ paintBooks(); });
+setTimeout(function(){ try{ window.dispatchEvent(new Event('resize')); }catch(e){} },80);
+try{ toast('وضع الشرح — الكتاب على جنب والسبورة على الجنب التاني'); }catch(e){}
+}else{
+if(pane) pane.style.display='none';
+st.style.flex='';
+st.style.maxWidth='';
+setTimeout(function(){ try{ window.dispatchEvent(new Event('resize')); }catch(e){} },80);
+}
+const b=document.getElementById('btnTeach');
+if(b) b.classList.toggle('on',on);
+}
+function mount(){
+const ref=document.getElementById('btnLessons');
+if(!ref||document.getElementById('btnTeach')) return;
+const b=document.createElement('button');
+b.className='hbtn'; b.id='btnTeach';
+b.title='وضع الشرح — صفحة الدرس معاك على السبورة';
+b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 5h9v14H4z"/><path d="M15 7l5 3-5 3z"/><path d="M3 21h18"/></svg><span>وضع الشرح</span>';
+b.onclick=function(){ toggle(); };
+ref.parentNode.insertBefore(b, ref);
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+setTimeout(mount,1200);
+window.SB_TEACH={toggle:toggle,on:function(){ return on; }};
+}catch(e){ console.warn('teach',e&&e.message); }
 })();
