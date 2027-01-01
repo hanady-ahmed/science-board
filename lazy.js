@@ -3516,6 +3516,7 @@ studSay('الاتصال بالسيرفر اتقطع — السبورة شغال�
 }
 function studPrepCode(){
 try{
+if(STUD.on) return STUD.code;
 if(!STUD.code){ const c=(typeof studSavedCode==='function'&&studSavedCode())||studNewCode(); STUD.code=c; try{ studSaveCode(c); }catch(e){} }
 const el=document.getElementById('studCode'); if(el) el.textContent=STUD.code;
 const lk=document.getElementById('studLink'); if(lk&&!String(lk.value||'').trim()) lk.value=studPageUrl();
@@ -3544,7 +3545,8 @@ $('#studToggle').textContent='اقفلي استقبال الطلاب';
 $('#studToggle').classList.add('on');
 $('#studLock').disabled=false; $('#studLock').textContent='قفلي الكتابة';
 studSay('الغرفة جاهزة — مستنية الطلاب يكتبوا الكود '+STUD.code,false);
-$('#studLink').value=studSavedLink();
+$('#studLink').value=studPageUrl();
+console.warn('[stud] room ready, code =', STUD.code, 'peer id =', STUD.peer&&STUD.peer.id);
 studRenderQr();
 studMirrorStart();
 studRenderList();
@@ -3573,13 +3575,15 @@ studRenderList(); render();
 }
 function studAccept(conn){
 const sid=conn.peer;
+console.warn('[stud] incoming connection from', sid, 'open =', conn.open);
+conn.on('open',()=>console.warn('[stud] conn open with', sid));
 const st={sid:sid, conn:conn, num:studNextNum(), name:'', color:studNextColor(), stars:0,
 live:true, lost:false, lastSeen:Date.now(), ready:false, strokes:new Map(), joined:Date.now()};
 st.name='طالب '+st.num;
 STUD.conns.set(sid,st);
 conn.on('data',d=>{ try{ studOnData(st,d); }catch(e){ console.warn('stud data',e); } });
-conn.on('close',()=>{ st.live=false; st.lost=false; studRenderList(); studSay(studSummary(),false); studCheckFocus(); studFocusChip(); });
-conn.on('error',()=>{ st.live=false; studRenderList(); });
+conn.on('close',()=>{ console.warn('[stud] conn closed with', sid, 'after', Math.round((Date.now()-st.joined)/1000)+'s'); st.live=false; st.lost=false; studRenderList(); studSay(studSummary(),false); studCheckFocus(); studFocusChip(); });
+conn.on('error',(e)=>{ console.warn('[stud] conn error with', sid, e&&e.type||e&&e.message||e); st.live=false; studRenderList(); });
 try{ conn.send({t:'hello',locked:STUD.locked,color:st.color,name:st.name,mirror:MIR.on,balOk:ASK.balOk,ar:state.W/Math.max(1,state.H)}); }catch(e){}
 studStartHeartbeat(); studMirrorStart();
 setTimeout(()=>{ if(st.live&&MIR.on){ try{ st.conn.send({t:'mirror',img:studMirrorShot(mirPlan().w,mirPlan().q),ar:state.W/Math.max(1,state.H),media:studMediaPayload()}); }catch(e){} } },600);
@@ -3781,6 +3785,18 @@ $('#studLock').onclick=()=>studLock();
 $('#studNew').onclick=()=>{ studClearCode(); if(!STUD.on){ studStart(); return; } studStop(); setTimeout(studStart,150); };
 $('#studCopy').onclick=studInstructions;
 { const a=$('#studSend'); if(a) a.onclick=studSendLink; const b=$('#studCopyLink'); if(b) b.onclick=studCopyLink; }
+try{
+const lc=document.getElementById('studLinkCopy');
+if(lc&&!lc.__wired){ lc.__wired=1; lc.onclick=()=>{
+try{
+const base=(document.getElementById('studLink')||{}).value||studPageUrl();
+const c=STUD.code||'';
+const full=base+(base.indexOf('?')>=0?'&':'?')+'code='+c;
+if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(full).then(()=>toast('اتنسخ اللينك — ابعته للطلاب'),()=>toast('مش قادر أنسخ — حددي اللينك بصباعك')); }
+else { toast('مش قادر أنسخ — حددي اللينك بصباعك'); }
+}catch(e){ toast('مش قادر أنسخ'); }
+}; }
+}catch(e){}
 $('#studLinkSave').onclick=()=>{
 const v=$('#studLink').value.trim();
 if(v&&!/^https?:\/\//i.test(v)){ toast('اللينك لازم يبدأ بـ https://'); return; }
