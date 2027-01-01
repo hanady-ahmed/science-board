@@ -2203,8 +2203,8 @@ const maxW=W-M-MR, maxH=H-M*2;
 if(o.type==='text'){
 if(!__fitCtx){ __fitCtx=document.createElement('canvas').getContext('2d'); }
 const vr=viewRect();
-const availW=Math.max(160,Math.min(maxW,Math.round(vr.w*0.9)));
 const zNow=(state&&state.view&&state.view.z)||1;
+const availW=Math.max(150,Math.min(maxW,Math.round(vr.w-2*(24/zNow))));
 let size=Math.min(o.size||32, Math.max(13,Math.round(40/zNow)));
 const raw=String(o.text||'');
 function wrapAt(sz){

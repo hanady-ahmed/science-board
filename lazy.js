@@ -1739,11 +1739,12 @@ h+='</div>';
 });
 h+='<div class="m3view" id="m3view"></div>'+
 '<div class="m3meta" id="m3meta"></div>'+
-'<div class="m3ctl"><button id="m3reset">رجّع الزاوية الأصلية</button><button id="m3full">ملء الشاشة</button></div>'+
+'<div class="m3ctl"><button id="m3reset">رجّع الزاوية الأصلية</button><button id="m3full">ملء الشاشة</button><button id="m3place">حطيها على السبورة</button></div>'+
 '<div class="hint">المجسم بيتحمّل لما تدوسي عليه بس. الأسماء والوصف من models.json.</div>';
 p.innerHTML=h;
 p.querySelectorAll('[data-id]').forEach(b=>{ b.onclick=()=>{ open(b.getAttribute('data-id')); if(window.innerWidth<=760) big(true); }; });
 document.getElementById('m3reset').onclick=()=>{ rot=Object.assign({},rot0); userZoom=false; applyFit(false); spin=true; draw(); };
+const pb=document.getElementById('m3place'); if(pb) pb.onclick=placeOnBoard;
 document.getElementById('m3full').onclick=()=>{
 const v=document.getElementById('m3view'); if(!v) return;
 big(!v.classList.contains('m3big'));
@@ -1784,7 +1785,10 @@ try{ setTimeout(function(){ if(container&&container.scrollIntoView) container.sc
 const v=container.querySelector('.m3fail'); if(v) v.style.display='none';
 loadThree().then(()=>loadModel(m)).then(()=>{ spinnerOff(); const h=document.getElementById('m3hint'); if(h) h.style.display='none'; }).catch(e=>{
 spinnerOff();
-fail(/three|GLTF/.test(String(e&&e.message)) ? 'مش قادر أحمّل عارض المجسمات — اتأكدي إن مجلد vendor موجود' : 'المجسم مش متحمّل — اتأكدي إن ملف '+ (m.file||'') +' موجود في مجلد models');
+const msg404=/three|GLTF/.test(String(e&&e.message))
+? 'مش قادر أحمّل عارض المجسمات — اتأكدي إن مجلد vendor موجود'
+: 'المجسم ده لسه مش مرفوع على السبورة'+(m.name_ar||m.name?' — '+(m.name_ar||m.name):'');
+fail(msg404);
 });
 }
 let half=null, userZoom=false, fitPts=null, fitDirty=true;
@@ -1953,6 +1957,46 @@ userZoom=true; dist=Math.max(1.2,Math.min(8, pinch.dist0*(pinch.d/d)));
 }
 },{passive:true});
 el.addEventListener('touchend',e=>{ if(e.touches.length<2) pinch=null; });
+}
+function placeOnBoard(){
+try{
+if(!renderer||!mesh||!cur){ toast('افتحي مجسم الأول وبعدين حطيه'); return; }
+renderer.render(scene,camera);
+let url='';
+try{ url=renderer.domElement.toDataURL('image/png'); }catch(e){}
+if(!url){ toast('مش قادر آخد صورة المجسم — جرّبي تاني'); return; }
+const v=state.view, z=v.z||1;
+const vx=(-v.tx)/z, vy=(-v.ty)/z, vw=state.W/z, vh=state.H/z;
+const mg=24/z;                       /* هامش ٢٤ بكسل على الأقل من حدود الشاشة */
+const iw=Math.min(vw*0.62,520,Math.max(140,vw-2*mg)), ih=Math.round(iw*0.9);
+const ix=vx+(vw-iw)/2, iy=vy+vh*0.04;
+const im=new Image();
+try{ IMG_CACHE[url]=im; }catch(e){}
+im.onload=function(){
+const imgObj=pushFit({type:'image',src:url,x:ix,y:iy,w:iw,h:ih});
+if(imgObj){ imgObj.x=Math.round(ix); imgObj.y=Math.round(iy); imgObj.w=iw; imgObj.h=ih; }
+const nm=(cur.name_ar||cur.name||'').trim();
+let ds=(cur.description_ar||cur.description||'').trim();
+if(ds.length>110) ds=ds.slice(0,108).replace(/\s+\S*$/,'')+'…';   /* ٣ سطور بالكتير */
+const meta=[cur.subject,cur.stage].filter(Boolean).join(' · ');
+const card=[nm,ds,meta].filter(Boolean).join('\n');
+const size=Math.max(14,Math.min(24,Math.round(vw*0.042)));
+const tObj=pushFit({type:'text',text:card,x:vx+vw*0.06,y:iy+ih+Math.round(vh*0.03),size:size,color:'#eaf7f4'});
+if(tObj){
+tObj.x=Math.round(vx+mg); tObj.y=Math.round(iy+ih+Math.round(vh*0.03));
+const ls=String(tObj.text||'').split('\n');
+if(ls.length>5){
+const cut=ls.slice(0,4);
+cut[3]=cut[3].replace(/\s*$/,'')+'…';
+tObj.text=cut.concat([ls[ls.length-1]]).join('\n');
+}
+}
+render(); pushHistory();
+toast('المجسم وبياناته اتحطوا على السبورة');
+};
+im.onerror=function(){ toast('مش قادر آخد صورة المجسم — جرّبي تاني'); };
+im.src=url;
+}catch(e){ try{ toast('مش قادر أحط المجسم — جرّبي تاني'); }catch(_){} }
 }
 let painted=false;
 function ensure(){
