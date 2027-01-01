@@ -8279,7 +8279,7 @@ try{
 const F2='system-ui,Tahoma,Arial,sans-serif';
 const CK='sb_teach_split_v1';
 let on=false, pane=null, grip=null, strip=null, idx=null, book=null, page=1, zoom=1;
-let notesOpen=false, noteTab='pts', split=0.55, frameOK=null, probing=false;
+let notesOpen=false, noteTab='pts', split=0.55, frameOK=null, frameTimer=null;
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function stageEl(){ return document.getElementById('stage'); }
 function isPhone(){ return window.innerWidth<700; }
@@ -8318,14 +8318,16 @@ d.innerHTML=
 '<button type="button" id="tZi" style="width:30px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#eaf7f4;border-radius:8px;padding:7px 0;font:900 13px '+F2+';cursor:pointer">+</button>'+
 '</div>'+
 '<div id="tStage" style="flex:1 1 auto;min-height:110px;border-radius:10px;overflow:hidden;background:#fff;position:relative">'+
-'<iframe id="tFrame" title="صفحة الكتاب" style="width:100%;height:100%;border:0;display:block"></iframe>'+
-'<div id="tFail" style="display:none;position:absolute;inset:0;background:#0d3540;color:#eaf7f4;padding:10px;font:800 11.5px '+F2+';line-height:1.6;flex-direction:column;gap:8px;align-items:stretch;justify-content:center">'+
+'<iframe id="tFrame" title="صفحة الكتاب" style="width:100%;height:100%;border:0;display:block;background:#fff"></iframe>'+
+'<div id="tLoad" style="position:absolute;left:0;right:0;top:0;padding:7px;display:none;align-items:center;gap:8px;justify-content:center;background:rgba(8,34,42,.92);color:#ffd23f;font:900 11px '+F2+'">'+
+'<span style="width:13px;height:13px;border:2.5px solid rgba(255,210,63,.3);border-top-color:#ffd23f;border-radius:50%;display:inline-block;animation:sbturn .8s linear infinite"></span>جاري تحميل الدرس…</div>'+
+'<div id="tFail" style="display:none;position:absolute;left:8px;right:8px;bottom:8px;background:rgba(13,53,64,.97);border:1px solid rgba(255,210,63,.5);color:#eaf7f4;padding:10px;border-radius:10px;font:800 11.5px '+F2+';line-height:1.6;flex-direction:column;gap:8px;align-items:stretch">'+
 '<div>الكتاب مش بيتحمّل — جرّبي زرار «ثبّتي الصفحة».</div>'+
 '<button type="button" id="tNewTab" style="border:0;background:#51cd94;color:#08222a;border-radius:9px;padding:9px;font:900 11.5px '+F2+';cursor:pointer">افتحي في تاب جديد</button></div>'+
 '</div>'+
-'<div style="display:flex;gap:5px">'+
-'<button type="button" id="tPin" style="flex:1;border:0;background:#51cd94;color:#08222a;border-radius:9px;padding:8px;font:900 11.5px '+F2+';cursor:pointer">ثبّتي الصفحة على السبورة</button>'+
-'<button type="button" id="tLink" style="flex:1;border:1px solid rgba(255,210,63,.6);background:transparent;color:#ffd23f;border-radius:9px;padding:8px;font:900 11.5px '+F2+';cursor:pointer">ابعت اللينك للطلبة</button>'+
+'<div id="tActs" style="display:flex;gap:5px;flex:0 0 auto">'+
+'<button type="button" id="tPin" style="flex:1;border:0;background:#51cd94;color:#08222a;border-radius:9px;padding:9px;font:900 11.5px '+F2+';cursor:pointer">ثبّتي الصفحة على السبورة</button>'+
+'<button type="button" id="tLink" style="flex:1;border:1px solid rgba(255,210,63,.6);background:transparent;color:#ffd23f;border-radius:9px;padding:9px;font:900 11.5px '+F2+';cursor:pointer">ابعت اللينك للطلبة</button>'+
 '</div>'+
 '<div id="tNotes" style="flex:0 0 auto;max-height:34%;overflow:auto;border:1px solid rgba(155,231,196,.28);border-radius:10px;background:rgba(255,255,255,.04);padding:6px 8px">'+
 '<div style="display:flex;gap:5px;align-items:center">'+
@@ -8374,8 +8376,8 @@ const drawer=document.getElementById('drawer');
 const parW=par.clientWidth||window.innerWidth;
 const railW=rail?Math.round(rail.getBoundingClientRect().width):0;
 const drawerW=(drawer&&!drawer.classList.contains('hidden'))?Math.round(drawer.getBoundingClientRect().width):0;
-const avail=Math.max(320,parW-railW-drawerW-24);
-const paneW=Math.max(260,Math.round(avail*split));
+const avail=Math.max(420,parW-railW-drawerW-24);
+const paneW=Math.max(240,Math.min(Math.round(avail*split),avail-260));
 pane.style.position='static'; pane.style.left=''; pane.style.right=''; pane.style.bottom='';
 pane.style.width=paneW+'px'; pane.style.maxWidth=paneW+'px'; pane.style.height='100%'; pane.style.zIndex='';
 pane.style.borderRadius='14px'; pane.style.transform=''; pane.style.transition='';
@@ -8396,20 +8398,30 @@ book=bs[0]||null; page=1; frameOK=null;
 paintFrame(); paintNotes();
 }
 function paintFrame(){
-const f=pane&&pane.querySelector('#tFrame'); const fail=pane&&pane.querySelector('#tFail');
+const f=pane&&pane.querySelector('#tFrame'); const fail=pane&&pane.querySelector('#tFail'); const ld=pane&&pane.querySelector('#tLoad');
 const lbl=pane.querySelector('#tPage'); if(lbl) lbl.textContent='صفحة '+page;
 paintStrip();
 if(!f||!book) return;
-const url=book.url;
-if(frameOK===false){ f.style.display='none'; if(fail) fail.style.display='flex'; return; }
-if(frameOK===true){ f.style.display='block'; if(fail) fail.style.display='none'; f.src=url+'#page='+page+'&zoom=page-fit'; return; }
-if(probing) return;
-probing=true;
-probe(url,2500).then(function(ok){
-probing=false; frameOK=ok;
-if(ok){ f.style.display='block'; if(fail) fail.style.display='none'; f.src=url+'#page='+page+'&zoom=page-fit'; }
-else { f.removeAttribute('src'); f.style.display='none'; if(fail) fail.style.display='flex'; }
-});
+frameOK=null;
+if(fail) fail.style.display='none';
+if(ld) ld.style.display='flex';
+f.style.display='block';
+try{ clearTimeout(frameTimer); }catch(e){}
+frameTimer=setTimeout(function(){ if(frameOK!==true){ frameOK=false; try{ f.style.display='none'; }catch(e){} if(ld) ld.style.display='none'; if(fail) fail.style.display='flex'; } },15000);
+f.onload=function(){
+try{ clearTimeout(frameTimer); }catch(e){}
+let bad=false;
+try{
+const d=f.contentDocument;
+if(d){
+const t=String((d.body&&d.body.innerText)||d.title||'').slice(0,600);
+if(/\b404\b|not\s*found|الصفحة غير موجودة/i.test(t)) bad=true;
+}
+}catch(e){ bad=false; }
+if(bad){ frameOK=false; f.style.display='none'; if(ld) ld.style.display='none'; if(fail) fail.style.display='flex'; }
+else { frameOK=true; f.style.display='block'; if(ld) ld.style.display='none'; if(fail) fail.style.display='none'; }
+};
+f.src=book.url+'#page='+page+'&zoom=page-fit';
 }
 function paintNotes(){
 const body=pane&&pane.querySelector('#tNotesBody'); if(!body) return;
