@@ -2,7 +2,7 @@
    الطريقة: الصفحة (navigation) بتتجاب من الشبكة الأول وبعدين الكاش،
    فالتحديث بيوصل مع أول reload. باقي الملفات من الكاش وبعدين الشبكة.
    كتب الوزارة (/books/*.pdf) ليها قاعدة لوحدها: كاش ثابت + stale-while-revalidate. */
-const VER = 'sb-v50';
+const VER = 'sb-v51';
 /* كاش الكتب: اسمه ثابت ما يتغيرش مع رقم النسخة، عشان تحديث السبورة ما يمسحش الكتب اللي اتنزلت */
 const BOOKS = 'sb-books-v1';
 const BOOK_MAX = 5;                 /* أقصى عدد كتب في الكاش — الأقدم بيتشال */
@@ -81,19 +81,6 @@ async function rangeFromCache(req, hit){
     }
   });
 }
-/* تنزيل كامل في الخلفية لتعبئة الكاش، مرة واحدة لكل ملف */
-const filling = new Set();
-function fillBook(url){
-  if (filling.has(url)) return;
-  filling.add(url);
-  (async () => {
-    try{
-      const r = await fetch(url, {cache:'no-store'});
-      if (r && r.ok && r.status === 200) await putBook(url, r.clone());
-    }catch(e){} finally { filling.delete(url); }
-  })();
-}
-
 function handleBook(ev, req, url){
   const key = url.href;
   const rng = req.headers.get('range');
@@ -106,8 +93,7 @@ function handleBook(ev, req, url){
       if (hit) {
         try{ const r = await rangeFromCache(req, hit); if (r) return r; }catch(e){}
       }
-      /* مفيش نسخة كاملة مخزّنة: الطلب يروح للشبكة زي ما هو، والكاش يتملى في الخلفية */
-      if (!hit) fillBook(key);
+      /* مفيش نسخة كاملة مخزّنة: الطلب يروح للشبكة زي ما هو (الأجزاء اللي بتتفرج عليها بس) */
       try{ return await fetch(req); }
       catch(e){ return new Response('', {status:504, statusText:'offline'}); }
     }
@@ -126,13 +112,11 @@ function handleBook(ev, req, url){
       return hit;
     }
 
+    /* طلب كامل بدون Range: ده طلب pdf.js اللي بيسأل بيه هل السيرفر بيدعم الأجزاء،
+       وهو بيلغيه فورًا بعد الهيدرز. لو كاشناه هنا هنرجع ننزّل الكتاب كله (23 ميجا) قبل ما يفتح.
+       فبنمرّره زي ما هو من غير تكاش — الكاش بيتملى بس لما حد يطلب الملف كامل ويستهلكه فعلًا. */
     try{
-      const r = await fetch(req);
-      if (r && r.ok && r.status === 200) {
-        const p = putBook(key, r.clone());
-        try{ ev.waitUntil(p); }catch(e){}
-      }
-      return r;
+      return await fetch(req);
     }catch(e){
       return new Response('', {status:504, statusText:'offline'});
     }

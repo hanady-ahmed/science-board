@@ -200,7 +200,7 @@ if(act==='find'){ find(); return; }
 modal.querySelector('#pdfNo').addEventListener('change',function(e){ go(+e.target.value); });
 modal.querySelector('#pdfQ').addEventListener('keydown',function(e){ if(e.key==='Enter') find(); });
 loadLib().then(function(m){
-return m.getDocument({url:url, cMapPacked:true}).promise;
+return m.getDocument({url:url, cMapPacked:true, disableStream:true, disableRange:false, rangeChunkSize:262144}).promise;
 }).then(function(d){
 doc=d; pageNo=Math.max(1,Math.min(d.numPages,parseInt(startPage,10)||1));
 modal.querySelector('#pdfTot').textContent='من '+d.numPages;
