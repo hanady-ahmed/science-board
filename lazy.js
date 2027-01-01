@@ -8013,6 +8013,46 @@ function gKey(g,stage){ return gRank(g)+'|'+(stageClass(g)||stageClass(stage)); 
 function allBooks(){ return (DATA&&DATA.books)||[]; }
 function countries(){ const m={}; allBooks().forEach(function(b){ const c=b.country||'مصر'; m[c]=(m[c]||0)+1; }); return Object.keys(m).sort(function(a,b){ return m[b]-m[a]; }); }
 function booksOf(){ return country? allBooks().filter(function(b){ return (b.country||'مصر')===country; }) : allBooks(); }
+let DRV=null, drvTried=false;
+function loadDrive(){
+if(drvTried) return Promise.resolve(DRV);
+drvTried=true;
+return fetch('drive-index.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():Promise.reject(); })
+.then(function(j){ DRV=j; return j; }).catch(function(){ DRV=null; return null; });
+}
+function drvCountry(){
+const c=(DRV&&DRV.countries)||{};
+return c[country]||null;
+}
+const PSEUDO={'غير محدد':1,'كل الصفوف':1,'كل الصفوف الدراسية':1};
+function nrmG(x){ return String(x||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim(); }
+function drvGrade(){
+const c=drvCountry(); if(!c||!c.grades) return null;
+const want=nrmG(gradeLabel||grade);
+if(!want||PSEUDO[String(gradeLabel||'').trim()]) return null;
+const keys=Object.keys(c.grades).filter(function(k){ return !PSEUDO[k]; });
+for(let i=0;i<keys.length;i++){ if(nrmG(keys[i])===want) return c.grades[keys[i]]; }
+for(let i=0;i<keys.length;i++){
+const k=nrmG(keys[i]);
+if(k&&(k.indexOf(want)>=0||want.indexOf(k)>=0)) return c.grades[keys[i]];
+}
+return null;
+}
+function drvCounts(){
+const g=drvGrade(); if(!g) return null;
+const terms=g.terms||{};
+const pick={ '1':['أول','اول'], '2':['تاني','ثاني'], '3':['ثالث'] };
+let bag={}, label='';
+if(term==='all'||term==='both'||term==='na'||!terms[ (pick[term]||[])[0] ]){
+Object.keys(terms).forEach(function(k){ const v=terms[k]||{}; Object.keys(v).forEach(function(t){ bag[t]=(bag[t]||0)+(Number(v[t])||0); }); });
+label='كل الفصول';
+}else{
+const k=(pick[term]||[]).find(function(x){ return terms[x]; });
+bag=terms[k]||{}; label=(term==='1'?'أول':(term==='2'?'تاني':'تالت'));
+}
+const num=function(names){ let n=0; Object.keys(bag).forEach(function(t){ if(names.some(function(x){ return t.indexOf(x)>=0; })) n+=Number(bag[t])||0; }); return n; };
+return {books:num(['كتاب','كتب']), exams:num(['اختبار','امتحان']), reviews:num(['مراجع']), label:label, total:(Number(g.total)||0)};
+}
 function termFilter(list){ if(!term||term==='all') return list; return list.filter(function(b){ return termOf(b)===term||termOf(b)==='both'; }); }
 function typeFilter(list){ return list.filter(function(b){ return typeOf(b)===itype; }); }
 function termOf(b){
@@ -8045,6 +8085,34 @@ const co=(b&&b.country&&b.country!=='مصر')?b.country:'';
 const bt=String((b&&b.book_type)||'').trim();
 return [co,bt].filter(Boolean).join(' · ')||String((b&&b.subject)||'');
 }
+function driveCard(target, kindLabel){
+const c=drvCountry(); const g=drvGrade();
+const wrap=el('div');
+wrap.style.cssText='border:1px solid rgba(255,210,63,.45);background:rgba(255,210,63,.07);border-radius:12px;padding:10px;margin-top:4px';
+const ttl=el('div',null,'كتب العلوم — '+(gradeLabel||'')+(country?' · '+country:''));
+ttl.style.cssText='font:900 12.5px system-ui,Tahoma;color:#ffd23f;line-height:1.5';
+wrap.appendChild(ttl);
+if(!g){
+const n1=el('div',null,'مش موجود على السبورة ولا على درايف');
+n1.style.cssText='font:800 11.5px system-ui,Tahoma;color:#9fb7b8;margin-top:6px;line-height:1.6';
+wrap.appendChild(n1);
+target.appendChild(wrap); return;
+}
+const n2=el('div',null,'مش على السبورة — لكن موجود على درايف:');
+n2.style.cssText='font:800 11.5px system-ui,Tahoma;color:#eaf7f4;margin-top:6px';
+wrap.appendChild(n2);
+const cnt=drvCounts()||{books:0,exams:0,reviews:0,label:''};
+const line=el('div',null,cnt.books+' كتاب · '+cnt.exams+' اختبار · '+cnt.reviews+' مراجعة'+(cnt.label?(' · '+cnt.label):''));
+line.style.cssText='font:900 12px system-ui,Tahoma;color:#51cd94;margin-top:4px';
+wrap.appendChild(line);
+if(c&&c.folder_url){
+const btn=el('button',null,'افتحي فولدر '+(country||'')+' على درايف');
+btn.style.cssText='width:100%;margin-top:8px;border:0;background:#ffd23f;color:#08222a;border-radius:9px;padding:10px;font:900 11.5px system-ui,Tahoma;cursor:pointer';
+btn.onclick=function(ev){ ev.stopPropagation(); try{ window.open(c.folder_url,'_blank','noopener'); }catch(e){} };
+wrap.appendChild(btn);
+}
+target.appendChild(wrap);
+}
 function gradesOf(){ const seen={}, out=[]; booksOf().forEach(function(b){
 const k=gKey(b.grade,b.stage); if(seen[k]) return; seen[k]=1;
 out.push({key:k,label:b.grade||''}); });
@@ -8075,6 +8143,7 @@ p.innerHTML='<h4 style="padding-right:66px;padding-left:8px;line-height:1.6">ا�
 pane0.parentNode.appendChild(p);
 }
 function ensure(){
+try{ loadDrive(); }catch(e){}
 if(DATA||loading) return;
 loading=true;
 const v=(window.SB_VER||'0');
@@ -8203,7 +8272,7 @@ try{ var selc=gwrap.querySelector('[data-grade="'+grade+'"]'); if(selc){ setTime
 const allG=booksOf().filter(function(b){ return gKey(b.grade,b.stage)===grade; });
 const hasNa=allG.some(function(b){ return termOf(b)==='na'; });
 const trow=el('div'); trow.style.cssText='display:flex;gap:5px;flex-wrap:wrap;padding:0 0 8px';
-[['1','أول'],['2','تاني'],['both','كل الترمين']].concat(hasNa?[['na','غير محدد']]:[]).forEach(function(t){
+[['1','أول'],['2','تاني'],['both','كل الترمين']].concat(hasNa?[['na','بلا ترم']]:[]).forEach(function(t){
 const on=(term===t[0]);
 const b2=el('button',null,t[1]);
 b2.style.cssText='border:1.5px solid rgba(255,210,63,.45);background:'+(on?'#ffd23f':'rgba(255,255,255,.05)')+';color:'+(on?'#08222a':'#cfe0e2')+';border-radius:999px;padding:6px 12px;font:800 11px system-ui,Tahoma;cursor:pointer';
@@ -8229,11 +8298,11 @@ irow.appendChild(b3);
 });
 body.appendChild(irow);
 if(!grade){ const h=el('div','hint','اختاري الصف الأول'); body.appendChild(h); return; }
-if(itype!=='book' && !(counts[itype]>0)){ body.appendChild(el('div','hint','مفيش '+(itype==='exam'?'اختبارات':'مراجعات')+' للصف ده لسه')); return; }
+if(itype!=='book' && !(counts[itype]>0)){ driveCard(body,itype); return; }
 const bs=booksFor();
 if(!bs.length){
 const any=termFilter(booksOf().filter(function(b){ return gKey(b.grade,b.stage)===grade; })).filter(function(b){ return typeOf(b)===itype; });
-if(!any.length){ body.appendChild(el('div','hint','مفيش كتب لهذا الصف')); return; }
+if(!any.length){ driveCard(body,'book'); return; }
 const __seen={};
 any.forEach(function(b){ const k=bookName(b); __seen[k]=(__seen[k]||0)+1; });
 const __ix={};
@@ -8272,7 +8341,16 @@ acts2.appendChild(tr);
 row.appendChild(acts2);
 l2.appendChild(row);
 });
-body.appendChild(l2); return;
+body.appendChild(l2);
+try{
+const dc=drvCounts();
+if(dc){
+const shown=any.length;
+const extra=Math.max(0,(dc.books+dc.exams+dc.reviews)-shown);
+if(extra>0){ const ex=el('div',null,'+'+extra+' عنصر كمان على درايف'); ex.style.cssText='font:800 10.5px system-ui,Tahoma;color:#9be7c4;padding:6px 2px 0'; body.appendChild(ex); }
+}
+}catch(e){}
+return;
 }
 if(bs.length>1){
 const sw=el('div'); sw.style.cssText='display:flex;gap:6px;flex-wrap:wrap;padding:0 0 8px';
