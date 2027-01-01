@@ -3592,6 +3592,7 @@ if(typeof drawWatermark==='function') drawWatermark(c,W,H);
 c.save(); c.beginPath(); c.rect(0,0,W,H); c.clip();
 page.objects.forEach(o=>{ if(o.type==='curtain') return; if(typeof objectVisible==='function'&&!objectVisible(o)) return; drawObject(c,o); });
 c.restore();
+try{ if(window.SB_M3D_LIVE&&SB_M3D_LIVE.paint) SB_M3D_LIVE.paint(c,dpr,page); }catch(e){ console.warn('m3d export',e&&e.message); }
 drawNotesTo(c);
 out.toBlob(b=>{ download(b,'science-board-'+stamp()+'.png'); toast('اتحفظت الصورة'); },'image/png');
 }

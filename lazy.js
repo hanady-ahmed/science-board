@@ -7234,7 +7234,7 @@ const it={o:o,el:el,rot:{el:0.30,az:0.65,dist:3.2},ready:false,raf:0};
 items.set(o,it);
 loadThree().then(function(T){
 THREE=T;
-const r=new T.WebGLRenderer({antialias:true,alpha:true});
+const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
 r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 r.outputColorSpace=(T.SRGBColorSpace!==undefined?T.SRGBColorSpace:r.outputColorSpace);
 r.toneMapping=(T.ACESFilmicToneMapping!==undefined?T.ACESFilmicToneMapping:r.toneMapping);
@@ -7355,7 +7355,7 @@ if(active){ active=null; sync(); }
 },true);
 function rebuild(){ try{ const pp=pg(); (pp.objects||[]).forEach(function(o){ if(o&&o.type==='model3d'&&!items.has(o)) makeItem(o); }); sync(); }catch(e){} }
 try{ if(typeof window.applyDoc==='function'&&!window.applyDoc.__m3d){ const oa=window.applyDoc; const na=function(d){ const r=oa.apply(this,arguments); try{ rebuild(); }catch(e){} return r; }; na.__m3d=1; window.applyDoc=na; } }catch(e){}
-window.SB_M3D_LIVE={rebuild:rebuild,
+window.SB_M3D_LIVE={rebuild:rebuild,paint:function(ctx,dpr,pg0){ try{ items.forEach(function(it,o){ if(!pg0||pg0.objects.indexOf(o)<0) return; if(typeof objectVisible==='function'&&!objectVisible(o)) return; const cv=it.el.querySelector('canvas'); if(!cv) return; draw3(it); ctx.drawImage(cv,o.x,o.y,o.w,o.h); }); }catch(e){ console.warn('m3d paint',e&&e.message); } },
 place:function(id,name){
 const cv=document.querySelector('#stage canvas'); if(!cv) return null;
 const v=state.view; const vx=(-v.tx)/v.z, vy=(-v.ty)/v.z, vw=state.W/v.z, vh=state.H/v.z;
