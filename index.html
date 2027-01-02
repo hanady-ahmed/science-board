@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>
-window.SB_VER='sb-v82s'; window.SB_VERSION='sb-v82';
+window.SB_VER='sb-v82w'; window.SB_VERSION='sb-v82';
 try{ document.addEventListener('DOMContentLoaded',function(){ document.body.dataset.v=window.SB_VER; }); }catch(e){}
 (function(){
   var done=false, loading=false, queue=[];
@@ -1617,6 +1617,36 @@ header.top .hbtn{width:36px}
 /* كارت توليد الصورة: يتمرّر جوّاه والأزرار تحت ثابتة */
 #imgGenCard{ max-height:min(72vh, 560px); overflow-y:auto; -webkit-overflow-scrolling:touch; }
 </style>
+
+<style id="sbTopToolsCSS">
+/* ===== شريط الأدوات العلوي الثابت ===== */
+#sbTopTools{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:6px;align-items:center;
+ background:rgba(8,34,42,.95);border:1.5px solid #1d5b68;border-radius:14px;padding:6px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+#sbTopTools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:58px;height:48px;
+ border:2px solid transparent;border-radius:11px;background:rgba(155,231,196,.08);color:#9be7c4;font:800 10.5px system-ui,Tahoma;cursor:pointer;padding:0 6px}
+#sbTopTools button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sbTopTools button.on{background:rgba(255,210,63,.20);border-color:#FFD23F;color:#FFD23F}
+body.explain #sbTopTools{display:none!important}
+@media(max-width:900px){
+ #sbTopTools{top:6px;gap:4px;padding:5px}
+ #sbTopTools button{min-width:44px;width:44px;height:44px;padding:0}
+ #sbTopTools button span{display:none}
+}
+body:has(.modal.open) #sbTopTools{display:none!important}
+#exLaser.on,#exPen.on,#exEraser.on{background:#FFD23F;border-color:#FFD23F;color:#12313a}
+#exLink{background:#2E8B8B;border-color:#2E8B8B;color:#fff}
+
+@media(max-width:640px){
+ #explainBar{max-width:calc(100vw - 8px);gap:3px;padding:5px 6px;bottom:8px}
+ #explainBar button{min-width:34px;height:40px;padding:0 4px;font-size:11px}
+ #explainBar{gap:2px}
+ #explainBar .sep{margin:0}
+ #exLink .lg{display:none} #exLink .sm{display:inline}
+}
+@media(min-width:641px){ #exLink .sm{display:none} #exLink .lg{display:inline} }
+body.explain #toastStack{bottom:104px!important}
+body.explain .tmsg{opacity:.96}
+</style>
 </head>
 <body>
 <header class="top">
@@ -1748,6 +1778,16 @@ header.top .hbtn{width:36px}
   </nav>
 
   <section class="stage" id="stage">
+  <div id="sbTopTools" role="toolbar" aria-label="أدوات الرسم السريعة">
+    <button type="button" data-tt="pen" class="on" title="قلم حر"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><span>قلم</span></button>
+    <button type="button" data-tt="eraser" title="ممحاة"><svg viewBox="0 0 24 24"><path d="M7 20h11"/><path d="M5 15l7-7 6 6-5 5H9z"/><path d="M9 11l4 4"/></svg><span>ممحاة</span></button>
+    <button type="button" data-tt="laser" title="ليزر — مؤشر للشرح"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>ليزر</span></button>
+    <button type="button" data-tt="move" title="تحديد وتحريك"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5"/></svg><span>تحديد</span></button>
+    <button type="button" data-tt="text" title="كتابة نص"><svg viewBox="0 0 24 24"><path d="M5 6h14"/><path d="M12 6v13"/><path d="M9 19h6"/></svg><span>نص</span></button>
+    <button type="button" data-tt="explain" title="وضع الشرح — شاشة نضيفة"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg><span>شرح</span></button>
+    <button type="button" data-tt="shapes" title="أشكال ورموز"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><rect x="13" y="4" width="8" height="8" rx="1.5"/><path d="M8 14l4 6H4z"/></svg><span>أشكال</span></button>
+  </div>
+
     <canvas id="bgCanvas"></canvas>
     <canvas id="drawCanvas"></canvas>
     <div id="pageGripR" class="pgrip edge" title="اسحبي من هنا تزيد عرض الصفحة"><span></span></div>
@@ -2598,16 +2638,17 @@ const __bar=floatBar();
 try{
 const __dr=document.getElementById('drawer');
 const __phone=!!(window.matchMedia&&window.matchMedia('(max-width:899px)').matches);
+const __ti=(function(){try{const t=document.getElementById('sbTopTools');if(!t)return 0;const cs=getComputedStyle(t);if(cs.display==='none'||cs.visibility==='hidden')return 0;const h=t.getBoundingClientRect().height;return (h&&isFinite(h))?Math.round(h+10):0;}catch(e){return 0;}})();
 if(__bar){
 __bar.style.display=(__phone&&__dr&&!__dr.classList.contains('hidden'))?'none':'';
 const st=document.getElementById('stage');
 if(st){
 const r=st.getBoundingClientRect();
-if(__phone){ __bar.style.left='auto'; __bar.style.right='10px'; __bar.style.top=Math.round(r.top+6)+'px'; }
+if(__phone){ __bar.style.left='auto'; __bar.style.right='10px'; __bar.style.top=Math.round(r.top+6+__ti)+'px'; }
 else {
 const w=__bar.getBoundingClientRect().width||130;
 const x=Math.max(8,Math.min(window.innerWidth-10-w, r.right-w-8));
-__bar.style.right='auto'; __bar.style.left=Math.round(x)+'px'; __bar.style.top=Math.round(r.top+8)+'px';
+__bar.style.right='auto'; __bar.style.left=Math.round(x)+'px'; __bar.style.top=Math.round(r.top+8+__ti)+'px';
 }
 }
 }
@@ -5336,11 +5377,25 @@ const o=state.selected; pg().objects=pg().objects.filter(x=>x!==o);
 state.selected=null; render(); pushHistory();
 }
 });
+function sbTopInset(){
+try{
+const t=document.getElementById('sbTopTools');
+if(!t) return 0;
+const cs=getComputedStyle(t);
+if(cs.display==='none'||cs.visibility==='hidden') return 0;
+const h=t.getBoundingClientRect().height;
+if(!h||!isFinite(h)) return 0;
+return Math.round(h+16);
+}catch(e){ return 0; }
+}
 function resize(){
 const r=stage.getBoundingClientRect();
+const ins=sbTopInset();
 const dpr=Math.min(window.devicePixelRatio||1,2);
-state.dpr=dpr; state.W=Math.max(300,r.width); state.H=Math.max(200,r.height);
-[bgC,drawC].forEach(cv=>{ cv.width=Math.round(state.W*dpr); cv.height=Math.round(state.H*dpr); });
+state.dpr=dpr; state.W=Math.max(300,r.width); state.H=Math.max(200,r.height-ins);
+state.topInset=ins;
+[bgC,drawC].forEach(cv=>{ cv.width=Math.round(state.W*dpr); cv.height=Math.round(state.H*dpr);
+cv.style.top=ins+'px'; cv.style.height='calc(100% - '+ins+'px)'; });
 paintBg(); render(); applyNoteTransform();
 }
 window.addEventListener('resize',resize);
@@ -10204,7 +10259,7 @@ else right='<span class="gno">'+(it.on_drive?'على درايف':'مفيش لي�
 }
 if(kind==='qbank'){
 const parts=[];
-if(it.json&&isUrl(it.json)) parts.push('<a class="glnk" data-gq="'+esc(it.json)+'" href="#">بنك الأسئلة</a>');
+if(it.json&&(isUrl(it.json)||/^qbank\//.test(String(it.json)))) parts.push('<a class="glnk" data-gq="'+esc(it.json)+'" href="#">بنك الأسئلة</a>');
 if(it.pdf&&isUrl(it.pdf)) parts.push('<a class="glnk" data-gopen="'+esc(it.pdf)+'" href="#">PDF</a>');
 if(it.docx&&isUrl(it.docx)) parts.push('<a class="glnk" data-gopen="'+esc(it.docx)+'" href="#">Word</a>');
 right=parts.length?parts.join(' · '):'<span class="gno">مفيش ملفات</span>';
@@ -10235,7 +10290,7 @@ mb.forEach(function(b){ inner+=linkRow(b.title||'كتاب تاني',b.url,b.stat
 else{
 const arr=(r&&r[key])||[];
 const note=(r&&r.notes&&r.notes[key])||'';
-if(!arr.length) inner='<div class="gempty">'+esc(note||'مش متاح لسه')+'</div>';
+if(!arr.length) inner='<div class="gempty">'+(key==='qbank'?'بنك الأسئلة لسه هيتعمل للصف ده':esc(note||'مش متاح لسه'))+'</div>';
 else{
 const _pend=arr.filter(function(it){ return it&&it.pending; });
 const _list=arr.filter(function(it){ return !(it&&it.pending) && !(it&&it.nonofficial&&/student\.html/i.test(location.pathname)); });
@@ -10510,19 +10565,86 @@ d.addEventListener('click',function(e){
 if(e.target.dataset.a==='close'){ d.classList.remove('open'); setTimeout(function(){ try{ d.remove(); }catch(x){} },200); if(viewer===d) viewer=null; }
 });
 }
+function nAr(t){ return String(t||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[\u064B-\u0652]/g,'').trim(); }
+function arNum(n){
+return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); });
+}
 function qbankShow(url){
 openViewer(url,'بنك الأسئلة');
 json(url).then(function(j){
-const qs=(j&&(j['الأسئلة']||j.questions))||[];
-const t=viewer?viewer.querySelector('#gViewIf'):null;
-if(!t) return;
+const qs=(j&&(j['الأسئلة']))||[];
+if(!t0Check()){}
+const host0=viewer?viewer.querySelector('#gViewIf'):null;
+if(!host0||!host0.parentNode) return;
+const lessonsSet={};
+qs.forEach(function(q){ const u=q['الوحدة']||'بدون وحدة'; lessonsSet[u]=lessonsSet[u]||{}; lessonsSet[u][q['الدرس']||'بدون درس']=1; });
+const lessonsCount=Object.keys(lessonsSet).reduce(function(a,u){ return a+Object.keys(lessonsSet[u]).length; },0);
 const wrap=document.createElement('div');
-wrap.style.cssText='flex:1;min-height:62vh;overflow:auto;background:#08222a;padding:14px;color:#dff6ef;font:700 13px '+F2+';line-height:1.9';
-wrap.innerHTML='<div style="color:#51cd94;margin-bottom:8px">'+qs.length+' سؤال</div>'+
-qs.slice(0,8).map(function(q,i){ return '<div style="padding:8px 0;border-bottom:1px solid #1d5b68">'+(i+1)+'. '+esc(q['نص السؤال']||q.text||'')+'</div>'; }).join('');
-if(t&&t.parentNode) t.parentNode.replaceChild(wrap,t);
-}).catch(function(){});
+wrap.id='qbWrap';
+wrap.style.cssText='flex:1;min-height:62vh;display:flex;flex-direction:column;background:#08222a;color:#dff6ef;font-family:'+F2+';overflow:hidden';
+const unitOpts=['<option value="">كل الوحدات</option>'].concat(Object.keys(lessonsSet).map(function(u){ return '<option value="'+esc(u)+'">'+esc(u)+'</option>'; })).join('');
+wrap.innerHTML=
+ '<div style="padding:10px 12px;border-bottom:1.5px solid #1d5b68;display:flex;flex-wrap:wrap;gap:8px;align-items:center">'+
+  '<div id="qbCount" style="color:#ffd23f;font:900 15px '+F2+'">'+arNum(qs.length)+' سؤال · '+arNum(lessonsCount)+' درس</div>'+
+  '<input id="qbSearch" dir="auto" placeholder="دوّري بكلمة…" style="flex:1;min-width:150px;background:#0d3540;border:1.5px solid #1d5b68;border-radius:10px;padding:9px 11px;color:#eaf6f2;font:700 14px '+F2+'">'+
+  '<select id="qbUnit" style="background:#0d3540;border:1.5px solid #1d5b68;border-radius:10px;padding:9px 10px;color:#eaf6f2;font:800 13px '+F2+'">'+unitOpts+'</select>'+
+  '<select id="qbLesson" style="background:#0d3540;border:1.5px solid #1d5b68;border-radius:10px;padding:9px 10px;color:#eaf6f2;font:800 13px '+F2+'"><option value="">كل الدروس</option></select>'+
+ '</div>'+
+ '<div id="qbList" style="flex:1;overflow:auto;padding:12px"></div>';
+host0.parentNode.replaceChild(wrap,host0);
+const listEl=wrap.querySelector('#qbList'), cntEl=wrap.querySelector('#qbCount');
+const sIn=wrap.querySelector('#qbSearch'), uSel=wrap.querySelector('#qbUnit'), lSel=wrap.querySelector('#qbLesson');
+function fillLessons(){
+const u=uSel.value; lSel.innerHTML='<option value="">كل الدروس</option>'+
+ (u?Object.keys(lessonsSet[u]):[]).map(function(l){ return '<option value="'+esc(l)+'">'+esc(l)+'</option>'; }).join('');
 }
+function renderList(){
+const q=nAr(sIn.value||'').trim(), u=uSel.value, l=lSel.value;
+const out=qs.filter(function(x){
+ if(u&&(x['الوحدة']||'بدون وحدة')!==u) return false;
+ if(l&&(x['الدرس']||'بدون درس')!==l) return false;
+ if(q){ const hay=nAr([x['نص السؤال'],(x['الاختيارات']||[]).join(' '),x['الإجابة'],x['الدرس']].join(' ')); if(hay.indexOf(q)<0) return false; }
+ return true;
+});
+cntEl.textContent=arNum(out.length)+' سؤال · '+arNum(lessonsCount)+' درس';
+listEl.innerHTML=out.length?out.map(function(x,ix){
+const opts=(x['الاختيارات']||[]).map(function(o,k){
+ return '<div class="qbopt" style="padding:7px 10px;border:1.5px solid #1d5b68;border-radius:9px;margin:5px 0;font:700 15px '+F2+'">'+esc(o)+'</div>';
+}).join('');
+return '<div class="qbcard" style="background:#0d3540;border:1.5px solid #1d5b68;border-radius:13px;padding:11px 13px;margin-bottom:11px">'+
+ '<div style="display:flex;gap:8px;align-items:flex-start">'+
+  '<div style="color:#9be7c4;font:900 14px '+F2+'">'+arNum(ix+1)+'.</div>'+
+  '<div style="flex:1;font:800 16px '+F2+';line-height:1.8">'+esc(x['نص السؤال']||'')+'</div>'+
+  '<div style="color:#9fb7bd;font:800 12px '+F2+';white-space:nowrap">ص '+arNum(x['صفحة الكتاب']||'?')+'</div>'+
+ '</div>'+
+ '<div style="color:#9fb7bd;font:700 11.5px '+F2+';margin:6px 0 2px">'+esc(x['الدرس']||'')+'</div>'+
+ opts+
+ '<button class="qbshow" style="margin-top:8px;background:#ffd23f;color:#08222a;border:0;border-radius:9px;padding:9px 14px;font:900 13.5px '+F2+';cursor:pointer">اعرض الإجابة</button>'+
+ '<div class="qbans" style="display:none;margin-top:8px;background:#12434d;border:1.5px solid #51cd94;border-radius:9px;padding:9px 12px;font:800 15px '+F2+';color:#9be7c4">الإجابة: '+esc(x['الإجابة']||'')+'</div>'+
+ '</div>';
+}).join(''):'<div style="color:#9fb7bd;font:800 13px '+F2+';padding:14px">مفيش أسئلة مطابقة</div>';
+}
+listEl.addEventListener('click',function(e){
+const b=e.target.closest?e.target.closest('.qbshow'):null; if(!b) return;
+const card=b.closest('.qbcard'); const ans=card.querySelector('.qbans');
+const on=ans.style.display!=='none';
+ans.style.display=on?'none':'block';
+b.textContent=on?'اعرض الإجابة':'اخفي الإجابة';
+if(!on){
+ const correct=ans.textContent.replace(/^الإجابة:\s*/,'').trim();
+ card.querySelectorAll('.qbopt').forEach(function(o){ if(o.textContent.trim()===correct){ o.style.background='rgba(81,205,148,.18)'; o.style.borderColor='#51cd94'; } });
+}
+});
+sIn.addEventListener('input',renderList);
+uSel.addEventListener('change',function(){ fillLessons(); renderList(); });
+lSel.addEventListener('change',renderList);
+renderList();
+}).catch(function(){
+const t=viewer?viewer.querySelector('#gViewIf'):null;
+if(t&&t.parentNode){ const e=document.createElement('div'); e.style.cssText='flex:1;padding:16px;color:#ff9d7a;font:800 14px '+F2; e.textContent='ملف البنك مش بيتحمّل — جرّبي تاني.'; t.parentNode.replaceChild(e,t); }
+});
+}
+function t0Check(){ return true; }
 function bind(el){
 el.addEventListener('click',function(e){
 const t=e.target.closest?e.target.closest('button,a'):null;
@@ -10729,12 +10851,14 @@ setInterval(function(){ if(on()) sync(); },900);
 <div id="explainBar" role="toolbar" aria-label="وضع الشرح">
   <button id="exPen" class="on" title="قلم">قلم</button>
   <button id="exEraser" title="ممحاة">ممحاة</button>
+  <button id="exLaser" title="ليزر">ليزر</button>
   <button id="exUndo" title="تراجع">تراجع</button>
   <span class="sep"></span>
   <button id="exPrev" title="الصفحة السابقة">&#8249;</button>
   <button id="exPage" title="رقم الصفحة" style="min-width:56px">1</button>
   <button id="exNext" title="الصفحة التالية">&#8250;</button>
   <span class="sep"></span>
+  <button id="exLink" title="ابعت لينك الشرح للطلاب"><span class="lg">ابعت اللينك للطلاب</span><span class="sm">اللينك</span></button>
   <button id="exExit" class="exit" title="خروج من وضع الشرح">خروج</button>
 </div>
 
@@ -10767,6 +10891,81 @@ setInterval(function(){ if(on()) sync(); },900);
   var grade=q.get('g')||'';
   var tries=0, t=setInterval(function(){ if(SBGAMES.autoMount()||++tries>40) clearInterval(t); },300);
   if(q.get('games')==='1'){ setTimeout(function(){ SBGAMES.mount({grade:grade}); SBGAMES.open(); },1000); }
+})();
+</script>
+
+<script id="sbTopToolsJS">
+(function(){
+try{
+var bar=document.getElementById('sbTopTools'); if(!bar) return;
+function toolBtn(k){ return document.querySelector('#rail .tbtn[data-tool="'+k+'"]')||document.querySelector('.tbtn[data-tool="'+k+'"]'); }
+function syncTT(){
+ var t=''; try{ t=state.tool; }catch(e){}
+ var las=false; try{ las=!!state.laserOn; }catch(e){}
+ var bs=bar.querySelectorAll('[data-tt]');
+ for(var i=0;i<bs.length;i++){
+  var b=bs[i], k=b.getAttribute('data-tt'), on=false;
+  if(k==='laser') on=las; else if(k==='shapes') on=false; else on=(t===k);
+  if(on) b.classList.add('on'); else b.classList.remove('on');
+ }
+ var el=document.getElementById('exLaser'); if(el){ if(las) el.classList.add('on'); else el.classList.remove('on'); }
+ /* لو الشريط العايم اتقاطع مع الشريط العلوي، أعيدي رصفه */
+ try{
+  var f=document.getElementById('floatBar');
+  if(f&&getComputedStyle(f).display!=='none'){
+   var tr=bar.getBoundingClientRect(), fr=f.getBoundingClientRect();
+   if(fr.width>1&&fr.top<tr.bottom&&fr.bottom>tr.top&&window.SB_FLOAT&&SB_FLOAT.paint) SB_FLOAT.paint();
+  }
+ }catch(e){}
+}
+bar.addEventListener('click',function(ev){
+ var b=ev.target&&ev.target.closest?ev.target.closest('button[data-tt]'):null; if(!b) return;
+ ev.preventDefault(); ev.stopPropagation();
+ var k=b.getAttribute('data-tt');
+ if(k==='explain'){ if(typeof SB_EXPLAIN==='function') SB_EXPLAIN(true); }
+ else if(k==='laser'){ var L=document.getElementById('btnLaser'); if(L) L.click(); }
+ else if(k==='shapes'){ var D=document.getElementById('btnDrawer'); if(D) D.click(); }
+ else {
+  try{ if(state.laserOn){ var L2=document.getElementById('btnLaser'); if(L2&&L2.classList.contains('active')) L2.click(); } }catch(e){}
+  if(typeof setTool==='function') setTool(k); else { var tb=toolBtn(k); if(tb) tb.click(); }
+ }
+ setTimeout(syncTT,60);
+},true);
+setInterval(syncTT,500); syncTT();
+window.__syncTT=syncTT;
+
+/* وضع الشرح: تكبير 15% عند الدخول ورجوع زي ما كان عند الخروج */
+var _ex=window.SB_EXPLAIN;
+if(typeof _ex==='function'){
+ window.SB_EXPLAIN=function(v){
+  var was=document.body.classList.contains('explain');
+  var r=_ex.apply(this,arguments);
+  try{
+   if(r&&!was){ window.__zSave=state.view.z; state.view.z=state.view.z*1.15; if(typeof render==='function') render(); }
+   else if(!r&&was&&window.__zSave){ state.view.z=window.__zSave; window.__zSave=0; if(typeof render==='function') render(); }
+  }catch(e){}
+  setTimeout(syncTT,80); return r;
+ };
+}
+
+/* ابعت لينك الشرح للطلاب — تأكيد قبل الإرسال */
+window.sbSendLessonLink=function(){
+ var base=location.href.replace(/[^/]*$/,'');
+ var url=base+'student.html?teach=1';
+ var code=''; try{ code=(window.SB_SESSION&&SB_SESSION.code)||''; }catch(e){}
+ var msg='لينك شرح السبورة: '+url+(code?(' | كود الحصة: '+code):'');
+ if(!confirm('هيبعت لينك الشرح للطلاب؟\n\n'+url+'\n\nاللينك هيتنسخ، وبعدها تبعته في جروب الطلاب.')) return;
+ try{ if(navigator.clipboard) navigator.clipboard.writeText(url); }catch(e){}
+ try{ toast('اللينك اتنسخ — ابعته في جروب الطلاب'); }catch(e){}
+ try{ window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank'); }catch(e){}
+};
+document.addEventListener('click',function(ev){
+ var b=ev.target&&ev.target.closest?ev.target.closest('#exLaser,#exLink'):null; if(!b) return;
+ ev.preventDefault(); ev.stopPropagation();
+ if(b.id==='exLaser'){ var L=document.getElementById('btnLaser'); if(L) L.click(); setTimeout(syncTT,60); }
+ else { window.sbSendLessonLink(); }
+},true);
+}catch(e){ console.warn('topTools',e); }
 })();
 </script>
 </body>

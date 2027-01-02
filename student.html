@@ -101,8 +101,10 @@
 #nameBar button{background:#ffd23f; color:#08222a; border:0; border-radius:9px; padding:0 14px; height:38px;
   font:800 13px system-ui,Tahoma,Arial,sans-serif}
 </style>
+<style id="sbTeachOnly">body.teach-only header{display:none!important}body.teach-only #nameBar{display:none!important}body.teach-only #wait{display:none!important}</style>
 </head>
 <body>
+<script>try{if(/[?&]teach=1/.test(location.search)){document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('teach-only');});}}catch(e){}</script>
 <header>
   <div>سبورة الطالب<div class="who">أ. هنادي أحمد</div></div>
   <span id="chip">بتصل…</span>

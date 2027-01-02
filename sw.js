@@ -2,14 +2,14 @@
    الطريقة: الصفحة (navigation) بتتجاب من الشبكة الأول وبعدين الكاش،
    فالتحديث بيوصل مع أول reload. باقي الملفات من الكاش وبعدين الشبكة.
    كتب الوزارة (/books/*.pdf) ليها قاعدة لوحدها: كاش ثابت + stale-while-revalidate. */
-const VER = 'sb-v82s';
+const VER = 'sb-v82w';
 /* كاش الكتب: اسمه ثابت ما يتغيرش مع رقم النسخة، عشان تحديث السبورة ما يمسحش الكتب اللي اتنزلت */
 const BOOKS = 'sb-books-v1';
 const BOOK_MAX = 5;                 /* أقصى عدد كتب في الكاش — الأقدم بيتشال */
 const SHELL = ['./', './index.html', './lazy.js', './games.js', './manifest.json',
                './student.html', './library.html', './install.html', './animals.html', './lab.html',
                './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
-               './grades-index.json', './grades-eg.json', './games-data.json',
+               './grades-index.json', './grades-eg.json','./qbank/manifest.json', './games-data.json',
                './library-formulas.json', './library-units.json', './curriculum-index.json',
                './vendor/three.min.js', './vendor/GLTFLoader.js'];
 /* ملفات CDN (pdf.js مثلًا) بتتخزن أول ما تتحمّل، عشان الكتب تفتح أوفلاين بعد أول فتحة */
