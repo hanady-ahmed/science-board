@@ -7728,7 +7728,7 @@ let bar=null;
 function build(){
 if(bar) return bar;
 bar=document.createElement('div'); bar.id='elBar';
-bar.style.cssText='position:fixed;z-index:9998;display:none;align-items:center;gap:3px;background:#0d3540;border:1px solid rgba(155,231,196,.45);border-radius:10px;padding:3px;box-shadow:0 6px 18px rgba(0,0,0,.45);height:32px;box-sizing:border-box';
+bar.style.cssText='position:fixed;z-index:9998;display:none;align-items:center;gap:5px;flex-wrap:wrap;background:#0d3540;border:1px solid rgba(155,231,196,.45);border-radius:11px;padding:5px;box-shadow:0 6px 18px rgba(0,0,0,.45);height:auto;max-width:min(94vw,430px);box-sizing:border-box';
 document.body.appendChild(bar);
 bar.addEventListener('click',function(ev){
 const b=ev.target.closest('[data-k]'); if(!b) return;
@@ -7782,11 +7782,12 @@ if(bar.dataset.sig!==sig){
 bar.dataset.sig=sig;
 bar.innerHTML=list.map(function(x){
 const on=x[0]==='pin'?(o.pin===false?'':' on'):((x[0]==='hide'&&o.off)?' on':((x[0]==='answer'&&o.answer)?' on':''));
-return '<button data-k="'+x[0]+'" class="eb'+on+'" title="'+x[1]+'" style="height:26px;min-width:30px;border:0;border-radius:8px;background:rgba(155,231,196,.12);color:#51cd94;font:800 10.5px system-ui,Tahoma;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;padding:0 7px'+(x[0]==='del'?';background:rgba(255,107,53,.18);color:#ff9d7a':'')+'">'+
+return '<button data-k="'+x[0]+'" class="eb'+on+'" title="'+x[1]+'" style="height:28px;min-width:34px;border:0;border-radius:8px;background:rgba(155,231,196,.12);color:#51cd94;font:800 11.5px system-ui,Tahoma;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 9px;white-space:nowrap'+(x[0]==='del'?';background:rgba(255,107,53,.18);color:#ff9d7a':'')+'">'+
 (x[2]||'')+'<span>'+x[1]+'</span></button>';
 }).join('');
 }
 bar.style.display='flex';
+if(window.innerWidth<=640){ bar.querySelectorAll('button span').forEach(function(sp){ sp.style.display='none'; }); bar.querySelectorAll('button').forEach(function(bt){ bt.style.padding='0 6px'; bt.style.minWidth='34px'; }); bar.style.gap='4px'; }
 const stg=document.getElementById('stage');
 const sr=stg?stg.getBoundingClientRect():cr;
 const H=32, minY=sr.top+8, maxY=sr.bottom-8-H;
@@ -7797,8 +7798,10 @@ if(!isFinite(top)||top>maxY) top=cr.top+v.ty+oy*v.z-H-8;
 top=Math.max(minY,Math.min(maxY,top));
 bar.style.top=Math.round(top)+'px';
 const minX=sr.left+6, maxX=Math.max(minX,sr.right-6-bar.offsetWidth);
-let left=cr.left+v.tx+o.x*v.z;
-bar.style.left=Math.round(Math.max(minX,Math.min(left,maxX)))+'px';
+/* مكان ثابت تحت الشمال جوه مساحة السبورة — بعيد عن نص الدرس */
+const bh=bar.offsetHeight||34;
+bar.style.top=Math.round(sr.bottom-bh-(window.innerWidth<=900?96:72))+'px';
+bar.style.left=Math.round(sr.left+10)+'px';
 }
 const oR=window.render;
 window.render=function(){ const r=oR.apply(this,arguments); try{ draw(); }catch(e){} return r; };

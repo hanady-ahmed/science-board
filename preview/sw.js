@@ -2,12 +2,19 @@
    الطريقة: الصفحة (navigation) بتتجاب من الشبكة الأول وبعدين الكاش،
    فالتحديث بيوصل مع أول reload. باقي الملفات من الكاش وبعدين الشبكة.
    كتب الوزارة (/books/*.pdf) ليها قاعدة لوحدها: كاش ثابت + stale-while-revalidate. */
-const VER = 'sb-v82k';
+const VER = 'sb-v82s';
 /* كاش الكتب: اسمه ثابت ما يتغيرش مع رقم النسخة، عشان تحديث السبورة ما يمسحش الكتب اللي اتنزلت */
 const BOOKS = 'sb-books-v1';
 const BOOK_MAX = 5;                 /* أقصى عدد كتب في الكاش — الأقدم بيتشال */
-const SHELL = ['./lazy.js', './manifest.json',
-               './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
+const SHELL = ['./', './index.html', './lazy.js', './games.js', './manifest.json',
+               './student.html', './library.html', './install.html', './animals.html', './lab.html',
+               './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
+               './grades-index.json', './grades-eg.json', './games-data.json',
+               './library-formulas.json', './library-units.json', './curriculum-index.json',
+               './vendor/three.min.js', './vendor/GLTFLoader.js'];
+/* ملفات CDN (pdf.js مثلًا) بتتخزن أول ما تتحمّل، عشان الكتب تفتح أوفلاين بعد أول فتحة */
+const CDN = 'sb-cdn-v1';
+const CDN_HOSTS = ['cdn.jsdelivr.net','unpkg.com','raw.githubusercontent.com'];
 
 /* الكتب مش في قايمة التسجيل الأولي (precache) خالص: 164 ميجا هتقتل الفون.
    بتتخزن أول ما تتفتح، وبعد كده بتتقدم من الكاش. */
@@ -139,7 +146,23 @@ self.addEventListener('fetch', ev => {
   const req = ev.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== location.origin) return;
+  if (url.origin !== location.origin) {
+    /* مكتبات الـCDN: كاش أول مرة، وبعد كده من الكاش */
+    if (CDN_HOSTS.indexOf(url.hostname) === -1) return;
+    ev.respondWith((async () => {
+      const c = await caches.open(CDN);
+      const hit = await c.match(req);
+      if (hit) return hit;
+      try {
+        const r = await fetch(req);
+        if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone());
+        return r;
+      } catch (e) {
+        return hit || Response.error();
+      }
+    })());
+    return;
+  }
 
   if (isBook(url)) { handleBook(ev, req, url); return; }
 
