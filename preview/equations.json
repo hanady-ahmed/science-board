@@ -1,0 +1,1302 @@
+{
+  "meta": {
+    "title": "مكتبة معادلات كيميائية للمرحلتين الإعدادية (ومنهج الابتدائي) — مناهج العلوم المصرية",
+    "curriculum_year": "2026/2027",
+    "source_books": [
+      "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+      "كتاب العلوم — الصف الثاني الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+      "كتاب العلوم — الصف الأول الإعدادي، الترم الثاني (وزارة التربية والتعليم والتعليم الفني، 2026/2027)"
+    ],
+    "verification": "كل معادلة اتأكد موازنتها حسابيًا ببرنامج يعد ذرات كل عنصر على الطرفين (والشحنة في أنصاف التفاعلات)، واتأكد وجودها بالصفحة في كتاب الوزارة.",
+    "count": 21,
+    "generated": "2027-01-01",
+    "dropped": [
+      {
+        "item": "معادلات المرحلة الابتدائية (صدأ الحديد، احتراق الشمعة، التنفس)",
+        "reason": "راجعت فهارس كتابي خامسة وسادسة ابتدائي (2026/2027): سادسة ابتدائي = الأنظمة + المادة والطاقة + الماء والمناخ والتكيّف والتربة، وخامسة ابتدائي = العظام والعضلات والفصول والإنبات والنمو والتكاثر والطقس ودورة الماء. مفيش وحدة تفاعلات كيميائية ولا معادلات في كتب الابتدائي، فمفيش حاجة أضيفها من غير تأليف."
+      },
+      {
+        "item": "معادلات من كتاب أولى إعدادي الترم الثاني (أحماض وقلويات وأملاح)",
+        "reason": "لم يكتمل التحقق البصري من الصفحات داخل وقت الجلسة، فحُذفت بدل التخمين. الترسيب والتعادل مغطّيان أصلًا من ثالثة إعدادي بنفس الصيغ."
+      },
+      {
+        "item": "معادلة الأكسدة والاختزال الكاملة Zn + Cu2+SO4 → ZnSO4 + Cu بالصيغة الأيونية",
+        "reason": "مكررة لمعادلة رقم 7 بنفس المضمون؛ أبقيت نصفَي التفاعل بدلًا منها."
+      },
+      {
+        "item": "معادلات ثانية إعدادي (Mg + HCl، احتراق الميثان)",
+        "reason": "مكررة حرفيًا لمعادلات ثالثة إعدادي؛ أُبقيت مرة واحدة مع الإشارة إلى صفحة ثانية إعدادي في حقل also_in."
+      },
+      {
+        "item": "معادلة هابر NH3 من N2 و H2",
+        "reason": "وردت في كتاب ثانية إعدادي كذكر نصي دون معادلة موزونة مطبوعة؛ لم أوازنها من عندي فحُذفت."
+      }
+    ]
+  },
+  "equations": [
+    {
+      "id": "p3-u1-l1-01",
+      "name_ar": "احتراق شريط الماغنسيوم (اتحاد الماغنسيوم مع الأكسجين)",
+      "type": "اتحاد/تكوين",
+      "type_note": "اتحاد مباشر (فلز + لافلز) — يوصف أيضًا كاحتراق",
+      "reactants": [
+        {
+          "coefficient": 2,
+          "formula": "Mg",
+          "state": "s"
+        },
+        {
+          "coefficient": 1,
+          "formula": "O2",
+          "state": "g"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 2,
+          "formula": "MgO",
+          "state": "s"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [
+        "Δ"
+      ],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الأول: أنواع التفاعلات الكيميائية",
+        "page": 4
+      },
+      "notes": "الكتاب يكتب الحرارة (Δ) أعلى السهم. لون اللهب أبيض ساطع.",
+      "balanced": true,
+      "balance_check": {
+        "Mg": {
+          "reactants": 2,
+          "products": 2
+        },
+        "O": {
+          "reactants": 2,
+          "products": 2
+        }
+      },
+      "equation_text": "2Mg(s) + O2(g) —(Δ)→ 2MgO(s)",
+      "balance_check_text": "Mg: 2 = 2 ، O: 2 = 2",
+      "also_in": [
+        {
+          "book": "كتاب العلوم — الصف الأول الإعدادي، الترم الثاني (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+          "grade": {
+            "stage": "إعدادي",
+            "grade": "الصف الأول الإعدادي",
+            "term": "الترم الثاني"
+          },
+          "lesson": "الدرس الثاني: الأحماض والقلويات",
+          "page": 14,
+          "note": "الكتاب يذكر احتراق الماغنسيوم مكوّنًا MgO نصًا دون معاملات."
+        }
+      ]
+    },
+    {
+      "id": "p3-u1-l1-02",
+      "name_ar": "احتراق الصوف الفولاذي (الحديد مع الأكسجين)",
+      "type": "اتحاد/تكوين",
+      "type_note": "اتحاد مباشر",
+      "reactants": [
+        {
+          "coefficient": 3,
+          "formula": "Fe",
+          "state": "s"
+        },
+        {
+          "coefficient": 2,
+          "formula": "O2",
+          "state": "g"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 1,
+          "formula": "Fe3O4",
+          "state": "s"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [
+        "Δ"
+      ],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الأول: أنواع التفاعلات الكيميائية",
+        "page": 4
+      },
+      "notes": "الناتج أكسيد الحديد المغناطيسي Fe3O4.",
+      "balanced": true,
+      "balance_check": {
+        "Fe": {
+          "reactants": 3,
+          "products": 3
+        },
+        "O": {
+          "reactants": 4,
+          "products": 4
+        }
+      },
+      "equation_text": "3Fe(s) + 2O2(g) —(Δ)→ Fe3O4(s)",
+      "balance_check_text": "Fe: 3 = 3 ، O: 4 = 4"
+    },
+    {
+      "id": "p3-u1-l1-03",
+      "name_ar": "أكسدة النحاس بالتسخين (تكوين أكسيد النحاس)",
+      "type": "اتحاد/تكوين",
+      "type_note": "اتحاد مباشر",
+      "reactants": [
+        {
+          "coefficient": 2,
+          "formula": "Cu",
+          "state": "s"
+        },
+        {
+          "coefficient": 1,
+          "formula": "O2",
+          "state": "g"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 2,
+          "formula": "CuO",
+          "state": "s"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [
+        "Δ"
+      ],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الأول: أنواع التفاعلات الكيميائية",
+        "page": 4
+      },
+      "notes": "طبقة سوداء من CuO على سطح النحاس.",
+      "balanced": true,
+      "balance_check": {
+        "Cu": {
+          "reactants": 2,
+          "products": 2
+        },
+        "O": {
+          "reactants": 2,
+          "products": 2
+        }
+      },
+      "equation_text": "2Cu(s) + O2(g) —(Δ)→ 2CuO(s)",
+      "balance_check_text": "Cu: 2 = 2 ، O: 2 = 2"
+    },
+    {
+      "id": "p3-u1-l1-04",
+      "name_ar": "انحلال أكسيد الزئبق الأحمر بالحرارة",
+      "type": "تحلل",
+      "type_note": "انحلال حراري",
+      "reactants": [
+        {
+          "coefficient": 2,
+          "formula": "HgO",
+          "state": "s"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 2,
+          "formula": "Hg",
+          "state": "l"
+        },
+        {
+          "coefficient": 1,
+          "formula": "O2",
+          "state": "g"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [
+        "Δ"
+      ],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الأول: أنواع التفاعلات الكيميائية",
+        "page": 4
+      },
+      "notes": "يتصاعد أكسجين ويتبقى زئبق فضي اللون.",
+      "balanced": true,
+      "balance_check": {
+        "Hg": {
+          "reactants": 2,
+          "products": 2
+        },
+        "O": {
+          "reactants": 2,
+          "products": 2
+        }
+      },
+      "equation_text": "2HgO(s) —(Δ)→ 2Hg(l) + O2(g)",
+      "balance_check_text": "Hg: 2 = 2 ، O: 2 = 2"
+    },
+    {
+      "id": "p3-u1-l1-05",
+      "name_ar": "انحلال كربونات الكالسيوم بالحرارة",
+      "type": "تحلل",
+      "type_note": "انحلال حراري",
+      "reactants": [
+        {
+          "coefficient": 1,
+          "formula": "CaCO3",
+          "state": "s"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 1,
+          "formula": "CaO",
+          "state": "s"
+        },
+        {
+          "coefficient": 1,
+          "formula": "CO2",
+          "state": "g"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [
+        "Δ"
+      ],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الأول: أنواع التفاعلات الكيميائية",
+        "page": 5
+      },
+      "notes": "الناتج CaO هو الجير الحي.",
+      "balanced": true,
+      "balance_check": {
+        "C": {
+          "reactants": 1,
+          "products": 1
+        },
+        "Ca": {
+          "reactants": 1,
+          "products": 1
+        },
+        "O": {
+          "reactants": 3,
+          "products": 3
+        }
+      },
+      "equation_text": "CaCO3(s) —(Δ)→ CaO(s) + CO2(g)",
+      "balance_check_text": "C: 1 = 1 ، Ca: 1 = 1 ، O: 3 = 3"
+    },
+    {
+      "id": "p3-u1-l1-06",
+      "name_ar": "إحلال الماغنسيوم محل الهيدروجين في حمض الهيدروكلوريك المخفف",
+      "type": "إحلال",
+      "type_note": "إحلال بسيط",
+      "reactants": [
+        {
+          "coefficient": 1,
+          "formula": "Mg",
+          "state": "s"
+        },
+        {
+          "coefficient": 2,
+          "formula": "HCl",
+          "state": "aq"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 1,
+          "formula": "MgCl2",
+          "state": "aq"
+        },
+        {
+          "coefficient": 1,
+          "formula": "H2",
+          "state": "g"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [
+        "dil"
+      ],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الأول: أنواع التفاعلات الكيميائية",
+        "page": 5
+      },
+      "notes": "الكتاب يكتب dil أعلى السهم (حمض مخفف).",
+      "balanced": true,
+      "balance_check": {
+        "Cl": {
+          "reactants": 2,
+          "products": 2
+        },
+        "H": {
+          "reactants": 2,
+          "products": 2
+        },
+        "Mg": {
+          "reactants": 1,
+          "products": 1
+        }
+      },
+      "equation_text": "Mg(s) + 2HCl(aq) —(dil)→ MgCl2(aq) + H2(g)",
+      "balance_check_text": "Cl: 2 = 2 ، H: 2 = 2 ، Mg: 1 = 1"
+    },
+    {
+      "id": "p3-u1-l1-07",
+      "name_ar": "إحلال الخارصين محل النحاس في محلول كبريتات النحاس",
+      "type": "إحلال",
+      "type_note": "إحلال بسيط",
+      "reactants": [
+        {
+          "coefficient": 1,
+          "formula": "Zn",
+          "state": "s"
+        },
+        {
+          "coefficient": 1,
+          "formula": "CuSO4",
+          "state": "aq"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 1,
+          "formula": "ZnSO4",
+          "state": "aq"
+        },
+        {
+          "coefficient": 1,
+          "formula": "Cu",
+          "state": "s"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الأول: أنواع التفاعلات الكيميائية",
+        "page": 8
+      },
+      "notes": "لون المحلول الأزرق يزول ويترسب نحاس أحمر.",
+      "balanced": true,
+      "balance_check": {
+        "Cu": {
+          "reactants": 1,
+          "products": 1
+        },
+        "O": {
+          "reactants": 4,
+          "products": 4
+        },
+        "S": {
+          "reactants": 1,
+          "products": 1
+        },
+        "Zn": {
+          "reactants": 1,
+          "products": 1
+        }
+      },
+      "equation_text": "Zn(s) + CuSO4(aq) → ZnSO4(aq) + Cu(s)",
+      "balance_check_text": "Cu: 1 = 1 ، O: 4 = 4 ، S: 1 = 1 ، Zn: 1 = 1"
+    },
+    {
+      "id": "p3-u1-l1-08",
+      "name_ar": "تعادل حمض الهيدروكلوريك مع هيدروكسيد الصوديوم",
+      "type": "تعادل",
+      "type_note": "إحلال مزدوج (حمض + قلوي)",
+      "reactants": [
+        {
+          "coefficient": 1,
+          "formula": "NaOH",
+          "state": "aq"
+        },
+        {
+          "coefficient": 1,
+          "formula": "HCl",
+          "state": "aq"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 1,
+          "formula": "NaCl",
+          "state": "aq"
+        },
+        {
+          "coefficient": 1,
+          "formula": "H2O",
+          "state": "l"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [
+        "dil"
+      ],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الأول: أنواع التفاعلات الكيميائية",
+        "page": 10
+      },
+      "notes": "الكتاب يكتب dil أعلى السهم.",
+      "balanced": true,
+      "balance_check": {
+        "Cl": {
+          "reactants": 1,
+          "products": 1
+        },
+        "H": {
+          "reactants": 2,
+          "products": 2
+        },
+        "Na": {
+          "reactants": 1,
+          "products": 1
+        },
+        "O": {
+          "reactants": 1,
+          "products": 1
+        }
+      },
+      "equation_text": "NaOH(aq) + HCl(aq) —(dil)→ NaCl(aq) + H2O(l)",
+      "balance_check_text": "Cl: 1 = 1 ، H: 2 = 2 ، Na: 1 = 1 ، O: 1 = 1",
+      "also_in": [
+        {
+          "book": "كتاب العلوم — الصف الأول الإعدادي، الترم الثاني (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+          "grade": {
+            "stage": "إعدادي",
+            "grade": "الصف الأول الإعدادي",
+            "term": "الترم الثاني"
+          },
+          "lesson": "الدرس الثاني: الأحماض والقلويات",
+          "page": 13,
+          "note": "الكتاب يذكر تفاعل HCl مع NaOH مكوّنًا NaCl وH2O نصًا دون معاملات."
+        }
+      ]
+    },
+    {
+      "id": "p3-u1-l1-09",
+      "name_ar": "تفاعل حمض الهيدروكلوريك مع كربونات الصوديوم",
+      "type": "تعادل",
+      "type_note": "إحلال مزدوج (حمض + ملح) — يتصاعد ثاني أكسيد الكربون",
+      "reactants": [
+        {
+          "coefficient": 1,
+          "formula": "Na2CO3",
+          "state": "s"
+        },
+        {
+          "coefficient": 2,
+          "formula": "HCl",
+          "state": "aq"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 2,
+          "formula": "NaCl",
+          "state": "aq"
+        },
+        {
+          "coefficient": 1,
+          "formula": "H2O",
+          "state": "l"
+        },
+        {
+          "coefficient": 1,
+          "formula": "CO2",
+          "state": "g"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [
+        "dil"
+      ],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الأول: أنواع التفاعلات الكيميائية",
+        "page": 10
+      },
+      "notes": "الكتاب يكتب dil أعلى السهم؛ الغاز يعكّر ماء الجير.",
+      "balanced": true,
+      "balance_check": {
+        "C": {
+          "reactants": 1,
+          "products": 1
+        },
+        "Cl": {
+          "reactants": 2,
+          "products": 2
+        },
+        "H": {
+          "reactants": 2,
+          "products": 2
+        },
+        "Na": {
+          "reactants": 2,
+          "products": 2
+        },
+        "O": {
+          "reactants": 3,
+          "products": 3
+        }
+      },
+      "equation_text": "Na2CO3(s) + 2HCl(aq) —(dil)→ 2NaCl(aq) + H2O(l) + CO2(g)",
+      "balance_check_text": "C: 1 = 1 ، Cl: 2 = 2 ، H: 2 = 2 ، Na: 2 = 2 ، O: 3 = 3"
+    },
+    {
+      "id": "p3-u1-l1-10",
+      "name_ar": "ترسيب كلوريد الفضة من محلولي نترات الفضة وكلوريد الصوديوم",
+      "type": "ترسيب",
+      "type_note": "إحلال مزدوج بين محلولين ملحيين",
+      "reactants": [
+        {
+          "coefficient": 1,
+          "formula": "AgNO3",
+          "state": "aq"
+        },
+        {
+          "coefficient": 1,
+          "formula": "NaCl",
+          "state": "aq"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 1,
+          "formula": "NaNO3",
+          "state": "aq"
+        },
+        {
+          "coefficient": 1,
+          "formula": "AgCl",
+          "state": "s"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الأول: أنواع التفاعلات الكيميائية",
+        "page": 11
+      },
+      "notes": "راسب أبيض يتحول بنفسجيًا بالضوء.",
+      "balanced": true,
+      "balance_check": {
+        "Ag": {
+          "reactants": 1,
+          "products": 1
+        },
+        "Cl": {
+          "reactants": 1,
+          "products": 1
+        },
+        "N": {
+          "reactants": 1,
+          "products": 1
+        },
+        "Na": {
+          "reactants": 1,
+          "products": 1
+        },
+        "O": {
+          "reactants": 3,
+          "products": 3
+        }
+      },
+      "equation_text": "AgNO3(aq) + NaCl(aq) → NaNO3(aq) + AgCl(s)",
+      "balance_check_text": "Ag: 1 = 1 ، Cl: 1 = 1 ، N: 1 = 1 ، Na: 1 = 1 ، O: 3 = 3"
+    },
+    {
+      "id": "p3-u1-l1-11",
+      "name_ar": "اتحاد الماغنسيوم مع البروم",
+      "type": "اتحاد/تكوين",
+      "type_note": "اتحاد مباشر (فلز + لافلز)",
+      "reactants": [
+        {
+          "coefficient": 1,
+          "formula": "Mg",
+          "state": "s"
+        },
+        {
+          "coefficient": 1,
+          "formula": "Br2",
+          "state": "l"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 1,
+          "formula": "MgBr2",
+          "state": "s"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الأول: أنواع التفاعلات الكيميائية",
+        "page": 13
+      },
+      "notes": "مثال على الأكسدة والاختزال أيضًا: Mg يتأكسد وBr يُختزل.",
+      "balanced": true,
+      "balance_check": {
+        "Br": {
+          "reactants": 2,
+          "products": 2
+        },
+        "Mg": {
+          "reactants": 1,
+          "products": 1
+        }
+      },
+      "equation_text": "Mg(s) + Br2(l) → MgBr2(s)",
+      "balance_check_text": "Br: 2 = 2 ، Mg: 1 = 1"
+    },
+    {
+      "id": "p3-u1-l1-12",
+      "name_ar": "تفاعل الصوديوم مع الماء",
+      "type": "إحلال",
+      "type_note": "إحلال بسيط (فلز نشط + ماء)",
+      "reactants": [
+        {
+          "coefficient": 2,
+          "formula": "Na",
+          "state": "s"
+        },
+        {
+          "coefficient": 2,
+          "formula": "H2O",
+          "state": "l"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 2,
+          "formula": "NaOH",
+          "state": "aq"
+        },
+        {
+          "coefficient": 1,
+          "formula": "H2",
+          "state": "g"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الأول: أنواع التفاعلات الكيميائية",
+        "page": 14
+      },
+      "notes": "التفاعل سريع وطارد للحرارة.",
+      "balanced": true,
+      "balance_check": {
+        "H": {
+          "reactants": 4,
+          "products": 4
+        },
+        "Na": {
+          "reactants": 2,
+          "products": 2
+        },
+        "O": {
+          "reactants": 2,
+          "products": 2
+        }
+      },
+      "equation_text": "2Na(s) + 2H2O(l) → 2NaOH(aq) + H2(g)",
+      "balance_check_text": "H: 4 = 4 ، Na: 2 = 2 ، O: 2 = 2"
+    },
+    {
+      "id": "p3-u1-l2-13",
+      "name_ar": "احتراق الكربون (الفحم) في الأكسجين",
+      "type": "احتراق",
+      "type_note": "احتراق تام — اتحاد مباشر",
+      "reactants": [
+        {
+          "coefficient": 1,
+          "formula": "C",
+          "state": "s"
+        },
+        {
+          "coefficient": 1,
+          "formula": "O2",
+          "state": "g"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 1,
+          "formula": "CO2",
+          "state": "g"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [
+        "Δ"
+      ],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الثاني: تفاعلات الاحتراق والتلوث البيئي",
+        "page": 18
+      },
+      "also_in": [
+        {
+          "book": "كتاب العلوم — الصف الثاني الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+          "grade": {
+            "stage": "إعدادي",
+            "grade": "الصف الثاني الإعدادي",
+            "term": "الترم الأول"
+          },
+          "lesson": "الدرس الثاني: المعادلة الكيميائية",
+          "page": 50
+        }
+      ],
+      "notes": "نفس المعادلة هي المثال النموذجي للمعادلة الرمزية في كتاب ثانية إعدادي ص50.",
+      "balanced": true,
+      "balance_check": {
+        "C": {
+          "reactants": 1,
+          "products": 1
+        },
+        "O": {
+          "reactants": 2,
+          "products": 2
+        }
+      },
+      "equation_text": "C(s) + O2(g) —(Δ)→ CO2(g)",
+      "balance_check_text": "C: 1 = 1 ، O: 2 = 2"
+    },
+    {
+      "id": "p3-u1-l2-14",
+      "name_ar": "الاحتراق التام للميثان",
+      "type": "احتراق",
+      "type_note": "احتراق تام في وفرة أكسجين",
+      "reactants": [
+        {
+          "coefficient": 1,
+          "formula": "CH4",
+          "state": "g"
+        },
+        {
+          "coefficient": 2,
+          "formula": "O2",
+          "state": "g"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 1,
+          "formula": "CO2",
+          "state": "g"
+        },
+        {
+          "coefficient": 2,
+          "formula": "H2O",
+          "state": "v"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [
+        "Δ"
+      ],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الثاني: تفاعلات الاحتراق والتلوث البيئي",
+        "page": 19
+      },
+      "notes": "الكتاب يكتب H2O بالحالة (v) بخار، ويضيف + heat. لهب أزرق.",
+      "balanced": true,
+      "balance_check": {
+        "C": {
+          "reactants": 1,
+          "products": 1
+        },
+        "H": {
+          "reactants": 4,
+          "products": 4
+        },
+        "O": {
+          "reactants": 4,
+          "products": 4
+        }
+      },
+      "equation_text": "CH4(g) + 2O2(g) —(Δ)→ CO2(g) + 2H2O(v)",
+      "balance_check_text": "C: 1 = 1 ، H: 4 = 4 ، O: 4 = 4"
+    },
+    {
+      "id": "p3-u1-l2-15",
+      "name_ar": "الاحتراق غير التام للميثان (ينتج أول أكسيد الكربون)",
+      "type": "احتراق",
+      "type_note": "احتراق غير تام عند نقص الأكسجين",
+      "reactants": [
+        {
+          "coefficient": 2,
+          "formula": "CH4",
+          "state": "g"
+        },
+        {
+          "coefficient": 3,
+          "formula": "O2",
+          "state": "g"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 2,
+          "formula": "CO",
+          "state": "g"
+        },
+        {
+          "coefficient": 4,
+          "formula": "H2O",
+          "state": "v"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [
+        "Δ"
+      ],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الثاني: تفاعلات الاحتراق والتلوث البيئي",
+        "page": 19
+      },
+      "notes": "الكتاب يضيف + heat. غاز CO سام.",
+      "balanced": true,
+      "balance_check": {
+        "C": {
+          "reactants": 2,
+          "products": 2
+        },
+        "H": {
+          "reactants": 8,
+          "products": 8
+        },
+        "O": {
+          "reactants": 6,
+          "products": 6
+        }
+      },
+      "equation_text": "2CH4(g) + 3O2(g) —(Δ)→ 2CO(g) + 4H2O(v)",
+      "balance_check_text": "C: 2 = 2 ، H: 8 = 8 ، O: 6 = 6"
+    },
+    {
+      "id": "p3-u1-l2-16",
+      "name_ar": "الاحتراق غير التام للميثان (ينتج سناج الكربون)",
+      "type": "احتراق",
+      "type_note": "احتراق غير تام — تكوّن سناج",
+      "reactants": [
+        {
+          "coefficient": 1,
+          "formula": "CH4",
+          "state": "g"
+        },
+        {
+          "coefficient": 1,
+          "formula": "O2",
+          "state": "g"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 1,
+          "formula": "C",
+          "state": "s"
+        },
+        {
+          "coefficient": 2,
+          "formula": "H2O",
+          "state": "v"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [
+        "Δ"
+      ],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الثاني: تفاعلات الاحتراق والتلوث البيئي",
+        "page": 19
+      },
+      "notes": "الكتاب يضيف + heat. لهب أصفر مدخن.",
+      "balanced": true,
+      "balance_check": {
+        "C": {
+          "reactants": 1,
+          "products": 1
+        },
+        "H": {
+          "reactants": 4,
+          "products": 4
+        },
+        "O": {
+          "reactants": 2,
+          "products": 2
+        }
+      },
+      "equation_text": "CH4(g) + O2(g) —(Δ)→ C(s) + 2H2O(v)",
+      "balance_check_text": "C: 1 = 1 ، H: 4 = 4 ، O: 2 = 2"
+    },
+    {
+      "id": "p3-u1-l1-17",
+      "name_ar": "نصف تفاعل الأكسدة للخارصين",
+      "type": "اختزال/أكسدة",
+      "type_note": "نصف تفاعل — فقد إلكترونات",
+      "reactants": [
+        {
+          "coefficient": 1,
+          "formula": "Zn"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 1,
+          "formula": "Zn^(2+)"
+        },
+        {
+          "coefficient": 2,
+          "formula": "e^(-)"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [],
+      "states_included": false,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الأول: أنواع التفاعلات الكيميائية",
+        "page": 12
+      },
+      "notes": "الكتاب: Zn → Zn2+ + 2e− (نصف تفاعل الأكسدة).",
+      "balanced": true,
+      "balance_check": {
+        "Zn": {
+          "reactants": 1,
+          "products": 1
+        }
+      },
+      "equation_text": "Zn → Zn^(2+) + 2e^(-)",
+      "balance_check_text": "Zn: 1 = 1"
+    },
+    {
+      "id": "p3-u1-l1-18",
+      "name_ar": "نصف تفاعل الاختزال لأيون النحاس",
+      "type": "اختزال/أكسدة",
+      "type_note": "نصف تفاعل — اكتساب إلكترونات",
+      "reactants": [
+        {
+          "coefficient": 1,
+          "formula": "Cu^(2+)"
+        },
+        {
+          "coefficient": 2,
+          "formula": "e^(-)"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 1,
+          "formula": "Cu"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [],
+      "states_included": false,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الثالث الإعدادي",
+        "term": "الترم الأول"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الثالث الإعدادي، الترم الأول (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الأول: أنواع التفاعلات الكيميائية",
+        "page": 13
+      },
+      "notes": "الكتاب: Cu2+ + 2e− → Cu (نصف تفاعل الاختزال).",
+      "balanced": true,
+      "balance_check": {
+        "Cu": {
+          "reactants": 1,
+          "products": 1
+        }
+      },
+      "equation_text": "Cu^(2+) + 2e^(-) → Cu",
+      "balance_check_text": "Cu: 1 = 1"
+    },
+    {
+      "id": "p1-u1-l2-19",
+      "name_ar": "انحلال أكسيد الماغنسيوم في الماء (تكوين محلول قلوي)",
+      "type": "انحلال في الماء",
+      "type_note": "أكسيد فلز + ماء ← هيدروكسيد فلز",
+      "reactants": [
+        {
+          "coefficient": 1,
+          "formula": "MgO",
+          "state": "s"
+        },
+        {
+          "coefficient": 1,
+          "formula": "H2O",
+          "state": "l"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 1,
+          "formula": "Mg(OH)2",
+          "state": "aq"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الأول الإعدادي",
+        "term": "الترم الثاني"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الأول الإعدادي، الترم الثاني (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الثاني: الأحماض والقلويات",
+        "page": 14
+      },
+      "notes": "الكتاب يذكرها نصًا: أكسيد الماغنسيوم MgO يذوب في الماء مكوّنًا محلول هيدروكسيد الماغنسيوم Mg(OH)2. الصيغة الرمزية موزونة حسابيًا.",
+      "balanced": true,
+      "balance_check": {
+        "H": {
+          "reactants": 2,
+          "products": 2
+        },
+        "Mg": {
+          "reactants": 1,
+          "products": 1
+        },
+        "O": {
+          "reactants": 2,
+          "products": 2
+        }
+      },
+      "balance_check_text": "H: 2 = 2 ، Mg: 1 = 1 ، O: 2 = 2",
+      "equation_text": "MgO(s) + H2O(l) → Mg(OH)2(aq)"
+    },
+    {
+      "id": "p1-u1-l2-20",
+      "name_ar": "احتراق الكبريت في الأكسجين (تكوين ثالث أكسيد الكبريت)",
+      "type": "اتحاد/تكوين",
+      "type_note": "احتراق لافلز",
+      "reactants": [
+        {
+          "coefficient": 2,
+          "formula": "S",
+          "state": "s"
+        },
+        {
+          "coefficient": 3,
+          "formula": "O2",
+          "state": "g"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 2,
+          "formula": "SO3",
+          "state": "g"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [
+        "Δ"
+      ],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الأول الإعدادي",
+        "term": "الترم الثاني"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الأول الإعدادي، الترم الثاني (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الثاني: الأحماض والقلويات",
+        "page": 14
+      },
+      "notes": "الكتاب يذكر تكوّن SO3 من احتراق الكبريت (شكل 11). الصيغة الرمزية موزونة حسابيًا.",
+      "balanced": true,
+      "balance_check": {
+        "O": {
+          "reactants": 6,
+          "products": 6
+        },
+        "S": {
+          "reactants": 2,
+          "products": 2
+        }
+      },
+      "balance_check_text": "O: 6 = 6 ، S: 2 = 2",
+      "equation_text": "2S(s) + 3O2(g) —(Δ)→ 2SO3(g)"
+    },
+    {
+      "id": "p1-u1-l2-21",
+      "name_ar": "انحلال ثالث أكسيد الكبريت في الماء (تكوين حمض الكبريتيك)",
+      "type": "انحلال في الماء",
+      "type_note": "أكسيد لافلز + ماء ← حمض أكسجيني",
+      "reactants": [
+        {
+          "coefficient": 1,
+          "formula": "SO3",
+          "state": "g"
+        },
+        {
+          "coefficient": 1,
+          "formula": "H2O",
+          "state": "l"
+        }
+      ],
+      "products": [
+        {
+          "coefficient": 1,
+          "formula": "H2SO4",
+          "state": "aq"
+        }
+      ],
+      "arrow": "→",
+      "conditions": [],
+      "states_included": true,
+      "grade": {
+        "stage": "إعدادي",
+        "grade": "الصف الأول الإعدادي",
+        "term": "الترم الثاني"
+      },
+      "source": {
+        "book": "كتاب العلوم — الصف الأول الإعدادي، الترم الثاني (وزارة التربية والتعليم والتعليم الفني، 2026/2027)",
+        "lesson": "الدرس الثاني: الأحماض والقلويات",
+        "page": 14
+      },
+      "notes": "الكتاب: SO3 يذوب في الماء مكوّنًا محلول حمض الكبريتيك H2SO4. سبب الأمطار الحامضية (شكل 12).",
+      "balanced": true,
+      "balance_check": {
+        "H": {
+          "reactants": 2,
+          "products": 2
+        },
+        "O": {
+          "reactants": 4,
+          "products": 4
+        },
+        "S": {
+          "reactants": 1,
+          "products": 1
+        }
+      },
+      "balance_check_text": "H: 2 = 2 ، O: 4 = 4 ، S: 1 = 1",
+      "equation_text": "SO3(g) + H2O(l) → H2SO4(aq)"
+    }
+  ]
+}

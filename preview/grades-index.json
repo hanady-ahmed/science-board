@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "at": "2027-01-01T17:02:17+02:00",
+ "countries": [
+  {
+   "code": "eg",
+   "name": "مصر",
+   "file": "grades-eg.json",
+   "count": 24
+  },
+  {
+   "code": "kw",
+   "name": "الكويت",
+   "file": "grades-kw.json",
+   "count": 38
+  },
+  {
+   "code": "sa",
+   "name": "السعودية",
+   "file": "grades-sa.json",
+   "count": 100
+  },
+  {
+   "code": "om",
+   "name": "عمان",
+   "file": "grades-om.json",
+   "count": 45
+  },
+  {
+   "code": "ae",
+   "name": "الإمارات",
+   "file": "grades-ae.json",
+   "count": 22
+  },
+  {
+   "code": "qa",
+   "name": "قطر",
+   "file": "grades-qa.json",
+   "count": 22
+  },
+  {
+   "code": "bh",
+   "name": "البحرين",
+   "file": "grades-bh.json",
+   "count": 27
+  }
+ ]
+}
