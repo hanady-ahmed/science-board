@@ -50,6 +50,8 @@ h1{font-size:20px;margin:0;font-weight:800}
 .utab td.mono{direction:ltr;text-align:left;font-family:"DejaVu Sans Mono",monospace}
 .ghead{font-size:13px;color:var(--gold);font-weight:800;margin:2px 0 10px}
 @media (max-width:430px){.grid{grid-template-columns:1fr}h1{font-size:17px}}
+.putb{margin-top:10px;width:100%;border:1.5px solid #51cd94;background:#51cd94;color:#08222a;border-radius:10px;padding:9px 12px;font:900 12.5px system-ui,Tahoma;cursor:pointer}
+.putb:hover{filter:brightness(1.06)}
 </style>
 </head>
 <body>
@@ -167,6 +169,7 @@ function renderFormulas(){
       (x.grade_estimated?'<span class="badge">الصف تقديري</span>':'')+
       '</div>'+
       (x.notes?('<div class="note">'+x.notes+'</div>'):'')+
+      '<button class="putb" data-put="f" data-i="'+x.id+'">حطيها على السبورة</button>'+
       '</div>';
   }).join('');
   // shrink long Latin formula blocks so they never scroll or break
@@ -193,10 +196,35 @@ function renderUnits(){
     return '<div class="card"><h3>'+u.title+'</h3>'+
       '<div class="badge amber">الوحدة الأساسية: '+(u.base_unit||'')+'</div>'+
       '<table class="utab"><thead><tr><th>الوحدة</th><th>الرمز</th><th>معامل التحويل</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+      '<button class="putb" data-put="u" data-i="'+u.id+'">حطيها على السبورة</button>'+
       '</div>';
   }).join('');
 }
 
+function putToBoard(payload){
+try{
+if(window.opener&&window.opener.SB_INSERT_ITEM){ window.opener.SB_INSERT_ITEM(payload); window.opener.focus&&window.opener.focus(); return true; }
+}catch(e){}
+try{ localStorage.setItem('sb_pending_insert',JSON.stringify(payload)); }catch(e){}
+try{ location.href='./index.html?insert=1'; return true; }catch(e){}
+return false;
+}
+function wirePut(){
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest&&ev.target.closest('.putb'); if(!b) return;
+ev.preventDefault(); ev.stopPropagation();
+var kind=b.getAttribute('data-put'), id=b.getAttribute('data-i');
+var payload=null;
+if(kind==='f'&&F){ var x=(F.formulas||[]).find(function(v){ return String(v.id)===String(id); });
+if(x){ payload={title:x.title,lines:[x.formula_en||x.formula||'',(x.symbols||[]).map(function(s){ return s.sym+' = '+s.name+(s.unit?' ('+s.unit+')':''); }).join('\n')].filter(Boolean),color:'#FFD23F'}; } }
+if(kind==='u'&&U){ var u=(U.units||[]).find(function(v){ return String(v.id)===String(id); });
+if(u){ payload={title:u.title,lines:['الوحدة الأساسية: '+(u.base_unit||'')].concat((u.rows||[]).map(function(r){ return r.unit+' ('+r.symbol+') = '+fmtFactor(r.factor_to_base)+' × الأساسية'; })),color:'#F2F6F5'}; } }
+if(!payload){ b.textContent='مش لاقي البيانات'; return; }
+b.textContent='اتحطت على السبورة ✓';
+setTimeout(function(){ b.textContent='حطيها على السبورة'; },1800);
+putToBoard(payload);
+},true);
+}
 function wireGrade(){
 const sel=document.getElementById('gsel');
 if(sel) sel.onchange=function(){ gradeSel=sel.value||''; try{ const u2=new URL(location.href); if(gradeSel) u2.searchParams.set('g',gradeSel); else u2.searchParams.delete('g'); history.replaceState(null,'',u2); }catch(e){} renderFormulas(); };
@@ -232,6 +260,7 @@ Promise.all([
   $('#nF').textContent=F?('('+F.formulas.length+')'):'';
   $('#nU').textContent=U?('('+U.units.length+')'):'';
   try{ wireGrade(); }catch(e){}
+  try{ wirePut(); }catch(e){}
   paintChips(); renderFormulas(); renderUnits();
 });
 </script>

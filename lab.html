@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08222a">
+<title>المعمل الافتراضي — سبورة العلوم</title>
+<style>
+:root{
+--bg:#08222a; --panel:#0d3540; --panel2:#0b2a33; --line:#1d5b68;
+--ink:#dff6ef; --dim:#9fb7bd; --mint:#9be7c4; --green:#51cd94;
+--gold:#ffd23f; --blue:#3B82F6; --purple:#A855F7; --olive:#8A9A5B; --red:#e5484d;
+--f:"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--f)}
+body{padding:0 0 env(safe-area-inset-bottom,0px)}
+a{color:var(--mint);text-decoration:none}
+header.top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--panel);border-bottom:1.5px solid var(--line);position:sticky;top:0;z-index:20}
+header.top h1{font-size:16px;margin:0;font-weight:800}
+header.top .sub{font-size:11.5px;color:var(--dim);font-weight:700}
+.spacer{flex:1}
+.btn{border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:11px;padding:9px 13px;font:800 12.5px var(--f);cursor:pointer}
+.btn.go{background:var(--gold);border-color:var(--gold);color:#08222a}
+.btn.mint{background:var(--mint);border-color:var(--mint);color:#08222a}
+.btn.ghost{background:transparent}
+.btn:active{transform:translateY(1px)}
+.wrap{max-width:1180px;margin:0 auto;padding:12px 12px 26px}
+.searchrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+input[type="search"],input[type="text"],select{background:var(--panel2);border:1.5px solid var(--line);border-radius:11px;color:var(--ink);padding:11px 12px;font:800 13px var(--f);min-width:0}
+input[type="search"]{flex:1 1 240px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filters select{flex:0 1 auto}
+.hint{color:var(--dim);font:700 12px var(--f);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.card h3{margin:0 0 4px;font-size:14px}
+.card .meta{color:var(--dim);font:700 11.5px var(--f);line-height:1.6}
+.card .go{margin-top:9px;width:100%}
+.badge{display:inline-block;background:rgba(155,231,196,.12);border:1px solid rgba(155,231,196,.35);color:var(--mint);border-radius:999px;padding:3px 9px;font:800 10.5px var(--f);margin:2px 3px 0 0}
+.badge.gold{background:rgba(255,210,63,.12);border-color:rgba(255,210,63,.45);color:var(--gold)}
+.exp{display:none;gap:12px;grid-template-columns:1fr 320px}
+.exp.on{display:grid}
+@media(max-width:820px){.exp.on{grid-template-columns:1fr}}
+.stagebox{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:10px;position:relative}
+canvas#labCv{display:block;width:100%;height:auto;border-radius:12px;background:#0b2a33;touch-action:manipulation}
+.side{display:flex;flex-direction:column;gap:10px}
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:12px}
+.panel h4{margin:0 0 8px;font-size:13px;color:var(--mint)}
+.ctl{margin:10px 0}
+.ctl label{display:flex;justify-content:space-between;font:800 12.5px var(--f);color:var(--ink);margin-bottom:6px}
+.ctl label b{color:var(--gold);font-variant-numeric:tabular-nums}
+input[type="range"]{-webkit-appearance:none;width:100%;height:26px;background:transparent}
+input[type="range"]::-webkit-slider-runnable-track{height:8px;border-radius:6px;background:linear-gradient(90deg,#12434d,#1d5b68)}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:var(--gold);border:2px solid #08222a;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+input[type="range"]::-moz-range-track{height:8px;border-radius:6px;background:#1d5b68}
+input[type="range"]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--gold);border:2px solid #08222a}
+.read{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.12);font:800 12.5px var(--f)}
+.read:last-child{border-bottom:0}
+#readout{margin:6px 0 2px}
+.read span{color:#cfe0da;font-weight:700}
+.read b{white-space:nowrap}
+.read b{color:var(--mint);font-variant-numeric:tabular-nums}
+.note{color:var(--dim);font:700 11.5px var(--f);line-height:1.7;margin-top:8px}
+.req{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.req input{flex:1 1 200px}
+.list{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.item{display:flex;gap:8px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:8px 10px;font:800 12px var(--f)}
+.item .st{margin-inline-start:auto;color:var(--dim);font-size:11px}
+.item .del{border:1px solid rgba(229,72,77,.6);background:transparent;color:#ff8a8d;border-radius:8px;padding:4px 8px;font:800 11px var(--f);cursor:pointer}
+.back{margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font:800 11.5px var(--f);color:var(--ink);cursor:pointer}
+.chip.on{background:var(--mint);color:#08222a;border-color:var(--mint)}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:16px;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:#0d3540;border:1.5px solid var(--gold);color:var(--gold);border-radius:12px;padding:10px 16px;font:800 12.5px var(--f);z-index:90;display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>المعمل الافتراضي</h1>
+    <div class="sub">محاكاة تجارب علوم — باللمس وبدون نت</div>
+  </div>
+  <div class="spacer"></div>
+  <a class="btn ghost" href="./index.html">رجوع للسبورة</a>
+</header>
+
+<div class="wrap">
+  <div id="browse">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="دوّري على تجربة بالاسم أو الدرس أو الكلمة… (أسموزيس، بناء ضوئي)">
+      <button class="btn" id="qbtn">دوّري</button>
+    </div>
+    <div class="filters">
+      <select id="fGrade">
+        <option value="">كل الصفوف</option>
+        <option value="prim4">رابعة ابتدائي</option>
+        <option value="prim5">خامسة ابتدائي</option>
+        <option value="prim6">سادسة ابتدائي</option>
+        <option value="prep1">أولى إعدادي</option>
+        <option value="prep2">تانية إعدادي</option>
+        <option value="prep3">تالتة إعدادي</option>
+        <option value="sec1">أولى ثانوي</option>
+        <option value="sec2">تانية ثانوي</option>
+        <option value="sec3">تالتة ثانوي</option>
+      </select>
+      <select id="fSubj">
+        <option value="">كل المواد</option>
+        <option value="علوم">علوم</option>
+        <option value="أحياء">أحياء</option>
+        <option value="فيزياء">فيزياء</option>
+        <option value="كيمياء">كيمياء</option>
+        <option value="جيولوجيا">جيولوجيا</option>
+      </select>
+      <select id="fTerm">
+        <option value="">كل الترمات</option>
+        <option value="1">الترم الأول</option>
+        <option value="2">الترم الثاني</option>
+      </select>
+      <button class="btn ghost" id="fReset">شيل الفلاتر</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div id="empty" class="empty" style="display:none"></div>
+
+    <div class="panel" style="margin-top:14px">
+      <h4>اطلبي تجربة</h4>
+      <div class="hint">اكتبي التجربة اللي عايزاها بالعربي — الطلب بيتسجل عندك، ولو المزامنة متصلة بيتبعت للسحابة.</div>
+      <div class="req">
+        <input id="reqTxt" type="text" placeholder="مثال: تجربة تحلل الماء بالكهرباء">
+        <button class="btn go" id="reqBtn">اطلبيها</button>
+      </div>
+      <div class="list" id="reqList"></div>
+    </div>
+  </div>
+
+  <div class="exp" id="exp">
+    <div class="stagebox">
+      <canvas id="labCv" width="900" height="560"></canvas>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <h4 id="expTitle">—</h4>
+        <div class="ctl" id="controls"></div>
+        <div id="readout"></div>
+        <div class="note" id="expNote"></div>
+      </div>
+      <div class="panel">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn mint" id="toBoard">حطي النتيجة على السبورة</button>
+          <button class="btn ghost" id="backBtn">رجوع للقايمة</button>
+        </div>
+        <div class="hint" id="toBoardHint" style="margin-top:8px">النتيجة بتنزل على السبورة كصورة + القراءات — في مكان فاضي.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){ return document.querySelector(s); };
+var GRADE_AR={prim4:'رابعة ابتدائي',prim5:'خامسة ابتدائي',prim6:'سادسة ابتدائي',prep1:'أولى إعدادي',prep2:'تانية إعدادي',prep3:'تالتة إعدادي',sec1:'أولى ثانوي',sec2:'تانية ثانوي',sec3:'تالتة ثانوي'};
+var LS_REQ='sb_lab_requests_v1', LS_INSERT='sb_lab_insert_v1';
+
+function toast(t){ var el=$('#toast'); if(!el) return; el.textContent=t; el.style.display='block'; clearTimeout(el.__t); el.__t=setTimeout(function(){ el.style.display='none'; },2600); }
+function norm(v){
+  return String(v==null?'':v).toLowerCase()
+  .replace(/[\u064B-\u0652\u0670\u0640\u200e\u200f]/g,'')
+  .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')
+  .replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A')
+  .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+  .replace(/[٠-٩]/g,function(d){ return String(d.charCodeAt(0)-0x0660); })
+  .replace(/\s+/g,' ').trim();
+}
+
+/* ===== قايمة التجارب ===== */
+var EXPS=[
+  {id:'photosynthesis', name:'البناء الضوئي — فقاعات الأكسجين', lesson:'الضوء والبناء الضوئي', grade:'prep3', subject:'أحياء', term:'1',
+   keys:'بناء ضوئي نبات ورقة كلوروفيل ضوء أكسجين فقاعات photosynthesis', build:'ready'},
+  {id:'osmosis', name:'الانتشار والأسموزيس — شريحة البطاطس', lesson:'النفاذية والانتقال عبر الأغشية', grade:'prep3', subject:'أحياء', term:'1',
+   keys:'أسموزيس اسموزيس انتشار نفاذية غشاء بطاطس ملح ماء osmosis', build:'ready'}
+];
+function expById(id){ for(var i=0;i<EXPS.length;i++){ if(EXPS[i].id===id) return EXPS[i]; } return null; }
+
+/* ===== طلبات التجارب ===== */
+function reqList(){ try{ var v=JSON.parse(localStorage.getItem(LS_REQ)||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+function reqSave(list){ try{ localStorage.setItem(LS_REQ, JSON.stringify(list)); }catch(e){} }
+function reqRender(){
+  var box=$('#reqList'); if(!box) return;
+  var list=reqList();
+  if(!list.length){ box.innerHTML='<div class="hint">مفيش طلبات لسه.</div>'; return; }
+  box.innerHTML=list.map(function(r,i){
+    var st=r.status==='ready'?'جاهزة':(r.status==='building'?'بتتبني':'مستنية');
+    return '<div class="item"><span style="flex:1;min-width:0">'+esc(r.text)+'</span>'+
+      '<span class="st">'+st+'</span>'+
+      '<button class="del" data-del="'+i+'">امسحي</button></div>';
+  }).join('');
+  box.querySelectorAll('[data-del]').forEach(function(b){
+    b.onclick=function(){
+      var i=Number(b.getAttribute('data-del'));
+      var list2=reqList();
+      var it=list2[i]; if(!it) return;
+      if(!confirm('تمسحي طلب «'+it.text+'»؟')) return;
+      list2.splice(i,1); reqSave(list2); reqRender(); pushReqs(); toast('الطلب اتمسح');
+    };
+  });
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+/* مزامنة الطلبات على درايف لو المزامنة متصلة (نفس مخزن السبورة) */
+var EPK='sb_sync_endpoint_v1', KEK='sb_sync_key_v1';
+var EP_DEFAULT='https://script.google.com/macros/s/AKfycbxbuXyj4mJgUO-Y4dmcIQ2DwgB8lxjEUhYMhnrNwuXIKKgxqWT7F_94_rsh6kS1eYbC/exec';
+function epGet(){ var v=''; try{ v=localStorage.getItem(EPK)||''; }catch(e){} return String(v||EP_DEFAULT||'').trim(); }
+function keyGet(){ try{ return (localStorage.getItem(KEK)||'').trim(); }catch(e){ return ''; } }
+function syncReady(){ return !!(epGet()&&keyGet()); }
+function pushReqs(){
+  if(!syncReady()) return;
+  try{
+    var ep=epGet(), k=keyGet();
+    var body=JSON.stringify({op:'put', id:'lab-requests.json', name:'lab-requests.json', at:Date.now(), doc:{v:1, items:reqList()}, k:k});
+    fetch(ep,{method:'POST',mode:'cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}).catch(function(){});
+  }catch(e){}
+}
+function pullReqs(){
+  if(!syncReady()) return;
+  try{
+    var ep=epGet(), k=keyGet();
+    fetch(ep+(ep.indexOf('?')<0?'?':'&')+'op=get&id=lab-requests.json&k='+encodeURIComponent(k)+'&t='+Date.now(),{method:'GET',mode:'cors',cache:'no-store'})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(!j||j.ok!==true||!j.doc||!Array.isArray(j.doc.items)) return;
+      var local=reqList();
+      var seen={}; local.forEach(function(x){ seen[norm(x.text)]=1; });
+      var added=0;
+      j.doc.items.forEach(function(x){ if(x&&x.text&&!seen[norm(x.text)]){ local.push({text:x.text,at:x.at||Date.now(),status:x.status||'waiting'}); added++; } });
+      if(added){ reqSave(local); reqRender(); }
+    }).catch(function(){});
+  }catch(e){}
+}
+
+/* ===== البحث والفلاتر ===== */
+function currentFilter(){ return {q:norm($('#q').value||''), g:$('#fGrade').value, s:$('#fSubj').value, t:$('#fTerm').value}; }
+function matchExp(x,f){
+  if(f.g && x.grade!==f.g) return false;
+  if(f.s && x.subject!==f.s) return false;
+  if(f.t && String(x.term)!==String(f.t)) return false;
+  if(f.q){
+    var hay=norm([x.name,x.lesson,x.keys,GRADE_AR[x.grade]||'',x.subject].join(' '));
+    if(hay.indexOf(f.q)<0) return false;
+  }
+  return true;
+}
+function renderGrid(){
+  var f=currentFilter();
+  var list=EXPS.filter(function(x){ return matchExp(x,f); });
+  var grid=$('#grid'), empty=$('#empty');
+  if(!list.length){
+    grid.innerHTML='';
+    empty.style.display='block';
+    var q=($('#q').value||'').trim();
+    empty.innerHTML='<div style="font-weight:800;margin-bottom:6px">مفيش تجربة بالاسم ده</div>'+
+      (q?('<button class="btn go" id="reqFromSearch">اطلبي «'+esc(q)+'»</button>'):'<div class="hint">جرّبي كلمة تانية.</div>');
+    var b=$('#reqFromSearch');
+    if(b) b.onclick=function(){ var t=$('#reqTxt'); if(t){ t.value=q; } addReq(q); };
+    return;
+  }
+  empty.style.display='none';
+  grid.innerHTML=list.map(function(x){
+    return '<div class="card"><h3>'+esc(x.name)+'</h3>'+
+      '<div class="meta">'+esc(x.lesson)+'</div>'+
+      '<div><span class="badge">'+(GRADE_AR[x.grade]||'')+'</span><span class="badge">'+esc(x.subject)+'</span><span class="badge gold">الترم '+esc(x.term)+'</span></div>'+
+      '<button class="btn go" data-open="'+x.id+'">افتحي التجربة</button></div>';
+  }).join('');
+  grid.querySelectorAll('[data-open]').forEach(function(b){
+    b.onclick=function(){ openExp(b.getAttribute('data-open')); };
+  });
+}
+function addReq(text){
+  text=String(text||'').trim();
+  if(!text){ toast('اكتبي اسم التجربة الأول'); return; }
+  var list=reqList();
+  for(var i=0;i<list.length;i++){ if(norm(list[i].text)===norm(text)){ toast('الطلب ده موجود بالفعل'); return; } }
+  list.unshift({text:text,at:Date.now(),status:'waiting'});
+  reqSave(list); reqRender(); pushReqs();
+  toast('الطلب اتسجل — هتلاقيه في «طلباتي»');
+}
+
+/* ===== المحرك ===== */
+var cv=null, ctx=null, curExp=null, params={}, raf=0, t0=0;
+function fitCanvas(){
+  if(!cv) return;
+  var box=cv.parentNode.getBoundingClientRect();
+  var w=Math.max(280,Math.min(900,Math.floor(box.width-20)));
+  var h=Math.round(w*0.62);
+  var dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.style.width=w+'px'; cv.style.height=h+'px';
+  cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  ctx=cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function clear(){ if(!ctx||!cv) return; var w=cv.width/(Math.min(2,window.devicePixelRatio||1)), h=cv.height/(Math.min(2,window.devicePixelRatio||1)); ctx.clearRect(0,0,w,h); return {w:w,h:h}; }
+function roundRect(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+var bubbles=[];
+function drawPhoto(){
+  var s=clear(); if(!s) return;
+  var W=s.w, H=s.h;
+  ctx.fillStyle='#0b2a33'; ctx.fillRect(0,0,W,H);
+  // sunlight rays
+  var light=(params.light||60)/100;
+  ctx.save();
+  ctx.globalAlpha=0.10+0.35*light;
+  ctx.strokeStyle='#ffd23f'; ctx.lineWidth=3;
+  for(var i=0;i<5;i++){ var x=W*(0.12+i*0.06); ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x+W*0.16,H*0.55); ctx.stroke(); }
+  ctx.restore();
+  // beaker
+  var bx=W*0.28, by=H*0.30, bw=W*0.44, bh=H*0.52;
+  ctx.fillStyle='rgba(155,231,196,.10)'; roundRect(bx,by,bw,bh,18); ctx.fill();
+  ctx.strokeStyle='#9be7c4'; ctx.lineWidth=2.5; roundRect(bx,by,bw,bh,18); ctx.stroke();
+  // water
+  ctx.fillStyle='rgba(59,130,246,.20)';
+  ctx.fillRect(bx+3, by+bh*0.30, bw-6, bh*0.70-3);
+  // plant
+  var px=bx+bw*0.5, py=by+bh*0.78;
+  ctx.strokeStyle='#8A9A5B'; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px,py-bh*0.42); ctx.stroke();
+  ctx.fillStyle='#51cd94';
+  for(var k=0;k<3;k++){
+    var yy=py-bh*0.42+k*bh*0.13;
+    ctx.beginPath(); ctx.ellipse(px-26,yy,26,12,-0.5,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(px+26,yy,26,12,0.5,0,Math.PI*2); ctx.fill();
+  }
+  // bubbles
+  var rate=photoRate(params.light);
+  if(!bubbles.length){ for(var b=0;b<40;b++){ bubbles.push({x:Math.random(),y:Math.random(),s:0.5+Math.random()*0.9}); } }
+  var speed=0.0006+rate*0.00006;
+  bubbles.forEach(function(b){
+    b.y-=speed*(0.6+b.s);
+    if(b.y<0){ b.y=1; b.x=0.25+Math.random()*0.5; }
+    var X=bx+bw*0.2+b.x*bw*0.6, Y=by+bh*0.28+b.y*bh*0.70;
+    ctx.beginPath(); ctx.arc(X,Y,2+b.s*2.2,0,Math.PI*2);
+    ctx.fillStyle='rgba(223,246,239,'+(0.25+0.5*b.s)+')'; ctx.fill();
+  });
+  // label
+  ctx.fillStyle='#dff6ef'; ctx.font='800 15px "Noto Kufi Arabic",Tahoma'; ctx.textAlign='right';
+  ctx.fillText('فقاعات أكسجين: '+rate+' / دقيقة', W-14, 26);
+  ctx.textAlign='left'; ctx.fillStyle='#9fb7bd'; ctx.font='700 12px "Noto Kufi Arabic",Tahoma';
+  ctx.fillText('شدة الضوء: '+(params.light||0)+'%', 14, 26);
+}
+
+var osmosisT=0;
+function drawOsmosis(){
+  var s=clear(); if(!s) return;
+  var W=s.w, H=s.h;
+  ctx.fillStyle='#0b2a33'; ctx.fillRect(0,0,W,H);
+  var salt=Number(params.salt||0);
+  var chSalt=osmChange(salt), chWater=osmChange(0);
+  function scaleOf(ch){ return Math.max(0.68, Math.min(1.18, 1+ch*0.025)); }
+  function beaker(cx,label,tint,ch){
+    var bw=W*0.34, bh=H*0.40, bx=cx-bw/2, by=H*0.30;
+    ctx.fillStyle='rgba(155,231,196,.08)'; roundRect(bx,by,bw,bh,16); ctx.fill();
+    ctx.strokeStyle='#9be7c4'; ctx.lineWidth=2.5; roundRect(bx,by,bw,bh,16); ctx.stroke();
+    // السائل
+    var ly=by+bh*0.26;
+    ctx.fillStyle=tint; ctx.fillRect(bx+3,ly,bw-6,by+bh-ly-3);
+    // شريحة البطاطس جوه السائل
+    var sh=bh*0.62*scaleOf(ch), sw=Math.max(16,bw*0.16);
+    var sxp=cx-sw/2, syp=by+bh-sh-bh*0.05;
+    ctx.fillStyle='#8A9A5B'; roundRect(sxp,syp,sw,sh,8); ctx.fill();
+    ctx.strokeStyle='rgba(223,246,239,.75)'; ctx.lineWidth=1.6; roundRect(sxp,syp,sw,sh,8); ctx.stroke();
+    // سهام اتجاه الماء
+    var dirOut=ch<-0.05, dirIn=ch>0.05;
+    if(dirOut||dirIn){
+      ctx.strokeStyle='#9be7c4'; ctx.lineWidth=2.6; ctx.setLineDash([6,5]);
+      for(var a=0;a<3;a++){
+        var yy=syp+sh*(0.25+a*0.25);
+        var x1=dirOut?(sxp+sw+4):(cx+bw*0.34);
+        var x2=dirOut?(cx+bw*0.34):(sxp+sw+4);
+        ctx.beginPath(); ctx.moveTo(x1,yy); ctx.lineTo(x2,yy); ctx.stroke();
+        var ax=x2, sg=dirOut?1:-1;
+        ctx.beginPath(); ctx.moveTo(ax,yy); ctx.lineTo(ax+sg*7,yy-4); ctx.lineTo(ax+sg*7,yy+4); ctx.closePath();
+        ctx.fillStyle='#9be7c4'; ctx.fill();
+      }
+      ctx.setLineDash([]);
+    }
+    ctx.fillStyle='#dff6ef'; ctx.font='800 13px "Noto Kufi Arabic",Tahoma'; ctx.textAlign='center';
+    ctx.fillText(label,cx,by+bh+22);
+  }
+  beaker(W*0.27,'ماء نقي','rgba(59,130,246,.18)',chWater);
+  beaker(W*0.73,'ماء + ملح '+salt+'%','rgba(168,85,247,.20)',chSalt);
+  ctx.textAlign='right'; ctx.fillStyle='#dff6ef'; ctx.font='800 15px "Noto Kufi Arabic",Tahoma';
+  ctx.fillText('تغيّر وزن الشريحة: '+(chSalt>0?'+':'')+chSalt.toFixed(1)+'%', W-14, 26);
+  ctx.textAlign='left'; ctx.fillStyle='#9fb7bd'; ctx.font='700 12px "Noto Kufi Arabic",Tahoma';
+  ctx.fillText(osmDir(salt), 14, 26);
+}
+
+/* أسموزيس: عصارة البطاطس تقريبًا متساوية التوتر مع محلول ملح ~0.9%
+   أقل من كده: الماء بيدخل الشريحة (وزن يزيد) — أكتر: الماء بيخرج (وزن يقل) */
+var OSM_ISO=0.9, OSM_K=2.2;
+function osmChange(salt){ salt=Math.max(0,Number(salt)||0); return (OSM_ISO-salt)*OSM_K; }
+function osmDir(salt){ salt=Math.max(0,Number(salt)||0);
+  if(salt<OSM_ISO-0.15) return 'من المحلول للشريحة';
+  if(salt>OSM_ISO+0.15) return 'من الشريحة للمحلول';
+  return 'مفيش حركة صافية (متساوي التوتر)'; }
+
+/* نموذج تشبّع: المعدل بيزيد مع الضوء وبعدين بيقرّب من حد أقصى (RMAX) */
+var PHOTO_RMAX=62, PHOTO_K=32;
+function photoRate(light){ light=Math.max(0,Math.min(100,Number(light)||0)); return Math.round(PHOTO_RMAX*light/(PHOTO_K+light)); }
+
+var DRAWS={photosynthesis:drawPhoto, osmosis:drawOsmosis};
+
+function readouts(){
+  var box=$('#readout'); if(!box||!curExp) return;
+  var rows=[];
+  if(curExp==='photosynthesis'){
+    var light=params.light||0;
+    var rate=photoRate(light);
+    rows.push(['شدة الضوء',light+' %']);
+    rows.push(['فقاعات الأكسجين',rate+' / دقيقة']);
+    rows.push(['نوع العلاقة','بتزيد مع الضوء وبعدين بتقرّب من حد أقصى']);
+  } else if(curExp==='osmosis'){
+    var salt=params.salt||0;
+    var change=osmChange(salt);
+    rows.push(['تركيز الملح',salt+' %']);
+    rows.push(['تغيّر وزن الشريحة',(change>0?'+':'')+change.toFixed(1)+' %']);
+    rows.push(['اتجاه الماء', osmDir(salt)]);
+  }
+  box.innerHTML=rows.map(function(r){ return '<div class="read"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>'; }).join('');
+}
+
+function loop(ts){
+  if(!curExp) return;
+  if(!t0) t0=ts;
+  try{ (DRAWS[curExp]||drawPhoto)(); }catch(e){}
+  raf=requestAnimationFrame(loop);
+}
+
+function openExp(id){
+  var x=expById(id); if(!x) return;
+  curExp=id; params={};
+  $('#browse').style.display='none';
+  $('#exp').classList.add('on');
+  $('#expTitle').textContent=x.name;
+  var ctl=$('#controls');
+  if(id==='photosynthesis'){
+    params.light=60;
+    ctl.innerHTML='<div class="ctl"><label>شدة الضوء <b id="vLight">60 %</b></label><input id="sLight" type="range" min="0" max="100" step="5" value="60"></div>';
+    $('#sLight').oninput=function(){ params.light=Number(this.value); $('#vLight').textContent=this.value+' %'; readouts(); };
+    $('#expNote').textContent='منحنى تشبّع: معدل الفقاعات بيزيد مع شدة الضوء وبعدين بيقرّب من حد أقصى (حوالي 47 فقاعة/دقيقة عند ضوء كامل). في الحقيقة المعدل بيتأثر كمان بتركيز ثاني أكسيد الكربون والحرارة. الأرقام تقديرية للنموذج مش قياسات معملية.';
+  } else {
+    params.salt=0;
+    ctl.innerHTML='<div class="ctl"><label>تركيز الملح في المحلول <b id="vSalt">0 %</b></label><input id="sSalt" type="range" min="0" max="10" step="0.5" value="0"></div>';
+    $('#sSalt').oninput=function(){ params.salt=Number(this.value); $('#vSalt').textContent=this.value+' %'; readouts(); };
+    $('#expNote').textContent='أسموزيس: الماء بيتحرك من التركيز الأقل للتركيز الأعلى. عصارة البطاطس تقريبًا متساوية التوتر مع محلول ملح ~0.9%، فتحت كده الشريحة بتزيد وزن، وفوقه بتفقد وزن. نسبة التغيّر تقديرية للنموذج مش قياسات معملية.';
+  }
+  bubbles=[]; t0=0;
+  fitCanvas(); readouts();
+  cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);
+}
+
+function closeExp(){
+  curExp=null; cancelAnimationFrame(raf);
+  $('#exp').classList.remove('on');
+  $('#browse').style.display='block';
+}
+
+/* حطي النتيجة على السبورة: بنخزّن صورة + قراءات، والسبورة بتاخدها في مكان فاضي */
+function toBoard(){
+  if(!curExp) return;
+  try{
+    var url=cv.toDataURL('image/png');
+    var rows=[];
+    if(curExp==='photosynthesis'){ rows=[['شدة الضوء',(params.light||0)+'%'],['فقاعات الأكسجين',photoRate(params.light)+' / دقيقة']]; }
+    else { rows=[['تركيز الملح',(params.salt||0)+'%'],['تغيّر وزن الشريحة',(osmChange(params.salt||0)>0?'+':'')+osmChange(params.salt||0).toFixed(1)+' %']]; }
+    var payload={v:1, exp:curExp, title:$('#expTitle').textContent, img:url, rows:rows, at:Date.now()};
+    localStorage.setItem(LS_INSERT, JSON.stringify(payload));
+    toast('النتيجة اتسجلت — بفتح السبورة');
+    setTimeout(function(){ location.href='./index.html?labInsert=1'; },500);
+  }catch(e){ toast('مش قادر أجهز النتيجة'); }
+}
+
+/* ===== wiring ===== */
+function boot(){
+  cv=$('#labCv');
+  $('#qbtn').onclick=renderGrid;
+  $('#q').addEventListener('input',function(){ renderGrid(); });
+  $('#q').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); renderGrid(); } });
+  $('#fGrade').onchange=renderGrid; $('#fSubj').onchange=renderGrid; $('#fTerm').onchange=renderGrid;
+  $('#fReset').onclick=function(){ $('#q').value=''; $('#fGrade').value=''; $('#fSubj').value=''; $('#fTerm').value=''; renderGrid(); };
+  $('#reqBtn').onclick=function(){ addReq($('#reqTxt').value); $('#reqTxt').value=''; };
+  $('#reqTxt').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); addReq($('#reqTxt').value); $('#reqTxt').value=''; } });
+  $('#backBtn').onclick=closeExp;
+  $('#toBoard').onclick=toBoard;
+  window.addEventListener('resize',function(){ if(curExp){ fitCanvas(); } });
+  renderGrid(); reqRender(); pullReqs();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script>
+</body>
+</html>

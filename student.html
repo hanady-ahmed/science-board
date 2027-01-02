@@ -172,6 +172,8 @@
     <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10H9"/></svg>تراجع</button>
   <button class="tb" id="balBtn" title="وازن معادلة">
     <svg viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M5 8h14"/><path d="M5 8l-2 6h4z"/><path d="M19 8l-2 6h4z"/></svg>وازن</button>
+  <button class="tb" id="gamesBtn" title="ألعاب">
+    <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M7 12h4M9 10v4M15 11h.01M17.5 13.5h.01"/></svg>ألعاب</button>
   <button class="tb" id="saveBtn" title="احفظ السبورة على فونك">
     <svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M5 19h14"/></svg>احفظ</button>
   <button class="tb" id="handBtn" title="ارفع إيدك">
@@ -484,11 +486,35 @@ function onData(d){
       placeMediaHot();
     }
   }
+  if(d.t==='page'){
+    showPageCard(d.recall?null:d.url);
+  }
   if(d.t==='lock') setLocked(!!d.v);
   if(d.t==='bal') setBalOk(!!d.ok);
   if(d.t==='star'){ $('#starTxt').textContent='نجمة من أ. هنادي'+(d.n?' ('+d.n+')':''); showStar(); }
   if(d.t==='bye'){ connected=false; chip('المدرّسة قفلت السبورة',false);
     WAIT.on=false; WAIT.t0=0; startWaiting(LSG(K_CODE)); }
+}
+function showPageCard(url){
+  let c=document.getElementById('pageCard');
+  if(!url){ if(c) c.remove(); return; }
+  if(!c){
+    c=document.createElement('div'); c.id='pageCard';
+    c.style.cssText='position:fixed;left:8px;right:8px;top:56px;z-index:9999;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;background:#0d3540;border:1.5px solid #51cd94;border-radius:14px;padding:10px 12px;box-shadow:0 12px 30px rgba(0,0,0,.5);font:800 13px system-ui,Tahoma;color:#eaf6f2';
+if(window.innerWidth>640){ c.style.left='50%'; c.style.right='auto'; c.style.transform='translateX(-50%)'; c.style.maxWidth='92vw'; c.style.top='10px'; }
+    document.body.appendChild(c);
+  }
+  c.innerHTML='<span style="flex:1 1 100%;text-align:center">أ. هنادي بعتتلك صفحة من الكتاب</span>';
+  const a=document.createElement('a');
+  a.href=url; a.target='_blank'; a.rel='noopener';
+  a.textContent='افتح الصفحة';
+  a.style.cssText='background:#51cd94;color:#08222a;border-radius:10px;padding:8px 12px;text-decoration:none;font:900 13px system-ui';
+  c.appendChild(a);
+  const x=document.createElement('button');
+  x.textContent='✕';
+  x.style.cssText='border:0;background:transparent;color:#9fb7bd;font:900 14px system-ui;cursor:pointer';
+  x.onclick=()=>{ try{ c.remove(); }catch(e){} };
+  c.appendChild(x);
 }
 function setLocked(v){
   locked=v;
@@ -759,6 +785,17 @@ msgEl.style.display='none';
 }).catch(function(){
 msgEl.textContent='مش قادر أفتح الكتاب — جرّبي تحديث الصفحة';
 });
+})();
+</script>
+<script src="./games.js"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var g=q.get('g')||'';
+  if(!g){ try{ g=localStorage.getItem('sb_grade_v1')||''; }catch(e){} }
+  var b=document.getElementById('gamesBtn');
+  if(b) b.onclick=function(){ SBGAMES.mount({grade:g}); SBGAMES.open(); };
+  if(q.get('games')==='1'){ setTimeout(function(){ SBGAMES.mount({grade:g}); SBGAMES.open(); },700); }
 })();
 </script>
 </body>
